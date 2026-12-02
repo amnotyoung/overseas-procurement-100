@@ -89,13 +89,21 @@ def check_diagram(xml, model):
     exact([a.get("data-diagram-edge") for a in arrows], edges, "diagram transitions")
     exact([(l.get("data-actor-step"), l.get("data-actor")) for l in root.findall(".//*[@data-actor-step]")],
           [(n["id"], n["actor"]) for n in nodes.values()], "diagram actor connections")
+    groups = root.findall(f'.//{ns}g[@data-diagram-actor]')
+    if {g.get("data-diagram-actor") for g in groups} != {n["actor"] for n in nodes.values()}:
+        raise ValueError(f'{model["slug"]}: diagram actor set differs')
+    for group in groups:
+        name = "".join(group.find(ns + "text").itertext())
+        if compact(name) != compact(group.get("data-diagram-actor")):
+            raise ValueError(f'{model["slug"]}: incorrect visible actor name')
     bounds = {}
     for card in cards:
         node = nodes[card.get("data-diagram-node")]
         labels = {t.get("class"): compact("".join(t.itertext())) for t in card.findall(ns + "text")}
         expected = {"rb-id": node["id"], "rb-step-name": compact(node["name"]),
                     "rb-cite": compact(" · ".join(r["article"] for r in node["legal_basis"]))}
-        if labels != expected or card.get("href") != node["legal_basis"][0]["url"]:
+        ref = node["legal_basis"][0]
+        if labels != expected or card.get("href") != (ref.get("archiveUrl") or ref["url"]):
             raise ValueError(f'{model["slug"]}/{node["id"]}: incorrect diagram label or evidence')
         rect = card.find(ns + "rect")
         bounds[node["id"]] = (float(rect.get("x")) + float(rect.get("width")), float(rect.get("y")), float(rect.get("height")))
@@ -104,7 +112,8 @@ def check_diagram(xml, model):
     for arrow in arrows:
         edge = edges[arrow.get("data-diagram-edge")]
         start, end = edge["source"], edge["target"]
-        if (arrow.get("data-source"), arrow.get("data-target"), arrow.get("href")) != (start, end, edge["legal_basis"][0]["url"]):
+        ref = edge["legal_basis"][0]
+        if (arrow.get("data-source"), arrow.get("data-target"), arrow.get("href")) != (start, end, ref.get("archiveUrl") or ref["url"]):
             raise ValueError(f'{model["slug"]}: transition endpoints or citation differ')
         label = arrow.find(ns + "text")
         if compact("".join(label.itertext())) != compact(end + " · " + edge["label"]):
@@ -128,7 +137,7 @@ def check_detail(html, model, *, standalone=False):
     check_diagram(diagrams[0], model)
     page = Page(html.replace(diagrams[0], "", 1))
     asset = model["slug"] + ".svg"
-    download = ("data:image/svg+xml;base64," + base64.b64encode(diagrams[0].encode()).decode()
+    download = ("data:image/svg+xml;base64," + base64.b64encode((diagrams[0] + "\n").encode()).decode()
                 if standalone else "../../boards/" + asset)
     if page.downloads != [(asset, download)]:
         raise ValueError(f'{model["slug"]}: incorrect diagram download')

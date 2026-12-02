@@ -3824,7 +3824,7 @@ def reviewed_detail(model, items, *, standalone=False):
   <h3>{e(n['name'])}</h3><p><b>{e(n['actor'])}</b> · {e(n['action'])}</p>
   <p class="cite">근거 원문 · {'<br>'.join(refs)}</p></li>""")
     diagram = svg_diagram(model)
-    download = ("data:image/svg+xml;base64," + base64.b64encode(diagram.encode("utf-8")).decode("ascii")
+    download = ("data:image/svg+xml;base64," + base64.b64encode((diagram + "\n").encode("utf-8")).decode("ascii")
                 if standalone else f"../../boards/{slug}.svg")
     nodes = {n["id"]: n for n in model["process"]["nodes"]}
     edge_rows = []

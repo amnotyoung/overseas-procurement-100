@@ -163,10 +163,10 @@ def svg_diagram(model):
         element(root, "line", x1=spine, x2=card_x, y1=mid, y2=mid,
                 data_actor_step=key, data_actor=n["actor"]).set("class", "rb-owner")
         ref = n["legal_basis"][0]
-        node = element(root, "a", href=ref["url"], target="_blank", rel="noopener", tabindex=0,
+        node = element(root, "a", href=ref.get("archiveUrl") or ref["url"], target="_blank", rel="noopener", tabindex=0,
                        data_diagram_node=key, aria_label=n["name"]+" 근거 보기")
         node.set("class", "rb-link")
-        element(node, "title").text = f'{n["actor"]} · {n["action"]}'
+        element(node, "title").text = f'{n["actor"]} · {n["action"]} · {ref["law"]} {ref["article"]}'
         element(node, "rect", x=card_x, y=top, width=card_w, height=size, rx=9).set("class", "rb-card")
         write_text(node, card_x+13, top+17, "rb-id", [key])
         write_text(node, card_x+13, top+40, "rb-step-name", name, 22)
@@ -176,7 +176,7 @@ def svg_diagram(model):
         eid, start, end = e["id"], e["source"], e["target"]
         sy, ty, rail = routing[eid]
         ref = e["legal_basis"][0]
-        link = element(root, "a", href=ref["url"], target="_blank", rel="noopener", tabindex=0,
+        link = element(root, "a", href=ref.get("archiveUrl") or ref["url"], target="_blank", rel="noopener", tabindex=0,
                        data_diagram_edge=eid, data_source=start, data_target=end,
                        aria_label=f'{start}에서 {end} · {e["label"]} 연결 근거 보기')
         link.set("class", "rb-link")
