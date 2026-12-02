@@ -5,7 +5,7 @@ from pathlib import Path
 
 from procurement_evidence import assigned_actor, canvas_projections, node_errors
 
-INST_DIR = Path(__file__).resolve().parent.parent / "data" / "institutions"
+INST_DIR = Path(__file__).resolve().parent.parent / "research" / "data" / "institutions"
 
 
 def sync(data):

@@ -17,8 +17,10 @@ import { fileURLToPath } from "node:url";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = dirname(HERE);
-const DATA_DIR = join(ROOT, "data", "construction-regulations");
-const OUTPUT_DIR = join(ROOT, "site", "boards");
+const researchIndex = process.argv.indexOf("--research-output");
+const research = researchIndex >= 0;
+const DATA_DIR = research ? join(ROOT, "research", "data", "construction-regulations") : join(ROOT, "data", "construction-regulations");
+const OUTPUT_DIR = research ? process.argv[researchIndex + 1] : join(ROOT, "site", "boards");
 const BOARD_CLI = join(ROOT, "node_modules", "korea100studio", "scripts", "board.mjs");
 const VERBOSE = process.argv.includes("--verbose");
 const shardArg = process.argv.find((value) => value.startsWith("--shard="));
@@ -71,12 +73,25 @@ if (!existsSync(BOARD_CLI)) {
   fail("korea100studio is not installed; run `npm ci` first");
 }
 
+if (!research) {
+  execFileSync("python3", [join(HERE, "publication.py"), "--check"], { stdio: "inherit" });
+}
 mkdirSync(OUTPUT_DIR, { recursive: true });
 const files = readdirSync(DATA_DIR)
   .filter((name) => name.endsWith(".json") && name !== "manifest.json")
   .sort()
   .filter((_, index) => index % shardCount === shardIndex);
 
+if (!research) {
+  const registered = new Set();
+  for (const name of readdirSync(DATA_DIR).filter(name => name.endsWith(".json") && name !== "manifest.json")) {
+    const pack = JSON.parse(readFileSync(join(DATA_DIR, name), "utf8"));
+    for (const model of pack.publicModels) if (model.edges.length) registered.add(model.slug + ".svg");
+  }
+  for (const name of readdirSync(OUTPUT_DIR)) {
+    if (name.endsWith(".svg") && !registered.has(name)) rmSync(join(OUTPUT_DIR, name));
+  }
+}
 let rendered = 0;
 let skipped = 0;
 let softBudgetWarnings = 0;
@@ -87,12 +102,13 @@ for (const file of files) {
   if (!sourceBoard) fail(`${file} is missing processBoard`);
 
   const publicModels = data.publicModels || [];
-  const targets = publicModels.length ? [] : [{
+  const targets = publicModels.length || !research ? [] : [{
     id: data.slug,
     board: sourceBoard,
     outputName: `${data.slug}-construction.svg`,
   }];
   for (const spec of publicModels) {
+    if (!research && !spec.edges.length) continue;
     if (spec.procedureStatus === "detail-unverified") {
       // A one-node evidence-entry record is deliberately not a statutory
       // workflow.  Rendering it as a process board would visually imply that

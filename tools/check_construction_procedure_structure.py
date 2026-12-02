@@ -16,7 +16,7 @@ from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parent.parent
-DATA_DIR = ROOT / "data" / "construction-regulations"
+DATA_DIR = ROOT / "research" / "data" / "construction-regulations"
 FIXTURE = DATA_DIR / "catalog" / "procedure-structure-fingerprints.json"
 
 
@@ -105,8 +105,12 @@ def current_records() -> list[dict[str, Any]]:
 
 
 def records_from_git(ref: str) -> list[dict[str, Any]]:
+    directory = "research/data/construction-regulations"
+    if subprocess.run(["git", "cat-file", "-e", f"{ref}:{directory}"], cwd=ROOT,
+                      stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode:
+        directory = "data/construction-regulations"
     names = subprocess.check_output(
-        ["git", "ls-tree", "-r", "--name-only", ref, "data/construction-regulations"],
+        ["git", "ls-tree", "-r", "--name-only", ref, directory],
         cwd=ROOT,
         text=True,
     ).splitlines()

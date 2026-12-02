@@ -24,7 +24,7 @@ from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parent.parent
-DATA_DIR = ROOT / "data" / "construction-regulations"
+DATA_DIR = ROOT / "research" / "data" / "construction-regulations"
 CATALOG_PATH = DATA_DIR / "catalog" / "baselines.json"
 PROCEDURE_OVERLAY_DIR = DATA_DIR / "catalog" / "official-procedures"
 MANIFEST_PATH = DATA_DIR / "manifest.json"

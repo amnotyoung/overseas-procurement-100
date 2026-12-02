@@ -1,198 +1,274 @@
 {
   "project": "overseas-procurement-100",
-  "description": "협력국 조달제도를 국가당 3축(입찰제도·조달 거버넌스·ODA 사업형성)으로 정규화한 데이터셋. 발주자(KOICA) 자신의 조달 규정도 같은 3축으로 정리해 협력국 제도와 대비한다.",
   "schemaVersion": "0.1",
   "updatedAt": "2026-12-02",
+  "description": "공식 원문으로 대조한 항목을 범위별로 수록한다.",
   "axes": [
     {
       "key": "bidding",
       "suffix": "-bidding-system",
       "name": "입찰제도",
-      "coverage": "협력국 44개국 · 발주자 1곳"
+      "coverage": "협력국 10개국 · 발주자 1곳"
     },
     {
       "key": "governance",
       "suffix": "-procurement-governance",
       "name": "조달 거버넌스",
-      "coverage": "협력국 44개국 · 발주자 1곳"
+      "coverage": "협력국 7개국 · 발주자 1곳"
     },
     {
       "key": "pipeline",
       "suffix": "-oda-project-pipeline",
       "name": "ODA 사업형성 절차",
-      "coverage": "협력국 44개국 · 발주자 1곳"
+      "coverage": "협력국 43개국 · 발주자 1곳"
     }
   ],
-  "axisSelection": {
-    "method": "KOICA 2026 자료집(아시아 및 태평양) 12개국 전수 섹션 조사. 아프리카(탄자니아)에서도 3축 존재 확인. 지역 자료집 미수록 보강국인 미얀마는 조달지침·개발원조정책 등 1차자료를 같은 3축으로 정규화했다.",
-    "ration": "입찰제도·조달 거버넌스·ODA 사업형성의 3축을 공통 구조로 사용한다. 인허가·건축입찰·진출 유의사항처럼 국가별 편차가 있는 내용은 해당 국가의 canvas.entryBarriers·submittedDocuments·fieldVerification에 흡수한다.",
-    "surveyedAt": "2026-07-28"
-  },
   "sourceDocuments": [
     {
-      "id": "koica-2026-asia-pacific",
-      "title": "2026 국가별 개발협력사업 참여전략 자료집 — 아시아 및 태평양 지역",
+      "id": "koica-2026-middle-east-cis",
+      "law": "2026 국가별 개발협력사업 참여전략 자료집 — 중동·CIS 지역",
+      "officialName": "2026 국가별 개발협력사업 참여전략 자료집 — 중동·CIS 지역",
       "publisher": "한국국제협력단(KOICA)",
-      "edition": "2026",
-      "pdfMetadataCreatedOn": "2026-02-23",
-      "pdfPages": 192,
-      "path": "참여전략설명회 자료집/참여전략설명회 자료집(아시아 및 태평양지역).pdf",
-      "sha256": "3876f2b44ec5610ee7ef7147c5a1b20461060929288d92f072e9595bd737aaaf",
-      "layout": "612 × 858 pt 단면 조판. sources/koica-2026/extract.sh로 물리 면별 텍스트를 추출한다.",
-      "status": "확보"
+      "officialUrl": "https://raw.githubusercontent.com/amnotyoung/overseas-procurement-100/e1903a86ffd90159e4b41c1d391ca2f399211e5b/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91%28%EC%A4%91%EB%8F%99%2CCIS%20%EC%A7%80%EC%97%AD%29.pdf",
+      "statusUrl": "https://intl.its.go.kr/export/tech-market-trend/15833",
+      "edition": "2026년판",
+      "kind": "edition",
+      "retrievedOn": "2026-12-02",
+      "sha256": "7a7f92c38bdf4e024247ae299ae05ca45e53c39163baf244a2e2c67872e98109"
     },
     {
-      "id": "koica-2026-africa",
-      "title": "2026 국가별 개발협력사업 참여전략 자료집 — 아프리카 지역",
+      "id": "bd-egp",
+      "law": "전자정부조달 시스템 이용 안내",
+      "officialName": "전자정부조달 시스템 이용 안내",
+      "publisher": "방글라데시 공공조달청(BPPA)",
+      "officialUrl": "https://www.bppa.gov.bd/e-gp.html",
+      "statusUrl": "https://www.bppa.gov.bd/e-gp.html",
+      "edition": "e-GP 서비스 설명",
+      "kind": "official-guidance",
+      "retrievedOn": "2026-12-02",
+      "sha256": "6cfad158f644c4fd89919c87265f4b3ee1105a3357d72e5e6435a44ba124a5fa"
+    },
+    {
+      "id": "koica-2026-asia-pacific",
+      "law": "2026 국가별 개발협력사업 참여전략 자료집 — 아시아 및 태평양 지역",
+      "officialName": "2026 국가별 개발협력사업 참여전략 자료집 — 아시아 및 태평양 지역",
       "publisher": "한국국제협력단(KOICA)",
-      "edition": "2026",
-      "pdfMetadataCreatedOn": "2026-02-23",
-      "pdfPages": 214,
-      "path": "참여전략설명회 자료집/참여전략설명회 자료집(아프리카 지역).pdf",
-      "sha256": "a9dc775c856a18b5ee40953002f7b4406531337424c04d8de92f3f249fafb084",
-      "layout": "612 × 858 pt 단면 조판. sources/koica-2026/extract.sh로 물리 면별 텍스트를 추출한다.",
-      "status": "확보"
+      "officialUrl": "https://raw.githubusercontent.com/amnotyoung/overseas-procurement-100/e1903a86ffd90159e4b41c1d391ca2f399211e5b/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91%28%EC%95%84%EC%8B%9C%EC%95%84%20%EB%B0%8F%20%ED%83%9C%ED%8F%89%EC%96%91%EC%A7%80%EC%97%AD%29.pdf",
+      "statusUrl": "https://intl.its.go.kr/export/tech-market-trend/15833",
+      "edition": "2026년판",
+      "kind": "edition",
+      "retrievedOn": "2026-12-02",
+      "sha256": "3876f2b44ec5610ee7ef7147c5a1b20461060929288d92f072e9595bd737aaaf"
     },
     {
       "id": "koica-2026-latin-america",
-      "title": "2026 국가별 개발협력사업 참여전략 자료집 — 중남미 지역",
+      "law": "2026 국가별 개발협력사업 참여전략 자료집 — 중남미 지역",
+      "officialName": "2026 국가별 개발협력사업 참여전략 자료집 — 중남미 지역",
       "publisher": "한국국제협력단(KOICA)",
-      "edition": "2026",
-      "pdfMetadataCreatedOn": "2026-02-23",
-      "pdfPages": 135,
-      "path": "참여전략설명회 자료집/참여전략설명회 자료집(중남미 지역).pdf",
-      "sha256": "3eb4cce2692e8bcc226a57aacdb28225a7c58677acb83298b86460f0762d32e7",
-      "status": "확보"
+      "officialUrl": "https://raw.githubusercontent.com/amnotyoung/overseas-procurement-100/e1903a86ffd90159e4b41c1d391ca2f399211e5b/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91%28%EC%A4%91%EB%82%A8%EB%AF%B8%20%EC%A7%80%EC%97%AD%29.pdf",
+      "statusUrl": "https://intl.its.go.kr/export/tech-market-trend/15833",
+      "edition": "2026년판",
+      "kind": "edition",
+      "retrievedOn": "2026-12-02",
+      "sha256": "3eb4cce2692e8bcc226a57aacdb28225a7c58677acb83298b86460f0762d32e7"
     },
     {
-      "id": "koica-2026-middle-east-cis",
-      "title": "2026 국가별 개발협력사업 참여전략 자료집 — 중동·CIS 지역",
+      "id": "koica-2026-africa",
+      "law": "2026 국가별 개발협력사업 참여전략 자료집 — 아프리카 지역",
+      "officialName": "2026 국가별 개발협력사업 참여전략 자료집 — 아프리카 지역",
       "publisher": "한국국제협력단(KOICA)",
-      "edition": "2026",
-      "pdfMetadataCreatedOn": "2026-02-23",
-      "pdfPages": 128,
-      "path": "참여전략설명회 자료집/참여전략설명회 자료집(중동,CIS 지역).pdf",
-      "sha256": "7a7f92c38bdf4e024247ae299ae05ca45e53c39163baf244a2e2c67872e98109",
-      "status": "확보"
+      "officialUrl": "https://raw.githubusercontent.com/amnotyoung/overseas-procurement-100/e1903a86ffd90159e4b41c1d391ca2f399211e5b/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91%28%EC%95%84%ED%94%84%EB%A6%AC%EC%B9%B4%20%EC%A7%80%EC%97%AD%29.pdf",
+      "statusUrl": "https://intl.its.go.kr/export/tech-market-trend/15833",
+      "edition": "2026년판",
+      "kind": "edition",
+      "retrievedOn": "2026-12-02",
+      "sha256": "a9dc775c856a18b5ee40953002f7b4406531337424c04d8de92f3f249fafb084"
     },
     {
-      "id": "myanmar-primary-sources",
-      "title": "미얀마 공공조달·개발원조 1차자료 묶음 — Directive 1/2017·Directive 1/2022·Development Assistance Policy 2020",
-      "publisher": "President’s Office / Office of the State Administration Council / Ministry of Investment and Foreign Economic Relations",
-      "issuedOn": "2022-03-17",
-      "note": "KOICA 2026 아시아 및 태평양 자료집 미수록 보강 국가. sources/laws/myanmar/에 영문본을 보관했다. 2017·2022 조달지침 영문본은 비공식 편의번역이다.",
-      "status": "확보"
+      "id": "co-secop",
+      "law": "SECOP II 공개 검색 안내",
+      "officialName": "SECOP II 공개 검색 안내",
+      "publisher": "콜롬비아 국가조달청(Colombia Compra Eficiente)",
+      "officialUrl": "https://www.colombiacompra.gov.co/secop/secop-ii/busqueda-publica",
+      "statusUrl": "https://www.colombiacompra.gov.co/secop/secop-ii/busqueda-publica",
+      "edition": "Búsqueda pública",
+      "kind": "official-guidance",
+      "retrievedOn": "2026-12-02",
+      "sha256": "d046f0f6d22e9b1ca1a7a10b0727bb294e013c4c9dc37962fe8782f2bc92036e"
     },
     {
-      "id": "koica-regulations",
-      "title": "KOICA 조달 관련 규정 4종 — 대외무상협력사업 조달·계약규정·시행세칙·국제조달규정·현지입찰 적격심사지침",
-      "publisher": "한국국제협력단(KOICA)",
-      "issuedOn": "2025-02-25",
-      "note": "ALIO(공공기관 경영정보 공개시스템, apbaId=C0146, reportFormNo=21110) 공개본. 발주자 편의 근거. 자료집이 아니라 규정 원문 자체.",
-      "status": "확보"
+      "id": "ghaneps",
+      "law": "공공기관 GHANEPS 이용 지침",
+      "officialName": "공공기관 GHANEPS 이용 지침",
+      "publisher": "가나 공공조달청(PPA)",
+      "officialUrl": "https://ppa.gov.gh/wp-content/uploads/2023/11/Mandatory-Use-of-the-Ghana-Electronic-Procurement-System-1-1.pdf",
+      "statusUrl": "https://ppa.gov.gh/mandatory-use-of-the-ghana-electronic-procurement-system-ghaneps-for-all-government-procurement/",
+      "edition": "2023년 PPA 회람",
+      "kind": "official-guidance",
+      "retrievedOn": "2026-12-02",
+      "sha256": "4ea84b83a2770784b9840b213aa777aab1d59e807f62fb64d6da571dd476343f"
+    },
+    {
+      "id": "id-lkpp",
+      "law": "전자카탈로그 상품 게시 안내",
+      "officialName": "전자카탈로그 상품 게시 안내",
+      "publisher": "인도네시아 정부조달정책청(LKPP)",
+      "officialUrl": "https://www.lkpp.go.id/layanan/mendaftarkan-produk-ke-katalog-lkpp",
+      "statusUrl": "https://www.lkpp.go.id/layanan/mendaftarkan-produk-ke-katalog-lkpp",
+      "edition": "Menayangkan Produk ke Katalog LKPP",
+      "kind": "official-guidance",
+      "retrievedOn": "2026-12-02",
+      "sha256": "840c9a1f3aec3b94d878687e3eca32e046f7c22855483bb623f6909587a8ecb0"
+    },
+    {
+      "id": "kenya-board",
+      "law": "공공조달 심사 서비스 헌장",
+      "officialName": "공공조달 심사 서비스 헌장",
+      "publisher": "케냐 공공조달규제청(PPRA)",
+      "officialUrl": "https://ppra.go.ke/service-charter/",
+      "statusUrl": "https://ppra.go.ke/service-charter/",
+      "edition": "Service Charter",
+      "kind": "official-guidance",
+      "retrievedOn": "2026-12-02",
+      "sha256": "c38a04e1eba7f464e3c3f4fc1a3a4623df23910b3ee89888a9c41f0cf5825e22"
+    },
+    {
+      "id": "koica-local",
+      "law": "현지입찰 시공자 선정 적격심사지침",
+      "officialName": "현지입찰 시공자 선정 적격심사지침",
+      "publisher": "한국국제협력단",
+      "officialUrl": "https://www.alio.go.kr/download/rulefiledown.json?fileNo=232138",
+      "statusUrl": "https://www.alio.go.kr/item/itemBoard21110.do?apbaId=C0146&reportFormNo=21110&table_name=COMM_RULE&idx_name=RULE_NO&idx=7215&reportGbn=Y&bid_type=K1400",
+      "edition": "지침 제597호, 2026-03-05 개정",
+      "kind": "law",
+      "retrievedOn": "2026-12-02",
+      "sha256": "484049f38c9e969745415c013b4d7bafb786e2992436350784f23a5c90632f32"
+    },
+    {
+      "id": "koica-rule",
+      "law": "대외무상협력사업에 관한 조달 및 계약규정",
+      "officialName": "대외무상협력사업에 관한 조달 및 계약규정",
+      "publisher": "한국국제협력단",
+      "officialUrl": "https://www.alio.go.kr/download/rulefiledown.json?fileNo=238323",
+      "statusUrl": "https://www.alio.go.kr/item/itemBoard21110.do?apbaId=C0146&reportFormNo=21110&table_name=COMM_RULE&idx_name=RULE_NO&idx=7162&reportGbn=Y&bid_type=K1400",
+      "edition": "규정 제575호, 2026-07-02 개정",
+      "kind": "law",
+      "retrievedOn": "2026-12-02",
+      "sha256": "3ae7c718ee740a7b09862b8fdadb03451d8746ca1628c2dff949dba1eaac51fc"
+    },
+    {
+      "id": "koica-int",
+      "law": "국제조달규정",
+      "officialName": "국제조달규정",
+      "publisher": "한국국제협력단",
+      "officialUrl": "https://www.alio.go.kr/download/rulefiledown.json?fileNo=212980",
+      "statusUrl": "https://www.alio.go.kr/item/itemBoard21110.do?apbaId=C0146&reportFormNo=21110&table_name=COMM_RULE&idx_name=RULE_NO&idx=7167&reportGbn=Y&bid_type=K1400",
+      "edition": "2025-02-25 개정",
+      "kind": "law",
+      "retrievedOn": "2026-12-02",
+      "sha256": "4006930ffe350614f1c117784cbe8bc32e64ca51026d6787e68b71836c2dfebd"
+    },
+    {
+      "id": "py-sicp",
+      "law": "공공조달 정보시스템 이용 안내",
+      "officialName": "공공조달 정보시스템 이용 안내",
+      "publisher": "파라과이 국가공공조달청(DNCP)",
+      "officialUrl": "https://www.contrataciones.gov.py/dncp/preguntas-frecuentes/",
+      "statusUrl": "https://www.contrataciones.gov.py/dncp/preguntas-frecuentes/",
+      "edition": "Preguntas frecuentes",
+      "kind": "official-guidance",
+      "retrievedOn": "2026-12-02",
+      "sha256": "bdb0fbd206118739868da9ff3fa56a6fe505a667cc2d5c648394540d804fd160"
+    },
+    {
+      "id": "peru-seace",
+      "law": "공공기관 선정절차 검색 안내",
+      "officialName": "공공기관 선정절차 검색 안내",
+      "publisher": "페루 공공조달 전문기관(OECE)",
+      "officialUrl": "https://www.gob.pe/institucion/oece/pages/8192-buscar-procedimientos-de-seleccion-de-entidades-publicas",
+      "statusUrl": "https://www.gob.pe/institucion/oece/pages/8192-buscar-procedimientos-de-seleccion-de-entidades-publicas",
+      "edition": "페루 정부 SEACE 서비스 안내",
+      "kind": "official-guidance",
+      "retrievedOn": "2026-12-02",
+      "sha256": "a30b124fd3e74f94986b7828852fcf98c902abcfd21a75447482f3bfe932877a"
+    },
+    {
+      "id": "peru-results",
+      "law": "공공계약 결과 조회 안내",
+      "officialName": "공공계약 결과 조회 안내",
+      "publisher": "페루 공공조달 전문기관(OECE)",
+      "officialUrl": "https://www.gob.pe/32309",
+      "statusUrl": "https://www.gob.pe/32309",
+      "edition": "페루 정부 OECE 서비스 안내",
+      "kind": "official-guidance",
+      "retrievedOn": "2026-12-02",
+      "sha256": "d89f33953f0cbd872cf0152193bf0aeebd0b3a29c8f66c4373db541a7871549c"
+    },
+    {
+      "id": "ph-irr",
+      "law": "신정부조달법(RA 12009) 시행규칙",
+      "officialName": "신정부조달법(RA 12009) 시행규칙",
+      "publisher": "필리핀 정부조달정책위원회(GPPB)",
+      "officialUrl": "https://ngpa1.gppb.gov.ph/wp-content/uploads/2026/07/IRR-of-RA-No.-12009.pdf",
+      "statusUrl": "https://www.gppb.gov.ph/public-advisory-no-09-2026/",
+      "edition": "2025-02-04 승인본",
+      "kind": "law",
+      "retrievedOn": "2026-12-02",
+      "sha256": "3ffcf5ef9de73d2b3642a8840a105ab4591b0443220b7a3894e4b5909fb5c041"
+    },
+    {
+      "id": "rwanda-umucyo",
+      "law": "Umucyo 공급자 등록 안내",
+      "officialName": "Umucyo 공급자 등록 안내",
+      "publisher": "르완다 공공조달청(RPPA)",
+      "officialUrl": "https://www.rppa.gov.rw/faqs",
+      "statusUrl": "https://www.rppa.gov.rw/faqs",
+      "edition": "RPPA 자주 묻는 질문",
+      "kind": "official-guidance",
+      "retrievedOn": "2026-12-02",
+      "sha256": "4d3f20a70ffebf8852492160c0970fd2e55011723fed8a73db14a14f22b1473d"
+    },
+    {
+      "id": "tz-reg",
+      "law": "2024년 공공조달규정",
+      "officialName": "2024년 공공조달규정",
+      "publisher": "탄자니아 재무부",
+      "officialUrl": "https://www.mof.go.tz/uploads/documents/en-1758539549-GN%20No.%20261%20OF%202025%20-%20THE%20PUBLIC%20PROCUREMENT%20REGULATIONS%20%20-%20ENGLISH%20VERSION.pdf",
+      "statusUrl": "https://mof.go.tz/publications/regulations",
+      "edition": "공식 영문 관보 GN 261, 2025-04-25",
+      "kind": "law",
+      "retrievedOn": "2026-12-02",
+      "sha256": "82d49544a1daa75f034317884a6b7d717e84dddef5c689f3742f39c4667376d4"
+    },
+    {
+      "id": "ug-proc",
+      "law": "전자정부조달 지침",
+      "officialName": "전자정부조달 지침",
+      "publisher": "우간다 공공조달·공공자산처분청(PPDA)",
+      "officialUrl": "https://www.ppda.go.ug/wp-content/uploads/2026/06/Guideline-No.-2-of-2026-on-Electronic-Government-Procurement-.pdf",
+      "statusUrl": "https://www.ppda.go.ug/wp-content/uploads/2026/06/Guideline-No.-2-of-2026-on-Electronic-Government-Procurement-.pdf",
+      "edition": "2026년 제2호 지침",
+      "kind": "official-guidance",
+      "retrievedOn": "2026-12-02",
+      "sha256": "5d06551d99a7b082653a9f910a7a29b048d6ebec19919f614055e4814f9a508a"
     }
   ],
   "countries": [
     {
-      "slug": "nepal",
-      "name": "네팔",
-      "nameEn": "Nepal",
-      "iso3": "NPL",
-      "region": "아시아·태평양",
-      "sourceDocument": "koica-2026-asia-pacific",
-      "pdfPages": "5-18",
-      "docPages": "5-18",
+      "slug": "azerbaijan",
+      "name": "아제르바이잔",
+      "nameEn": "Azerbaijan",
+      "iso3": "AZE",
+      "region": "중동·CIS",
       "institutions": {
-        "bidding": {
-          "slug": "nepal-bidding-system",
-          "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 3
-        },
-        "governance": {
-          "slug": "nepal-procurement-governance",
-          "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 2
-        },
         "pipeline": {
-          "slug": "nepal-oda-project-pipeline",
+          "slug": "azerbaijan-oda-project-pipeline",
           "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 4
+          "coverage": "reviewed-steps-only",
+          "verification": "source-document",
+          "discrepancies": 0
         }
-      },
-      "primaryLaws": [
-        "Public Procurement Act, 2063 (2007)",
-        "Public Procurement Rules, 2064 (2007)",
-        "Foreign Aid Mobilization Policy, 2025 (2025-04-21 승인)"
-      ],
-      "supersededLaws": [
-        "International Development Cooperation Policy, 2019 — Foreign Aid Mobilization Policy 2025 §3.7.1로 폐지"
-      ],
-      "notes": "파일럿 국가. 2026년판은 수원체계 근거로 Foreign Aid Mobilization Policy 2025를 반영했다. ODA 파이프라인과 조세·관세 범위는 해당 정책 원문 조문 기준으로 정리했다."
-    },
-    {
-      "slug": "timor-leste",
-      "name": "동티모르",
-      "nameEn": "Timor-Leste",
-      "iso3": "TLS",
-      "region": "아시아·태평양",
-      "sourceDocument": "koica-2026-asia-pacific",
-      "pdfPages": "21-29",
-      "docPages": "21-29",
-      "institutions": {
-        "bidding": {
-          "slug": "timor-leste-bidding-system",
-          "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 2
-        },
-        "governance": {
-          "slug": "timor-leste-procurement-governance",
-          "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 2
-        },
-        "pipeline": {
-          "slug": "timor-leste-oda-project-pipeline",
-          "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 2
-        }
-      },
-      "notes": "입찰 관련 법규·입찰 규정 섹션이 자료집에 없다. 현지 조달법 원문 확보가 선행돼야 한다. 투자청 SERVE(www.serve.gov.tl) 언급 있음."
-    },
-    {
-      "slug": "laos",
-      "name": "라오스",
-      "nameEn": "Lao People's Democratic Republic",
-      "iso3": "LAO",
-      "region": "아시아·태평양",
-      "sourceDocument": "koica-2026-asia-pacific",
-      "pdfPages": "31-45",
-      "docPages": "31-45",
-      "institutions": {
-        "bidding": {
-          "slug": "laos-bidding-system",
-          "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 1
-        },
-        "governance": {
-          "slug": "laos-procurement-governance",
-          "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 1
-        },
-        "pipeline": {
-          "slug": "laos-oda-project-pipeline",
-          "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 1
-        }
-      },
-      "notes": "입찰제도·법규·규정·인허가 섹션이 모두 있어 네팔 다음으로 밀도가 높다."
+      }
     },
     {
       "slug": "bangladesh",
@@ -200,849 +276,20 @@
       "nameEn": "Bangladesh",
       "iso3": "BGD",
       "region": "아시아·태평양",
-      "sourceDocument": "koica-2026-asia-pacific",
-      "pdfPages": "47-59",
-      "docPages": "47-59",
       "institutions": {
         "bidding": {
           "slug": "bangladesh-bidding-system",
           "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 1
-        },
-        "governance": {
-          "slug": "bangladesh-procurement-governance",
-          "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 1
+          "coverage": "reviewed-steps-only",
+          "verification": "source-document",
+          "discrepancies": 0
         },
         "pipeline": {
           "slug": "bangladesh-oda-project-pipeline",
           "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 1
-        }
-      },
-      "notes": "입찰 관련 법규·입찰 규정 섹션 없음. Public Procurement Act 2006 / Rules 2008 원문 대조 필요."
-    },
-    {
-      "slug": "vietnam",
-      "name": "베트남",
-      "nameEn": "Viet Nam",
-      "iso3": "VNM",
-      "region": "아시아·태평양",
-      "sourceDocument": "koica-2026-asia-pacific",
-      "pdfPages": "61-79",
-      "docPages": "61-79",
-      "institutions": {
-        "bidding": {
-          "slug": "vietnam-bidding-system",
-          "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 1
-        },
-        "governance": {
-          "slug": "vietnam-procurement-governance",
-          "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 1
-        },
-        "pipeline": {
-          "slug": "vietnam-oda-project-pipeline",
-          "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 1
-        }
-      },
-      "notes": "자료집 최대 분량(19면). 입찰제도·법규·규정·인허가 전부 있음. Law on Bidding 2023(22/2023/QH15) 개정 반영 여부 확인 필요."
-    },
-    {
-      "slug": "sri-lanka",
-      "name": "스리랑카",
-      "nameEn": "Sri Lanka",
-      "iso3": "LKA",
-      "region": "아시아·태평양",
-      "sourceDocument": "koica-2026-asia-pacific",
-      "pdfPages": "81-91",
-      "docPages": "81-91",
-      "institutions": {
-        "bidding": {
-          "slug": "sri-lanka-bidding-system",
-          "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 2
-        },
-        "governance": {
-          "slug": "sri-lanka-procurement-governance",
-          "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 2
-        },
-        "pipeline": {
-          "slug": "sri-lanka-oda-project-pipeline",
-          "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 2
-        }
-      },
-      "notes": "자료집 분량 최소 수준(5면). Procurement Guidelines 2006 원문 보강 필요."
-    },
-    {
-      "slug": "indonesia",
-      "name": "인도네시아",
-      "nameEn": "Indonesia",
-      "iso3": "IDN",
-      "region": "아시아·태평양",
-      "sourceDocument": "koica-2026-asia-pacific",
-      "pdfPages": "93-107",
-      "docPages": "93-107",
-      "institutions": {
-        "bidding": {
-          "slug": "indonesia-bidding-system",
-          "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 1
-        },
-        "governance": {
-          "slug": "indonesia-procurement-governance",
-          "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 1
-        },
-        "pipeline": {
-          "slug": "indonesia-oda-project-pipeline",
-          "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 1
-        }
-      },
-      "notes": "입찰 관련 법규·입찰 규정 섹션 없음. LKPP 및 Perpres 16/2018 계열 규정 확인 필요."
-    },
-    {
-      "slug": "cambodia",
-      "name": "캄보디아",
-      "nameEn": "Cambodia",
-      "iso3": "KHM",
-      "region": "아시아·태평양",
-      "sourceDocument": "koica-2026-asia-pacific",
-      "pdfPages": "109-127",
-      "docPages": "109-127",
-      "institutions": {
-        "bidding": {
-          "slug": "cambodia-bidding-system",
-          "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 1
-        },
-        "governance": {
-          "slug": "cambodia-procurement-governance",
-          "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 1
-        },
-        "pipeline": {
-          "slug": "cambodia-oda-project-pipeline",
-          "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 1
-        }
-      },
-      "primaryLaws": [
-        "Law on Public Procurement, 2023 (Royal Kram NS/RKM/0523/005)",
-        "Prakas No. 1866 MEF.PrK on Thresholds of Procurement Methods",
-        "Prakas No. 986 MEF.PrK on Bid and Contract Performance Security",
-        "외부재원 조달 표준운영절차(SOP, 2019)"
-      ],
-      "supersededLaws": [
-        "Law on Public Procurement, 2012 (Royal Kram NS/RKM/0112/004) — 2023 신법으로 폐지"
-      ],
-      "notes": "2023 공공조달법 크메르어 원문, 제85조 과도기 조항, Prakas 1866 금액기준, Prakas 986 보증규정 및 2019 외부재원 SOP를 조문·절 단위로 대조했다."
-    },
-    {
-      "slug": "thailand",
-      "name": "태국",
-      "nameEn": "Thailand",
-      "iso3": "THA",
-      "region": "아시아·태평양",
-      "sourceDocument": "koica-2026-asia-pacific",
-      "pdfPages": "129-147",
-      "docPages": "129-147",
-      "institutions": {
-        "bidding": {
-          "slug": "thailand-bidding-system",
-          "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 2
-        },
-        "governance": {
-          "slug": "thailand-procurement-governance",
-          "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 2
-        },
-        "pipeline": {
-          "slug": "thailand-oda-project-pipeline",
-          "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 2
-        }
-      },
-      "notes": "2026년판 신규 조사 대상. 전자정부조달(e-GP), 외국 기업 참가요건, 설계·건축·감리 조달 구분을 현행 태국 법령 원문과 대조해야 한다."
-    },
-    {
-      "slug": "pakistan",
-      "name": "파키스탄",
-      "nameEn": "Pakistan",
-      "iso3": "PAK",
-      "region": "아시아·태평양",
-      "sourceDocument": "koica-2026-asia-pacific",
-      "pdfPages": "149-163",
-      "docPages": "149-163",
-      "institutions": {
-        "bidding": {
-          "slug": "pakistan-bidding-system",
-          "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 2
-        },
-        "governance": {
-          "slug": "pakistan-procurement-governance",
-          "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 2
-        },
-        "pipeline": {
-          "slug": "pakistan-oda-project-pipeline",
-          "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 2
-        }
-      },
-      "notes": "공고 게재 기준(30만 PKR 이상, 국내 15일·국제 30일)이 자료집에 명시돼 PPRA Rules 2004 대조 대상이 뚜렷하다. 연방·주별 PPRA가 분리돼 있어 관할 구분 주의."
-    },
-    {
-      "slug": "fiji",
-      "name": "피지",
-      "nameEn": "Fiji",
-      "iso3": "FJI",
-      "region": "아시아·태평양",
-      "sourceDocument": "koica-2026-asia-pacific",
-      "pdfPages": "165-175",
-      "docPages": "165-175",
-      "institutions": {
-        "bidding": {
-          "slug": "fiji-bidding-system",
-          "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 1
-        },
-        "governance": {
-          "slug": "fiji-procurement-governance",
-          "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 1
-        },
-        "pipeline": {
-          "slug": "fiji-oda-project-pipeline",
-          "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 1
-        }
-      },
-      "notes": "자료집에 '피지 입찰 관련 법제도 환경' 표가 있다. 태평양 도서국 유일 사례."
-    },
-    {
-      "slug": "philippines",
-      "name": "필리핀",
-      "nameEn": "Philippines",
-      "iso3": "PHL",
-      "region": "아시아·태평양",
-      "sourceDocument": "koica-2026-asia-pacific",
-      "pdfPages": "177-191",
-      "docPages": "177-191",
-      "institutions": {
-        "bidding": {
-          "slug": "philippines-bidding-system",
-          "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 1
-        },
-        "governance": {
-          "slug": "philippines-procurement-governance",
-          "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 1
-        },
-        "pipeline": {
-          "slug": "philippines-oda-project-pipeline",
-          "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 1
-        }
-      },
-      "notes": "사전 조달회의(pre-procurement conference) 언급 있음. RA 9184 → RA 12009(New Government Procurement Act, 2024) 전환 반영 여부 확인 필요."
-    },
-    {
-      "slug": "dr-congo",
-      "name": "DR콩고",
-      "nameEn": "Democratic Republic of the Congo",
-      "iso3": "COD",
-      "region": "아프리카",
-      "sourceDocument": "koica-2026-africa",
-      "pdfPages": "5-15",
-      "docPages": "5-15",
-      "institutions": {
-        "bidding": {
-          "slug": "dr-congo-bidding-system",
-          "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 1
-        },
-        "governance": {
-          "slug": "dr-congo-procurement-governance",
-          "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 1
-        },
-        "pipeline": {
-          "slug": "dr-congo-oda-project-pipeline",
-          "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 1
-        }
-      }
-    },
-    {
-      "slug": "ghana",
-      "name": "가나",
-      "nameEn": "Ghana",
-      "iso3": "GHA",
-      "region": "아프리카",
-      "sourceDocument": "koica-2026-africa",
-      "pdfPages": "17-29",
-      "docPages": "17-29",
-      "institutions": {
-        "bidding": {
-          "slug": "ghana-bidding-system",
-          "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 1
-        },
-        "governance": {
-          "slug": "ghana-procurement-governance",
-          "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 1
-        },
-        "pipeline": {
-          "slug": "ghana-oda-project-pipeline",
-          "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 1
-        }
-      }
-    },
-    {
-      "slug": "nigeria",
-      "name": "나이지리아",
-      "nameEn": "Nigeria",
-      "iso3": "NGA",
-      "region": "아프리카",
-      "sourceDocument": "koica-2026-africa",
-      "pdfPages": "31-41",
-      "docPages": "31-41",
-      "institutions": {
-        "bidding": {
-          "slug": "nigeria-bidding-system",
-          "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 1
-        },
-        "governance": {
-          "slug": "nigeria-procurement-governance",
-          "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 1
-        },
-        "pipeline": {
-          "slug": "nigeria-oda-project-pipeline",
-          "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 1
-        }
-      }
-    },
-    {
-      "slug": "rwanda",
-      "name": "르완다",
-      "nameEn": "Rwanda",
-      "iso3": "RWA",
-      "region": "아프리카",
-      "sourceDocument": "koica-2026-africa",
-      "pdfPages": "43-57",
-      "docPages": "43-57",
-      "institutions": {
-        "bidding": {
-          "slug": "rwanda-bidding-system",
-          "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 2
-        },
-        "governance": {
-          "slug": "rwanda-procurement-governance",
-          "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 2
-        },
-        "pipeline": {
-          "slug": "rwanda-oda-project-pipeline",
-          "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 2
-        }
-      }
-    },
-    {
-      "slug": "morocco",
-      "name": "모로코",
-      "nameEn": "Morocco",
-      "iso3": "MAR",
-      "region": "아프리카",
-      "sourceDocument": "koica-2026-africa",
-      "pdfPages": "59-71",
-      "docPages": "59-71",
-      "institutions": {
-        "bidding": {
-          "slug": "morocco-bidding-system",
-          "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 1
-        },
-        "governance": {
-          "slug": "morocco-procurement-governance",
-          "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 1
-        },
-        "pipeline": {
-          "slug": "morocco-oda-project-pipeline",
-          "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 1
-        }
-      }
-    },
-    {
-      "slug": "mozambique",
-      "name": "모잠비크",
-      "nameEn": "Mozambique",
-      "iso3": "MOZ",
-      "region": "아프리카",
-      "sourceDocument": "koica-2026-africa",
-      "pdfPages": "73-83",
-      "docPages": "73-83",
-      "institutions": {
-        "bidding": {
-          "slug": "mozambique-bidding-system",
-          "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 1
-        },
-        "governance": {
-          "slug": "mozambique-procurement-governance",
-          "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 1
-        },
-        "pipeline": {
-          "slug": "mozambique-oda-project-pipeline",
-          "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 1
-        }
-      },
-      "sourceRequests": [
-        {
-          "id": "MOZ-BR-2026-148-ART53",
-          "status": "pending",
-          "document": "제Ⅰ시리즈 제148호 · Decreto n.º 46/2026 (2026-08-05)",
-          "scope": "재공포 조달규정 제53조 제1·2항",
-          "publisherUrl": "https://www.inm.gov.mz/pt-br/content/br-n%C2%BA-148-de-050826-boletim-da-rep%C3%BAblica-i-serie",
-          "checkedOn": "2026-11-16",
-          "finding": "INM 공식 목차에서 제46/2026호의 시작 면(1327쪽)을 확인했다. 제53조의 발행기관 제공 본문은 확보 대기 중이다.",
-          "nextStep": "INM 전자판에서 제53조 제1·2항 전문을 확보한다. 일반 공개입찰의 최소 21일과 공고일·서류 제공일 중 늦은 날부터 계산한다는 문언을 확인하고 원본 위치를 기록한다.",
-          "axes": [
-            "bidding",
-            "governance",
-            "pipeline"
-          ]
-        }
-      ]
-    },
-    {
-      "slug": "senegal",
-      "name": "세네갈",
-      "nameEn": "Senegal",
-      "iso3": "SEN",
-      "region": "아프리카",
-      "sourceDocument": "koica-2026-africa",
-      "pdfPages": "85-93",
-      "docPages": "85-93",
-      "institutions": {
-        "bidding": {
-          "slug": "senegal-bidding-system",
-          "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 2
-        },
-        "governance": {
-          "slug": "senegal-procurement-governance",
-          "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 2
-        },
-        "pipeline": {
-          "slug": "senegal-oda-project-pipeline",
-          "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 2
-        }
-      }
-    },
-    {
-      "slug": "ethiopia",
-      "name": "에티오피아",
-      "nameEn": "Ethiopia",
-      "iso3": "ETH",
-      "region": "아프리카",
-      "sourceDocument": "koica-2026-africa",
-      "pdfPages": "95-115",
-      "docPages": "95-115",
-      "institutions": {
-        "bidding": {
-          "slug": "ethiopia-bidding-system",
-          "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 1
-        },
-        "governance": {
-          "slug": "ethiopia-procurement-governance",
-          "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 1
-        },
-        "pipeline": {
-          "slug": "ethiopia-oda-project-pipeline",
-          "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 1
-        }
-      }
-    },
-    {
-      "slug": "uganda",
-      "name": "우간다",
-      "nameEn": "Uganda",
-      "iso3": "UGA",
-      "region": "아프리카",
-      "sourceDocument": "koica-2026-africa",
-      "pdfPages": "117-131",
-      "docPages": "117-131",
-      "institutions": {
-        "bidding": {
-          "slug": "uganda-bidding-system",
-          "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 1
-        },
-        "governance": {
-          "slug": "uganda-procurement-governance",
-          "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 1
-        },
-        "pipeline": {
-          "slug": "uganda-oda-project-pipeline",
-          "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 1
-        }
-      }
-    },
-    {
-      "slug": "egypt",
-      "name": "이집트",
-      "nameEn": "Egypt",
-      "iso3": "EGY",
-      "region": "아프리카",
-      "sourceDocument": "koica-2026-africa",
-      "pdfPages": "133-147",
-      "docPages": "133-147",
-      "institutions": {
-        "bidding": {
-          "slug": "egypt-bidding-system",
-          "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 1
-        },
-        "governance": {
-          "slug": "egypt-procurement-governance",
-          "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 1
-        },
-        "pipeline": {
-          "slug": "egypt-oda-project-pipeline",
-          "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 1
-        }
-      }
-    },
-    {
-      "slug": "cameroon",
-      "name": "카메룬",
-      "nameEn": "Cameroon",
-      "iso3": "CMR",
-      "region": "아프리카",
-      "sourceDocument": "koica-2026-africa",
-      "pdfPages": "149-159",
-      "docPages": "149-159",
-      "institutions": {
-        "bidding": {
-          "slug": "cameroon-bidding-system",
-          "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 1
-        },
-        "governance": {
-          "slug": "cameroon-procurement-governance",
-          "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 1
-        },
-        "pipeline": {
-          "slug": "cameroon-oda-project-pipeline",
-          "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 1
-        }
-      },
-      "primaryLaws": [
-        "Décret No.2018/366 du 20 juin 2018 portant Code des Marchés Publics",
-        "Décret No.2018/4992/PM du 21 juin 2018 fixant les règles régissant le processus de maturation des projets d'investissement public",
-        "Circulaire No.0001/PR/MINMAP/CAB du 25 avril 2022 relative à l'application du Code des Marchés Publics"
-      ],
-      "supersededLaws": [
-        "Décret No.2004/275 portant Code des Marchés Publics — Code 2018/366 art.207로 폐지",
-        "Décrets No.2012/74 et No.2013/271 relatifs aux commissions de passation — Code 2018/366 art.207로 폐지"
-      ],
-      "notes": "공식 영문 공공계약법 208개 조문과 총리실 사업성숙화령 42개 조문을 대조하고, 금액·기한·보증·이의·외부재원 및 성숙도비자 관문을 검증했다."
-    },
-    {
-      "slug": "kenya",
-      "name": "케냐",
-      "nameEn": "Kenya",
-      "iso3": "KEN",
-      "region": "아프리카",
-      "sourceDocument": "koica-2026-africa",
-      "pdfPages": "161-173",
-      "docPages": "161-173",
-      "institutions": {
-        "bidding": {
-          "slug": "kenya-bidding-system",
-          "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 1
-        },
-        "governance": {
-          "slug": "kenya-procurement-governance",
-          "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 1
-        },
-        "pipeline": {
-          "slug": "kenya-oda-project-pipeline",
-          "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 1
-        }
-      },
-      "primaryLaws": [
-        "Public Procurement and Asset Disposal Act, Cap.412C (latest consolidated 2022-12-31)",
-        "Public Procurement and Asset Disposal Regulations, Legal Notice 69 of 2020 (consolidated 2022-12-31)",
-        "Public Finance Management (Public Investment Management) Regulations, Legal Notice 54 of 2022"
-      ],
-      "supersededLaws": [
-        "Public Procurement and Disposal Act, 2005 — PPADA 2015 s.182로 폐지"
-      ],
-      "notes": "PPADA 현행 통합본, 2020 조달규정 제2별표와 2022 공공투자관리규정 전 조문을 대조해 금액·기한·보증·이의 및 PIMIS 사업형성 관문을 검증했다."
-    },
-    {
-      "slug": "cote-divoire",
-      "name": "코트디부아르",
-      "nameEn": "Côte d'Ivoire",
-      "iso3": "CIV",
-      "region": "아프리카",
-      "sourceDocument": "koica-2026-africa",
-      "pdfPages": "175-185",
-      "docPages": "175-185",
-      "institutions": {
-        "bidding": {
-          "slug": "cote-divoire-bidding-system",
-          "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 1
-        },
-        "governance": {
-          "slug": "cote-divoire-procurement-governance",
-          "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 1
-        },
-        "pipeline": {
-          "slug": "cote-divoire-oda-project-pipeline",
-          "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 1
-        }
-      },
-      "primaryLaws": [
-        "Ordonnance n°2019-679 du 24 juillet 2019 portant Code des marchés publics, ratifiée par Loi n°2020-629",
-        "Décrets n°2021-869 et n°2021-870 du 15 décembre 2021 relatifs aux seuils et garanties",
-        "Décret n°2015-475 du 1er juillet 2015 modifié par Décret n°2019-299 — projets financés ou cofinancés par les PTF"
-      ],
-      "supersededLaws": [
-        "Décret n°2009-259 portant ancien Code — 신규 절차에서는 Ordonnance 2019-679로 대체, 진행 중 절차만 art.158 경과적용"
-      ],
-      "notes": "2019 Code 159개 조문, 2021 기준금액·보증 시행령 및 PTF 사업관리령 49개 조문과 2019 개정조문을 대조해 금액·기한·보증·이의·대외재원 우선·사업집행 관문을 검증했다."
-    },
-    {
-      "slug": "tanzania",
-      "name": "탄자니아",
-      "nameEn": "Tanzania",
-      "iso3": "TZA",
-      "region": "아프리카",
-      "sourceDocument": "koica-2026-africa",
-      "pdfPages": "187-202",
-      "docPages": "187-202",
-      "institutions": {
-        "bidding": {
-          "slug": "tanzania-bidding-system",
-          "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 3
-        },
-        "governance": {
-          "slug": "tanzania-procurement-governance",
-          "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 1
-        },
-        "pipeline": {
-          "slug": "tanzania-oda-project-pipeline",
-          "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 1
-        }
-      },
-      "primaryLaws": [
-        "Public Procurement Act, No. 10 of 2023 (2024-06-17 시행)",
-        "Public Procurement Regulations, 2024 (English version: GN No. 261 of 2025)"
-      ],
-      "supersededLaws": [
-        "Public Procurement Act, 2011 — PPA 2023 §131(1)로 폐지",
-        "Public Procurement Regulations, 2013 — PPR 2024로 교체"
-      ],
-      "notes": "아프리카 첫 국가. 현행 PPA 2023과 PPR 2024 원문을 기준으로 보증·선금·지체상금·전자조달 요건을 반영했다. PPR 2024 공식 영문본은 Government Notice No. 261(2025-04-25)로 공표됐다."
-    },
-    {
-      "slug": "tunisia",
-      "name": "튀니지",
-      "nameEn": "Tunisia",
-      "iso3": "TUN",
-      "region": "아프리카",
-      "sourceDocument": "koica-2026-africa",
-      "pdfPages": "205-213",
-      "docPages": "205-213",
-      "institutions": {
-        "bidding": {
-          "slug": "tunisia-bidding-system",
-          "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 2
-        },
-        "governance": {
-          "slug": "tunisia-procurement-governance",
-          "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 2
-        },
-        "pipeline": {
-          "slug": "tunisia-oda-project-pipeline",
-          "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 2
-        }
-      }
-    },
-    {
-      "slug": "guatemala",
-      "name": "과테말라",
-      "nameEn": "Guatemala",
-      "iso3": "GTM",
-      "region": "중남미",
-      "sourceDocument": "koica-2026-latin-america",
-      "pdfPages": "5-17",
-      "docPages": "5-17",
-      "institutions": {
-        "bidding": {
-          "slug": "guatemala-bidding-system",
-          "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 1
-        },
-        "governance": {
-          "slug": "guatemala-procurement-governance",
-          "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 1
-        },
-        "pipeline": {
-          "slug": "guatemala-oda-project-pipeline",
-          "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 1
-        }
-      }
-    },
-    {
-      "slug": "dominican-republic",
-      "name": "도미니카공화국",
-      "nameEn": "Dominican Republic",
-      "iso3": "DOM",
-      "region": "중남미",
-      "sourceDocument": "koica-2026-latin-america",
-      "pdfPages": "19-39",
-      "docPages": "19-39",
-      "institutions": {
-        "bidding": {
-          "slug": "dominican-republic-bidding-system",
-          "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 1
-        },
-        "governance": {
-          "slug": "dominican-republic-procurement-governance",
-          "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 1
-        },
-        "pipeline": {
-          "slug": "dominican-republic-oda-project-pipeline",
-          "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 1
+          "coverage": "reviewed-steps-only",
+          "verification": "source-document",
+          "discrepancies": 0
         }
       }
     },
@@ -1052,87 +299,45 @@
       "nameEn": "Bolivia",
       "iso3": "BOL",
       "region": "중남미",
-      "sourceDocument": "koica-2026-latin-america",
-      "pdfPages": "41-55",
-      "docPages": "41-55",
       "institutions": {
-        "bidding": {
-          "slug": "bolivia-bidding-system",
-          "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 1
-        },
-        "governance": {
-          "slug": "bolivia-procurement-governance",
-          "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 1
-        },
         "pipeline": {
           "slug": "bolivia-oda-project-pipeline",
           "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 1
+          "coverage": "reviewed-steps-only",
+          "verification": "source-document",
+          "discrepancies": 0
         }
       }
     },
     {
-      "slug": "ecuador",
-      "name": "에콰도르",
-      "nameEn": "Ecuador",
-      "iso3": "ECU",
-      "region": "중남미",
-      "sourceDocument": "koica-2026-latin-america",
-      "pdfPages": "57-69",
-      "docPages": "57-69",
+      "slug": "cambodia",
+      "name": "캄보디아",
+      "nameEn": "Cambodia",
+      "iso3": "KHM",
+      "region": "아시아·태평양",
       "institutions": {
-        "bidding": {
-          "slug": "ecuador-bidding-system",
-          "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 1
-        },
-        "governance": {
-          "slug": "ecuador-procurement-governance",
-          "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 1
-        },
         "pipeline": {
-          "slug": "ecuador-oda-project-pipeline",
+          "slug": "cambodia-oda-project-pipeline",
           "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 1
+          "coverage": "reviewed-steps-only",
+          "verification": "source-document",
+          "discrepancies": 0
         }
       }
     },
     {
-      "slug": "el-salvador",
-      "name": "엘살바도르",
-      "nameEn": "El Salvador",
-      "iso3": "SLV",
-      "region": "중남미",
-      "sourceDocument": "koica-2026-latin-america",
-      "pdfPages": "71-79",
-      "docPages": "71-79",
+      "slug": "cameroon",
+      "name": "카메룬",
+      "nameEn": "Cameroon",
+      "iso3": "CMR",
+      "region": "아프리카",
       "institutions": {
-        "bidding": {
-          "slug": "el-salvador-bidding-system",
-          "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 1
-        },
-        "governance": {
-          "slug": "el-salvador-procurement-governance",
-          "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 1
-        },
         "pipeline": {
-          "slug": "el-salvador-oda-project-pipeline",
+          "slug": "cameroon-oda-project-pipeline",
           "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 1
+          "coverage": "reviewed-steps-only",
+          "verification": "source-document",
+          "discrepancies": 0
         }
       }
     },
@@ -1142,158 +347,217 @@
       "nameEn": "Colombia",
       "iso3": "COL",
       "region": "중남미",
-      "sourceDocument": "koica-2026-latin-america",
-      "pdfPages": "81-97",
-      "docPages": "81-97",
       "institutions": {
         "bidding": {
           "slug": "colombia-bidding-system",
           "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 1
+          "coverage": "reviewed-steps-only",
+          "verification": "source-document",
+          "discrepancies": 0
         },
         "governance": {
           "slug": "colombia-procurement-governance",
           "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 1
+          "coverage": "reviewed-steps-only",
+          "verification": "source-document",
+          "discrepancies": 0
         },
         "pipeline": {
           "slug": "colombia-oda-project-pipeline",
           "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 1
+          "coverage": "reviewed-steps-only",
+          "verification": "source-document",
+          "discrepancies": 0
         }
-      },
-      "primaryLaws": [
-        "Ley 80 de 1993 — Estatuto General de Contratación de la Administración Pública",
-        "Ley 1150 de 2007 — eficiencia, transparencia y contratación con recursos públicos",
-        "Decreto 1082 de 2015 — reglamento único de Planeación Nacional, modificado hasta Decreto 287 de 2026",
-        "Decreto 4152 de 2011 — APC-Colombia, modificado por Decreto 2324 de 2013"
-      ],
-      "supersededLaws": [
-        "Decreto 1510 de 2013 — Decreto 1082 de 2015 art.3.1.1로 통합·대체",
-        "Acción Social의 국제협력 조정기능 — Decreto 4152 arts.1, 23~29에 따라 APC-Colombia로 이전"
-      ],
-      "notes": "Ley 80·1150, Decreto 1082 및 Decreto 4152 전 조문·현행 개정범위를 대조해 기관예산별 cuantía, 기한, 보증, 평가의견·불복, 국제협력재원 50% 규칙과 APC 사업형성 관문을 검증했다."
+      }
     },
     {
-      "slug": "paraguay",
-      "name": "파라과이",
-      "nameEn": "Paraguay",
-      "iso3": "PRY",
+      "slug": "cote-divoire",
+      "name": "코트디부아르",
+      "nameEn": "Côte d'Ivoire",
+      "iso3": "CIV",
+      "region": "아프리카",
+      "institutions": {
+        "pipeline": {
+          "slug": "cote-divoire-oda-project-pipeline",
+          "status": "done",
+          "coverage": "reviewed-steps-only",
+          "verification": "source-document",
+          "discrepancies": 0
+        }
+      }
+    },
+    {
+      "slug": "dominican-republic",
+      "name": "도미니카공화국",
+      "nameEn": "Dominican Republic",
+      "iso3": "DOM",
       "region": "중남미",
-      "sourceDocument": "koica-2026-latin-america",
-      "pdfPages": "99-113",
-      "docPages": "99-113",
       "institutions": {
-        "bidding": {
-          "slug": "paraguay-bidding-system",
-          "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 2
-        },
-        "governance": {
-          "slug": "paraguay-procurement-governance",
-          "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 2
-        },
         "pipeline": {
-          "slug": "paraguay-oda-project-pipeline",
+          "slug": "dominican-republic-oda-project-pipeline",
           "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 2
+          "coverage": "reviewed-steps-only",
+          "verification": "source-document",
+          "discrepancies": 0
         }
       }
     },
     {
-      "slug": "peru",
-      "name": "페루",
-      "nameEn": "Peru",
-      "iso3": "PER",
+      "slug": "dr-congo",
+      "name": "DR콩고",
+      "nameEn": "Democratic Republic of the Congo",
+      "iso3": "COD",
+      "region": "아프리카",
+      "institutions": {
+        "pipeline": {
+          "slug": "dr-congo-oda-project-pipeline",
+          "status": "done",
+          "coverage": "reviewed-steps-only",
+          "verification": "source-document",
+          "discrepancies": 0
+        }
+      }
+    },
+    {
+      "slug": "ecuador",
+      "name": "에콰도르",
+      "nameEn": "Ecuador",
+      "iso3": "ECU",
       "region": "중남미",
-      "sourceDocument": "koica-2026-latin-america",
-      "pdfPages": "115-127",
-      "docPages": "115-127",
       "institutions": {
-        "bidding": {
-          "slug": "peru-bidding-system",
-          "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 2
-        },
-        "governance": {
-          "slug": "peru-procurement-governance",
-          "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 2
-        },
         "pipeline": {
-          "slug": "peru-oda-project-pipeline",
+          "slug": "ecuador-oda-project-pipeline",
           "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 2
+          "coverage": "reviewed-steps-only",
+          "verification": "source-document",
+          "discrepancies": 0
         }
       }
     },
     {
-      "slug": "mongolia",
-      "name": "몽골",
-      "nameEn": "Mongolia",
-      "iso3": "MNG",
-      "region": "중동·CIS",
-      "sourceDocument": "koica-2026-middle-east-cis",
-      "pdfPages": "5-23",
-      "docPages": "5-23",
+      "slug": "egypt",
+      "name": "이집트",
+      "nameEn": "Egypt",
+      "iso3": "EGY",
+      "region": "아프리카",
       "institutions": {
-        "bidding": {
-          "slug": "mongolia-bidding-system",
-          "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 1
-        },
-        "governance": {
-          "slug": "mongolia-procurement-governance",
-          "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 1
-        },
         "pipeline": {
-          "slug": "mongolia-oda-project-pipeline",
+          "slug": "egypt-oda-project-pipeline",
           "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 1
+          "coverage": "reviewed-steps-only",
+          "verification": "source-document",
+          "discrepancies": 0
         }
       }
     },
     {
-      "slug": "azerbaijan",
-      "name": "아제르바이잔",
-      "nameEn": "Azerbaijan",
-      "iso3": "AZE",
-      "region": "중동·CIS",
-      "sourceDocument": "koica-2026-middle-east-cis",
-      "pdfPages": "25-39",
-      "docPages": "25-39",
+      "slug": "el-salvador",
+      "name": "엘살바도르",
+      "nameEn": "El Salvador",
+      "iso3": "SLV",
+      "region": "중남미",
+      "institutions": {
+        "pipeline": {
+          "slug": "el-salvador-oda-project-pipeline",
+          "status": "done",
+          "coverage": "reviewed-steps-only",
+          "verification": "source-document",
+          "discrepancies": 0
+        }
+      }
+    },
+    {
+      "slug": "ethiopia",
+      "name": "에티오피아",
+      "nameEn": "Ethiopia",
+      "iso3": "ETH",
+      "region": "아프리카",
+      "institutions": {
+        "pipeline": {
+          "slug": "ethiopia-oda-project-pipeline",
+          "status": "done",
+          "coverage": "reviewed-steps-only",
+          "verification": "source-document",
+          "discrepancies": 0
+        }
+      }
+    },
+    {
+      "slug": "fiji",
+      "name": "피지",
+      "nameEn": "Fiji",
+      "iso3": "FJI",
+      "region": "아시아·태평양",
+      "institutions": {
+        "pipeline": {
+          "slug": "fiji-oda-project-pipeline",
+          "status": "done",
+          "coverage": "reviewed-steps-only",
+          "verification": "source-document",
+          "discrepancies": 0
+        }
+      }
+    },
+    {
+      "slug": "ghana",
+      "name": "가나",
+      "nameEn": "Ghana",
+      "iso3": "GHA",
+      "region": "아프리카",
       "institutions": {
         "bidding": {
-          "slug": "azerbaijan-bidding-system",
+          "slug": "ghana-bidding-system",
           "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 1
-        },
-        "governance": {
-          "slug": "azerbaijan-procurement-governance",
-          "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 1
+          "coverage": "reviewed-steps-only",
+          "verification": "source-document",
+          "discrepancies": 0
         },
         "pipeline": {
-          "slug": "azerbaijan-oda-project-pipeline",
+          "slug": "ghana-oda-project-pipeline",
           "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 1
+          "coverage": "reviewed-steps-only",
+          "verification": "source-document",
+          "discrepancies": 0
+        }
+      }
+    },
+    {
+      "slug": "guatemala",
+      "name": "과테말라",
+      "nameEn": "Guatemala",
+      "iso3": "GTM",
+      "region": "중남미",
+      "institutions": {
+        "pipeline": {
+          "slug": "guatemala-oda-project-pipeline",
+          "status": "done",
+          "coverage": "reviewed-steps-only",
+          "verification": "source-document",
+          "discrepancies": 0
+        }
+      }
+    },
+    {
+      "slug": "indonesia",
+      "name": "인도네시아",
+      "nameEn": "Indonesia",
+      "iso3": "IDN",
+      "region": "아시아·태평양",
+      "institutions": {
+        "bidding": {
+          "slug": "indonesia-bidding-system",
+          "status": "done",
+          "coverage": "reviewed-steps-only",
+          "verification": "source-document",
+          "discrepancies": 0
+        },
+        "pipeline": {
+          "slug": "indonesia-oda-project-pipeline",
+          "status": "done",
+          "coverage": "reviewed-steps-only",
+          "verification": "source-document",
+          "discrepancies": 0
         }
       }
     },
@@ -1303,89 +567,69 @@
       "nameEn": "Jordan",
       "iso3": "JOR",
       "region": "중동·CIS",
-      "sourceDocument": "koica-2026-middle-east-cis",
-      "pdfPages": "41-55",
-      "docPages": "41-55",
       "institutions": {
-        "bidding": {
-          "slug": "jordan-bidding-system",
-          "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 1
-        },
-        "governance": {
-          "slug": "jordan-procurement-governance",
-          "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 1
-        },
         "pipeline": {
           "slug": "jordan-oda-project-pipeline",
           "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 1
+          "coverage": "reviewed-steps-only",
+          "verification": "source-document",
+          "discrepancies": 0
         }
       }
     },
     {
-      "slug": "uzbekistan",
-      "name": "우즈베키스탄",
-      "nameEn": "Uzbekistan",
-      "iso3": "UZB",
-      "region": "중동·CIS",
-      "sourceDocument": "koica-2026-middle-east-cis",
-      "pdfPages": "57-71",
-      "docPages": "57-71",
+      "slug": "kenya",
+      "name": "케냐",
+      "nameEn": "Kenya",
+      "iso3": "KEN",
+      "region": "아프리카",
       "institutions": {
-        "bidding": {
-          "slug": "uzbekistan-bidding-system",
-          "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 1
-        },
         "governance": {
-          "slug": "uzbekistan-procurement-governance",
+          "slug": "kenya-procurement-governance",
           "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 1
+          "coverage": "reviewed-steps-only",
+          "verification": "source-document",
+          "discrepancies": 0
         },
         "pipeline": {
-          "slug": "uzbekistan-oda-project-pipeline",
+          "slug": "kenya-oda-project-pipeline",
           "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 1
+          "coverage": "reviewed-steps-only",
+          "verification": "source-document",
+          "discrepancies": 0
         }
       }
     },
     {
-      "slug": "ukraine",
-      "name": "우크라이나",
-      "nameEn": "Ukraine",
-      "iso3": "UKR",
-      "region": "중동·CIS",
-      "sourceDocument": "koica-2026-middle-east-cis",
-      "pdfPages": "73-83",
-      "docPages": "73-83",
+      "slug": "koica",
+      "name": "KOICA(발주자)",
+      "nameEn": "Korea International Cooperation Agency",
+      "iso3": "KOR",
+      "region": "공여기관",
       "institutions": {
         "bidding": {
-          "slug": "ukraine-bidding-system",
+          "slug": "koica-bidding-system",
           "status": "done",
+          "coverage": "reviewed-steps-only",
           "verification": "article-verified",
-          "discrepancies": 1
+          "discrepancies": 0
         },
         "governance": {
-          "slug": "ukraine-procurement-governance",
+          "slug": "koica-procurement-governance",
           "status": "done",
+          "coverage": "reviewed-steps-only",
           "verification": "article-verified",
-          "discrepancies": 1
+          "discrepancies": 0
         },
         "pipeline": {
-          "slug": "ukraine-oda-project-pipeline",
+          "slug": "koica-oda-project-pipeline",
           "status": "done",
+          "coverage": "reviewed-steps-only",
           "verification": "article-verified",
-          "discrepancies": 1
+          "discrepancies": 0
         }
-      }
+      },
+      "isDonor": true
     },
     {
       "slug": "kyrgyzstan",
@@ -1393,57 +637,125 @@
       "nameEn": "Kyrgyzstan",
       "iso3": "KGZ",
       "region": "중동·CIS",
-      "sourceDocument": "koica-2026-middle-east-cis",
-      "pdfPages": "85-97",
-      "docPages": "85-97",
       "institutions": {
-        "bidding": {
-          "slug": "kyrgyzstan-bidding-system",
-          "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 1
-        },
-        "governance": {
-          "slug": "kyrgyzstan-procurement-governance",
-          "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 1
-        },
         "pipeline": {
           "slug": "kyrgyzstan-oda-project-pipeline",
           "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 1
+          "coverage": "reviewed-steps-only",
+          "verification": "source-document",
+          "discrepancies": 0
         }
       }
     },
     {
-      "slug": "tajikistan",
-      "name": "타지키스탄",
-      "nameEn": "Tajikistan",
-      "iso3": "TJK",
-      "region": "중동·CIS",
-      "sourceDocument": "koica-2026-middle-east-cis",
-      "pdfPages": "99-117",
-      "docPages": "99-117",
+      "slug": "laos",
+      "name": "라오스",
+      "nameEn": "Lao People's Democratic Republic",
+      "iso3": "LAO",
+      "region": "아시아·태평양",
       "institutions": {
-        "bidding": {
-          "slug": "tajikistan-bidding-system",
-          "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 2
-        },
-        "governance": {
-          "slug": "tajikistan-procurement-governance",
-          "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 2
-        },
         "pipeline": {
-          "slug": "tajikistan-oda-project-pipeline",
+          "slug": "laos-oda-project-pipeline",
           "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 2
+          "coverage": "reviewed-steps-only",
+          "verification": "source-document",
+          "discrepancies": 0
+        }
+      }
+    },
+    {
+      "slug": "mongolia",
+      "name": "몽골",
+      "nameEn": "Mongolia",
+      "iso3": "MNG",
+      "region": "중동·CIS",
+      "institutions": {
+        "pipeline": {
+          "slug": "mongolia-oda-project-pipeline",
+          "status": "done",
+          "coverage": "reviewed-steps-only",
+          "verification": "source-document",
+          "discrepancies": 0
+        }
+      }
+    },
+    {
+      "slug": "morocco",
+      "name": "모로코",
+      "nameEn": "Morocco",
+      "iso3": "MAR",
+      "region": "아프리카",
+      "institutions": {
+        "pipeline": {
+          "slug": "morocco-oda-project-pipeline",
+          "status": "done",
+          "coverage": "reviewed-steps-only",
+          "verification": "source-document",
+          "discrepancies": 0
+        }
+      }
+    },
+    {
+      "slug": "mozambique",
+      "name": "모잠비크",
+      "nameEn": "Mozambique",
+      "iso3": "MOZ",
+      "region": "아프리카",
+      "institutions": {
+        "pipeline": {
+          "slug": "mozambique-oda-project-pipeline",
+          "status": "done",
+          "coverage": "reviewed-steps-only",
+          "verification": "source-document",
+          "discrepancies": 0
+        }
+      }
+    },
+    {
+      "slug": "nepal",
+      "name": "네팔",
+      "nameEn": "Nepal",
+      "iso3": "NPL",
+      "region": "아시아·태평양",
+      "institutions": {
+        "pipeline": {
+          "slug": "nepal-oda-project-pipeline",
+          "status": "done",
+          "coverage": "reviewed-steps-only",
+          "verification": "source-document",
+          "discrepancies": 0
+        }
+      }
+    },
+    {
+      "slug": "nigeria",
+      "name": "나이지리아",
+      "nameEn": "Nigeria",
+      "iso3": "NGA",
+      "region": "아프리카",
+      "institutions": {
+        "pipeline": {
+          "slug": "nigeria-oda-project-pipeline",
+          "status": "done",
+          "coverage": "reviewed-steps-only",
+          "verification": "source-document",
+          "discrepancies": 0
+        }
+      }
+    },
+    {
+      "slug": "pakistan",
+      "name": "파키스탄",
+      "nameEn": "Pakistan",
+      "iso3": "PAK",
+      "region": "아시아·태평양",
+      "institutions": {
+        "pipeline": {
+          "slug": "pakistan-oda-project-pipeline",
+          "status": "done",
+          "coverage": "reviewed-steps-only",
+          "verification": "source-document",
+          "discrepancies": 0
         }
       }
     },
@@ -1453,339 +765,570 @@
       "nameEn": "Palestine",
       "iso3": "PSE",
       "region": "중동·CIS",
-      "sourceDocument": "koica-2026-middle-east-cis",
-      "pdfPages": "119-127",
-      "docPages": "119-127",
       "institutions": {
-        "bidding": {
-          "slug": "palestine-bidding-system",
-          "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 2
-        },
-        "governance": {
-          "slug": "palestine-procurement-governance",
-          "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 2
-        },
         "pipeline": {
           "slug": "palestine-oda-project-pipeline",
           "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 2
+          "coverage": "reviewed-steps-only",
+          "verification": "source-document",
+          "discrepancies": 0
         }
       }
     },
     {
-      "slug": "myanmar",
-      "name": "미얀마",
-      "nameEn": "Myanmar",
-      "iso3": "MMR",
-      "region": "아시아·태평양",
-      "sourceDocument": "myanmar-primary-sources",
-      "supplemental": true,
+      "slug": "paraguay",
+      "name": "파라과이",
+      "nameEn": "Paraguay",
+      "iso3": "PRY",
+      "region": "중남미",
       "institutions": {
         "bidding": {
-          "slug": "myanmar-bidding-system",
+          "slug": "paraguay-bidding-system",
           "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 1
+          "coverage": "reviewed-steps-only",
+          "verification": "source-document",
+          "discrepancies": 0
         },
         "governance": {
-          "slug": "myanmar-procurement-governance",
+          "slug": "paraguay-procurement-governance",
           "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 1
+          "coverage": "reviewed-steps-only",
+          "verification": "source-document",
+          "discrepancies": 0
         },
         "pipeline": {
-          "slug": "myanmar-oda-project-pipeline",
+          "slug": "paraguay-oda-project-pipeline",
           "status": "done",
-          "verification": "article-verified",
-          "discrepancies": 1
+          "coverage": "reviewed-steps-only",
+          "verification": "source-document",
+          "discrepancies": 0
         }
-      },
-      "primaryLaws": [
-        "Office of the State Administration Council Directive No. 1/2022 (2022-03-17)",
-        "President’s Office Directive No. 1/2017 (2017-04-10)",
-        "Myanmar Development Assistance Policy (2020-09)"
-      ],
-      "notes": "KOICA 2026 아시아 및 태평양 자료집 미수록 보강국이다. Directive 1/2022가 충돌 범위에서 2017·2018·2020 지침보다 우선하므로 입찰 금액구간은 2천만/2억 MMK를 적용했다. 조달 2축은 비공식 영문 편의번역으로 조문 대조했으며, ODA 파이프라인은 2021년 이후 현행 최종 승인기관·서명권자 최신 SOP를 확보하지 못해 needs-review로 남겼다."
+      }
     },
     {
-      "slug": "koica",
-      "name": "KOICA(발주자)",
-      "nameEn": "Korea International Cooperation Agency",
-      "iso3": "KOR",
-      "region": "공여기관",
-      "sourceDocument": "koica-regulations",
-      "isDonor": true,
+      "slug": "peru",
+      "name": "페루",
+      "nameEn": "Peru",
+      "iso3": "PER",
+      "region": "중남미",
       "institutions": {
         "bidding": {
-          "slug": "koica-bidding-system",
+          "slug": "peru-bidding-system",
           "status": "done",
+          "coverage": "reviewed-steps-only",
+          "verification": "source-document",
+          "discrepancies": 0
+        },
+        "governance": {
+          "slug": "peru-procurement-governance",
+          "status": "done",
+          "coverage": "reviewed-steps-only",
+          "verification": "source-document",
+          "discrepancies": 0
+        },
+        "pipeline": {
+          "slug": "peru-oda-project-pipeline",
+          "status": "done",
+          "coverage": "reviewed-steps-only",
+          "verification": "source-document",
+          "discrepancies": 0
+        }
+      }
+    },
+    {
+      "slug": "philippines",
+      "name": "필리핀",
+      "nameEn": "Philippines",
+      "iso3": "PHL",
+      "region": "아시아·태평양",
+      "institutions": {
+        "bidding": {
+          "slug": "philippines-bidding-system",
+          "status": "done",
+          "coverage": "reviewed-steps-only",
           "verification": "article-verified",
           "discrepancies": 0
         },
         "governance": {
-          "slug": "koica-procurement-governance",
+          "slug": "philippines-procurement-governance",
           "status": "done",
+          "coverage": "reviewed-steps-only",
           "verification": "article-verified",
           "discrepancies": 0
         },
         "pipeline": {
-          "slug": "koica-oda-project-pipeline",
+          "slug": "philippines-oda-project-pipeline",
           "status": "done",
-          "verification": "article-verified",
+          "coverage": "reviewed-steps-only",
+          "verification": "source-document",
           "discrepancies": 0
         }
-      },
-      "primaryLaws": [
-        "대외무상협력사업에 관한 조달 및 계약규정 (규정 제533호, 2025.02.25.)",
-        "대외무상협력사업에 관한 조달 및 계약규정 시행세칙 (2025.02.25.)",
-        "국제조달규정 (2025.02.25.)",
-        "현지입찰 시공자 선정 적격심사지침 (지침 제597호, 2026.03.05.)"
-      ],
-      "notes": "발주자(KOICA) 편. 협력국 수원 제도가 아니라 KOICA 자신의 조달 규범을 같은 3축으로 정규화했다. 국제조달규정 제4장(수원국 조달시스템 이용)과 조달·계약규정 §39②(수원국 법령 준용 가능)가 이 데이터셋이 협력국 조달법을 정리하는 상위 근거다. 자료집↔원문 대조가 아니라 규정 원문 직접 정리라 discrepancy가 없다. 원문은 ALIO 공개본."
+      }
+    },
+    {
+      "slug": "rwanda",
+      "name": "르완다",
+      "nameEn": "Rwanda",
+      "iso3": "RWA",
+      "region": "아프리카",
+      "institutions": {
+        "bidding": {
+          "slug": "rwanda-bidding-system",
+          "status": "done",
+          "coverage": "reviewed-steps-only",
+          "verification": "source-document",
+          "discrepancies": 0
+        },
+        "pipeline": {
+          "slug": "rwanda-oda-project-pipeline",
+          "status": "done",
+          "coverage": "reviewed-steps-only",
+          "verification": "source-document",
+          "discrepancies": 0
+        }
+      }
+    },
+    {
+      "slug": "senegal",
+      "name": "세네갈",
+      "nameEn": "Senegal",
+      "iso3": "SEN",
+      "region": "아프리카",
+      "institutions": {
+        "pipeline": {
+          "slug": "senegal-oda-project-pipeline",
+          "status": "done",
+          "coverage": "reviewed-steps-only",
+          "verification": "source-document",
+          "discrepancies": 0
+        }
+      }
+    },
+    {
+      "slug": "sri-lanka",
+      "name": "스리랑카",
+      "nameEn": "Sri Lanka",
+      "iso3": "LKA",
+      "region": "아시아·태평양",
+      "institutions": {
+        "pipeline": {
+          "slug": "sri-lanka-oda-project-pipeline",
+          "status": "done",
+          "coverage": "reviewed-steps-only",
+          "verification": "source-document",
+          "discrepancies": 0
+        }
+      }
+    },
+    {
+      "slug": "tajikistan",
+      "name": "타지키스탄",
+      "nameEn": "Tajikistan",
+      "iso3": "TJK",
+      "region": "중동·CIS",
+      "institutions": {
+        "pipeline": {
+          "slug": "tajikistan-oda-project-pipeline",
+          "status": "done",
+          "coverage": "reviewed-steps-only",
+          "verification": "source-document",
+          "discrepancies": 0
+        }
+      }
+    },
+    {
+      "slug": "tanzania",
+      "name": "탄자니아",
+      "nameEn": "Tanzania",
+      "iso3": "TZA",
+      "region": "아프리카",
+      "institutions": {
+        "bidding": {
+          "slug": "tanzania-bidding-system",
+          "status": "done",
+          "coverage": "reviewed-steps-only",
+          "verification": "article-verified",
+          "discrepancies": 0
+        },
+        "governance": {
+          "slug": "tanzania-procurement-governance",
+          "status": "done",
+          "coverage": "reviewed-steps-only",
+          "verification": "article-verified",
+          "discrepancies": 0
+        },
+        "pipeline": {
+          "slug": "tanzania-oda-project-pipeline",
+          "status": "done",
+          "coverage": "reviewed-steps-only",
+          "verification": "source-document",
+          "discrepancies": 0
+        }
+      }
+    },
+    {
+      "slug": "thailand",
+      "name": "태국",
+      "nameEn": "Thailand",
+      "iso3": "THA",
+      "region": "아시아·태평양",
+      "institutions": {
+        "pipeline": {
+          "slug": "thailand-oda-project-pipeline",
+          "status": "done",
+          "coverage": "reviewed-steps-only",
+          "verification": "source-document",
+          "discrepancies": 0
+        }
+      }
+    },
+    {
+      "slug": "timor-leste",
+      "name": "동티모르",
+      "nameEn": "Timor-Leste",
+      "iso3": "TLS",
+      "region": "아시아·태평양",
+      "institutions": {
+        "pipeline": {
+          "slug": "timor-leste-oda-project-pipeline",
+          "status": "done",
+          "coverage": "reviewed-steps-only",
+          "verification": "source-document",
+          "discrepancies": 0
+        }
+      }
+    },
+    {
+      "slug": "tunisia",
+      "name": "튀니지",
+      "nameEn": "Tunisia",
+      "iso3": "TUN",
+      "region": "아프리카",
+      "institutions": {
+        "pipeline": {
+          "slug": "tunisia-oda-project-pipeline",
+          "status": "done",
+          "coverage": "reviewed-steps-only",
+          "verification": "source-document",
+          "discrepancies": 0
+        }
+      }
+    },
+    {
+      "slug": "uganda",
+      "name": "우간다",
+      "nameEn": "Uganda",
+      "iso3": "UGA",
+      "region": "아프리카",
+      "institutions": {
+        "bidding": {
+          "slug": "uganda-bidding-system",
+          "status": "done",
+          "coverage": "reviewed-steps-only",
+          "verification": "source-document",
+          "discrepancies": 0
+        },
+        "governance": {
+          "slug": "uganda-procurement-governance",
+          "status": "done",
+          "coverage": "reviewed-steps-only",
+          "verification": "source-document",
+          "discrepancies": 0
+        },
+        "pipeline": {
+          "slug": "uganda-oda-project-pipeline",
+          "status": "done",
+          "coverage": "reviewed-steps-only",
+          "verification": "source-document",
+          "discrepancies": 0
+        }
+      }
+    },
+    {
+      "slug": "ukraine",
+      "name": "우크라이나",
+      "nameEn": "Ukraine",
+      "iso3": "UKR",
+      "region": "중동·CIS",
+      "institutions": {
+        "pipeline": {
+          "slug": "ukraine-oda-project-pipeline",
+          "status": "done",
+          "coverage": "reviewed-steps-only",
+          "verification": "source-document",
+          "discrepancies": 0
+        }
+      }
+    },
+    {
+      "slug": "uzbekistan",
+      "name": "우즈베키스탄",
+      "nameEn": "Uzbekistan",
+      "iso3": "UZB",
+      "region": "중동·CIS",
+      "institutions": {
+        "pipeline": {
+          "slug": "uzbekistan-oda-project-pipeline",
+          "status": "done",
+          "coverage": "reviewed-steps-only",
+          "verification": "source-document",
+          "discrepancies": 0
+        }
+      }
+    },
+    {
+      "slug": "vietnam",
+      "name": "베트남",
+      "nameEn": "Viet Nam",
+      "iso3": "VNM",
+      "region": "아시아·태평양",
+      "institutions": {
+        "pipeline": {
+          "slug": "vietnam-oda-project-pipeline",
+          "status": "done",
+          "coverage": "reviewed-steps-only",
+          "verification": "source-document",
+          "discrepancies": 0
+        }
+      }
     }
   ],
   "progress": {
-    "note": "원천 모델이 full이고 대장이 done인 제도를 완료로 센다. 공통 조달 3축을 모두 완료한 협력국과 발주자를 따로 집계한다. 발행처 조치 대기는 미제보·제보·접수 상태를 포함한다.",
-    "countriesDone": 44,
+    "countriesPublished": 43,
+    "donorsPublished": 1,
+    "institutionsPublished": 63,
+    "stepsPublished": 88,
+    "coverage": "reviewed-steps-only",
+    "note": "완료 수치는 표시한 범위의 공개 모델을 센다. 국가 완료는 공통 조달 3축에 각각 공개 항목이 있는 경우이다.",
+    "countriesDone": 6,
     "donorDone": 1,
-    "institutionsDone": 135,
-    "discrepanciesFound": 173,
-    "discrepanciesHigh": 134,
-    "discrepanciesMedium": 36,
-    "discrepanciesLow": 3,
-    "upstreamPending": 151,
+    "institutionsDone": 63,
+    "discrepanciesFound": 0,
+    "discrepanciesHigh": 0,
+    "discrepanciesMedium": 0,
+    "discrepanciesLow": 0,
+    "upstreamPending": 0,
     "byCountry": {
-      "nepal": {
-        "institutions": 3,
-        "discrepancies": 9,
-        "high": 2
-      },
-      "timor-leste": {
-        "institutions": 3,
-        "discrepancies": 6,
-        "high": 6
-      },
-      "laos": {
-        "institutions": 3,
-        "discrepancies": 3,
-        "high": 2
-      },
-      "bangladesh": {
-        "institutions": 3,
-        "discrepancies": 3,
-        "high": 2
-      },
-      "vietnam": {
-        "institutions": 3,
-        "discrepancies": 3,
-        "high": 3
-      },
-      "sri-lanka": {
-        "institutions": 3,
-        "discrepancies": 6,
-        "high": 6
-      },
-      "indonesia": {
-        "institutions": 3,
-        "discrepancies": 3,
-        "high": 2
-      },
-      "cambodia": {
-        "institutions": 3,
-        "discrepancies": 3,
+      "azerbaijan": {
+        "institutions": 1,
+        "discrepancies": 0,
         "high": 0
       },
-      "thailand": {
-        "institutions": 3,
-        "discrepancies": 6,
-        "high": 4
-      },
-      "pakistan": {
-        "institutions": 3,
-        "discrepancies": 6,
-        "high": 3
-      },
-      "fiji": {
-        "institutions": 3,
-        "discrepancies": 3,
-        "high": 2
-      },
-      "philippines": {
-        "institutions": 3,
-        "discrepancies": 3,
-        "high": 3
-      },
-      "dr-congo": {
-        "institutions": 3,
-        "discrepancies": 3,
-        "high": 3
-      },
-      "ghana": {
-        "institutions": 3,
-        "discrepancies": 3,
-        "high": 2
-      },
-      "nigeria": {
-        "institutions": 3,
-        "discrepancies": 3,
-        "high": 3
-      },
-      "rwanda": {
-        "institutions": 3,
-        "discrepancies": 6,
-        "high": 6
-      },
-      "morocco": {
-        "institutions": 3,
-        "discrepancies": 3,
-        "high": 2
-      },
-      "mozambique": {
-        "institutions": 3,
-        "discrepancies": 3,
-        "high": 3
-      },
-      "senegal": {
-        "institutions": 3,
-        "discrepancies": 6,
-        "high": 6
-      },
-      "ethiopia": {
-        "institutions": 3,
-        "discrepancies": 3,
-        "high": 2
-      },
-      "uganda": {
-        "institutions": 3,
-        "discrepancies": 3,
-        "high": 2
-      },
-      "egypt": {
-        "institutions": 3,
-        "discrepancies": 3,
-        "high": 3
-      },
-      "cameroon": {
-        "institutions": 3,
-        "discrepancies": 3,
-        "high": 1
-      },
-      "kenya": {
-        "institutions": 3,
-        "discrepancies": 3,
-        "high": 2
-      },
-      "cote-divoire": {
-        "institutions": 3,
-        "discrepancies": 3,
-        "high": 3
-      },
-      "tanzania": {
-        "institutions": 3,
-        "discrepancies": 5,
-        "high": 3
-      },
-      "tunisia": {
-        "institutions": 3,
-        "discrepancies": 6,
-        "high": 4
-      },
-      "guatemala": {
-        "institutions": 3,
-        "discrepancies": 3,
-        "high": 3
-      },
-      "dominican-republic": {
-        "institutions": 3,
-        "discrepancies": 3,
-        "high": 3
+      "bangladesh": {
+        "institutions": 2,
+        "discrepancies": 0,
+        "high": 0
       },
       "bolivia": {
-        "institutions": 3,
-        "discrepancies": 3,
-        "high": 1
+        "institutions": 1,
+        "discrepancies": 0,
+        "high": 0
       },
-      "ecuador": {
-        "institutions": 3,
-        "discrepancies": 3,
-        "high": 3
+      "cambodia": {
+        "institutions": 1,
+        "discrepancies": 0,
+        "high": 0
       },
-      "el-salvador": {
-        "institutions": 3,
-        "discrepancies": 3,
-        "high": 3
+      "cameroon": {
+        "institutions": 1,
+        "discrepancies": 0,
+        "high": 0
       },
       "colombia": {
         "institutions": 3,
-        "discrepancies": 3,
-        "high": 3
+        "discrepancies": 0,
+        "high": 0
       },
-      "paraguay": {
-        "institutions": 3,
-        "discrepancies": 6,
-        "high": 3
+      "cote-divoire": {
+        "institutions": 1,
+        "discrepancies": 0,
+        "high": 0
       },
-      "peru": {
-        "institutions": 3,
-        "discrepancies": 6,
-        "high": 6
+      "dominican-republic": {
+        "institutions": 1,
+        "discrepancies": 0,
+        "high": 0
       },
-      "mongolia": {
-        "institutions": 3,
-        "discrepancies": 3,
-        "high": 3
+      "dr-congo": {
+        "institutions": 1,
+        "discrepancies": 0,
+        "high": 0
       },
-      "azerbaijan": {
-        "institutions": 3,
-        "discrepancies": 3,
+      "ecuador": {
+        "institutions": 1,
+        "discrepancies": 0,
+        "high": 0
+      },
+      "egypt": {
+        "institutions": 1,
+        "discrepancies": 0,
+        "high": 0
+      },
+      "el-salvador": {
+        "institutions": 1,
+        "discrepancies": 0,
+        "high": 0
+      },
+      "ethiopia": {
+        "institutions": 1,
+        "discrepancies": 0,
+        "high": 0
+      },
+      "fiji": {
+        "institutions": 1,
+        "discrepancies": 0,
+        "high": 0
+      },
+      "ghana": {
+        "institutions": 2,
+        "discrepancies": 0,
+        "high": 0
+      },
+      "guatemala": {
+        "institutions": 1,
+        "discrepancies": 0,
+        "high": 0
+      },
+      "indonesia": {
+        "institutions": 2,
+        "discrepancies": 0,
         "high": 0
       },
       "jordan": {
-        "institutions": 3,
-        "discrepancies": 3,
-        "high": 3
+        "institutions": 1,
+        "discrepancies": 0,
+        "high": 0
       },
-      "uzbekistan": {
-        "institutions": 3,
-        "discrepancies": 3,
-        "high": 3
-      },
-      "ukraine": {
-        "institutions": 3,
-        "discrepancies": 3,
-        "high": 3
-      },
-      "kyrgyzstan": {
-        "institutions": 3,
-        "discrepancies": 3,
-        "high": 2
-      },
-      "tajikistan": {
-        "institutions": 3,
-        "discrepancies": 6,
-        "high": 6
-      },
-      "palestine": {
-        "institutions": 3,
-        "discrepancies": 6,
-        "high": 6
-      },
-      "myanmar": {
-        "institutions": 3,
-        "discrepancies": 3,
-        "high": 3,
-        "supplemental": true
+      "kenya": {
+        "institutions": 2,
+        "discrepancies": 0,
+        "high": 0
       },
       "koica": {
         "institutions": 3,
         "discrepancies": 0,
         "high": 0,
         "isDonor": true
+      },
+      "kyrgyzstan": {
+        "institutions": 1,
+        "discrepancies": 0,
+        "high": 0
+      },
+      "laos": {
+        "institutions": 1,
+        "discrepancies": 0,
+        "high": 0
+      },
+      "mongolia": {
+        "institutions": 1,
+        "discrepancies": 0,
+        "high": 0
+      },
+      "morocco": {
+        "institutions": 1,
+        "discrepancies": 0,
+        "high": 0
+      },
+      "mozambique": {
+        "institutions": 1,
+        "discrepancies": 0,
+        "high": 0
+      },
+      "nepal": {
+        "institutions": 1,
+        "discrepancies": 0,
+        "high": 0
+      },
+      "nigeria": {
+        "institutions": 1,
+        "discrepancies": 0,
+        "high": 0
+      },
+      "pakistan": {
+        "institutions": 1,
+        "discrepancies": 0,
+        "high": 0
+      },
+      "palestine": {
+        "institutions": 1,
+        "discrepancies": 0,
+        "high": 0
+      },
+      "paraguay": {
+        "institutions": 3,
+        "discrepancies": 0,
+        "high": 0
+      },
+      "peru": {
+        "institutions": 3,
+        "discrepancies": 0,
+        "high": 0
+      },
+      "philippines": {
+        "institutions": 3,
+        "discrepancies": 0,
+        "high": 0
+      },
+      "rwanda": {
+        "institutions": 2,
+        "discrepancies": 0,
+        "high": 0
+      },
+      "senegal": {
+        "institutions": 1,
+        "discrepancies": 0,
+        "high": 0
+      },
+      "sri-lanka": {
+        "institutions": 1,
+        "discrepancies": 0,
+        "high": 0
+      },
+      "tajikistan": {
+        "institutions": 1,
+        "discrepancies": 0,
+        "high": 0
+      },
+      "tanzania": {
+        "institutions": 3,
+        "discrepancies": 0,
+        "high": 0
+      },
+      "thailand": {
+        "institutions": 1,
+        "discrepancies": 0,
+        "high": 0
+      },
+      "timor-leste": {
+        "institutions": 1,
+        "discrepancies": 0,
+        "high": 0
+      },
+      "tunisia": {
+        "institutions": 1,
+        "discrepancies": 0,
+        "high": 0
+      },
+      "uganda": {
+        "institutions": 3,
+        "discrepancies": 0,
+        "high": 0
+      },
+      "ukraine": {
+        "institutions": 1,
+        "discrepancies": 0,
+        "high": 0
+      },
+      "uzbekistan": {
+        "institutions": 1,
+        "discrepancies": 0,
+        "high": 0
+      },
+      "vietnam": {
+        "institutions": 1,
+        "discrepancies": 0,
+        "high": 0
       }
     }
   }

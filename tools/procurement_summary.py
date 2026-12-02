@@ -6,8 +6,8 @@ from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-MANIFEST = ROOT / "data" / "manifest.json"
-README = ROOT / "README.md"
+MANIFEST = ROOT / "research" / "data" / "manifest.json"
+README = ROOT / "research" / "README.md"
 START = "<!-- procurement-summary:start -->"
 END = "<!-- procurement-summary:end -->"
 

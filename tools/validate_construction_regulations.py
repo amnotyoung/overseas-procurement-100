@@ -16,9 +16,9 @@ from typing import Any
 from build_construction_baselines import derive_country_verification_status
 
 ROOT = Path(__file__).resolve().parent.parent
-DATA_DIR = ROOT / "data" / "construction-regulations"
+DATA_DIR = ROOT / "research" / "data" / "construction-regulations"
 MANIFEST_PATH = DATA_DIR / "manifest.json"
-COUNTRY_MANIFEST_PATH = ROOT / "data" / "manifest.json"
+COUNTRY_MANIFEST_PATH = ROOT / "research" / "data" / "manifest.json"
 
 STAGES = {
     "site-and-land",

@@ -12,8 +12,8 @@ from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parent.parent
-DATA_DIR = ROOT / "data" / "construction-regulations"
-OUTPUT_DIR = ROOT / "docs" / "construction-regulations"
+DATA_DIR = ROOT / "research" / "data" / "construction-regulations"
+OUTPUT_DIR = ROOT / "research" / "docs" / "construction-regulations"
 
 STAGE_LABELS = {
     "site-and-land": "부지·권원",
@@ -85,7 +85,8 @@ def build_country(data: dict[str, Any]) -> str:
     add(f"# {country['name']} 건축 법·제도 브리프")
     add("")
     add("> 이 문서는 `tools/build_construction_regulations.py`가 "
-        f"`data/construction-regulations/{data['slug']}.json`에서 생성한다. 직접 고치지 말 것.")
+        f"`research/data/construction-regulations/{data['slug']}.json`에서 생성한다. 직접 고치지 말 것.")
+    add("> 검수 보관본. 공개한 항목과 판본은 [공개 제도 대장](../../../data/catalog.json)에서 확인한다.")
     add("")
     add(f"- 기준일: **{data['asOfDate']}**")
     add(f"- 검증: **{VERIFY_LABELS[data['verification']['status']]}**")

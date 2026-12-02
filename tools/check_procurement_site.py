@@ -11,7 +11,6 @@ from pathlib import Path
 from procurement_evidence import guide_comparisons
 
 ROOT = Path(__file__).resolve().parent.parent
-SITE = ROOT / "site"
 
 
 class EvidenceCards(HTMLParser):
@@ -42,13 +41,13 @@ def check_cards(page, expected):
         raise ValueError("정정 카드의 원문 링크와 원천 데이터가 다릅니다")
 
 
-def main():
-    catalog = (SITE / "index.html").read_text()
+def check_research(site):
+    catalog = (site / "index.html").read_text()
     discrepancies = []
     count = 0
-    for path in sorted((ROOT / "data/institutions").glob("*.json")):
+    for path in sorted((ROOT / "research/data/institutions").glob("*.json")):
         data = json.loads(path.read_text())
-        page = (SITE / "model" / data["slug"] / "index.html").read_text()
+        page = (site / "model" / data["slug"] / "index.html").read_text()
         cards = data["verification"]["discrepancies"]
         check_cards(page, cards)
         discrepancies.extend(cards)
@@ -106,10 +105,11 @@ def main():
             current = json.dumps(data["canvas"], ensure_ascii=False)
             if any(stale in current for stale in ("ARMP", "2014-1212", "Public Service Contract for")):
                 raise ValueError(f"{path.stem}: 구 명칭·구법 또는 불완전한 법령명")
-    check_cards((SITE / "verification/index.html").read_text(), discrepancies)
-    check_cards((SITE / "errata/index.html").read_text(), [x for x in discrepancies if x.get("upstream")])
+    check_cards((site / "verification/index.html").read_text(), discrepancies)
+    check_cards((site / "errata/index.html").read_text(), [x for x in discrepancies if x.get("upstream")])
     print(f"OK: 조달 절차 {count}단계, 검증 대장 {len(discrepancies)}건의 공개 HTML 검사 완료")
 
 
 if __name__ == "__main__":
-    main()
+    from check_public_site import main
+    raise SystemExit(main())

@@ -42,8 +42,8 @@ function displayEdges(edges) {
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = dirname(HERE);
-const INST_DIR = join(ROOT, "data", "institutions");
-const CONSTRUCTION_DIR = join(ROOT, "data", "construction-regulations");
+const INST_DIR = join(ROOT, "research", "data", "institutions");
+const CONSTRUCTION_DIR = join(ROOT, "research", "data", "construction-regulations");
 const BASELINE = join(HERE, "board-baseline.json");
 const BOARD_CLI = join(ROOT, "node_modules", "korea100studio", "scripts", "board.mjs");
 

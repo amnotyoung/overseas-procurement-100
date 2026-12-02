@@ -16,8 +16,8 @@ from procurement_summary import write_summaries
 from country_review_register import build_country_review_register
 
 ROOT = Path(__file__).resolve().parent.parent
-INST_DIR = ROOT / "data" / "institutions"
-DOCS = ROOT / "docs"
+INST_DIR = ROOT / "research" / "data" / "institutions"
+DOCS = ROOT / "research" / "docs"
 
 SEV_LABEL = {"high": "필수 확인", "medium": "추가 확인", "low": "참고"}
 SEV_ORDER = {"high": 0, "medium": 1, "low": 2}
@@ -339,10 +339,13 @@ def main() -> int:
 
     register = build_country_review_register(items)
     write_summaries(items)
-    (DOCS / "country-review-register.md").write_text(register, encoding="utf-8")
-    (DOCS / "verification-log.md").write_text(build_verification_log(items), encoding="utf-8")
-    (DOCS / "errata.md").write_text(build_errata(items), encoding="utf-8")
-    (DOCS / "review-sheet.en.md").write_text(build_review_sheet(items), encoding="utf-8")
+    documents = {"country-review-register.md": register, "verification-log.md": build_verification_log(items),
+                 "errata.md": build_errata(items), "review-sheet.en.md": build_review_sheet(items)}
+    for name, content in documents.items():
+        title, rest = content.split("\n", 1)
+        notice = ("> Research copy. [Current public catalogue](../../data/catalog.json)"
+                  if name.endswith(".en.md") else "> 검수 보관본. [현재 공개 제도 대장](../../data/catalog.json)")
+        (DOCS / name).write_text(f"{title}\n\n{notice}\n{rest}", encoding="utf-8")
 
     n_d = sum(len(d["verification"].get("discrepancies", [])) for d in items)
     n_u = sum(1 for d in items for x in d["verification"].get("discrepancies", []) if x.get("upstream"))

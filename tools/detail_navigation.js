@@ -27,7 +27,10 @@ if (selector) selector.addEventListener('change', () => {
 document.querySelector('#copy-steps').addEventListener('click', async () => {
   const list = document.querySelector('#readable-steps');
   const status = document.querySelector('#copy-status');
-  const text = [...list.children].map((item, i) => (i + 1) + '. ' + item.textContent.trim()).join('\n');
+  const text = [...list.children].map(item => {
+    const refs = [...item.querySelectorAll('a[href]')].map(link => link.href);
+    return [item.textContent.trim(), ...refs].join('\n');
+  }).join('\n\n');
   try {
     await navigator.clipboard.writeText(text);
     status.textContent = '단계 목록을 복사했습니다.';
@@ -41,7 +44,7 @@ document.querySelector('#copy-steps').addEventListener('click', async () => {
   }
 });
 
-document.querySelector('#dbody').addEventListener('click', async event => {
+document.querySelector('#dbody')?.addEventListener('click', async event => {
   const button = event.target.closest('[data-copy-citation]');
   if (!button) return;
   const section = button.closest('details');

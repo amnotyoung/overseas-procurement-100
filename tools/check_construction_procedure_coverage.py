@@ -9,7 +9,7 @@ from pathlib import Path
 from build_site import construction_to_models
 
 ROOT = Path(__file__).resolve().parent.parent
-DATA_DIR = ROOT / "data" / "construction-regulations"
+DATA_DIR = ROOT / "research" / "data" / "construction-regulations"
 CATALOG_PATH = DATA_DIR / "catalog" / "baselines.json"
 OVERLAY_DIR = DATA_DIR / "catalog" / "official-procedures"
 REQUIRED_AXES = {"site-urban", "permit-environment", "control-completion"}

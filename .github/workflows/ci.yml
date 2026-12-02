@@ -23,6 +23,13 @@ jobs:
           node-version: "20"
           cache: npm
 
+      - name: Ensure PDF page verification is available
+        run: |
+          if ! command -v pdftotext >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y poppler-utils
+          fi
+
       - name: Install Node dependencies
         run: npm ci
 
@@ -46,13 +53,19 @@ jobs:
       - name: Check process boards
         run: npm run check:boards
 
+      - name: Recheck reviewed publisher documents and web passages
+        run: python tools/check_public_sources.py
+
       - name: Check dedicated Pages preview publisher
         run: python tools/check_pages_preview.py
 
-      - name: Build documentation and site
+      - name: Build verified documentation and site
         run: |
           bash tools/check_generated_docs.sh
           python tools/build_site.py
           npm run build:construction-boards
-          python tools/check_construction_site.py
-          python tools/check_procurement_site.py
+          python tools/check_public_site.py
+          python -m unittest discover -s tests
+
+      - name: Check full research rendering in an isolated directory
+        run: python tools/check_research_render.py

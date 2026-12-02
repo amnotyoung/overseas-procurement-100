@@ -21,7 +21,7 @@ from procurement_summary import sync_manifest
 
 ROOT = Path(__file__).resolve().parent.parent
 PDF_DIR = next(p for p in ROOT.iterdir() if p.is_dir() and "자료집" in unicodedata.normalize("NFC", p.name))
-OUT = ROOT / "data" / "institutions"
+OUT = ROOT / "research" / "data" / "institutions"
 EXTRACTED = ROOT / "sources" / "koica-2026"
 TODAY = date.today().isoformat()
 KOICA_URL = "https://www.koica.go.kr/"
@@ -369,7 +369,7 @@ def institution(axis: str, country: Country, region: dict, pipeline_text: str, p
 
 
 def update_manifest() -> None:
-    path = ROOT / "data" / "manifest.json"
+    path = ROOT / "research" / "data" / "manifest.json"
     manifest = json.loads(path.read_text(encoding="utf-8"))
     existing = {c["slug"]: c for c in manifest["countries"]}
     ordered = []

@@ -14,7 +14,7 @@ from procurement_evidence import canvas_projections, node_errors, web_url
 from procurement_summary import summary_errors
 
 ROOT = Path(__file__).resolve().parent.parent
-INST_DIR = ROOT / "data" / "institutions"
+INST_DIR = ROOT / "research" / "data" / "institutions"
 
 AXES = {"bidding", "governance", "pipeline"}
 AXIS_SUFFIX = {
@@ -391,6 +391,12 @@ def main() -> int:
 
     if not errors:
         errors.extend(summary_errors([json.loads(f.read_text()) for f in files]))
+        from publication import reviewed_catalog, sync_public_data
+        try:
+            sync_public_data(reviewed_catalog(), check=True)
+        except (KeyError, ValueError, OSError) as exc:
+            errors.append(f"공개 원문 대조 자료 불일치: {exc}")
+
     print(f"검증 대상: {len(files)}개 제도\n")
     if warnings:
         print("경고")

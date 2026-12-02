@@ -1,788 +1,144 @@
 {
   "slug": "tanzania-bidding-system",
-  "name": "탄자니아 공공조달 입찰제도",
-  "oneLiner": "PPRA가 규율하는 경쟁입찰 체계로, 입찰·이행·선금·하자 4종 보증과 전자조달(NeST) 의무화를 축으로 하며 2024년 새 조달법으로 근거가 교체됨",
+  "countryKey": "tanzania",
+  "name": "탄자니아 공공입찰서 제출",
+  "oneLiner": "탄자니아 본토 발주기관의 2024년 공공조달규정에 따른 입찰서 제출에 한정한다.",
   "axis": "bidding",
-  "type": "경쟁조달형",
+  "axisKey": "bidding",
   "priority": 1,
-  "asOfDate": "2026-02-23",
+  "type": "법령·규정 조문 대조",
+  "asOfDate": "2026-12-02",
   "status": "full",
   "country": {
     "name": "탄자니아",
     "nameEn": "Tanzania",
     "iso3": "TZA",
-    "region": "아프리카",
-    "incomeGroup": "저소득국",
-    "koicaOffice": true
+    "region": "아프리카"
+  },
+  "publication": {
+    "coverage": "reviewed-steps-only",
+    "label": "법령·규정 조문 대조",
+    "scope": "탄자니아 본토 발주기관의 2024년 공공조달규정에 따른 입찰서 제출에 한정한다.",
+    "checkedOn": "2026-12-02"
   },
   "canvas": {
-    "purpose": "공공기관(procuring entity)의 조달을 경쟁입찰 원칙으로 수행하고, 입찰·이행·선금·하자 보증으로 계약이행을 담보하며, 전 조달을 국가전자조달시스템(NeST)으로 처리해 투명성과 지역업체 참여를 높인다.",
-    "stakeholders": "발주 공공기관(procuring entity), 국내외 입찰자, 공공조달규제청(PPRA), 재정기획부, 입찰·이행 보증을 발행하는 은행·보험사, 산업별 발주 공기업(TANESCO·TANROADS·TPDC 등), 탄자니아투자청(TIC), 기업등록청(BRELA)",
+    "purpose": "탄자니아 본토 발주기관의 2024년 공공조달규정에 따른 입찰서 제출에 한정한다.",
+    "applicability": "탄자니아 본토 발주기관의 2024년 공공조달규정에 따른 입찰서 제출에 한정한다.",
+    "stakeholders": "발주기관·입찰자, 입찰자",
     "legalBasis": [
       {
-        "law": "Public Procurement Act, No. 10 of 2023",
-        "lawKo": "공공조달법",
-        "articles": "§74(price cap), §76(force account), §81(competitive tendering), §83~§86(입찰공고·서류·보증), §131(폐지)",
-        "kind": "act"
-      },
-      {
-        "law": "Public Procurement Regulations, 2024 (English version: GN No. 261 of 2025)",
-        "lawKo": "공공조달규칙",
-        "articles": "reg.23~29(보증), reg.5",
-        "kind": "regulation"
-      },
-      {
-        "law": "Public Procurement Regulations, 2013 (연혁 참고)",
-        "kind": "regulation"
-      },
-      {
-        "law": "PPRA 표준입찰서류(Standard Tender Documents)",
-        "kind": "standard-document"
+        "law": "2024년 공공조달규정",
+        "articles": "규칙 제199조 제1~3항, 규칙 제199조 제4항",
+        "url": "https://www.mof.go.tz/uploads/documents/en-1758539549-GN%20No.%20261%20OF%202025%20-%20THE%20PUBLIC%20PROCUREMENT%20REGULATIONS%20%20-%20ENGLISH%20VERSION.pdf",
+        "kind": "law"
       }
     ],
     "authorities": [
       {
-        "name": "공공조달규제청(PPRA)",
-        "role": "조달 가이드라인·표준입찰서류 제정, 법 이행 모니터링, 가격상한(price cap) 설정, 부당행위 조사, NeST 운영 감독",
-        "url": "https://www.ppra.go.tz/"
+        "name": "발주기관·입찰자",
+        "role": "제출시각 지정과 전자서명"
       },
       {
-        "name": "발주 공공기관(procuring entity)",
-        "role": "입찰공고·서류작성·개찰·평가·낙찰·계약, 보증 금액·형태를 입찰서류에 명시"
-      },
-      {
-        "name": "재정기획부(MoF)",
-        "role": "PPRA 소관 부처. 조달 규정 제정"
-      },
-      {
-        "name": "은행·보험사",
-        "role": "입찰보증·이행보증·선금보증·하자보증 발행. 외국 발행분도 입찰서류 요건 충족 시 거부 불가"
+        "name": "입찰자",
+        "role": "요구된 보증 제출"
       }
     ],
     "procedure": [
-      "1. 발주기관 조달계획 수립 및 조달방식 선택 — 경쟁입찰 원칙, force account는 법정 문턱 내에서만 (PPA §76, §81)",
-      "2. 입찰공고 및 표준입찰서류 발행 — NeST를 통한 전자조달 (PPA §83, §84)",
-      "3. 입찰서류에 보증 금액·형태·조건 명시 (PPR 2024 reg.23(6))",
-      "4. 입찰서 제출 시 입찰보증(bid security) 또는 입찰보증선언(bid securing declaration) 동봉 (PPR 2024 reg.23)",
-      "5. 개찰 및 입찰서 접수 (PPA §88)",
-      "6. 평가기준에 따른 평가·비교 — 지역업체·현지생산품 우대 반영 (PPA §87, §89)",
-      "7. 낙찰 결정 및 통지",
-      "8. 낙찰자 이행보증(performance security) 제출 후 계약 체결 (PPR 2024 reg.29)",
-      "9. 선금 지급 시 선금보증 확보 (PPR 2024)",
-      "10. 하자담보기간 동안 하자보증 유지"
+      "발주기관이 제출 일시를 정한다. 입찰자는 지정된 시간과 방식으로 제출하고 제출할 입찰서를 전자서명으로 봉인한다.",
+      "입찰서류가 입찰보증 또는 다른 보증을 요구하면 마감 전에 정해진 금액·양식·방식으로 제출한다."
     ],
-    "applicability": "탄자니아 공공기관의 물품(goods)·용역(services)·공사(works) 조달에 적용된다. 경쟁입찰이 원칙이며, force account(직영)는 PPA 2023 §76이 정한 범위 안에서 허용된다. 전 조달은 국가전자조달시스템(NeST)으로 처리한다. 입찰보증(reg.23(6))·이행보증(reg.29(2))의 금액·형태는 PPRA 보증지침에 따라 입찰서류에 명시하고, 하자보증은 계약상 유보금 방식(reg.329(2)), 하자담보기간은 계약별 기간(reg.329(7))을 따른다. 또한 선금 30% 상한(reg.315(2))과 지체상금 물품 0.10~0.20%/일·공사 0.10~0.15%/일(reg.318(2))이다.",
-    "submittedDocuments": [
-      {
-        "actor": "입찰자(공통)",
-        "documents": [
-          "입찰서(NeST 전자제출)",
-          "입찰보증(bid security) 또는 입찰보증선언 — 인증수표·신용장·은행지급보증·보험증서 (PPR 2024 reg.23(5), Third Schedule)",
-          "사업자등록(BRELA) 규정준수 인증서",
-          "납세자식별번호(TIN) 인증서",
-          "유효한 세금공제 인증서",
-          "TIC 서비스 이용료 지불 영수증"
-        ]
-      },
-      {
-        "actor": "낙찰자",
-        "documents": [
-          "이행보증(performance security) (reg.29)",
-          "선금보증(선금 수령 시)",
-          "하자보증(하자담보기간)"
-        ]
-      },
-      {
-        "actor": "발주 공공기관",
-        "documents": [
-          "표준입찰서류",
-          "입찰공고",
-          "평가보고서",
-          "낙찰통지서",
-          "조달계약서"
-        ]
-      }
-    ],
-    "bottlenecks": [
-      "현행 PPA 2023과 PPR 2024를 기준으로 입찰방법·전자조달·보증 요건을 확인해야 한다",
-      "보증 종류·금액은 현지 PPRA 보증지침과 해당 입찰서류에서 대조한다",
-      "전 조달의 NeST(국가전자조달시스템) 처리가 의무화돼, 시스템 등록·전자입찰 역량이 없으면 참여 자체가 막힌다",
-      "PPA 2023이 지역업체·현지생산품 우대를 강화해, 외국 기업은 현지 파트너십 없이는 평가에서 불리할 수 있다",
-      "탄자니아의 다소 느린 행정처리로 인허가·등록에 시간 여유가 필요하다"
-    ],
-    "entryBarriers": [
-      "지사의 모든 주주·발기인이 탄자니아 국적이어도 외국 기업으로 분류 — 외국인 조달 규율 적용",
-      "선적 전 적합성 확인(PVoC) 제도로 수입 기자재에 CoC(적합성인증서) 필요, 검사비 FOB의 0.25~0.50%",
-      "낮은 노동 생산성",
-      "본토와 잔지바르 자치정부의 이원 행정"
-    ]
+    "submittedDocuments": [],
+    "entryBarriers": [],
+    "bottlenecks": []
   },
   "sourceRefs": [
     {
-      "document": "KOICA 2026 국가별 개발협력사업 참여전략 자료집(아프리카)",
-      "pages": "193-194",
-      "pdfPages": "193-194",
-      "section": "Ⅲ-2. 협력국 입찰 제도 / 탄자니아 입찰 관련 법규 / 보증 비교표"
-    },
-    {
-      "document": "KOICA 2026 국가별 개발협력사업 참여전략 자료집(아프리카)",
-      "pages": "195-199",
-      "pdfPages": "195-199",
-      "section": "입찰 진행절차 / 수원국 인허가 제도 / 통관·비자"
+      "document": "2024년 공공조달규정",
+      "section": "규칙 제199조 제1~3항, 규칙 제199조 제4항",
+      "url": "https://www.mof.go.tz/uploads/documents/en-1758539549-GN%20No.%20261%20OF%202025%20-%20THE%20PUBLIC%20PROCUREMENT%20REGULATIONS%20%20-%20ENGLISH%20VERSION.pdf"
     }
   ],
-  "related": [
-    "tanzania-procurement-governance",
-    "tanzania-oda-project-pipeline"
-  ],
-  "sourceQuotes": [
-    {
-      "law": "Public Procurement Act, No. 10 of 2023",
-      "article": "§131(1)",
-      "quote": "The Public Procurement Act of 2011 is hereby repealed.",
-      "gist": "현행 근거 법률은 Public Procurement Act 2023이며 2011년 법을 대체한다.",
-      "ko": "2011년 공공조달법은 이로써 폐지된다."
-    },
-    {
-      "law": "Public Procurement Regulations, 2024 (English version: GN No. 261 of 2025)",
-      "article": "reg.23(6)",
-      "quote": "The procuring entity shall specify, in the tender documents, any requirements with respect to the issuer and the nature, form, amount and other principal terms and conditions of the required tender security.",
-      "gist": "입찰보증의 금액·형태·조건은 발주기관이 입찰서류에 정한다.",
-      "ko": "발주기관은 요구되는 입찰보증의 발행인, 성격·형태·금액과 그 밖의 주요 조건을 입찰서류에 명시한다."
-    },
-    {
-      "law": "Public Procurement Regulations, 2024 (English version: GN No. 261 of 2025)",
-      "article": "reg.29(2)",
-      "quote": "The procuring entity shall specify in the tender documents any requirement with respect to the issuer and the nature, form, amount and other principal terms and conditions of the required performance security.",
-      "gist": "이행보증 금액도 발주기관이 입찰서류에서 정한다.",
-      "ko": "발주기관은 요구되는 이행보증의 발행인, 성격·형태·금액과 그 밖의 주요 조건을 입찰서류에 명시한다."
-    },
-    {
-      "law": "Public Procurement Regulations, 2024 (English version: GN No. 261 of 2025)",
-      "article": "reg.315(2)",
-      "quote": "The agreed amount of advance payment shall be specified in the contract documents and under no circumstances, shall it exceed thirty percent of the contract value.",
-      "gist": "선금은 계약가의 30%를 초과할 수 없다(초과 시 PPRA 승인).",
-      "ko": "합의된 선금 금액은 계약서류에 명시되며, 어떤 경우에도 계약가치의 30%를 초과할 수 없다."
-    },
-    {
-      "law": "Public Procurement Regulations, 2024 (English version: GN No. 261 of 2025)",
-      "article": "reg.318(2)",
-      "quote": "The rates of liquidated damages per day shall be- (a) for procurement of goods or materials, 0.10 to 0.20 percent of the contract value per day of delay, up to a sum equivalent to the amount of the performance guarantee; (b) for procurement of works, 0.10 to 0.15 percent of the contract value per day of delay, up to a sum equivalent to the amount of the performance guarantee; and (c) for consultancy services, 0.10 to 0.20 percent of the contract value per day of delay, up to a sum equivalent to the amount of the performance guarantee.",
-      "gist": "지체상금은 물품 0.10~0.20%·공사 0.10~0.15%·컨설팅 0.10~0.20%/일이며 각 이행보증을 한도로 한다.",
-      "ko": "일일 지체상금률은 (a) 물품·자재 0.10~0.20%, (b) 공사 0.10~0.15%, (c) 컨설팅 용역 0.10~0.20%로 하며, 각각 이행보증 금액을 한도로 한다."
-    },
-    {
-      "law": "Public Procurement Regulations, 2024 (English version: GN No. 261 of 2025)",
-      "article": "Third Schedule, FORM No. 1 (Bid Securing Declaration)",
-      "quote": "We understand this bid securing declaration shall expire if we are not the successful tenderer, immediately upon- (i) receipt of your notification of the name of the successful tenderer; or (ii) twenty-eight days after the expiry of our tender.",
-      "gist": "입찰보증선언은 낙찰 통지 수령 또는 입찰 만료 후 28일에 만료된다.",
-      "ko": "본 입찰보증선언은 당사가 낙찰자가 아닌 경우 (i) 낙찰자 명단 통지 수령, 또는 (ii) 입찰 만료 후 28일에 즉시 소멸한다."
-    },
-    {
-      "law": "Public Procurement Act, No. 10 of 2023",
-      "article": "§76(1)",
-      "quote": "For the purpose of this Act, \"force account\" means a process where works are carried out by a public or semi-public entities by making recourse to its officers and equipment or in collaborating with a local technician or another public body.",
-      "gist": "force account(직영)는 공공기관이 자체 인력·장비로 공사를 수행하는 방식이며, §76(2)의 정당화 사유·문턱 내에서만 허용된다.",
-      "ko": "이 법의 목적상 'force account(직영)'란 공공 또는 준공공기관이 자체 인력·장비 또는 현지 기술자·타 공공기관과 협력해 공사를 수행하는 절차를 말한다."
-    },
-    {
-      "law": "Public Procurement Act, No. 10 of 2023",
-      "article": "§74 (definition)",
-      "quote": "\"price cap\" means an established minimum and maximum price which shall be charged for particular goods, works or services;",
-      "gist": "PPRA는 특정 물품·공사·용역의 최소·최대 가격을 정할 수 있다.",
-      "ko": "'가격상한(price cap)'이란 특정 물품·공사·용역에 부과되는, 정해진 최소·최대 가격을 말한다."
-    },
-    {
-      "law": "Public Procurement Regulations, 2024 (English version: GN No. 261 of 2025)",
-      "article": "reg.329(2)",
-      "quote": "The procuring entity shall authorise payments by measurement and certification of work completed, at the intervals or stages specified in the contract, provided that a percentage of each payment may be withheld as retention money if so stated in the contract.",
-      "gist": "하자보증은 유보금(retention money) 방식으로, 계약에 명시된 경우 각 지급금의 일정 비율을 유보한다.",
-      "ko": "발주기관은 계약에 정한 간격·단계에서 완료된 작업을 측정·확인해 대금을 지급하되, 계약에 그렇게 정한 경우 각 지급금의 일정 비율을 유보금으로 유보할 수 있다."
-    },
-    {
-      "law": "Public Procurement Regulations, 2024 (English version: GN No. 261 of 2025)",
-      "article": "reg.329(7)",
-      "quote": "Where the procuring entity is satisfied as to the non-consultancy services provided or works completed, and after any period specified in the contract has elapsed, it shall authorise the final payment to the service provider or contractor on his application, and release any performance guarantee, provided the service provider or contractor has rectified all the defects identified.",
-      "gist": "하자담보기간은 계약에 정한 기간이며, 하자를 모두 시정하고 그 기간이 지나면 최종 대금 지급과 이행보증 해제가 이뤄진다.",
-      "ko": "발주기관은 비컨설팅 용역·공사 완료에 만족하고 계약에 정한 기간이 경과하면, 시공자의 신청에 따라 최종 대금을 지급하고 이행보증을 해제한다 — 다만 확인된 하자를 모두 시정한 경우에 한한다."
-    }
-  ],
-  "fieldVerification": [
-    {
-      "item": "현행 법령·정량요건·이의·예외",
-      "question": "PPA 2023과 PPR 2024의 현행 조문·부속표에서 확인했는가?",
-      "status": "confirmed"
-    },
-    {
-      "item": "NeST 전자조달 의무",
-      "question": "PPR reg.11에서 전자조달시스템 사용 의무를 확인했는가?",
-      "status": "confirmed"
-    }
-  ],
+  "related": [],
+  "fieldVerification": [],
+  "sourceQuotes": [],
   "verification": {
     "status": "article-verified",
-    "verifiedAt": "2026-07-23",
-    "method": "PPRA·재정기획부 공식 사이트에서 현행 법령을 확인하고, Public Procurement Act 2023(103쪽)과 Public Procurement Regulations 2024 공식 영문본(GN 261/2025, 292쪽)을 확보해 폐지 조항(§131), 보증 조항(reg.23·29), 선금(reg.315), 지체상금(reg.318), Third Schedule 보증 서식, 조달방식·전자조달·가격상한 조항을 조문 단위로 대조했다.",
-    "scope": "현행 법률·규정(PPA 2023, PPR 2024)의 시행·폐지 상태, Sixth Schedule 조달방식별 금액, Tenth·Eleventh Schedules 최소기간, 보증(regs.23–30), 이의·상소(PPA §§119–125; PPR regs.107–109, 238), 공여자·단일공급·긴급 예외를 조문 단위로 대조했다.",
-    "notes": [
-      "현행 근거인 Public Procurement Act 2023은 2023-09-29 대통령 재가 후 GN 455(2024-06-07)에 따라 2024-06-17 시행됐고, §131(1)이 2011년 법을 대체한다.",
-      "PPA 2023 §131(3)은 새 법과 배치되지 않는 기존 하위규정은 대체·폐지 전까지 유효하게 남긴다. 현행 규정은 Public Procurement Regulations 2024이며 공식 영문본은 GN 261/2025로 공표됐다.",
-      "입찰·이행보증은 2024년 규칙 제23·29조 및 PPRA 보증지침 제8~12항을 함께 적용한다.",
-      "새 법의 주요 변경 — 조달 소요기간 단축, force account 사용 조건 강화(문턱 설정, §76), PPRA의 가격상한 설정 권한 신설(§74), 국가전자조달시스템(NeST) 전 조달 의무화, 지역업체·현지생산품 우대 강화.",
-      "새 법은 스와힐리어로 제정됐고 영문본은 공식 번역이다. 해석이 갈리면 스와힐리어본이 우선한다."
-    ],
+    "verifiedAt": "2026-12-02",
+    "scope": "탄자니아 본토 발주기관의 2024년 공공조달규정에 따른 입찰서 제출에 한정한다.",
+    "method": "공개된 각 항목의 행위와 적용 범위를 표기한 판본과 원문 위치에서 대조했다.",
     "sources": [
       {
-        "law": "Public Procurement Act, No. 10 of 2023",
-        "kind": "act",
-        "officialName": "The Public Procurement Act, 2023 (Act No. 10 of 2023) — English Version",
-        "publisher": "Public Procurement Regulatory Authority (PPRA)",
-        "officialUrl": "https://www.ppra.go.tz/uploads/documents/en-1736861173-THE%20PUBLIC%20PROCUREMENT%20ACT.pdf",
-        "retrievedOn": "2026-07-28",
-        "articlesChecked": "§§1–5, 8–10, 38, 49–86, 112–125, 131(1)–(3)",
-        "quoteEdition": "2023년 법률 제10호 영문판 · 모델 확인일 기준 시행본"
-      },
-      {
-        "law": "Public Procurement Regulations, 2024 (English version: GN No. 261 of 2025)",
-        "kind": "regulation",
-        "officialName": "The Public Procurement Regulations, 2024 — English Version (GN No. 261 of 2025)",
-        "publisher": "Ministry of Finance, United Republic of Tanzania",
+        "id": "tz-reg",
+        "law": "2024년 공공조달규정",
+        "officialName": "2024년 공공조달규정",
+        "publisher": "탄자니아 재무부",
         "officialUrl": "https://www.mof.go.tz/uploads/documents/en-1758539549-GN%20No.%20261%20OF%202025%20-%20THE%20PUBLIC%20PROCUREMENT%20REGULATIONS%20%20-%20ENGLISH%20VERSION.pdf",
-        "retrievedOn": "2026-07-28",
-        "articlesChecked": "regs.1, 9–11, 23–30, 64–65, 78, 107–109, 115, 125, 150–166, 238, 315, 318, 329; Sixth, Ninth–Eleventh Schedules; Third Schedule forms",
-        "quoteEdition": "2025년 관보 GN 261 영문판 · 2024년 규칙의 개정 반영본"
-      },
-      {
-        "law": "PPRA 새 조달법 시행 공지 (2024-06-17)",
-        "kind": "directive",
-        "publisher": "PPRA",
-        "officialUrl": "https://www.ppra.go.tz/news/new-public-procurement-law-to-take-effect-on-june-17-2024",
-        "retrievedOn": "2026-07-28"
-      },
-      {
-        "law": "Guidelines for Securities in Public Procurement, 2025",
-        "kind": "directive",
-        "publisher": "Public Procurement Regulatory Authority (Tanzania)",
-        "officialUrl": "https://ppra.go.tz/uploads/documents/en-1789974385-GUIDELINES%20OF%20SECURITIES%20IN%20PUBLIC%20PROCUREMENT.pdf",
-        "retrievedOn": "2026-11-14",
-        "articlesChecked": "§§8.3, 9.5–9.7, 10.1, 11.2–11.3, 12.1"
+        "statusUrl": "https://mof.go.tz/publications/regulations",
+        "edition": "공식 영문 관보 GN 261, 2025-04-25",
+        "kind": "law",
+        "retrievedOn": "2026-12-02",
+        "sha256": "82d49544a1daa75f034317884a6b7d717e84dddef5c689f3742f39c4667376d4",
+        "articlesChecked": "규칙 제199조 제1~3항, 규칙 제199조 제4항"
       }
     ],
-    "articleAudit": {
-      "instrumentStatus": [
-        {
-          "instrument": "Public Procurement Act, No. 10 of 2023",
-          "status": "in-force",
-          "checkedOn": "2026-07-28",
-          "effectiveDate": "2024-06-17",
-          "evidenceUrl": "https://www.ppra.go.tz/news/new-public-procurement-law-to-take-effect-on-june-17-2024",
-          "finding": "PPRA 시행 공지와 GN 813/2024 영문 공표본을 대조했다. §131이 2011년법을 폐지하며 2023년법은 시행 중이다."
-        },
-        {
-          "instrument": "Public Procurement Regulations, 2024",
-          "status": "amended",
-          "checkedOn": "2026-07-28",
-          "effectiveDate": "2024-07-01; English version GN 261 published 2025-04-25",
-          "evidenceUrl": "https://www.mof.go.tz/uploads/documents/en-1758539549-GN%20No.%20261%20OF%202025%20-%20THE%20PUBLIC%20PROCUREMENT%20REGULATIONS%20%20-%20ENGLISH%20VERSION.pdf",
-          "finding": "reg.1과 GN 518/2024, GN 817/2024, GN 42/2025 개정표를 확인했으며 폐지 표시는 없다."
-        }
-      ],
-      "requirements": {
-        "thresholds": {
-          "status": "confirmed",
-          "articles": "PPR Sixth Schedule; regs.35(3), 125(6), 150(2), 165–166",
-          "finding": "국내경쟁 TZS 50bn 이하, shopping TZS 500m 이하, 소액 물품·비컨설팅 TZS 50m/공사 TZS 100m 이하, micro 물품·비컨설팅 TZS 10m/공사 TZS 20m 이하이다.",
-          "evidenceUrl": "https://www.mof.go.tz/uploads/documents/en-1758539549-GN%20No.%20261%20OF%202025%20-%20THE%20PUBLIC%20PROCUREMENT%20REGULATIONS%20%20-%20ENGLISH%20VERSION.pdf"
-        },
-        "deadlines": {
-          "status": "confirmed",
-          "articles": "PPR Tenth and Eleventh Schedules; regs.78(3), 115(3)",
-          "finding": "물품·공사·비컨설팅 제출 최소기간은 국제 10일, 국내 7일, 제한국제 7일, 제한국내 5일, 국제/국내 shopping 4/3일, 대형공사 50일이며 컨설팅은 4–14일이다.",
-          "evidenceUrl": "https://www.mof.go.tz/uploads/documents/en-1758539549-GN%20No.%20261%20OF%202025%20-%20THE%20PUBLIC%20PROCUREMENT%20REGULATIONS%20%20-%20ENGLISH%20VERSION.pdf"
-        },
-        "bidSecurity": {
-          "status": "confirmed",
-          "articles": "PPRA Guidelines for Securities in Public Procurement (2025), 8.3, 9.5–9.7, 10.1",
-          "finding": "입찰보증이 필요한 경우 추정 계약금액의 1~3% 범위에서 산정한 금액을 입찰서류에 금액으로 명시한다. 우대 기준금액 이하에는 보증선언서 규정이 적용된다.",
-          "evidenceUrl": "https://ppra.go.tz/uploads/documents/en-1789974385-GUIDELINES%20OF%20SECURITIES%20IN%20PUBLIC%20PROCUREMENT.pdf#page=11"
-        },
-        "performanceSecurity": {
-          "status": "confirmed",
-          "articles": "PPRA Guidelines for Securities in Public Procurement (2025), 11.2–11.3, 12.1",
-          "finding": "금융보증을 제출하는 경우 PPRA 지침 제11.3항은 입찰금액 기준 은행보증 10%, 보험증권 15%를 정한다. 환경이행보증을 함께 요구하면 제12.1항의 합산 상한(계약금액의 10%)도 확인한다.",
-          "evidenceUrl": "https://ppra.go.tz/uploads/documents/en-1789974385-GUIDELINES%20OF%20SECURITIES%20IN%20PUBLIC%20PROCUREMENT.pdf#page=14"
-        },
-        "complaints": {
-          "status": "confirmed",
-          "articles": "PPA §§119–125; PPR regs.107–109, 238(2)–(7)",
-          "finding": "인지 후 5 근무일 이내 이의, 5일 내 결정(독립패널 7일), 결정 후 5 근무일 이내 PPAA 상소, PPAA 40일 내 결정이다.",
-          "evidenceUrl": "https://www.ppra.go.tz/uploads/documents/en-1736861173-THE%20PUBLIC%20PROCUREMENT%20ACT.pdf"
-        },
-        "exceptions": {
-          "status": "confirmed",
-          "articles": "PPA §§2(5), 4; PPR reg.9, regs.159–166; Sixth Schedule",
-          "finding": "국제협정·국제기구 보조협정 충돌 시 협정이 우선하며 나머지는 국내법을 따른다. 전략사업, 단일공급, 긴급조달은 법정 사유와 승인절차가 필요하다.",
-          "evidenceUrl": "https://www.ppra.go.tz/uploads/documents/en-1736861173-THE%20PUBLIC%20PROCUREMENT%20ACT.pdf"
-        }
-      }
-    },
-    "discrepancies": [
-      {
-        "id": "tanzania-bidding-system-D01",
-        "severity": "high",
-        "field": "canvas.legalBasis / 근거 법령의 현행 여부",
-        "sourceText": "탄자니아 입찰 관련 법규 · Public Procurement Regulations 2013 — 물품·용역·공사에 대한 입찰절차, 자격, 계약관리 등에 대해 상세히 기술",
-        "actualText": "PPA 2023 §131(1)은 Public Procurement Act 2011을 폐지한다. 새 법은 2024-06-17 시행(GN 455)됐고, 현행 하위규정은 Public Procurement Regulations 2024다. 공식 영문본은 GN No. 261(2025-04-25)로 공표됐으며 reg.23(6)은 보증 금액을 입찰서류에 위임한다.",
-        "citation": "Public Procurement Act, No. 10 of 2023 §131(1); Public Procurement Regulations, 2024 (English version: GN No. 261 of 2025)",
-        "impact": "폐지된 규칙을 입찰서 작성 근거로 인용할 수 있다.",
-        "action": "PPA 2023과 PPR 2024를 기준으로 입찰 절차와 보증 요건을 반영하고, 공식 영문본의 공표번호(GN 261/2025)를 함께 표시했다.",
-        "userAction": "발주 건의 입찰서류에서 보증 금액·형태를 직접 확인하고, NeST 등록과 지역업체 우대 요건을 사전에 점검한다.",
-        "review": {
-          "topic": "Whether the guide's procurement law is still in force",
-          "guideSays": "The guide identifies Public Procurement Regulations 2013 as the regulations for goods, non-consultancy services and works.",
-          "lawSays": "Public Procurement Act No. 10 of 2023 §131(1) repealed the 2011 Act; the new Act took effect on 17 June 2024 (GN 455). The current regulations are the Public Procurement Regulations 2024; their official English version was published as GN No. 261 of 2025.",
-          "impact": "The guide cites the repealed regulations. Check the current regulation and the tender-specific security terms.",
-          "verify": "Apply PPA 2023 and PPR 2024. Confirm surety amounts in each tender's documents, and check NeST registration and local-preference requirements before bidding."
-        },
-        "sourcePage": "193-194",
-        "sourceSection": "Ⅲ-2. 탄자니아 입찰 관련 법규",
-        "upstream": {
-          "priority": "정정 요망",
-          "state": "not-reported",
-          "suggestedText": "탄자니아 입찰 관련 법규를 현행 'Public Procurement Act, No. 10 of 2023(2024-06-17 시행)'과 'Public Procurement Regulations, 2024(공식 영문본 GN No. 261/2025)'로 갱신. 반영 사항 — ① 보증 금액의 입찰서류 위임(reg.23(6)) ② force account 문턱(§76) ③ 가격상한(§74) ④ NeST 전자조달 의무 ⑤ 지역업체·현지생산품 우대"
-        },
-        "citationSources": [
-          {
-            "title": "Public Procurement Act, No. 10 of 2023",
-            "url": "https://www.ppra.go.tz/uploads/documents/en-1736861173-THE%20PUBLIC%20PROCUREMENT%20ACT.pdf"
-          },
-          {
-            "title": "Public Procurement Regulations, 2024 (English version: GN No. 261 of 2025)",
-            "url": "https://www.mof.go.tz/uploads/documents/en-1758539549-GN%20No.%20261%20OF%202025%20-%20THE%20PUBLIC%20PROCUREMENT%20REGULATIONS%20%20-%20ENGLISH%20VERSION.pdf"
-          }
-        ]
-      },
-      {
-        "id": "tanzania-bidding-system-D02",
-        "severity": "medium",
-        "field": "canvas.applicability / 전자조달 시스템",
-        "sourceText": "(자료집은 입찰 절차를 서술하나 전자조달 시스템 의무화를 다루지 않음)",
-        "actualText": "PPA 2023은 전 조달을 국가전자조달시스템(NeST, National e-Procurement System of Tanzania)으로 처리하도록 의무화했다. 종전 TANePS를 대체하는 통합 시스템이다.",
-        "citation": "Public Procurement Act, No. 10 of 2023 (전자조달 규정) — PPRA 시행 공지",
-        "impact": "NeST 등록·전자입찰 역량이 없으면 조달 참여 자체가 막힌다. 자료집이 이를 다루지 않아, 종이 기반 절차를 전제로 준비하면 입찰이 불가능하다.",
-        "action": "applicability와 procedure에 NeST 전자조달 의무를 반영했다.",
-        "userAction": "탄자니아 입찰 참여 전 NeST(국가전자조달시스템) 등록을 완료하고 전자입찰 역량을 갖춘다. 종이 기반 절차를 전제로 준비하지 않는다.",
-        "review": {
-          "topic": "Mandatory e-procurement (NeST)",
-          "guideSays": "The guide describes the bidding process but does not mention mandatory e-procurement.",
-          "lawSays": "PPA 2023 mandates the National e-Procurement System of Tanzania (NeST) for all procurement, replacing the former TANePS.",
-          "impact": "Without NeST registration and e-bidding capability, a firm cannot participate at all. Preparing for a paper-based process makes bidding impossible.",
-          "verify": "Confirm NeST registration is complete before any tender, and that the procuring entity runs the tender through NeST."
-        },
-        "sourcePage": "195",
-        "sourceSection": "Ⅲ-2. 입찰 진행절차",
-        "upstream": {
-          "priority": "보완 권고",
-          "state": "not-reported",
-          "suggestedText": "입찰 진행절차에 '전 조달은 국가전자조달시스템(NeST)으로 처리 의무화 [PPA 2023]. 사전 시스템 등록 필요' 추가"
-        },
-        "citationSources": [
-          {
-            "title": "Public Procurement Act, No. 10 of 2023",
-            "url": "https://www.ppra.go.tz/uploads/documents/en-1736861173-THE%20PUBLIC%20PROCUREMENT%20ACT.pdf"
-          },
-          {
-            "title": "PPRA 새 조달법 시행 공지 (2024-06-17)",
-            "url": "https://www.ppra.go.tz/news/new-public-procurement-law-to-take-effect-on-june-17-2024"
-          }
-        ]
-      },
-      {
-        "id": "tanzania-bidding-system-D03",
-        "severity": "medium",
-        "field": "canvas.applicability / 보증률",
-        "sourceText": "193쪽 물품 보증표의 협력단 기준 열은 입찰금액의 5% 이상, 탄자니아 규정(2013) 열은 보증률을 ‘없음’으로 표시한다.",
-        "actualText": "입찰보증이 필요한 경우 추정 계약금액의 1~3% 범위에서 산정한 금액을 입찰서류에 금액으로 명시한다. 우대 기준금액 이하에는 보증선언서 규정이 적용된다. 금융보증을 제출하는 경우 PPRA 지침 제11.3항은 입찰금액 기준 은행보증 10%, 보험증권 15%를 정한다. 환경이행보증을 함께 요구하면 제12.1항의 합산 상한(계약금액의 10%)도 확인한다.",
-        "citation": "PPR regs.23(6), 29(2); PPRA Securities Guidelines (2025) §§8.3, 9.5–9.7, 11.3, 12.1",
-        "impact": "협력단 열의 고정률을 탄자니아 발주기관 입찰의 보증액으로 옮기면 공고 조건과 달라질 수 있다.",
-        "action": "193쪽 물품 표의 열을 구별하고 탄자니아의 보증 산정 기준을 2024년 규칙과 PPRA 보증지침에 연결했다.",
-        "userAction": "입찰·이행보증 금액은 입찰서류에서, 하자보증(유보금)과 하자담보기간은 계약서에서 확인한다. 선금은 계약가 30% 상한, 지체상금은 물품 0.10~0.20%·공사 0.10~0.15%/일을 적용하며 운송·보관 관련 항목은 계약 특약 여부를 따로 확인한다.",
-        "review": {
-          "topic": "Surety rates (bid / performance / retention) and liquidated damages",
-          "guideSays": "The goods table puts 5% bid security and 10% performance security in the KOICA column. The separate Tanzania column refers to the 2013 regulations and lists no fixed percentage.",
-          "lawSays": "The 2024 Regulations require disclosure in tender documents. The PPRA guidelines set a 1–3% tender-security calculation where required, distinguish declarations, and set separate performance-security rates and a combined environmental-security cap.",
-          "impact": "Applying figures from the KOICA column to a Tanzanian public tender can misstate its requirements.",
-          "verify": "Read the bid and performance security amounts from each tender's documents; read retention money and the defects-liability period from the contract. Do not assume 5% / 10% / 3% / 1-2 years. Check whether any 'transport/storage' liquidated damages exist as a contract-specific special term."
-        },
-        "sourcePage": "193-194",
-        "sourceSection": "Ⅲ-2. 보증 비교표",
-        "upstream": {
-          "priority": "정정 요망",
-          "state": "not-reported",
-          "suggestedText": "193쪽 물품 표에서 협력단 보증률과 탄자니아 기준의 열을 구분하고, 탄자니아 측 보증은 해당 공고와 PPRA 지침을 함께 인용한다."
-        },
-        "citationSources": [
-          {
-            "title": "Public Procurement Regulations, 2024 (English version: GN No. 261 of 2025)",
-            "url": "https://www.mof.go.tz/uploads/documents/en-1758539549-GN%20No.%20261%20OF%202025%20-%20THE%20PUBLIC%20PROCUREMENT%20REGULATIONS%20%20-%20ENGLISH%20VERSION.pdf"
-          },
-          {
-            "title": "PPRA 보증지침(2025) · 제8.3·9.5~9.7·11.3·12.1항",
-            "url": "https://ppra.go.tz/uploads/documents/en-1789974385-GUIDELINES%20OF%20SECURITIES%20IN%20PUBLIC%20PROCUREMENT.pdf#page=11"
-          }
-        ]
-      }
-    ],
+    "discrepancies": [],
     "unresolved": []
   },
   "process": {
     "lanes": [
-      "발주 공공기관",
-      "입찰자",
-      "PPRA·보증기관"
+      "발주기관·입찰자",
+      "입찰자"
     ],
     "stages": [
-      "G0 준비",
-      "G1 공고",
-      "G2 입찰",
-      "G3 평가",
-      "G4 계약"
+      "원문 확인 항목"
     ],
     "nodes": [
       {
-        "id": "P01",
-        "name": "조달계획·방식 선택",
-        "lane": "발주 공공기관",
-        "stage": "G0 준비",
-        "type": "gateway",
-        "status": "done",
-        "actor": "발주 공공기관",
-        "action": "경쟁입찰 원칙. force account는 §76 문턱 이내에서만.",
-        "confidence": 0.85,
-        "legal_basis": [
-          {
-            "law": "Public Procurement Act, No. 10 of 2023",
-            "article": "§76, §81",
-            "url": "https://www.ppra.go.tz/uploads/documents/en-1736861173-THE%20PUBLIC%20PROCUREMENT%20ACT.pdf"
-          }
-        ],
-        "confidence_reason": "노드별 원문 조문 또는 공식 근거에 직접 연결된 기존 검증값"
-      },
-      {
-        "id": "P02",
-        "name": "표준입찰서류 작성",
-        "lane": "발주 공공기관",
-        "stage": "G0 준비",
-        "type": "task",
-        "status": "done",
-        "actor": "발주 공공기관",
-        "action": "PPRA 표준입찰서류 사용. 보증 금액·형태·조건을 입찰서류에 명시.",
-        "confidence": 0.85,
-        "legal_basis": [
-          {
-            "law": "Public Procurement Regulations, 2024 (English version: GN No. 261 of 2025)",
-            "article": "reg.23(6)",
-            "url": "https://www.mof.go.tz/uploads/documents/en-1758539549-GN%20No.%20261%20OF%202025%20-%20THE%20PUBLIC%20PROCUREMENT%20REGULATIONS%20%20-%20ENGLISH%20VERSION.pdf"
-          }
-        ],
-        "confidence_reason": "노드별 원문 조문 또는 공식 근거에 직접 연결된 기존 검증값"
-      },
-      {
         "id": "P03",
-        "name": "NeST 전자공고",
-        "lane": "발주 공공기관",
-        "stage": "G1 공고",
-        "type": "notice",
-        "status": "current",
-        "actor": "발주 공공기관",
-        "action": "국가전자조달시스템(NeST)을 통해 공고. 전 조달 전자처리 의무.",
-        "confidence": 0.8,
+        "name": "제출시각 지정과 전자서명",
+        "actor": "발주기관·입찰자",
+        "action": "발주기관이 제출 일시를 정한다. 입찰자는 지정된 시간과 방식으로 제출하고 제출할 입찰서를 전자서명으로 봉인한다.",
+        "type": "action",
+        "status": "done",
+        "lane": "발주기관·입찰자",
+        "stage": "원문 확인 항목",
         "legal_basis": [
           {
-            "law": "Public Procurement Act, No. 10 of 2023",
-            "article": "§83",
-            "url": "https://www.ppra.go.tz/uploads/documents/en-1736861173-THE%20PUBLIC%20PROCUREMENT%20ACT.pdf"
+            "sourceId": "tz-reg",
+            "law": "2024년 공공조달규정",
+            "article": "규칙 제199조 제1~3항",
+            "url": "https://www.mof.go.tz/uploads/documents/en-1758539549-GN%20No.%20261%20OF%202025%20-%20THE%20PUBLIC%20PROCUREMENT%20REGULATIONS%20%20-%20ENGLISH%20VERSION.pdf",
+            "kind": "law",
+            "edition": "공식 영문 관보 GN 261, 2025-04-25",
+            "publisher": "탄자니아 재무부"
           }
-        ],
-        "confidence_reason": "노드별 원문 조문 또는 공식 근거에 직접 연결된 기존 검증값"
+        ]
       },
       {
         "id": "P04",
-        "name": "NeST 등록·입찰서류 수령",
-        "lane": "입찰자",
-        "stage": "G1 공고",
-        "type": "task",
-        "status": "waiting",
+        "name": "요구된 보증 제출",
         "actor": "입찰자",
-        "action": "입찰자는 NeST에 등록한다. 발주기관은 공고에 응한 공급자·계약자에게 입찰서류를 제공하며, 수수료가 있는 경우에는 납부 후 제공한다.",
-        "blocker": "시스템 미등록 시 참여 불가",
-        "legal_basis": [
-          {
-            "law": "Public Procurement Regulations, 2024 (English version: GN No. 261 of 2025)",
-            "article": "Reg. 11(1), (3), (8), (11)",
-            "url": "https://www.mof.go.tz/uploads/documents/en-1758539549-GN%20No.%20261%20OF%202025%20-%20THE%20PUBLIC%20PROCUREMENT%20REGULATIONS%20%20-%20ENGLISH%20VERSION.pdf"
-          },
-          {
-            "law": "Public Procurement Act, No. 10 of 2023",
-            "article": "Ss. 83(3), 84(1)",
-            "url": "https://www.ppra.go.tz/uploads/documents/en-1736861173-THE%20PUBLIC%20PROCUREMENT%20ACT.pdf"
-          },
-          {
-            "law": "PPRA Guidelines for Use of National Electronic Procurement System of Tanzania (2025)",
-            "article": "§ 8.2(b)(i)",
-            "url": "https://www.ppra.go.tz/uploads/documents/en-1760023960-USES%20OF%20NeST.pdf"
-          }
-        ]
-      },
-      {
-        "id": "P05",
-        "name": "입찰보증 확보",
-        "lane": "PPRA·보증기관",
-        "stage": "G2 입찰",
-        "type": "task",
-        "status": "risk",
-        "actor": "은행·보험사",
-        "action": "입찰자는 공고에 명시된 금액의 보증 또는 적용되는 보증선언서를 준비한다.",
-        "blocker": "현금성 보증을 요구하는지 보증선언서를 적용하는지 입찰서류와 PPRA 지침 제9항을 함께 확인한다.",
-        "confidence": 0.8,
-        "legal_basis": [
-          {
-            "law": "Public Procurement Regulations, 2024 (English version: GN No. 261 of 2025)",
-            "article": "reg.23",
-            "url": "https://www.mof.go.tz/uploads/documents/en-1758539549-GN%20No.%20261%20OF%202025%20-%20THE%20PUBLIC%20PROCUREMENT%20REGULATIONS%20%20-%20ENGLISH%20VERSION.pdf"
-          }
-        ],
-        "confidence_reason": "노드별 원문 조문 또는 공식 근거에 직접 연결된 기존 검증값"
-      },
-      {
-        "id": "P06",
-        "name": "입찰서 전자제출",
+        "action": "입찰서류가 입찰보증 또는 다른 보증을 요구하면 마감 전에 정해진 금액·양식·방식으로 제출한다.",
+        "type": "action",
+        "status": "done",
         "lane": "입찰자",
-        "stage": "G2 입찰",
-        "type": "task",
-        "status": "waiting",
-        "actor": "입찰자",
-        "action": "입찰자는 기한 내 전자조달시스템에 전자서명한 입찰서를 제출한다. 공고가 보증을 요구하면 정해진 금액·형태·방법으로 마감 전 제출한다.",
-        "output_documents": [
-          "전자서명한 입찰서",
-          "공고가 요구하는 경우 입찰보증"
-        ],
+        "stage": "원문 확인 항목",
         "legal_basis": [
           {
-            "law": "Public Procurement Regulations, 2024 (English version: GN No. 261 of 2025)",
-            "article": "Regs. 11(1), 199(1)–(4)",
-            "url": "https://www.mof.go.tz/uploads/documents/en-1758539549-GN%20No.%20261%20OF%202025%20-%20THE%20PUBLIC%20PROCUREMENT%20REGULATIONS%20%20-%20ENGLISH%20VERSION.pdf"
-          },
-          {
-            "law": "PPRA Guidelines for Use of National Electronic Procurement System of Tanzania (2025)",
-            "article": "§§ 25.1, 25.4",
-            "url": "https://www.ppra.go.tz/uploads/documents/en-1760023960-USES%20OF%20NeST.pdf"
+            "sourceId": "tz-reg",
+            "law": "2024년 공공조달규정",
+            "article": "규칙 제199조 제4항",
+            "url": "https://www.mof.go.tz/uploads/documents/en-1758539549-GN%20No.%20261%20OF%202025%20-%20THE%20PUBLIC%20PROCUREMENT%20REGULATIONS%20%20-%20ENGLISH%20VERSION.pdf",
+            "kind": "law",
+            "edition": "공식 영문 관보 GN 261, 2025-04-25",
+            "publisher": "탄자니아 재무부"
           }
         ]
-      },
-      {
-        "id": "P07",
-        "name": "개찰·접수",
-        "lane": "발주 공공기관",
-        "stage": "G3 평가",
-        "type": "task",
-        "status": "waiting",
-        "actor": "발주 공공기관",
-        "confidence": 0.8,
-        "legal_basis": [
-          {
-            "law": "Public Procurement Act, No. 10 of 2023",
-            "article": "§88",
-            "url": "https://www.ppra.go.tz/uploads/documents/en-1736861173-THE%20PUBLIC%20PROCUREMENT%20ACT.pdf"
-          }
-        ],
-        "confidence_reason": "노드별 원문 조문 또는 공식 근거에 직접 연결된 기존 검증값"
-      },
-      {
-        "id": "P08",
-        "name": "평가·비교",
-        "lane": "발주 공공기관",
-        "stage": "G3 평가",
-        "type": "task",
-        "status": "waiting",
-        "actor": "평가위원회",
-        "action": "평가기준에 따라 평가·비교. 지역업체·현지생산품 우대 반영.",
-        "output_documents": [
-          "평가보고서"
-        ],
-        "confidence": 0.75,
-        "legal_basis": [
-          {
-            "law": "Public Procurement Act, No. 10 of 2023",
-            "article": "§87, §89",
-            "url": "https://www.ppra.go.tz/uploads/documents/en-1736861173-THE%20PUBLIC%20PROCUREMENT%20ACT.pdf"
-          }
-        ],
-        "confidence_reason": "공식 조문은 연결했으나 세부 적용·운영 범위에 남은 불확실성을 반영한 보수적 점수"
-      },
-      {
-        "id": "P09",
-        "name": "가격상한 점검",
-        "lane": "PPRA·보증기관",
-        "stage": "G3 평가",
-        "type": "gateway",
-        "status": "risk",
-        "actor": "PPRA",
-        "action": "PPRA가 설정한 가격상한(price cap) 범위 내인지 확인. 신설 제도.",
-        "confidence": 0.7,
-        "legal_basis": [
-          {
-            "law": "Public Procurement Act, No. 10 of 2023",
-            "article": "§74",
-            "url": "https://www.ppra.go.tz/uploads/documents/en-1736861173-THE%20PUBLIC%20PROCUREMENT%20ACT.pdf"
-          }
-        ],
-        "confidence_reason": "공식 조문은 연결했으나 세부 적용·운영 범위에 남은 불확실성을 반영한 보수적 점수"
-      },
-      {
-        "id": "P10",
-        "name": "낙찰 결정·통지",
-        "lane": "발주 공공기관",
-        "stage": "G4 계약",
-        "type": "gateway",
-        "status": "waiting",
-        "actor": "회계책임자 또는 입찰위원회 · 회계책임자",
-        "output_documents": [
-          "낙찰통지서"
-        ],
-        "action": "회계책임자 또는 입찰위원회가 평가위원회의 권고를 승인한다. 회계책임자는 낙찰 의향을 알리고, 이의가 없으면 선정자에게 낙찰을 통지한다.",
-        "legal_basis": [
-          {
-            "law": "Public Procurement Regulations, 2024 (English version: GN No. 261 of 2025)",
-            "article": "Reg. 238(1)–(5)",
-            "url": "https://www.mof.go.tz/uploads/documents/en-1758539549-GN%20No.%20261%20OF%202025%20-%20THE%20PUBLIC%20PROCUREMENT%20REGULATIONS%20%20-%20ENGLISH%20VERSION.pdf"
-          }
-        ]
-      },
-      {
-        "id": "P11",
-        "name": "이행보증 제출·계약",
-        "lane": "입찰자",
-        "stage": "G4 계약",
-        "type": "task",
-        "status": "waiting",
-        "actor": "낙찰자",
-        "action": "계약서명 전 해당 입찰서류가 요구한 이행보증 또는 보증선언서를 제출한다. 금융보증을 제출하는 경우 PPRA 지침 제11.3항은 입찰금액 기준 은행보증 10%, 보험증권 15%를 정한다. 환경이행보증을 함께 요구하면 제12.1항의 합산 상한(계약금액의 10%)도 확인한다.",
-        "output_documents": [
-          "이행보증",
-          "조달계약서"
-        ],
-        "confidence": 0.8,
-        "legal_basis": [
-          {
-            "law": "Public Procurement Regulations, 2024 (English version: GN No. 261 of 2025)",
-            "article": "reg.29",
-            "url": "https://www.mof.go.tz/uploads/documents/en-1758539549-GN%20No.%20261%20OF%202025%20-%20THE%20PUBLIC%20PROCUREMENT%20REGULATIONS%20%20-%20ENGLISH%20VERSION.pdf"
-          },
-          {
-            "law": "Public Procurement Regulations, 2024 (English version: GN No. 261 of 2025)",
-            "article": "reg.329(2)(7)",
-            "url": "https://www.mof.go.tz/uploads/documents/en-1758539549-GN%20No.%20261%20OF%202025%20-%20THE%20PUBLIC%20PROCUREMENT%20REGULATIONS%20%20-%20ENGLISH%20VERSION.pdf"
-          }
-        ],
-        "confidence_reason": "노드별 원문 조문 또는 공식 근거에 직접 연결된 기존 검증값"
       }
     ],
-    "edges": [
-      {
-        "id": "E01",
-        "source": "P01",
-        "target": "P02",
-        "type": "sequence"
-      },
-      {
-        "id": "E02",
-        "source": "P02",
-        "target": "P03",
-        "type": "sequence"
-      },
-      {
-        "id": "E03",
-        "source": "P03",
-        "target": "P04",
-        "type": "message",
-        "label": "전자공고"
-      },
-      {
-        "id": "E04",
-        "source": "P04",
-        "target": "P06",
-        "type": "sequence"
-      },
-      {
-        "id": "E05",
-        "source": "P05",
-        "target": "P06",
-        "type": "message",
-        "label": "보증 첨부"
-      },
-      {
-        "id": "E06",
-        "source": "P06",
-        "target": "P07",
-        "type": "sequence"
-      },
-      {
-        "id": "E07",
-        "source": "P07",
-        "target": "P08",
-        "type": "sequence"
-      },
-      {
-        "id": "E08",
-        "source": "P08",
-        "target": "P09",
-        "type": "sequence"
-      },
-      {
-        "id": "E09",
-        "source": "P09",
-        "target": "P10",
-        "type": "sequence"
-      },
-      {
-        "id": "E10",
-        "source": "P10",
-        "target": "P11",
-        "type": "sequence"
-      }
-    ],
+    "edges": [],
     "warnings": [
-      "현행 근거는 2024-06-17 시행된 PPA 2023과 PPR 2024다.",
-      "P05 입찰보증은 PPRA 지침 제8·9항과 입찰서류를 함께 확인한다.",
-      "P03·P04의 NeST 전자조달은 현행 의무다.",
-      "입찰·이행보증은 입찰서류, 하자보증(유보금)·하자담보기간은 계약(reg.329)이 정한다. 규정상 확정 수치는 선금 30% 상한과 지체상금 범위(reg.318)이며, 운송·보관 관련 항목은 계약 특약을 확인한다."
+      "각 항목은 확인된 범위만 설명한다. 항목 사이의 선후관계와 전체 절차는 별도 확인 대상이다."
     ]
-  },
-  "guideComparisons": [
-    {
-      "title": "입찰서류에 적용할 규칙",
-      "guideCitation": {
-        "nodeId": "P02",
-        "label": "2026년 자료집 193쪽",
-        "quote": "Public Procurement Regulations 2013",
-        "url": "https://raw.githubusercontent.com/amnotyoung/overseas-procurement-100/89120124099d5d63b716bbe64414b2713991628a/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91%28%EC%95%84%ED%94%84%EB%A6%AC%EC%B9%B4%20%EC%A7%80%EC%97%AD%29.pdf#page=193"
-      },
-      "currentEdition": "탄자니아 공공조달규칙 2024 · 제362조, 제23조 제6항",
-      "summary": "자료집 표는 탄자니아 측 근거를 2013년 규칙으로 표시한다. 2024년 규칙 제362조는 그 규칙을 폐지했다. 입찰보증을 요구하는 경우 발주기관은 발급기관·형태·금액 등 조건을 입찰서류에 명시한다. 표 왼쪽의 보증률은 협력단 기준이다. 발주기관은 PPRA 보증지침의 금액 산정 기준과 보증선언서 적용 요건을 함께 확인한다.",
-      "sourceUrl": "https://www.mof.go.tz/uploads/documents/en-1758539549-GN%20No.%20261%20OF%202025%20-%20THE%20PUBLIC%20PROCUREMENT%20REGULATIONS%20%20-%20ENGLISH%20VERSION.pdf#page=267",
-      "sourceLabel": "제362조 폐지 조문",
-      "checkedOn": "2026-11-14",
-      "additionalSources": [
-        {
-          "title": "입찰보증 요건 · 제23조 제6항",
-          "url": "https://www.mof.go.tz/uploads/documents/en-1758539549-GN%20No.%20261%20OF%202025%20-%20THE%20PUBLIC%20PROCUREMENT%20REGULATIONS%20%20-%20ENGLISH%20VERSION.pdf#page=41"
-        },
-        {
-          "title": "PPRA 보증지침(2025) · 제8.3·9.5~9.7·11.3·12.1항",
-          "url": "https://ppra.go.tz/uploads/documents/en-1789974385-GUIDELINES%20OF%20SECURITIES%20IN%20PUBLIC%20PROCUREMENT.pdf#page=11"
-        }
-      ]
-    }
-  ]
+  }
 }

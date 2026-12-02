@@ -20,21 +20,20 @@ from build_site import (
 )
 
 ROOT = Path(__file__).resolve().parent.parent
-DATA_DIR = ROOT / "data" / "construction-regulations"
-INST_DIR = ROOT / "data" / "institutions"
-SITE = ROOT / "site"
+DATA_DIR = ROOT / "research" / "data" / "construction-regulations"
+INST_DIR = ROOT / "research" / "data" / "institutions"
 
 
-def main() -> int:
+def check_research(site: Path, dist: Path) -> int:
     errors: list[str] = []
-    index_path = SITE / "index.html"
+    index_path = site / "index.html"
     index_html = index_path.read_text(encoding="utf-8") if index_path.exists() else ""
     if not index_html:
         errors.append("site/index.html is missing")
     if 'href="construction/index.html"' in index_html:
         errors.append("main index still exposes a separate construction page")
 
-    legacy_index_path = SITE / "construction" / "index.html"
+    legacy_index_path = site / "construction" / "index.html"
     legacy_index_html = (
         legacy_index_path.read_text(encoding="utf-8") if legacy_index_path.exists() else ""
     )
@@ -236,7 +235,7 @@ def main() -> int:
 
         svg_rel = f"{slug}-construction.svg"
         if not public_specs:
-            svg_path = SITE / "boards" / svg_rel
+            svg_path = site / "boards" / svg_rel
             if not svg_path.exists():
                 errors.append(f"site/boards/{svg_rel} is missing")
                 continue
@@ -379,7 +378,7 @@ def main() -> int:
                 errors.append(
                     f"{model_slug} public board must number its local procedure segments as G-series"
                 )
-            detail_path = SITE / "model" / model_slug / "index.html"
+            detail_path = site / "model" / model_slug / "index.html"
             detail_html = detail_path.read_text(encoding="utf-8") if detail_path.exists() else ""
             if not detail_html:
                 errors.append(f"site/model/{model_slug}/index.html is missing")
@@ -697,7 +696,7 @@ def main() -> int:
                 errors.append(f"site/model/{model_slug} lacks its axis verification scope")
 
             projected_svg_rel = f"{model_slug}.svg"
-            projected_svg_path = SITE / "boards" / projected_svg_rel
+            projected_svg_path = site / "boards" / projected_svg_rel
             if official_procedure and not projected_svg_path.exists():
                 errors.append(f"site/boards/{projected_svg_rel} is missing")
             elif official_procedure:
@@ -722,7 +721,7 @@ def main() -> int:
         primary_model = min(models, key=lambda item: item["priority"])
         primary_slug = primary_model["slug"]
 
-        legacy_detail_path = SITE / "construction" / slug / "index.html"
+        legacy_detail_path = site / "construction" / slug / "index.html"
         legacy_detail_html = (
             legacy_detail_path.read_text(encoding="utf-8")
             if legacy_detail_path.exists() else ""
@@ -731,14 +730,14 @@ def main() -> int:
         if redirect_target not in legacy_detail_html:
             errors.append(f"site/construction/{slug}/index.html is not a model redirect")
 
-        old_model_path = SITE / "model" / f"{slug}-construction-regulations" / "index.html"
+        old_model_path = site / "model" / f"{slug}-construction-regulations" / "index.html"
         old_model_html = old_model_path.read_text(encoding="utf-8") if old_model_path.exists() else ""
         if f"../{primary_slug}/index.html" not in old_model_html:
             errors.append(f"legacy model/{slug}-construction-regulations is not redirected")
         if 'data-a="construction"' not in index_html:
             errors.append("main index is missing the construction axis")
 
-        bundle_path = ROOT / "dist" / f"{slug}.html"
+        bundle_path = dist / f"{slug}.html"
         bundle_html = bundle_path.read_text(encoding="utf-8") if bundle_path.exists() else ""
         expected_tab_indexes = range(3, 3 + len(models))
         if any(f'data-i="{index}"' not in bundle_html for index in expected_tab_indexes):
@@ -748,7 +747,7 @@ def main() -> int:
             if short_name not in bundle_html:
                 errors.append(f"dist/{slug}.html is missing construction tab {short_name!r}")
 
-        pipeline_path = SITE / "model" / f"{slug}-oda-project-pipeline" / "index.html"
+        pipeline_path = site / "model" / f"{slug}-oda-project-pipeline" / "index.html"
         pipeline_html = pipeline_path.read_text(encoding="utf-8") if pipeline_path.exists() else ""
         if (
             f'href="../{primary_slug}/index.html"' not in pipeline_html
@@ -763,7 +762,7 @@ def main() -> int:
         )
     )
     for index, item in enumerate(navigation_items):
-        detail_path = SITE / "model" / item["slug"] / "index.html"
+        detail_path = site / "model" / item["slug"] / "index.html"
         detail_html = detail_path.read_text(encoding="utf-8") if detail_path.exists() else ""
         subnav_match = re.search(
             r'<div class="subnav"><div class="wrap">(.*?)</div></div>',

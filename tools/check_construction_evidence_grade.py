@@ -36,7 +36,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DATA_DIR = ROOT / "data" / "construction-regulations"
+DATA_DIR = ROOT / "research" / "data" / "construction-regulations"
 BASELINE_PATH = DATA_DIR / "catalog" / "evidence-grade-baseline.json"
 
 # 조문이 존재하는 자료. official-guidance 같은 안내 자료는 여기 들어가지 않는다.

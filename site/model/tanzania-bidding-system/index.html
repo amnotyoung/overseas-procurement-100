@@ -2,8 +2,9 @@
 <html lang="ko"><head>
 <meta charset="utf-8">
 
+<link rel="icon" href="data:,">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>탄자니아 공공조달 입찰제도 | 그 나라, 조달하고 건축하려면?</title>
+<title>탄자니아 공공입찰서 제출 | 그 나라, 조달하고 건축하려면?</title>
 <style>
 *,*::before,*::after{box-sizing:border-box}
 html,body{overflow-x:hidden}
@@ -458,14 +459,15 @@ footer.site a{color:var(--muted)}
 </style>
 <script>
 (function(){
-  var t=localStorage.getItem('theme');
+  var t;
+  try { t=localStorage.getItem('theme'); } catch {}
   if(t) document.documentElement.setAttribute('data-theme',t);
   window.__toggleTheme=function(){
     var cur=document.documentElement.getAttribute('data-theme');
     if(!cur) cur=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';
     var nx=cur==='dark'?'light':'dark';
     document.documentElement.setAttribute('data-theme',nx);
-    localStorage.setItem('theme',nx);
+    try { localStorage.setItem('theme',nx); } catch {}
   };
 })();
 </script>
@@ -476,221 +478,30 @@ footer.site a{color:var(--muted)}
   <nav>
     <a href="../../index.html?country=tanzania#results">제도 대장</a>
     <a href="../../verification/index.html">검증 대장</a>
-    <a href="../../errata/index.html">반영 출처</a>
+    <a href="../../errata/index.html">확인 원문</a>
     <button class="btn" style="padding:4px 10px;font-size:12px" onclick="__toggleTheme()">테마</button>
   </nav>
 </div></header>
-
-
 <div class="subnav"><div class="wrap">
-  <a id="catalog-return" href="../../index.html?country=tanzania#results">탄자니아 목록으로 돌아가기</a>
-  <label for="sel">제도 선택</label>
-  <select id="sel" style="min-width:280px"><option value="tanzania-bidding-system" selected>01 · 탄자니아 입찰제도</option><option value="tanzania-procurement-governance">02 · 탄자니아 조달 거버넌스</option><option value="tanzania-oda-project-pipeline">03 · 탄자니아 ODA 사업형성</option><option value="tanzania-site-urban-construction-regulations">04 · 탄자니아 도시계획·부지규제</option><option value="tanzania-permit-environment-construction-regulations">05 · 탄자니아 건축허가·환경심사</option><option value="tanzania-control-completion-construction-regulations">06 · 탄자니아 기술검사·보험·준공제도</option></select>
-  <a class="btn" href="../tajikistan-control-completion-construction-regulations/index.html" style="text-decoration:none">← 이전</a>
-  <a class="btn" href="../tanzania-procurement-governance/index.html" style="text-decoration:none">다음 →</a>
-  <span class="pos">전체 제도 214/267 · 이 국가 1/6</span>
-</div></div>
-
-<div class="wrap dtl-hd" id="summary">
-  <div class="row">
-    <span class="badge plain muted">NO 01</span>
-    <span class="badge plain muted">탄자니아 · Tanzania</span>
-    <span class="badge plain muted">입찰제도</span>
-    <span class="badge ok">조문 대조 완료</span>
-
-
-  </div>
-  <h1>탄자니아 공공조달 입찰제도</h1>
-  <p class="one">PPRA가 규율하는 경쟁입찰 체계로, 입찰·이행·선금·하자 4종 보증과 전자조달(NeST) 의무화를 축으로 하며 2024년 새 조달법으로 근거가 교체됨</p>
-  <nav class="guide-entry" aria-label="자료집 작성자 바로가기"><a class="guide-shortcut" href="#guide-P02">2026년 자료집 193쪽 · 입찰서류에 적용할 규칙 대조</a></nav>
-  <div class="scope-note"><b>대조 범위</b> 현행 법률·규정(PPA 2023, PPR 2024)의 시행·폐지 상태, Sixth Schedule 조달방식별 금액, Tenth·Eleventh Schedules 최소기간, 보증(regs.23–30), 이의·상소(PPA §§119–125; PPR regs.107–109, 238), 공여자·단일공급·긴급 예외를 조문 단위로 대조했다.<br><b>확인일</b> 2026-07-23 · 실무 필수 확인 1건 · 근거 미연결 0단계<br>
-    <a href="#sources">검증·출처 보기</a></div>
-  <nav class="section-nav" aria-label="상세 페이지 목차"><a href="#summary">핵심 요약</a><a href="#practice">실무 절차</a><a href="#sources">검증·출처</a></nav>
-  <div class="tiles">
-    <div class="tile"><b>11</b><span>절차 노드</span></div>
-
-    <div class="tile"><b>3</b><span>행위 레인</span></div>
-    <div class="tile"><b>5</b><span>게이트</span></div>
-    <div class="tile ok"><b>4</b><span>검토 자료</span></div>
-    <div class="tile bad"><b>3</b><span>현행 확인사항 (필수 확인 1)</span></div>
-
-    <div class="tile warn"><b>2</b><span>등록된 사업별 확인 항목</span></div>
-  </div>
-</div>
-
-<div class="wrap">
-<section class="blk" id="practice">
-  <div class="hd-row">
-    <div>
-      <h2>업무구조도</h2>
-      <p class="desc">제도의 결정적 단계와 유의사항·회귀 구간을 강조해 표시합니다. 노드를 누르면 단계별 근거, 관련 요건과 추가 확인사항이 열립니다.</p>
-    </div>
-    <div class="legend">
-      <span><i style="background:var(--key)"></i>핵심 단계</span>
-      <span><i style="background:var(--warn)"></i>유의</span>
-      <span><i style="background:var(--muted)"></i>절차 순서 · 갈림길 외 라벨은 카드 선택 시</span>
-      <span><i style="background:var(--info)"></i>기관 간 입력</span>
-      <span><i style="background:var(--back)"></i>앞 단계로 되돌아가는 경로</span>
-      <label class="legend-toggle"><input type="checkbox" id="labelall">순차 라벨 모두 보기</label>
-    </div>
-  </div>
-  <div class="board-scroll-hint" aria-hidden="true">← 좌우로 넘겨 전체 절차 보기 →</div>
-  <div class="boardwrap"><div class="board" id="board" style="min-width:1130px;--mobile-board-width:1080px;--stage-count:5">
-    <svg class="edges" id="edges" aria-hidden="true"></svg>
-    <div class="brow head" style="grid-template-columns:180px repeat(5,minmax(190px,1fr))"><div class="bcell"><span class="lane-t">레인 \ 게이트</span></div><div class="bcell"><span class="stage-k">G0</span><span class="stage-t">준비</span></div><div class="bcell"><span class="stage-k">G1</span><span class="stage-t">공고</span></div><div class="bcell"><span class="stage-k">G2</span><span class="stage-t">입찰</span></div><div class="bcell"><span class="stage-k">G3</span><span class="stage-t">평가</span></div><div class="bcell"><span class="stage-k">G4</span><span class="stage-t">계약</span></div></div><div class="brow" style="grid-template-columns:180px repeat(5,minmax(190px,1fr))"><div class="bcell"><span class="lane-t">발주 공공기관</span></div><div class="bcell" data-lane="발주 공공기관" data-stage="G0 준비"><button class="node" data-id="P01">
-  <span class="id"><span>P01</span><span class="tags"></span></span>
-  <span class="nm">조달계획·방식 선택</span></button><button class="node" data-id="P02">
-  <span class="id"><span>P02</span><span class="tags"></span></span>
-  <span class="nm">표준입찰서류 작성</span></button></div><div class="bcell" data-lane="발주 공공기관" data-stage="G1 공고"><button class="node" data-id="P03" data-tone="key">
-  <span class="id"><span>P03</span><span class="tags"><span class="tag">핵심</span></span></span>
-  <span class="nm">NeST 전자공고</span></button></div><div class="bcell" data-lane="발주 공공기관" data-stage="G2 입찰"></div><div class="bcell" data-lane="발주 공공기관" data-stage="G3 평가"><button class="node" data-id="P07">
-  <span class="id"><span>P07</span><span class="tags"></span></span>
-  <span class="nm">개찰·접수</span></button><button class="node" data-id="P08">
-  <span class="id"><span>P08</span><span class="tags"></span></span>
-  <span class="nm">평가·비교</span></button></div><div class="bcell" data-lane="발주 공공기관" data-stage="G4 계약"><button class="node" data-id="P10">
-  <span class="id"><span>P10</span><span class="tags"></span></span>
-  <span class="nm">낙찰 결정·통지</span></button></div></div><div class="brow" style="grid-template-columns:180px repeat(5,minmax(190px,1fr))"><div class="bcell"><span class="lane-t">입찰자</span></div><div class="bcell" data-lane="입찰자" data-stage="G0 준비"></div><div class="bcell" data-lane="입찰자" data-stage="G1 공고"><button class="node" data-id="P04">
-  <span class="id"><span>P04</span><span class="tags"></span></span>
-  <span class="nm">NeST 등록·입찰서류 수령</span></button></div><div class="bcell" data-lane="입찰자" data-stage="G2 입찰"><button class="node" data-id="P06">
-  <span class="id"><span>P06</span><span class="tags"></span></span>
-  <span class="nm">입찰서 전자제출</span></button></div><div class="bcell" data-lane="입찰자" data-stage="G3 평가"></div><div class="bcell" data-lane="입찰자" data-stage="G4 계약"><button class="node" data-id="P11">
-  <span class="id"><span>P11</span><span class="tags"></span></span>
-  <span class="nm">이행보증 제출·계약</span></button></div></div><div class="brow" style="grid-template-columns:180px repeat(5,minmax(190px,1fr))"><div class="bcell"><span class="lane-t">PPRA·보증기관</span></div><div class="bcell" data-lane="PPRA·보증기관" data-stage="G0 준비"></div><div class="bcell" data-lane="PPRA·보증기관" data-stage="G1 공고"></div><div class="bcell" data-lane="PPRA·보증기관" data-stage="G2 입찰"><button class="node" data-id="P05" data-tone="warn">
-  <span class="id"><span>P05</span><span class="tags"><span class="tag">유의</span></span></span>
-  <span class="nm">입찰보증 확보</span></button></div><div class="bcell" data-lane="PPRA·보증기관" data-stage="G3 평가"><button class="node" data-id="P09" data-tone="warn">
-  <span class="id"><span>P09</span><span class="tags"><span class="tag">유의</span></span></span>
-  <span class="nm">가격상한 점검</span></button></div><div class="bcell" data-lane="PPRA·보증기관" data-stage="G4 계약"></div></div>
-  </div></div>
-
-</section>
-
-<section class="blk">
-  <h2>한 장 캔버스</h2>
-  <p class="desc">공공기관(procuring entity)의 조달을 경쟁입찰 원칙으로 수행하고, 입찰·이행·선금·하자 보증으로 계약이행을 담보하며, 전 조달을 국가전자조달시스템(NeST)으로 처리해 투명성과 지역업체 참여를 높인다.</p>
-  <div class="cards">
-    <div class="card span2"><h3>절차</h3><p><button class="btn" id="copy-steps" type="button">단계 목록 복사</button> <small role="status" id="copy-status"></small></p><ol class="steps" id="readable-steps"><li>발주기관 조달계획 수립 및 조달방식 선택 — 경쟁입찰 원칙, force account는 법정 문턱 내에서만 (PPA §76, §81)</li><li>입찰공고 및 표준입찰서류 발행 — NeST를 통한 전자조달 (PPA §83, §84)</li><li>입찰서류에 보증 금액·형태·조건 명시 (PPR 2024 reg.23(6))</li><li>입찰서 제출 시 입찰보증(bid security) 또는 입찰보증선언(bid securing declaration) 동봉 (PPR 2024 reg.23)</li><li>개찰 및 입찰서 접수 (PPA §88)</li><li>평가기준에 따른 평가·비교 — 지역업체·현지생산품 우대 반영 (PPA §87, §89)</li><li>낙찰 결정 및 통지</li><li>낙찰자 이행보증(performance security) 제출 후 계약 체결 (PPR 2024 reg.29)</li><li>선금 지급 시 선금보증 확보 (PPR 2024)</li><li>하자담보기간 동안 하자보증 유지</li></ol></div>
-
-    <div class="card"><h3>적용 대상</h3><p style="margin:0;font-size:13.5px;line-height:1.7">탄자니아 공공기관의 물품(goods)·용역(services)·공사(works) 조달에 적용된다. 경쟁입찰이 원칙이며, force account(직영)는 PPA 2023 §76이 정한 범위 안에서 허용된다. 전 조달은 국가전자조달시스템(NeST)으로 처리한다. 입찰보증(reg.23(6))·이행보증(reg.29(2))의 금액·형태는 PPRA 보증지침에 따라 입찰서류에 명시하고, 하자보증은 계약상 유보금 방식(reg.329(2)), 하자담보기간은 계약별 기간(reg.329(7))을 따른다. 또한 선금 30% 상한(reg.315(2))과 지체상금 물품 0.10~0.20%/일·공사 0.10~0.15%/일(reg.318(2))이다.</p></div>
-    <div class="card"><h3>법적 근거</h3><div class="law"><div class="law-copy"><span class="nm"><a class="ref" href="https://www.ppra.go.tz/uploads/documents/en-1736861173-THE%20PUBLIC%20PROCUREMENT%20ACT.pdf" target="_blank" rel="noopener">Public Procurement Act, No. 10 of 2023</a></span><span class="ar">§74(price cap), §76(force account), §81(competitive tendering), §83~§86(입찰공고·서류·보증), §131(폐지)</span></div><div class="law-meta"><span class="badge plain muted">법률</span></div></div><div class="law"><div class="law-copy"><span class="nm"><a class="ref" href="https://www.mof.go.tz/uploads/documents/en-1758539549-GN%20No.%20261%20OF%202025%20-%20THE%20PUBLIC%20PROCUREMENT%20REGULATIONS%20%20-%20ENGLISH%20VERSION.pdf" target="_blank" rel="noopener">Public Procurement Regulations, 2024 (English version: GN No. 261 of 2025)</a></span><span class="ar">reg.23~29(보증), reg.5</span></div><div class="law-meta"><span class="badge plain muted">시행규칙</span></div></div><div class="law"><div class="law-copy"><span class="nm">Public Procurement Regulations, 2013 (연혁 참고)</span><span class="ar"></span></div><div class="law-meta"><span class="badge plain muted">시행규칙</span></div></div><div class="law"><div class="law-copy"><span class="nm">PPRA 표준입찰서류(Standard Tender Documents)</span><span class="ar"></span></div><div class="law-meta"><span class="badge plain muted">표준문서</span></div></div></div>
-
-
-    <div class="card"><h3>권한 기관</h3><div class="auth"><b><a class="ref" href="https://www.ppra.go.tz/" target="_blank" rel="noopener">공공조달규제청(PPRA)</a></b><span>조달 가이드라인·표준입찰서류 제정, 법 이행 모니터링, 가격상한(price cap) 설정, 부당행위 조사, NeST 운영 감독</span></div><div class="auth"><b>발주 공공기관(procuring entity)</b><span>입찰공고·서류작성·개찰·평가·낙찰·계약, 보증 금액·형태를 입찰서류에 명시</span></div><div class="auth"><b>재정기획부(MoF)</b><span>PPRA 소관 부처. 조달 규정 제정</span></div><div class="auth"><b>은행·보험사</b><span>입찰보증·이행보증·선금보증·하자보증 발행. 외국 발행분도 입찰서류 요건 충족 시 거부 불가</span></div></div>
-    <div class="card"><h3>이해관계자</h3><p style="margin:0;font-size:13.5px;line-height:1.7">발주 공공기관(procuring entity), 국내외 입찰자, 공공조달규제청(PPRA), 재정기획부, 입찰·이행 보증을 발행하는 은행·보험사, 산업별 발주 공기업(TANESCO·TANROADS·TPDC 등), 탄자니아투자청(TIC), 기업등록청(BRELA)</p></div>
-    <div class="card"><h3>제출서류</h3><div class="docset"><b>입찰자(공통)</b><div class="chips"><span class="chip">입찰서(NeST 전자제출)</span><span class="chip">입찰보증(bid security) 또는 입찰보증선언 — 인증수표·신용장·은행지급보증·보험증서 (PPR 2024 reg.23(5), Third Schedule)</span><span class="chip">사업자등록(BRELA) 규정준수 인증서</span><span class="chip">납세자식별번호(TIN) 인증서</span><span class="chip">유효한 세금공제 인증서</span><span class="chip">TIC 서비스 이용료 지불 영수증</span></div></div><div class="docset"><b>낙찰자</b><div class="chips"><span class="chip">이행보증(performance security) (reg.29)</span><span class="chip">선금보증(선금 수령 시)</span><span class="chip">하자보증(하자담보기간)</span></div></div><div class="docset"><b>발주 공공기관</b><div class="chips"><span class="chip">표준입찰서류</span><span class="chip">입찰공고</span><span class="chip">평가보고서</span><span class="chip">낙찰통지서</span><span class="chip">조달계약서</span></div></div></div>
-    <div class="card"><h3>유의사항 · 병목</h3><ul class="plain"><li>현행 PPA 2023과 PPR 2024를 기준으로 입찰방법·전자조달·보증 요건을 확인해야 한다</li><li>보증 종류·금액은 현지 PPRA 보증지침과 해당 입찰서류에서 대조한다</li><li>전 조달의 NeST(국가전자조달시스템) 처리가 의무화돼, 시스템 등록·전자입찰 역량이 없으면 참여 자체가 막힌다</li><li>PPA 2023이 지역업체·현지생산품 우대를 강화해, 외국 기업은 현지 파트너십 없이는 평가에서 불리할 수 있다</li><li>탄자니아의 다소 느린 행정처리로 인허가·등록에 시간 여유가 필요하다</li></ul></div>
-    <div class="card"><h3>진입장벽</h3><ul class="plain"><li>지사의 모든 주주·발기인이 탄자니아 국적이어도 외국 기업으로 분류 — 외국인 조달 규율 적용</li><li>선적 전 적합성 확인(PVoC) 제도로 수입 기자재에 CoC(적합성인증서) 필요, 검사비 FOB의 0.25~0.50%</li><li>낮은 노동 생산성</li><li>본토와 잔지바르 자치정부의 이원 행정</li></ul></div>
-    <div class="card"><h3>관련 제도</h3><div class="chips"><a class="chip" style="text-decoration:none" href="../tanzania-procurement-governance/index.html">탄자니아 조달 거버넌스·감독체계</a><a class="chip" style="text-decoration:none" href="../tanzania-oda-project-pipeline/index.html">탄자니아 ODA 사업 발굴·형성 절차</a><a class="chip" style="text-decoration:none" href="../tanzania-site-urban-construction-regulations/index.html">탄자니아 도시계획·부지규제</a><a class="chip" style="text-decoration:none" href="../tanzania-permit-environment-construction-regulations/index.html">탄자니아 건축허가·환경심사</a><a class="chip" style="text-decoration:none" href="../tanzania-control-completion-construction-regulations/index.html">탄자니아 기술검사·보험·준공제도</a></div></div>
-    <div class="card"><h3>ODA 사업 적용 확인사항</h3><ul class="plain"><li><b>현행 법령·정량요건·이의·예외</b> · PPA 2023과 PPR 2024의 현행 조문·부속표에서 확인했는가? <span class="badge plain">확인됨</span></li><li><b>NeST 전자조달 의무</b> · PPR reg.11에서 전자조달시스템 사용 의무를 확인했는가? <span class="badge plain">확인됨</span></li></ul></div>
-  </div>
-</section>
-
-
-
-
-
-<section class="blk" id="sources"><h2>검증·출처</h2>
-
-<details class="source-fold"><summary>법령 원문과 판본 · 10개 발췌</summary>
-  <p class="desc">판본과 개정 상태를 먼저 확인하세요. 조문 번호를 누르면 발췌한 원문을 열 수 있습니다.</p>
-  <div class="quotes"><article class="qc"><div><strong>2023년 법률 제10호 영문판 · 모델 확인일 기준 시행본</strong><p><a class="ref" href="https://www.ppra.go.tz/uploads/documents/en-1736861173-THE%20PUBLIC%20PROCUREMENT%20ACT.pdf" target="_blank" rel="noopener">§131(1)</a> · Public Procurement Act, No. 10 of 2023</p><div class="qtext">The Public Procurement Act of 2011 is hereby repealed.</div><p class="qgist">현행 근거 법률은 Public Procurement Act 2023이며 2011년 법을 대체한다.</p><details><summary>한국어 직역</summary><p class="qko">2011년 공공조달법은 이로써 폐지된다.</p></details></div><small>원문 확인 2026-07-28</small></article><article class="qc"><div><strong>2025년 관보 GN 261 영문판 · 2024년 규칙의 개정 반영본</strong><p><a class="ref" href="https://www.mof.go.tz/uploads/documents/en-1758539549-GN%20No.%20261%20OF%202025%20-%20THE%20PUBLIC%20PROCUREMENT%20REGULATIONS%20%20-%20ENGLISH%20VERSION.pdf" target="_blank" rel="noopener">reg.23(6)</a> · Public Procurement Regulations, 2024 (English version: GN No. 261 of 2025)</p><div class="qtext">The procuring entity shall specify, in the tender documents, any requirements with respect to the issuer and the nature, form, amount and other principal terms and conditions of the required tender security.</div><p class="qgist">입찰보증의 금액·형태·조건은 발주기관이 입찰서류에 정한다.</p><details><summary>한국어 직역</summary><p class="qko">발주기관은 요구되는 입찰보증의 발행인, 성격·형태·금액과 그 밖의 주요 조건을 입찰서류에 명시한다.</p></details></div><small>원문 확인 2026-07-28</small></article><article class="qc"><div><strong>2025년 관보 GN 261 영문판 · 2024년 규칙의 개정 반영본</strong><p><a class="ref" href="https://www.mof.go.tz/uploads/documents/en-1758539549-GN%20No.%20261%20OF%202025%20-%20THE%20PUBLIC%20PROCUREMENT%20REGULATIONS%20%20-%20ENGLISH%20VERSION.pdf" target="_blank" rel="noopener">reg.29(2)</a> · Public Procurement Regulations, 2024 (English version: GN No. 261 of 2025)</p><div class="qtext">The procuring entity shall specify in the tender documents any requirement with respect to the issuer and the nature, form, amount and other principal terms and conditions of the required performance security.</div><p class="qgist">이행보증 금액도 발주기관이 입찰서류에서 정한다.</p><details><summary>한국어 직역</summary><p class="qko">발주기관은 요구되는 이행보증의 발행인, 성격·형태·금액과 그 밖의 주요 조건을 입찰서류에 명시한다.</p></details></div><small>원문 확인 2026-07-28</small></article><article class="qc"><div><strong>2025년 관보 GN 261 영문판 · 2024년 규칙의 개정 반영본</strong><p><a class="ref" href="https://www.mof.go.tz/uploads/documents/en-1758539549-GN%20No.%20261%20OF%202025%20-%20THE%20PUBLIC%20PROCUREMENT%20REGULATIONS%20%20-%20ENGLISH%20VERSION.pdf" target="_blank" rel="noopener">reg.315(2)</a> · Public Procurement Regulations, 2024 (English version: GN No. 261 of 2025)</p><div class="qtext">The agreed amount of advance payment shall be specified in the contract documents and under no circumstances, shall it exceed thirty percent of the contract value.</div><p class="qgist">선금은 계약가의 30%를 초과할 수 없다(초과 시 PPRA 승인).</p><details><summary>한국어 직역</summary><p class="qko">합의된 선금 금액은 계약서류에 명시되며, 어떤 경우에도 계약가치의 30%를 초과할 수 없다.</p></details></div><small>원문 확인 2026-07-28</small></article><article class="qc"><div><strong>2025년 관보 GN 261 영문판 · 2024년 규칙의 개정 반영본</strong><p><a class="ref" href="https://www.mof.go.tz/uploads/documents/en-1758539549-GN%20No.%20261%20OF%202025%20-%20THE%20PUBLIC%20PROCUREMENT%20REGULATIONS%20%20-%20ENGLISH%20VERSION.pdf" target="_blank" rel="noopener">reg.318(2)</a> · Public Procurement Regulations, 2024 (English version: GN No. 261 of 2025)</p><div class="qtext">The rates of liquidated damages per day shall be- (a) for procurement of goods or materials, 0.10 to 0.20 percent of the contract value per day of delay, up to a sum equivalent to the amount of the performance guarantee; (b) for procurement of works, 0.10 to 0.15 percent of the contract value per day of delay, up to a sum equivalent to the amount of the performance guarantee; and (c) for consultancy services, 0.10 to 0.20 percent of the contract value per day of delay, up to a sum equivalent to the amount of the performance guarantee.</div><p class="qgist">지체상금은 물품 0.10~0.20%·공사 0.10~0.15%·컨설팅 0.10~0.20%/일이며 각 이행보증을 한도로 한다.</p><details><summary>한국어 직역</summary><p class="qko">일일 지체상금률은 (a) 물품·자재 0.10~0.20%, (b) 공사 0.10~0.15%, (c) 컨설팅 용역 0.10~0.20%로 하며, 각각 이행보증 금액을 한도로 한다.</p></details></div><small>원문 확인 2026-07-28</small></article><article class="qc"><div><strong>2025년 관보 GN 261 영문판 · 2024년 규칙의 개정 반영본</strong><p><a class="ref" href="https://www.mof.go.tz/uploads/documents/en-1758539549-GN%20No.%20261%20OF%202025%20-%20THE%20PUBLIC%20PROCUREMENT%20REGULATIONS%20%20-%20ENGLISH%20VERSION.pdf" target="_blank" rel="noopener">Third Schedule, FORM No. 1 (Bid Securing Declaration)</a> · Public Procurement Regulations, 2024 (English version: GN No. 261 of 2025)</p><div class="qtext">We understand this bid securing declaration shall expire if we are not the successful tenderer, immediately upon- (i) receipt of your notification of the name of the successful tenderer; or (ii) twenty-eight days after the expiry of our tender.</div><p class="qgist">입찰보증선언은 낙찰 통지 수령 또는 입찰 만료 후 28일에 만료된다.</p><details><summary>한국어 직역</summary><p class="qko">본 입찰보증선언은 당사가 낙찰자가 아닌 경우 (i) 낙찰자 명단 통지 수령, 또는 (ii) 입찰 만료 후 28일에 즉시 소멸한다.</p></details></div><small>원문 확인 2026-07-28</small></article><article class="qc"><div><strong>2023년 법률 제10호 영문판 · 모델 확인일 기준 시행본</strong><p><a class="ref" href="https://www.ppra.go.tz/uploads/documents/en-1736861173-THE%20PUBLIC%20PROCUREMENT%20ACT.pdf" target="_blank" rel="noopener">§76(1)</a> · Public Procurement Act, No. 10 of 2023</p><div class="qtext">For the purpose of this Act, &quot;force account&quot; means a process where works are carried out by a public or semi-public entities by making recourse to its officers and equipment or in collaborating with a local technician or another public body.</div><p class="qgist">force account(직영)는 공공기관이 자체 인력·장비로 공사를 수행하는 방식이며, §76(2)의 정당화 사유·문턱 내에서만 허용된다.</p><details><summary>한국어 직역</summary><p class="qko">이 법의 목적상 &#x27;force account(직영)&#x27;란 공공 또는 준공공기관이 자체 인력·장비 또는 현지 기술자·타 공공기관과 협력해 공사를 수행하는 절차를 말한다.</p></details></div><small>원문 확인 2026-07-28</small></article><article class="qc"><div><strong>2023년 법률 제10호 영문판 · 모델 확인일 기준 시행본</strong><p><a class="ref" href="https://www.ppra.go.tz/uploads/documents/en-1736861173-THE%20PUBLIC%20PROCUREMENT%20ACT.pdf" target="_blank" rel="noopener">§74 (definition)</a> · Public Procurement Act, No. 10 of 2023</p><div class="qtext">&quot;price cap&quot; means an established minimum and maximum price which shall be charged for particular goods, works or services;</div><p class="qgist">PPRA는 특정 물품·공사·용역의 최소·최대 가격을 정할 수 있다.</p><details><summary>한국어 직역</summary><p class="qko">&#x27;가격상한(price cap)&#x27;이란 특정 물품·공사·용역에 부과되는, 정해진 최소·최대 가격을 말한다.</p></details></div><small>원문 확인 2026-07-28</small></article><article class="qc"><div><strong>2025년 관보 GN 261 영문판 · 2024년 규칙의 개정 반영본</strong><p><a class="ref" href="https://www.mof.go.tz/uploads/documents/en-1758539549-GN%20No.%20261%20OF%202025%20-%20THE%20PUBLIC%20PROCUREMENT%20REGULATIONS%20%20-%20ENGLISH%20VERSION.pdf" target="_blank" rel="noopener">reg.329(2)</a> · Public Procurement Regulations, 2024 (English version: GN No. 261 of 2025)</p><div class="qtext">The procuring entity shall authorise payments by measurement and certification of work completed, at the intervals or stages specified in the contract, provided that a percentage of each payment may be withheld as retention money if so stated in the contract.</div><p class="qgist">하자보증은 유보금(retention money) 방식으로, 계약에 명시된 경우 각 지급금의 일정 비율을 유보한다.</p><details><summary>한국어 직역</summary><p class="qko">발주기관은 계약에 정한 간격·단계에서 완료된 작업을 측정·확인해 대금을 지급하되, 계약에 그렇게 정한 경우 각 지급금의 일정 비율을 유보금으로 유보할 수 있다.</p></details></div><small>원문 확인 2026-07-28</small></article><article class="qc"><div><strong>2025년 관보 GN 261 영문판 · 2024년 규칙의 개정 반영본</strong><p><a class="ref" href="https://www.mof.go.tz/uploads/documents/en-1758539549-GN%20No.%20261%20OF%202025%20-%20THE%20PUBLIC%20PROCUREMENT%20REGULATIONS%20%20-%20ENGLISH%20VERSION.pdf" target="_blank" rel="noopener">reg.329(7)</a> · Public Procurement Regulations, 2024 (English version: GN No. 261 of 2025)</p><div class="qtext">Where the procuring entity is satisfied as to the non-consultancy services provided or works completed, and after any period specified in the contract has elapsed, it shall authorise the final payment to the service provider or contractor on his application, and release any performance guarantee, provided the service provider or contractor has rectified all the defects identified.</div><p class="qgist">하자담보기간은 계약에 정한 기간이며, 하자를 모두 시정하고 그 기간이 지나면 최종 대금 지급과 이행보증 해제가 이뤄진다.</p><details><summary>한국어 직역</summary><p class="qko">발주기관은 비컨설팅 용역·공사 완료에 만족하고 계약에 정한 기간이 경과하면, 시공자의 신청에 따라 최종 대금을 지급하고 이행보증을 해제한다 — 다만 확인된 하자를 모두 시정한 경우에 한한다.</p></details></div><small>원문 확인 2026-07-28</small></article></div>
-</details>
-
-<details class="source-fold"><summary>현행 기준 반영 3건 · 필수 확인 1건</summary>
-  <p class="desc">공식 법령·기관 원문으로 확인한 현행 기준과 실무 확인사항입니다.
-    출처는 각 항목에 연결했으며 <a href="../../errata/index.html">반영 출처</a>에서 한 번에 볼 수 있습니다.</p>
-  <div class="disc" data-sev="high">
-  <div class="top">
-    <span class="badge bad">필수 확인</span>
-    <span class="badge plain muted">탄자니아</span>
-    <span class="badge plain muted">D01</span>
-  </div>
-  <h3>근거 법령의 현행 여부</h3>
-  <div class="quote act"><b>현행 기준</b>PPA 2023 §131(1)은 Public Procurement Act 2011을 폐지한다. 새 법은 2024-06-17 시행(GN 455)됐고, 현행 하위규정은 Public Procurement Regulations 2024다. 공식 영문본은 GN No. 261(2025-04-25)로 공표됐으며 reg.23(6)은 보증 금액을 입찰서류에 위임한다.</div>
-  <p class="cite">확인 출처 · Public Procurement Act, No. 10 of 2023 §131(1); Public Procurement Regulations, 2024 (English version: GN No. 261 of 2025) · <a class="ref" href="https://www.ppra.go.tz/uploads/documents/en-1736861173-THE%20PUBLIC%20PROCUREMENT%20ACT.pdf" target="_blank" rel="noopener">Public Procurement Act, No. 10 of 2023</a> · <a class="ref" href="https://www.mof.go.tz/uploads/documents/en-1758539549-GN%20No.%20261%20OF%202025%20-%20THE%20PUBLIC%20PROCUREMENT%20REGULATIONS%20%20-%20ENGLISH%20VERSION.pdf" target="_blank" rel="noopener">Public Procurement Regulations, 2024 (English version: GN No. 261 of 2025)</a></p>
-  <div class="todo"><b>실무 확인</b>발주 건의 입찰서류에서 보증 금액·형태를 직접 확인하고, NeST 등록과 지역업체 우대 요건을 사전에 점검한다.</div>
-  <details class="review">
-  <summary>Field verification (English)</summary>
-  <div class="rv">
-    <p><b>Current legal basis</b> — Public Procurement Act No. 10 of 2023 §131(1) repealed the 2011 Act; the new Act took effect on 17 June 2024 (GN 455). The current regulations are the Public Procurement Regulations 2024; their official English version was published as GN No. 261 of 2025.</p>
-    <p class="rv-verify"><b>✔ Verify</b> — Apply PPA 2023 and PPR 2024. Confirm surety amounts in each tender&#x27;s documents, and check NeST registration and local-preference requirements before bidding.</p>
-  </div>
-</details>
-
-  <p class="act-row">산출물 반영 — PPA 2023과 PPR 2024를 기준으로 입찰 절차와 보증 요건을 반영하고, 공식 영문본의 공표번호(GN 261/2025)를 함께 표시했다.</p>
-</div><div class="disc" data-sev="medium">
-  <div class="top">
-    <span class="badge warn">추가 확인</span>
-    <span class="badge plain muted">탄자니아</span>
-    <span class="badge plain muted">D02</span>
-  </div>
-  <h3>전자조달 시스템</h3>
-  <div class="quote act"><b>현행 기준</b>PPA 2023은 전 조달을 국가전자조달시스템(NeST, National e-Procurement System of Tanzania)으로 처리하도록 의무화했다. 종전 TANePS를 대체하는 통합 시스템이다.</div>
-  <p class="cite">확인 출처 · Public Procurement Act, No. 10 of 2023 (전자조달 규정) — PPRA 시행 공지 · <a class="ref" href="https://www.ppra.go.tz/uploads/documents/en-1736861173-THE%20PUBLIC%20PROCUREMENT%20ACT.pdf" target="_blank" rel="noopener">Public Procurement Act, No. 10 of 2023</a> · <a class="ref" href="https://www.ppra.go.tz/news/new-public-procurement-law-to-take-effect-on-june-17-2024" target="_blank" rel="noopener">PPRA 새 조달법 시행 공지 (2024-06-17)</a></p>
-  <div class="todo"><b>실무 확인</b>탄자니아 입찰 참여 전 NeST(국가전자조달시스템) 등록을 완료하고 전자입찰 역량을 갖춘다. 종이 기반 절차를 전제로 준비하지 않는다.</div>
-  <details class="review">
-  <summary>Field verification (English)</summary>
-  <div class="rv">
-    <p><b>Current legal basis</b> — PPA 2023 mandates the National e-Procurement System of Tanzania (NeST) for all procurement, replacing the former TANePS.</p>
-    <p class="rv-verify"><b>✔ Verify</b> — Confirm NeST registration is complete before any tender, and that the procuring entity runs the tender through NeST.</p>
-  </div>
-</details>
-
-  <p class="act-row">산출물 반영 — applicability와 procedure에 NeST 전자조달 의무를 반영했다.</p>
-</div><div class="disc" data-sev="medium">
-  <div class="top">
-    <span class="badge warn">추가 확인</span>
-    <span class="badge plain muted">탄자니아</span>
-    <span class="badge plain muted">D03</span>
-  </div>
-  <h3>보증률</h3>
-  <div class="quote act"><b>현행 기준</b>입찰보증이 필요한 경우 추정 계약금액의 1~3% 범위에서 산정한 금액을 입찰서류에 금액으로 명시한다. 우대 기준금액 이하에는 보증선언서 규정이 적용된다. 금융보증을 제출하는 경우 PPRA 지침 제11.3항은 입찰금액 기준 은행보증 10%, 보험증권 15%를 정한다. 환경이행보증을 함께 요구하면 제12.1항의 합산 상한(계약금액의 10%)도 확인한다.</div>
-  <p class="cite">확인 출처 · PPR regs.23(6), 29(2); PPRA Securities Guidelines (2025) §§8.3, 9.5–9.7, 11.3, 12.1 · <a class="ref" href="https://www.mof.go.tz/uploads/documents/en-1758539549-GN%20No.%20261%20OF%202025%20-%20THE%20PUBLIC%20PROCUREMENT%20REGULATIONS%20%20-%20ENGLISH%20VERSION.pdf" target="_blank" rel="noopener">Public Procurement Regulations, 2024 (English version: GN No. 261 of 2025)</a> · <a class="ref" href="https://ppra.go.tz/uploads/documents/en-1789974385-GUIDELINES%20OF%20SECURITIES%20IN%20PUBLIC%20PROCUREMENT.pdf#page=11" target="_blank" rel="noopener">PPRA 보증지침(2025) · 제8.3·9.5~9.7·11.3·12.1항</a></p>
-  <div class="todo"><b>실무 확인</b>입찰·이행보증 금액은 입찰서류에서, 하자보증(유보금)과 하자담보기간은 계약서에서 확인한다. 선금은 계약가 30% 상한, 지체상금은 물품 0.10~0.20%·공사 0.10~0.15%/일을 적용하며 운송·보관 관련 항목은 계약 특약 여부를 따로 확인한다.</div>
-  <details class="review">
-  <summary>Field verification (English)</summary>
-  <div class="rv">
-    <p><b>Current legal basis</b> — The 2024 Regulations require disclosure in tender documents. The PPRA guidelines set a 1–3% tender-security calculation where required, distinguish declarations, and set separate performance-security rates and a combined environmental-security cap.</p>
-    <p class="rv-verify"><b>✔ Verify</b> — Read the bid and performance security amounts from each tender&#x27;s documents; read retention money and the defects-liability period from the contract. Do not assume 5% / 10% / 3% / 1-2 years. Check whether any &#x27;transport/storage&#x27; liquidated damages exist as a contract-specific special term.</p>
-  </div>
-</details>
-
-  <p class="act-row">산출물 반영 — 193쪽 물품 표의 열을 구별하고 탄자니아의 보증 산정 기준을 2024년 규칙과 PPRA 보증지침에 연결했다.</p>
-</div>
-</details>
-
-<details class="source-fold"><summary>검증 방법과 전체 출처</summary>
-  <p class="desc">PPRA·재정기획부 공식 사이트에서 현행 법령을 확인하고, Public Procurement Act 2023(103쪽)과 Public Procurement Regulations 2024 공식 영문본(GN 261/2025, 292쪽)을 확보해 폐지 조항(§131), 보증 조항(reg.23·29), 선금(reg.315), 지체상금(reg.318), Third Schedule 보증 서식, 조달방식·전자조달·가격상한 조항을 조문 단위로 대조했다.</p>
-  <div class="cards">
-    <div class="card span2"><h3>검증 범위</h3>
-      <p style="margin:0;font-size:13.5px;line-height:1.7">현행 법률·규정(PPA 2023, PPR 2024)의 시행·폐지 상태, Sixth Schedule 조달방식별 금액, Tenth·Eleventh Schedules 최소기간, 보증(regs.23–30), 이의·상소(PPA §§119–125; PPR regs.107–109, 238), 공여자·단일공급·긴급 예외를 조문 단위로 대조했다.</p>
-      <p style="margin:12px 0 0;font-size:12.5px;color:var(--muted)">확인일 2026-07-23 · 자료집 기준일 2026-02-23</p>
-    </div>
-    <div class="card"><h3>대조에 쓴 원문</h3><ul class="srcs" style="padding-left:16px;margin:0"><li><a class="ref" href="https://www.ppra.go.tz/uploads/documents/en-1736861173-THE%20PUBLIC%20PROCUREMENT%20ACT.pdf" target="_blank" rel="noopener">The Public Procurement Act, 2023 (Act No. 10 of 2023) — English Version</a><span class="badge plain muted" style="margin-left:6px">법률</span><span class="ar">대조 조문 §§1–5, 8–10, 38, 49–86, 112–125, 131(1)–(3)</span><span class="ar">원문 확인 2026-07-28 · Public Procurement Regulatory Authority (PPRA)</span></li><li><a class="ref" href="https://www.mof.go.tz/uploads/documents/en-1758539549-GN%20No.%20261%20OF%202025%20-%20THE%20PUBLIC%20PROCUREMENT%20REGULATIONS%20%20-%20ENGLISH%20VERSION.pdf" target="_blank" rel="noopener">The Public Procurement Regulations, 2024 — English Version (GN No. 261 of 2025)</a><span class="badge plain muted" style="margin-left:6px">시행규칙</span><span class="ar">대조 조문 regs.1, 9–11, 23–30, 64–65, 78, 107–109, 115, 125, 150–166, 238, 315, 318, 329; Sixth, Ninth–Eleventh Schedules; Third Schedule forms</span><span class="ar">원문 확인 2026-07-28 · Ministry of Finance, United Republic of Tanzania</span></li><li><a class="ref" href="https://www.ppra.go.tz/news/new-public-procurement-law-to-take-effect-on-june-17-2024" target="_blank" rel="noopener">PPRA 새 조달법 시행 공지 (2024-06-17)</a><span class="badge plain muted" style="margin-left:6px">지침·정책</span><span class="ar">원문 확인 2026-07-28 · PPRA</span></li><li><a class="ref" href="https://ppra.go.tz/uploads/documents/en-1789974385-GUIDELINES%20OF%20SECURITIES%20IN%20PUBLIC%20PROCUREMENT.pdf" target="_blank" rel="noopener">Guidelines for Securities in Public Procurement, 2025</a><span class="badge plain muted" style="margin-left:6px">지침·정책</span><span class="ar">대조 조문 §§8.3, 9.5–9.7, 10.1, 11.2–11.3, 12.1</span><span class="ar">원문 확인 2026-11-14 · Public Procurement Regulatory Authority (Tanzania)</span></li></ul></div>
-    <div class="card span2"><h3>주의</h3><p class="note">현행 근거인 Public Procurement Act 2023은 2023-09-29 대통령 재가 후 GN 455(2024-06-07)에 따라 2024-06-17 시행됐고, §131(1)이 2011년 법을 대체한다.</p><p class="note">PPA 2023 §131(3)은 새 법과 배치되지 않는 기존 하위규정은 대체·폐지 전까지 유효하게 남긴다. 현행 규정은 Public Procurement Regulations 2024이며 공식 영문본은 GN 261/2025로 공표됐다.</p><p class="note">입찰·이행보증은 2024년 규칙 제23·29조 및 PPRA 보증지침 제8~12항을 함께 적용한다.</p><p class="note">새 법의 주요 변경 — 조달 소요기간 단축, force account 사용 조건 강화(문턱 설정, §76), PPRA의 가격상한 설정 권한 신설(§74), 국가전자조달시스템(NeST) 전 조달 의무화, 지역업체·현지생산품 우대 강화.</p><p class="note">새 법은 스와힐리어로 제정됐고 영문본은 공식 번역이다. 해석이 갈리면 스와힐리어본이 우선한다.</p></div>
-  </div>
-
-  <p style="margin:22px 0 0;font-size:12.5px;color:var(--muted)">
-    조문 대조 완료 — 조문의 존재와 문언 일치만 뜻합니다. 관할·필지·시설에 따른 사업 적용판정은 별도입니다.
-  </p>
-</details>
-</section>
-</div>
-
-<dialog class="drawer" id="dlg"><div class="pane">
-  <button class="close" aria-label="상세 닫기" onclick="document.getElementById('dlg').close()">×</button>
-  <div id="dbody"></div>
-</div></dialog>
+  <a id="catalog-return" href="../../index.html?country=tanzania#results">국가 목록으로 돌아가기</a>
+  <label for="sel">제도 선택</label><select id="sel"><option value="tanzania-bidding-system" selected>탄자니아 공공입찰서 제출</option><option value="tanzania-procurement-governance">탄자니아 조달 불복 접수</option><option value="tanzania-oda-project-pipeline">탄자니아 KOICA 사업형성</option></select></div></div><main class="wrap">
+<section class="hero"><h1>탄자니아 공공입찰서 제출</h1><p class="lede">탄자니아 본토 발주기관의 2024년 공공조달규정에 따른 입찰서 제출에 한정한다.</p>
+<p class="meta">법령·규정 조문 대조 · 대조일 <time>2026-12-02</time></p></section>
+<section class="blk"><h2>원문을 확인한 항목</h2>
+<p class="desc">각 항목에 적용 주체와 근거 위치를 표시합니다. 항목의 배열은 법정 선후관계를 뜻하지 않습니다.</p>
+<button id="copy-steps" class="btn" type="button">항목과 출처 복사</button> <small id="copy-status" role="status"></small>
+<ul class="plain" id="readable-steps"><li id="step-P03" data-reviewed-step="P03">
+  <h3>제출시각 지정과 전자서명</h3><p><b>발주기관·입찰자</b> · 발주기관이 제출 일시를 정한다. 입찰자는 지정된 시간과 방식으로 제출하고 제출할 입찰서를 전자서명으로 봉인한다.</p>
+  <p class="cite">근거 원문 · <a class="ref" href="https://www.mof.go.tz/uploads/documents/en-1758539549-GN%20No.%20261%20OF%202025%20-%20THE%20PUBLIC%20PROCUREMENT%20REGULATIONS%20%20-%20ENGLISH%20VERSION.pdf" target="_blank" rel="noopener">탄자니아 재무부 · 2024년 공공조달규정 · 공식 영문 관보 GN 261, 2025-04-25 · 규칙 제199조 제1~3항</a></p></li><li id="step-P04" data-reviewed-step="P04">
+  <h3>요구된 보증 제출</h3><p><b>입찰자</b> · 입찰서류가 입찰보증 또는 다른 보증을 요구하면 마감 전에 정해진 금액·양식·방식으로 제출한다.</p>
+  <p class="cite">근거 원문 · <a class="ref" href="https://www.mof.go.tz/uploads/documents/en-1758539549-GN%20No.%20261%20OF%202025%20-%20THE%20PUBLIC%20PROCUREMENT%20REGULATIONS%20%20-%20ENGLISH%20VERSION.pdf" target="_blank" rel="noopener">탄자니아 재무부 · 2024년 공공조달규정 · 공식 영문 관보 GN 261, 2025-04-25 · 규칙 제199조 제4항</a></p></li></ul></section></main>
 <footer class="site"><div class="wrap">
   국가별 조달·ODA 건축 법제의 기준일 현재 참고자료입니다. 법률 자문이나 해당국 정부·KOICA의 공식 해석이 아닙니다.<br>
   자료별 현행·운영 상태는 표시된 확인일과 판단근거로 사이트가 관리합니다. 실제 사업에서는 기준일 이후 변경사항과 해당 공고·대상지에 대한 관할기관의 최종 적용판정을 확인해야 합니다.<br>
   1차 출처 KOICA 2026 국가별 개발협력사업 참여전략 자료집 및 각국 정부 공식 법령·관보<br>
   제도 추가·정정 제안 · Threads <a href="https://www.threads.net/@amnotyoung.k" target="_blank" rel="me noopener noreferrer">@amnotyoung.k</a>
 </div></footer>
-<script>
-var NODES={"P01":{"id":"P01","name":"조달계획·방식 선택","lane":"발주 공공기관","stage":"G0 준비","type":"gateway","status":"done","actor":"발주 공공기관","action":"경쟁입찰 원칙. force account는 §76 문턱 이내에서만.","confidence":0.85,"legal_basis":[{"law":"Public Procurement Act, No. 10 of 2023","article":"§76, §81","url":"https://www.ppra.go.tz/uploads/documents/en-1736861173-THE%20PUBLIC%20PROCUREMENT%20ACT.pdf","kind":"","scope_label":"","verification":"","verification_tone":"muted","note":""}],"confidence_reason":"노드별 원문 조문 또는 공식 근거에 직접 연결된 기존 검증값","procurement_evidence":"","display_id":"P01"},"P02":{"id":"P02","name":"표준입찰서류 작성","lane":"발주 공공기관","stage":"G0 준비","type":"task","status":"done","actor":"발주 공공기관","action":"PPRA 표준입찰서류 사용. 보증 금액·형태·조건을 입찰서류에 명시.","confidence":0.85,"legal_basis":[{"law":"Public Procurement Regulations, 2024 (English version: GN No. 261 of 2025)","article":"reg.23(6)","url":"https://www.mof.go.tz/uploads/documents/en-1758539549-GN%20No.%20261%20OF%202025%20-%20THE%20PUBLIC%20PROCUREMENT%20REGULATIONS%20%20-%20ENGLISH%20VERSION.pdf","kind":"","scope_label":"","verification":"","verification_tone":"muted","note":""}],"confidence_reason":"노드별 원문 조문 또는 공식 근거에 직접 연결된 기존 검증값","guide_comparison":"\u003cdt\u003e자료집 대조\u003c/dt\u003e\u003cdd\u003e\u003cdetails class=\"guide-comparison\"\u003e\u003csummary\u003e2026년 자료집 193쪽과 대조\u003c/summary\u003e\u003cp\u003e\u003cb\u003e자료집 문구\u003c/b\u003e\u003cbr\u003e“Public Procurement Regulations 2013” · \u003ca class=\"ref\" href=\"https://raw.githubusercontent.com/amnotyoung/overseas-procurement-100/89120124099d5d63b716bbe64414b2713991628a/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91%28%EC%95%84%ED%94%84%EB%A6%AC%EC%B9%B4%20%EC%A7%80%EC%97%AD%29.pdf#page=193\" target=\"_blank\" rel=\"noopener\"\u003e자료집 원문\u003c/a\u003e\u003c/p\u003e\u003cp\u003e\u003cb\u003e탄자니아 공공조달규칙 2024 · 제362조, 제23조 제6항\u003c/b\u003e\u003cbr\u003e자료집 표는 탄자니아 측 근거를 2013년 규칙으로 표시한다. 2024년 규칙 제362조는 그 규칙을 폐지했다. 입찰보증을 요구하는 경우 발주기관은 발급기관·형태·금액 등 조건을 입찰서류에 명시한다. 표 왼쪽의 보증률은 협력단 기준이다. 발주기관은 PPRA 보증지침의 금액 산정 기준과 보증선언서 적용 요건을 함께 확인한다.\u003cbr\u003e\u003ca class=\"ref\" href=\"https://www.mof.go.tz/uploads/documents/en-1758539549-GN%20No.%20261%20OF%202025%20-%20THE%20PUBLIC%20PROCUREMENT%20REGULATIONS%20%20-%20ENGLISH%20VERSION.pdf#page=267\" target=\"_blank\" rel=\"noopener\"\u003e제362조 폐지 조문\u003c/a\u003e · \u003ca class=\"ref\" href=\"https://www.mof.go.tz/uploads/documents/en-1758539549-GN%20No.%20261%20OF%202025%20-%20THE%20PUBLIC%20PROCUREMENT%20REGULATIONS%20%20-%20ENGLISH%20VERSION.pdf#page=41\" target=\"_blank\" rel=\"noopener\"\u003e입찰보증 요건 · 제23조 제6항\u003c/a\u003e · \u003ca class=\"ref\" href=\"https://ppra.go.tz/uploads/documents/en-1789974385-GUIDELINES%20OF%20SECURITIES%20IN%20PUBLIC%20PROCUREMENT.pdf#page=11\" target=\"_blank\" rel=\"noopener\"\u003ePPRA 보증지침(2025) · 제8.3·9.5~9.7·11.3·12.1항\u003c/a\u003e · 대조일 2026-11-14\u003c/p\u003e\u003cbutton class=\"btn\" type=\"button\" data-copy-citation\u003e인용 문장과 출처 복사\u003c/button\u003e\u003csmall role=\"status\"\u003e\u003c/small\u003e\u003ctextarea hidden readonly rows=\"5\" aria-label=\"복사할 문장과 출처\"\u003e자료집 표는 탄자니아 측 근거를 2013년 규칙으로 표시한다. 2024년 규칙 제362조는 그 규칙을 폐지했다. 입찰보증을 요구하는 경우 발주기관은 발급기관·형태·금액 등 조건을 입찰서류에 명시한다. 표 왼쪽의 보증률은 협력단 기준이다. 발주기관은 PPRA 보증지침의 금액 산정 기준과 보증선언서 적용 요건을 함께 확인한다.\n탄자니아 공공조달규칙 2024 · 제362조, 제23조 제6항 · 대조일 2026-11-14\nhttps://www.mof.go.tz/uploads/documents/en-1758539549-GN%20No.%20261%20OF%202025%20-%20THE%20PUBLIC%20PROCUREMENT%20REGULATIONS%20%20-%20ENGLISH%20VERSION.pdf#page=267\n입찰보증 요건 · 제23조 제6항: https://www.mof.go.tz/uploads/documents/en-1758539549-GN%20No.%20261%20OF%202025%20-%20THE%20PUBLIC%20PROCUREMENT%20REGULATIONS%20%20-%20ENGLISH%20VERSION.pdf#page=41\nPPRA 보증지침(2025) · 제8.3·9.5~9.7·11.3·12.1항: https://ppra.go.tz/uploads/documents/en-1789974385-GUIDELINES%20OF%20SECURITIES%20IN%20PUBLIC%20PROCUREMENT.pdf#page=11\u003c/textarea\u003e\u003c/details\u003e\u003c/dd\u003e","procurement_evidence":"","display_id":"P02"},"P03":{"id":"P03","name":"NeST 전자공고","lane":"발주 공공기관","stage":"G1 공고","type":"notice","status":"current","actor":"발주 공공기관","action":"국가전자조달시스템(NeST)을 통해 공고. 전 조달 전자처리 의무.","confidence":0.8,"legal_basis":[{"law":"Public Procurement Act, No. 10 of 2023","article":"§83","url":"https://www.ppra.go.tz/uploads/documents/en-1736861173-THE%20PUBLIC%20PROCUREMENT%20ACT.pdf","kind":"","scope_label":"","verification":"","verification_tone":"muted","note":""}],"confidence_reason":"노드별 원문 조문 또는 공식 근거에 직접 연결된 기존 검증값","procurement_evidence":"","display_id":"P03"},"P04":{"id":"P04","name":"NeST 등록·입찰서류 수령","lane":"입찰자","stage":"G1 공고","type":"task","status":"waiting","actor":"입찰자","action":"입찰자는 NeST에 등록한다. 발주기관은 공고에 응한 공급자·계약자에게 입찰서류를 제공하며, 수수료가 있는 경우에는 납부 후 제공한다.","blocker":"시스템 미등록 시 참여 불가","legal_basis":[{"law":"Public Procurement Regulations, 2024 (English version: GN No. 261 of 2025)","article":"Reg. 11(1), (3), (8), (11)","url":"https://www.mof.go.tz/uploads/documents/en-1758539549-GN%20No.%20261%20OF%202025%20-%20THE%20PUBLIC%20PROCUREMENT%20REGULATIONS%20%20-%20ENGLISH%20VERSION.pdf","kind":"","scope_label":"","verification":"","verification_tone":"muted","note":""},{"law":"Public Procurement Act, No. 10 of 2023","article":"Ss. 83(3), 84(1)","url":"https://www.ppra.go.tz/uploads/documents/en-1736861173-THE%20PUBLIC%20PROCUREMENT%20ACT.pdf","kind":"","scope_label":"","verification":"","verification_tone":"muted","note":""},{"law":"PPRA Guidelines for Use of National Electronic Procurement System of Tanzania (2025)","article":"§ 8.2(b)(i)","url":"https://www.ppra.go.tz/uploads/documents/en-1760023960-USES%20OF%20NeST.pdf","kind":"","scope_label":"","verification":"","verification_tone":"muted","note":""}],"procurement_evidence":"","display_id":"P04"},"P05":{"id":"P05","name":"입찰보증 확보","lane":"PPRA·보증기관","stage":"G2 입찰","type":"task","status":"risk","actor":"은행·보험사","action":"입찰자는 공고에 명시된 금액의 보증 또는 적용되는 보증선언서를 준비한다.","blocker":"현금성 보증을 요구하는지 보증선언서를 적용하는지 입찰서류와 PPRA 지침 제9항을 함께 확인한다.","confidence":0.8,"legal_basis":[{"law":"Public Procurement Regulations, 2024 (English version: GN No. 261 of 2025)","article":"reg.23","url":"https://www.mof.go.tz/uploads/documents/en-1758539549-GN%20No.%20261%20OF%202025%20-%20THE%20PUBLIC%20PROCUREMENT%20REGULATIONS%20%20-%20ENGLISH%20VERSION.pdf","kind":"","scope_label":"","verification":"","verification_tone":"muted","note":""}],"confidence_reason":"노드별 원문 조문 또는 공식 근거에 직접 연결된 기존 검증값","procurement_evidence":"","display_id":"P05"},"P06":{"id":"P06","name":"입찰서 전자제출","lane":"입찰자","stage":"G2 입찰","type":"task","status":"waiting","actor":"입찰자","action":"입찰자는 기한 내 전자조달시스템에 전자서명한 입찰서를 제출한다. 공고가 보증을 요구하면 정해진 금액·형태·방법으로 마감 전 제출한다.","output_documents":["전자서명한 입찰서","공고가 요구하는 경우 입찰보증"],"legal_basis":[{"law":"Public Procurement Regulations, 2024 (English version: GN No. 261 of 2025)","article":"Regs. 11(1), 199(1)–(4)","url":"https://www.mof.go.tz/uploads/documents/en-1758539549-GN%20No.%20261%20OF%202025%20-%20THE%20PUBLIC%20PROCUREMENT%20REGULATIONS%20%20-%20ENGLISH%20VERSION.pdf","kind":"","scope_label":"","verification":"","verification_tone":"muted","note":""},{"law":"PPRA Guidelines for Use of National Electronic Procurement System of Tanzania (2025)","article":"§§ 25.1, 25.4","url":"https://www.ppra.go.tz/uploads/documents/en-1760023960-USES%20OF%20NeST.pdf","kind":"","scope_label":"","verification":"","verification_tone":"muted","note":""}],"procurement_evidence":"","display_id":"P06"},"P07":{"id":"P07","name":"개찰·접수","lane":"발주 공공기관","stage":"G3 평가","type":"task","status":"waiting","actor":"발주 공공기관","confidence":0.8,"legal_basis":[{"law":"Public Procurement Act, No. 10 of 2023","article":"§88","url":"https://www.ppra.go.tz/uploads/documents/en-1736861173-THE%20PUBLIC%20PROCUREMENT%20ACT.pdf","kind":"","scope_label":"","verification":"","verification_tone":"muted","note":""}],"confidence_reason":"노드별 원문 조문 또는 공식 근거에 직접 연결된 기존 검증값","procurement_evidence":"","display_id":"P07"},"P08":{"id":"P08","name":"평가·비교","lane":"발주 공공기관","stage":"G3 평가","type":"task","status":"waiting","actor":"평가위원회","action":"평가기준에 따라 평가·비교. 지역업체·현지생산품 우대 반영.","output_documents":["평가보고서"],"confidence":0.75,"legal_basis":[{"law":"Public Procurement Act, No. 10 of 2023","article":"§87, §89","url":"https://www.ppra.go.tz/uploads/documents/en-1736861173-THE%20PUBLIC%20PROCUREMENT%20ACT.pdf","kind":"","scope_label":"","verification":"","verification_tone":"muted","note":""}],"confidence_reason":"공식 조문은 연결했으나 세부 적용·운영 범위에 남은 불확실성을 반영한 보수적 점수","procurement_evidence":"","display_id":"P08"},"P09":{"id":"P09","name":"가격상한 점검","lane":"PPRA·보증기관","stage":"G3 평가","type":"gateway","status":"risk","actor":"PPRA","action":"PPRA가 설정한 가격상한(price cap) 범위 내인지 확인. 신설 제도.","confidence":0.7,"legal_basis":[{"law":"Public Procurement Act, No. 10 of 2023","article":"§74","url":"https://www.ppra.go.tz/uploads/documents/en-1736861173-THE%20PUBLIC%20PROCUREMENT%20ACT.pdf","kind":"","scope_label":"","verification":"","verification_tone":"muted","note":""}],"confidence_reason":"공식 조문은 연결했으나 세부 적용·운영 범위에 남은 불확실성을 반영한 보수적 점수","procurement_evidence":"","display_id":"P09"},"P10":{"id":"P10","name":"낙찰 결정·통지","lane":"발주 공공기관","stage":"G4 계약","type":"gateway","status":"waiting","actor":"회계책임자 또는 입찰위원회 · 회계책임자","output_documents":["낙찰통지서"],"action":"회계책임자 또는 입찰위원회가 평가위원회의 권고를 승인한다. 회계책임자는 낙찰 의향을 알리고, 이의가 없으면 선정자에게 낙찰을 통지한다.","legal_basis":[{"law":"Public Procurement Regulations, 2024 (English version: GN No. 261 of 2025)","article":"Reg. 238(1)–(5)","url":"https://www.mof.go.tz/uploads/documents/en-1758539549-GN%20No.%20261%20OF%202025%20-%20THE%20PUBLIC%20PROCUREMENT%20REGULATIONS%20%20-%20ENGLISH%20VERSION.pdf","kind":"","scope_label":"","verification":"","verification_tone":"muted","note":""}],"procurement_evidence":"","display_id":"P10"},"P11":{"id":"P11","name":"이행보증 제출·계약","lane":"입찰자","stage":"G4 계약","type":"task","status":"waiting","actor":"낙찰자","action":"계약서명 전 해당 입찰서류가 요구한 이행보증 또는 보증선언서를 제출한다. 금융보증을 제출하는 경우 PPRA 지침 제11.3항은 입찰금액 기준 은행보증 10%, 보험증권 15%를 정한다. 환경이행보증을 함께 요구하면 제12.1항의 합산 상한(계약금액의 10%)도 확인한다.","output_documents":["이행보증","조달계약서"],"confidence":0.8,"legal_basis":[{"law":"Public Procurement Regulations, 2024 (English version: GN No. 261 of 2025)","article":"reg.29","url":"https://www.mof.go.tz/uploads/documents/en-1758539549-GN%20No.%20261%20OF%202025%20-%20THE%20PUBLIC%20PROCUREMENT%20REGULATIONS%20%20-%20ENGLISH%20VERSION.pdf","kind":"","scope_label":"","verification":"","verification_tone":"muted","note":""},{"law":"Public Procurement Regulations, 2024 (English version: GN No. 261 of 2025)","article":"reg.329(2)(7)","url":"https://www.mof.go.tz/uploads/documents/en-1758539549-GN%20No.%20261%20OF%202025%20-%20THE%20PUBLIC%20PROCUREMENT%20REGULATIONS%20%20-%20ENGLISH%20VERSION.pdf","kind":"","scope_label":"","verification":"","verification_tone":"muted","note":""}],"confidence_reason":"노드별 원문 조문 또는 공식 근거에 직접 연결된 기존 검증값","procurement_evidence":"","display_id":"P11"}};
-var EDGES=[{"id":"E01","source":"P01","target":"P02","type":"sequence"},{"id":"E02","source":"P02","target":"P03","type":"sequence"},{"id":"E03","source":"P03","target":"P04","type":"message","label":"전자공고"},{"id":"E04","source":"P04","target":"P06","type":"sequence"},{"id":"E05","source":"P05","target":"P06","type":"message","label":"보증 첨부"},{"id":"E06","source":"P06","target":"P07","type":"sequence"},{"id":"E07","source":"P07","target":"P08","type":"sequence"},{"id":"E08","source":"P08","target":"P09","type":"sequence"},{"id":"E09","source":"P09","target":"P10","type":"sequence"},{"id":"E10","source":"P10","target":"P11","type":"sequence"}];
-
-const listState = new URLSearchParams(location.search).get('list');
+<script>const listState = new URLSearchParams(location.search).get('list');
 if (listState !== null) {
   const input = new URLSearchParams(listState);
   const state = new URLSearchParams();
@@ -719,7 +530,10 @@ if (selector) selector.addEventListener('change', () => {
 document.querySelector('#copy-steps').addEventListener('click', async () => {
   const list = document.querySelector('#readable-steps');
   const status = document.querySelector('#copy-status');
-  const text = [...list.children].map((item, i) => (i + 1) + '. ' + item.textContent.trim()).join('\n');
+  const text = [...list.children].map(item => {
+    const refs = [...item.querySelectorAll('a[href]')].map(link => link.href);
+    return [item.textContent.trim(), ...refs].join('\n');
+  }).join('\n\n');
   try {
     await navigator.clipboard.writeText(text);
     status.textContent = '단계 목록을 복사했습니다.';
@@ -733,7 +547,7 @@ document.querySelector('#copy-steps').addEventListener('click', async () => {
   }
 });
 
-document.querySelector('#dbody').addEventListener('click', async event => {
+document.querySelector('#dbody')?.addEventListener('click', async event => {
   const button = event.target.closest('[data-copy-citation]');
   if (!button) return;
   const section = button.closest('details');
@@ -749,525 +563,5 @@ document.querySelector('#dbody').addEventListener('click', async event => {
     status.textContent = '선택된 문장과 출처를 복사하세요.';
   }
 });
-
-
-/* 엣지 그리기 — 노드 DOM 위치를 재서 SVG로 연결 */
-function draw(){
-  var board=document.getElementById('board'),svg=document.getElementById('edges');
-  if(!board||!svg)return;
-  var bb=board.getBoundingClientRect();
-  svg.setAttribute('viewBox','0 0 '+board.scrollWidth+' '+board.scrollHeight);
-  svg.setAttribute('width',board.scrollWidth); svg.setAttribute('height',board.scrollHeight);
-  var cs=getComputedStyle(document.documentElement);
-  var C={sequence:cs.getPropertyValue('--muted').trim(),
-         message:cs.getPropertyValue('--info').trim(),
-         loop:cs.getPropertyValue('--back').trim()};
-  var BG=cs.getPropertyValue('--bg').trim();
-  var d='<defs>';
-  ['sequence','message','loop'].forEach(function(t){
-    d+='<marker id="m-'+t+'" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">'
-      +'<path d="M0 0 L8 4 L0 8 z" fill="'+C[t]+'"/></marker>';
-  });
-  d+='</defs>';
-  var GAP=5;
-  function rel(rc){return {x:rc.left-bb.left+board.scrollLeft, y:rc.top-bb.top+board.scrollTop,
-                            r:rc.right-bb.left+board.scrollLeft, b:rc.bottom-bb.top+board.scrollTop,
-                            w:rc.width, h:rc.height};}
-  function box(id){
-    var el=Array.prototype.find.call(
-      board.querySelectorAll('.node'),function(node){return node.dataset.id===id;}
-    );
-    if(!el)return null; return rel(el.getBoundingClientRect());
-  }
-
-  /* 라우팅은 korea100studio의 거터 라우팅을 우리 그리드에 이식한 것이다.
-     핵심: 카드를 지나야 하는 선은 카드가 없는 거터(행 하단·열 측면)로 우회한다.
-     DOM에서 노드·행·열을 실측할 수 있어, 여러 직교 경로 후보를 만들고
-     무관한 카드를 가장 적게 관통하는(동수면 가장 짧은) 것을 고른다. */
-
-  // 장애물(모든 노드)과 거터(노드 없는 띠) 실측
-  var OB=[];
-  board.querySelectorAll('.node').forEach(function(el){ var r=box(el.dataset.id); r.id=el.dataset.id; OB.push(r); });
-  // 단계 머리글과 각 행의 행위주체 셀도 텍스트 장애물이다. 카드만 피하면
-  // 긴 회귀 라벨이 머리글 뒤로 올라가거나 행위주체명을 가릴 수 있다.
-  var TB=[];
-  board.querySelectorAll('.brow.head .bcell,.brow:not(.head) .bcell:first-child').forEach(function(el){
-    TB.push(rel(el.getBoundingClientRect()));
-  });
-  var rowGut=[], colGut=[];
-  board.querySelectorAll('.brow:not(.head)').forEach(function(el){ var r=rel(el.getBoundingClientRect());
-    rowGut.push(r.y+9); rowGut.push(r.b-9); });
-  var hc=board.querySelectorAll('.brow.head .bcell');
-  for(var i=1;i<hc.length;i++){ var r=rel(hc[i].getBoundingClientRect()); colGut.push(r.x+11); colGut.push(r.r-11); }
-
-  function segHit(ax,ay,bx,by,e1,e2){
-    var n=0, M=3;
-    for(var i=0;i<OB.length;i++){ var o=OB[i]; if(o.id===e1||o.id===e2) continue;
-      var L=o.x+M,R=o.r-M,T=o.y+M,B=o.b-M;
-      if(Math.abs(ay-by)<0.5){ if(ay>T&&ay<B && Math.max(ax,bx)>L && Math.min(ax,bx)<R) n++; }
-      else { if(ax>L&&ax<R && Math.max(ay,by)>T && Math.min(ay,by)<B) n++; }
-    } return n;
-  }
-  function uniq(pts){ return pts.filter(function(p,i){ return i===0 || Math.abs(p.x-pts[i-1].x)>0.5 || Math.abs(p.y-pts[i-1].y)>0.5; }); }
-  function score(pts,e1,e2){ pts=uniq(pts); var p=0,l=0;
-    for(var i=0;i<pts.length-1;i++){ p+=segHit(pts[i].x,pts[i].y,pts[i+1].x,pts[i+1].y,e1,e2);
-      l+=Math.abs(pts[i].x-pts[i+1].x)+Math.abs(pts[i].y-pts[i+1].y); }
-    return {pts:pts,p:p,l:l}; }
-
-  function route(a,b,ed){
-    var acx=a.x+a.w/2,acy=a.y+a.h/2,bcx=b.x+b.w/2,bcy=b.y+b.h/2, e1=ed.source,e2=ed.target, cs=[];
-    // 보완 회귀는 source 오른쪽 거터로 빠진 뒤 target 행의 위·아래 여백을
-    // 거쳐 진입한다. target 중심 높이로 곧장 되돌리면 같은 행의 중간 카드를
-    // 관통할 수 있으므로, 실측한 행 거터 후보를 장애물 수·길이로 비교한다.
-    if(ed.type==='loop'&&ed.label){
-      var maxRight=Math.max(a.r,b.r), gx0=Math.min(board.scrollWidth-4,maxRight+28);
-      var gxVals=[gx0,board.scrollWidth-4], loopCandidates=[];
-      colGut.forEach(function(gx){if(gx>maxRight+10)gxVals.push(gx);});
-      gxVals=gxVals.filter(function(gx,i){return gx>maxRight+6&&gxVals.indexOf(gx)===i;});
-      var gyVals=rowGut.filter(function(gy){return gy<b.y-6||gy>b.b+6;});
-      gxVals.forEach(function(gx){
-        gyVals.forEach(function(gy){
-          var above=gy<b.y;
-          var tp={x:bcx,y:above?b.y:b.b};
-          var pre={x:bcx,y:tp.y+(above?-GAP:GAP)};
-          loopCandidates.push(score([
-            {x:a.r,y:acy},{x:gx,y:acy},{x:gx,y:gy},{x:bcx,y:gy},pre,tp
-          ],e1,e2));
-        });
-      });
-      // 극단적으로 거터 후보가 없는 단일 행 보드에서도 선은 계속 표시한다.
-      loopCandidates.push(score([
-        {x:a.r,y:acy},{x:gx0,y:acy},{x:gx0,y:bcy},{x:b.r+GAP,y:bcy},{x:b.r,y:bcy}
-      ],e1,e2));
-      loopCandidates.sort(function(x,y){return x.p-y.p||x.l-y.l;});
-      return loopCandidates[0];
-    }
-    // 세로 계열 — a의 위/아래 변에서 나가 b의 위/아래 변으로
-    var below=bcy>acy, sp={x:acx,y:below?a.b:a.y}, tp={x:bcx,y:below?b.y:b.b}, tg={x:tp.x,y:tp.y+(below?-GAP:GAP)};
-    cs.push(score([sp,{x:sp.x,y:tg.y},tg,tp],e1,e2));                                   // 직선/L
-    rowGut.forEach(function(my){ if(my>Math.min(sp.y,tp.y)+6&&my<Math.max(sp.y,tp.y)-6)   // 행 거터 크로스
-      cs.push(score([sp,{x:sp.x,y:my},{x:tp.x,y:my},tg,tp],e1,e2)); });
-    colGut.forEach(function(gx){                                                          // 열 측면 탈출
-      var as={x:gx>acx?a.r:a.x,y:acy};
-      cs.push(score([as,{x:gx,y:acy},{x:gx,y:tg.y},tg,tp],e1,e2)); });
-    // 가로 계열 — a의 좌/우 변에서 나가 b의 좌/우 변으로
-    var right=bcx>acx, sp2={x:right?a.r:a.x,y:acy}, tp2={x:right?b.x:b.r,y:bcy}, tg2={x:tp2.x+(right?-GAP:GAP),y:tp2.y};
-    cs.push(score([sp2,{x:tg2.x,y:sp2.y},tg2,tp2],e1,e2));
-    colGut.forEach(function(mx){ if(mx>Math.min(sp2.x,tp2.x)+6&&mx<Math.max(sp2.x,tp2.x)-6)
-      cs.push(score([sp2,{x:mx,y:sp2.y},{x:mx,y:tp2.y},tg2,tp2],e1,e2)); });
-    rowGut.forEach(function(gy){                                                          // 행 거터 우회
-      var as={x:acx,y:gy>acy?a.b:a.y};
-      cs.push(score([as,{x:acx,y:gy},{x:tp2.x,y:gy},tg2,tp2],e1,e2)); });
-    cs=cs.filter(function(c){return c.pts.length>=2;});
-    cs.sort(function(x,y){ return x.p-y.p || x.l-y.l; });
-    return cs[0];
-  }
-
-  function rnd(v){return Math.round(v*10)/10;}
-  function orthPath(pts){                    // 직교 경로 + 모서리 라운딩
-    pts=uniq(pts); if(pts.length<2)return '';
-    var d='M'+rnd(pts[0].x)+' '+rnd(pts[0].y);
-    for(var i=1;i<pts.length-1;i++){
-      var p=pts[i-1],c=pts[i],n=pts[i+1];
-      var d1=Math.hypot(c.x-p.x,c.y-p.y)||1, d2=Math.hypot(n.x-c.x,n.y-c.y)||1, r=Math.min(7,d1/2,d2/2);
-      d+=' L'+rnd(c.x-(c.x-p.x)/d1*r)+' '+rnd(c.y-(c.y-p.y)/d1*r);
-      d+=' Q'+rnd(c.x)+' '+rnd(c.y)+' '+rnd(c.x+(n.x-c.x)/d2*r)+' '+rnd(c.y+(n.y-c.y)/d2*r);
-    }
-    var e=pts[pts.length-1]; return d+' L'+rnd(e.x)+' '+rnd(e.y);
-  }
-
-  var labelJobs=[],pathSegs=[],allArrows=[];
-  EDGES.forEach(function(ed){
-    var a=box(ed.source),b=box(ed.target); if(!a||!b)return;
-    var t=ed.type||'sequence', rt=route(a,b,ed), pts=uniq(rt.pts);
-    /* 라벨 배경이 남의 연결선을 덮어 선이 끊겨 보이는 것을 막으려면 모든
-       연결선의 위치를 알아야 한다. 라벨 없는 엣지도 덮이면 똑같이 끊겨
-       보이므로 전부 모은다. 엣지 객체 참조를 그대로 담아 자기 경로인지
-       판정한다 — id 문자열 비교는 id가 없을 때 전부 자기 것이 된다. */
-    for(var si=0;si<pts.length-1;si++)
-      pathSegs.push({x1:pts[si].x,y1:pts[si].y,x2:pts[si+1].x,y2:pts[si+1].y,ed:ed});
-    var tip=pts[pts.length-1];
-    allArrows.push({x:tip.x-11,y:tip.y-11,r:tip.x+11,b:tip.y+11});
-    d+='<path class="edge-path" data-edge-id="'+ed.id+'" d="'+orthPath(rt.pts)
-      +'" fill="none" stroke="'+C[t]+'" stroke-width="1.5" opacity="'
-      +(t==='sequence'?'.55':'.8')+'"'+(t!=='sequence'?' stroke-dasharray="4 3"':'')
-      +' marker-end="url(#m-'+t+')"/>';
-    if(ed.label) labelJobs.push({ed:ed,rt:rt,color:C[t],sourceBox:a,targetBox:b});
-  });
-  svg.innerHTML=d;
-
-  // 한 노드에서 순차선이 두 갈래 이상 나가면 그건 전이가 아니라 결정이다.
-  // 그 라벨("상세평가 면제"/"상세평가 요구")이 없으면 왜 선이 갈라지는지
-  // 읽을 수 없으므로, 갈림길의 순차 라벨은 접지 않고 상시 표시한다.
-  var seqOut={};
-  EDGES.forEach(function(x){ if((x.type||'sequence')==='sequence') seqOut[x.source]=(seqOut[x.source]||0)+1; });
-  function isBranch(ed){ return (ed.type||'sequence')==='sequence' && seqOut[ed.source]>1; }
-
-  // 보완·분기선은 긴 우회 경로를 쓰므로 먼저 라벨 자리를 확보한다.
-  // 상시 표시되는 갈림길 라벨이 그다음, 접힌 순차 라벨이 마지막이다.
-  // 최신 엔진의 안정 정렬로 원래 상대순서는 유지된다.
-  labelJobs.sort(function(a,b){
-    function tier(j){ var t=j.ed.type||'sequence'; return t!=='sequence'?0:(isBranch(j.ed)?1:2); }
-    return tier(a)-tier(b);
-  });
-
-  /* 라벨은 경로와 별도 2차 배치한다. 실제 글자 폭을 잰 뒤 카드·화살촉·
-     다른 라벨과 겹치지 않는 후보를 고르므로 세로선 중점에 긴 문구를
-     얹어 카드 뒤로 잘리던 문제를 막는다. */
-  var NS='http://www.w3.org/2000/svg', labelBoxes=[],leaderSegments=[];
-  // 라벨 없는 엣지의 화살촉도 가려지면 안 되므로 전체 엣지 기준으로 둔다.
-  var arrowBoxes=allArrows;
-  function overlaps(a,b){return a.x<b.r&&a.r>b.x&&a.y<b.b&&a.b>b.y;}
-  function overlapArea(a,b){
-    return Math.max(0,Math.min(a.r,b.r)-Math.max(a.x,b.x))*
-           Math.max(0,Math.min(a.b,b.b)-Math.max(a.y,b.y));
-  }
-  function labelCandidates(rt,w,h,sourceBox,targetBox){
-    var pts=uniq(rt.pts),segs=[],fractions=[.5,.33,.67,.2,.8];
-    // 인접 카드 사이 거터가 좁은 경우에도 카드 한 줄 밖까지 탐색한다.
-    var sideOffsets=[3,7,19,31,43,55,71,87,103,119,135,151,167,183,199,215];
-    for(var i=0;i<pts.length-1;i++){
-      var a=pts[i],b=pts[i+1],horizontal=Math.abs(a.y-b.y)<.5;
-      var length=Math.abs(a.x-b.x)+Math.abs(a.y-b.y);
-      if(length>8) segs.push({a:a,b:b,horizontal:horizontal,length:length});
-    }
-    segs.sort(function(a,b){return (b.horizontal-a.horizontal)||b.length-a.length;});
-    var out=[];
-    if(rt.label) out.push({x:rt.label.x,y:rt.label.y,offset:0,anchor:rt.label});
-    // 같은 행·열의 카드 사이 라벨은 카드 사이의 실제 연결선에 먼저 붙인다.
-    // 그 자리가 막힐 때만 카드 바깥 후보를 써서 라벨이 고아처럼 멀어지지
-    // 않으면서도 카드나 단계 제목 뒤에 가려지지 않게 한다.
-    if(sourceBox&&targetBox){
-      var sx=sourceBox.x+sourceBox.w/2,sy=sourceBox.y+sourceBox.h/2;
-      var tx=targetBox.x+targetBox.w/2,ty=targetBox.y+targetBox.h/2;
-      if(Math.abs(sy-ty)<=Math.max(sourceBox.h,targetBox.h)*.45){
-        var left=sx<=tx?sourceBox:targetBox,right=sx<=tx?targetBox:sourceBox;
-        var gapX=(left.r+right.x)/2;
-        var attachY=(sy+ty)/2;
-        for(var hi=0;hi<segs.length;hi++){
-          var hs=segs[hi];
-          if(hs.horizontal&&gapX>=Math.min(hs.a.x,hs.b.x)-.5&&gapX<=Math.max(hs.a.x,hs.b.x)+.5){
-            attachY=hs.a.y; break;
-          }
-        }
-        var hAnchor={x:gapX,y:attachY};
-        out.push({x:gapX,y:Math.min(sourceBox.y,targetBox.y)-h/2-5,offset:4,anchor:hAnchor});
-        out.push({x:gapX,y:Math.max(sourceBox.b,targetBox.b)+h/2+5,offset:8,anchor:hAnchor});
-      }
-      if(Math.abs(sx-tx)<=Math.max(sourceBox.w,targetBox.w)*.45){
-        var top=sy<=ty?sourceBox:targetBox,bottom=sy<=ty?targetBox:sourceBox;
-        var gapY=(top.b+bottom.y)/2;
-        var attachX=(sx+tx)/2;
-        for(var vi=0;vi<segs.length;vi++){
-          var vs=segs[vi];
-          if(!vs.horizontal&&gapY>=Math.min(vs.a.y,vs.b.y)-.5&&gapY<=Math.max(vs.a.y,vs.b.y)+.5){
-            attachX=vs.a.x; break;
-          }
-        }
-        var vAnchor={x:attachX,y:gapY};
-        out.push({x:attachX+w/2+7,y:gapY,offset:2,anchor:vAnchor});
-        out.push({x:attachX-w/2-7,y:gapY,offset:3,anchor:vAnchor});
-        out.push({x:Math.min(sourceBox.x,targetBox.x)-w/2-7,y:gapY,offset:6,anchor:vAnchor});
-        out.push({x:Math.max(sourceBox.r,targetBox.r)+w/2+7,y:gapY,offset:10,anchor:vAnchor});
-      }
-    }
-    segs.forEach(function(seg){
-      fractions.forEach(function(f){
-        var x=seg.a.x+(seg.b.x-seg.a.x)*f,y=seg.a.y+(seg.b.y-seg.a.y)*f;
-        // 빈 선 구간에는 흰 배경 라벨을 선 위에 직접 놓는다. 라벨과 선의
-        // 소속관계가 가장 분명하고, 충돌 시에만 아래의 측면 후보로 밀린다.
-        var anchor={x:x,y:y};
-        out.push({x:x,y:y,offset:0,anchor:anchor});
-        if(seg.horizontal){
-          sideOffsets.forEach(function(gap){
-            [-(h/2+gap),h/2+gap].forEach(function(o){
-              out.push({x:x,y:y+o,offset:Math.abs(o),anchor:anchor});
-            });
-          });
-        }else{
-          sideOffsets.forEach(function(gap){
-            [-(w/2+gap),w/2+gap].forEach(function(o){
-              out.push({x:x+o,y:y,offset:Math.abs(o),anchor:anchor});
-            });
-          });
-        }
-      });
-    });
-    return out;
-  }
-  function candidateBox(p,w,h){
-    return {x:p.x-w/2,y:p.y-h/2,r:p.x+w/2,b:p.y+h/2,w:w,h:h};
-  }
-  function leaderSegment(box,p){
-    var anchor=p.anchor;
-    if(!anchor)return null;
-    var x2=Math.max(box.x,Math.min(anchor.x,box.r));
-    var y2=Math.max(box.y,Math.min(anchor.y,box.b));
-    if(Math.hypot(anchor.x-x2,anchor.y-y2)<=24)return null;
-    return {x1:anchor.x,y1:anchor.y,x2:x2,y2:y2};
-  }
-  function segmentHitsBox(seg,o){
-    // 테두리를 따라가는 선은 허용하되 카드·머리글·행위주체 셀 내부를
-    // 통과하는 리더선은 source/target 구분 없이 후보 점수에 반영한다.
-    var M=1.5,L=o.x+M,R=o.r-M,T=o.y+M,B=o.b-M;
-    if(L>=R||T>=B)return false;
-    var dx=seg.x2-seg.x1,dy=seg.y2-seg.y1,t0=0,t1=1;
-    function clip(p,q){
-      if(Math.abs(p)<.000001)return q>=0;
-      var t=q/p;
-      if(p<0){if(t>t1)return false;if(t>t0)t0=t;}
-      else {if(t<t0)return false;if(t<t1)t1=t;}
-      return true;
-    }
-    return clip(-dx,seg.x1-L)&&clip(dx,R-seg.x1)
-      &&clip(-dy,seg.y1-T)&&clip(dy,B-seg.y1)&&t1>=t0;
-  }
-  function segmentCoverLength(s,box){
-    // 직교 세그먼트가 라벨 박스에 가려지는 길이. route()의 점은 전부 직교라
-    // 나눗셈 없이 겹친 구간 길이만 재면 된다. 테두리에 스치는 선은 제외한다.
-    var M=1;
-    if(Math.abs(s.y1-s.y2)<.5){
-      if(s.y1<=box.y+M||s.y1>=box.b-M)return 0;
-      return Math.max(0,Math.min(Math.max(s.x1,s.x2),box.r)-Math.max(Math.min(s.x1,s.x2),box.x));
-    }
-    if(Math.abs(s.x1-s.x2)<.5){
-      if(s.x1<=box.x+M||s.x1>=box.r-M)return 0;
-      return Math.max(0,Math.min(Math.max(s.y1,s.y2),box.b)-Math.max(Math.min(s.y1,s.y2),box.y));
-    }
-    return 0;
-  }
-  function labelPenalty(box,p,own,limit){
-    var score=p.offset||0;
-    if(limit===undefined)limit=Infinity;
-    if(box.x<4)score+=(4-box.x)*100000;
-    if(box.y<4)score+=(4-box.y)*100000;
-    if(box.r>board.scrollWidth-4)score+=(box.r-board.scrollWidth+4)*100000;
-    if(box.b>board.scrollHeight-4)score+=(box.b-board.scrollHeight+4)*100000;
-    if(score>=limit)return score;
-    OB.forEach(function(o){
-      var padded={x:o.x-6,y:o.y-6,r:o.r+6,b:o.b+6};
-      if(overlaps(box,padded))score+=1000000+overlapArea(box,padded)*1000;
-    });
-    if(score>=limit)return score;
-    TB.forEach(function(o){
-      var padded={x:o.x-4,y:o.y-4,r:o.r+4,b:o.b+4};
-      if(overlaps(box,padded))score+=1000000+overlapArea(box,padded)*1000;
-    });
-    if(score>=limit)return score;
-    /* 남의 연결선을 덮으면 그 선이 끊어져 보인다. 가린 길이에 비례해 매긴다 —
-       수직 교차는 라벨 높이(~18px)만 가려 점선처럼 보이지만, 평행하게 얹히면
-       라벨 폭 전체가 사라져 "선이 끊겼다"로 읽힌다. 자기 경로 위에 얹는 것은
-       라벨과 선의 소속을 분명히 하려는 의도된 배치이므로 제외한다. */
-    pathSegs.forEach(function(s){
-      if(s.ed===own)return;
-      var cov=segmentCoverLength(s,box);
-      if(cov>2)score+=80000+cov*5000;
-    });
-    if(score>=limit)return score;
-    arrowBoxes.forEach(function(o){if(overlaps(box,o))score+=250000+overlapArea(box,o)*100;});
-    labelBoxes.forEach(function(o){if(overlaps(box,o))score+=750000+overlapArea(box,o)*1000;});
-    var leader=leaderSegment(box,p);
-    if(leader){
-      // 일반 거리 점수와 화살촉 패널티보다 크게 두되 라벨·카드 겹침보다는
-      // 낮게 두어, 카드 내부를 가로지르는 리더선보다 빈 거터를 우선한다.
-      OB.forEach(function(o){if(segmentHitsBox(leader,o))score+=500000;});
-      TB.forEach(function(o){if(segmentHitsBox(leader,o))score+=500000;});
-      labelBoxes.forEach(function(o){if(segmentHitsBox(leader,o))score+=500000;});
-    }
-    // 현재 라벨도 앞서 확정된 리더선을 덮지 않게 하여 어느 연결선의
-    // 설명인지 시각적으로 뒤바뀌는 일을 막는다.
-    leaderSegments.forEach(function(seg){if(segmentHitsBox(seg,box))score+=500000;});
-    return score;
-  }
-  labelJobs.forEach(function(job){
-    var group=document.createElementNS(NS,'g'); group.setAttribute('class','edge-label-group');
-    group.setAttribute('data-edge-id',job.ed.id);
-    group.setAttribute('data-edge-kind',isBranch(job.ed)?'sequence-branch':(job.ed.type||'sequence'));
-    group.setAttribute('data-edge-source',job.ed.source);
-    group.setAttribute('data-edge-target',job.ed.target);
-    var bg=document.createElementNS(NS,'rect'); bg.setAttribute('class','edge-label-bg');
-    bg.setAttribute('rx','4'); bg.setAttribute('fill',BG); bg.setAttribute('fill-opacity','.96');
-    var txt=document.createElementNS(NS,'text'); txt.setAttribute('class','edge-label');
-    txt.setAttribute('x','0'); txt.setAttribute('y','0'); txt.setAttribute('text-anchor','middle');
-    txt.setAttribute('dominant-baseline','central'); txt.setAttribute('fill',job.color);
-    txt.setAttribute('font-size','10'); txt.setAttribute('font-weight','700');
-    txt.style.visibility='hidden'; txt.textContent=job.ed.label;
-    var title=document.createElementNS(NS,'title'); title.textContent=txt.textContent;
-    group.appendChild(bg); group.appendChild(txt); group.appendChild(title); svg.appendChild(group);
-    var measured=txt.getBBox(),w=Math.max(measured.width,txt.getComputedTextLength())+7;
-    var h=Math.max(measured.height,12)+5;
-    var candidates=labelCandidates(job.rt,w,h,job.sourceBox,job.targetBox);
-    /* 점수는 offset에 음이 아닌 패널티만 더하므로 score >= offset 이 늘 성립한다.
-       offset 오름차순으로 보면 bestScore <= 현재 offset 인 순간 남은 후보는
-       전부 개선 불가다. 후보 수백 개 중 대개 수십 개만 평가하고 끝난다. */
-    candidates.sort(function(x,y){return (x.offset||0)-(y.offset||0);});
-    var best=null,bestScore=Infinity;
-    for(var ci=0;ci<candidates.length;ci++){
-      var p=candidates[ci];
-      if(bestScore<=(p.offset||0))break;
-      var b=candidateBox(p,w,h),s=labelPenalty(b,p,job.ed,bestScore);
-      if(s<bestScore){best={p:p,box:b};bestScore=s;}
-    }
-    if(!best){
-      var first=uniq(job.rt.pts)[0]; best={p:{x:first.x,y:first.y,anchor:first},box:candidateBox(first,w,h)};
-    }
-    var lead=leaderSegment(best.box,best.p);
-    if(lead){
-      var leader=document.createElementNS(NS,'line');
-      leader.setAttribute('class','edge-label-leader');
-      leader.setAttribute('x1',rnd(lead.x1)); leader.setAttribute('y1',rnd(lead.y1));
-      leader.setAttribute('x2',rnd(lead.x2)); leader.setAttribute('y2',rnd(lead.y2));
-      leader.setAttribute('stroke',job.color); leader.setAttribute('stroke-width','1');
-      leader.setAttribute('stroke-dasharray','2 2'); leader.setAttribute('opacity','.55');
-      group.insertBefore(leader,bg);
-      leaderSegments.push(lead);
-    }
-    labelBoxes.push(best.box);
-    bg.setAttribute('x',rnd(best.box.x)); bg.setAttribute('y',rnd(best.box.y));
-    bg.setAttribute('width',rnd(w)); bg.setAttribute('height',rnd(h));
-    bg.setAttribute('stroke',job.color); bg.setAttribute('stroke-opacity','.18');
-    txt.setAttribute('x',rnd(best.p.x)); txt.setAttribute('y',rnd(best.p.y));
-    /* 패널티로도 못 피한 겹침이 남으면 불투명 사각형을 고집하지 않는다.
-       배경을 낮추고 글자 획 주변만 배경색으로 둘러(헤일로) 선이 라벨 뒤로
-       이어져 보이게 한다. 지도 라벨의 표준 기법이며, 가리는 면적이 사각형
-       전체에서 글자 윤곽으로 줄어 "선이 끊겼다"로 읽히지 않는다. */
-    var residual=0;
-    pathSegs.forEach(function(s){ if(s.ed!==job.ed) residual+=segmentCoverLength(s,best.box); });
-    if(residual>2){
-      bg.setAttribute('fill-opacity','.55');
-      txt.setAttribute('paint-order','stroke');
-      txt.setAttribute('stroke',BG); txt.setAttribute('stroke-width','3');
-      txt.setAttribute('stroke-linejoin','round');
-      group.setAttribute('data-covers',rnd(residual));
-    }
-    txt.style.visibility='visible';
-  });
-}
-
-function openNode(id){
-  var n=NODES[id]; if(!n)return;
-  var h='<span class="badge plain muted">'+(n.display_id||n.id)+'</span> '
-       +'<span class="badge plain muted">'+n.lane+'</span> '
-       +'<span class="badge plain muted">'+n.stage+'</span>'
-       +(n.workflow_kind_label?' <span class="badge info">'+n.workflow_kind_label+'</span>':'');
-  h+='<h3>'+n.name+'</h3>';
-  h+='<dl class="kv">';
-  h+='<dt>담당</dt><dd>'+n.actor+'</dd>';
-  if(n.consulted_authorities) h+='<dt>협의·관할기관</dt><dd>'+n.consulted_authorities+'</dd>';
-  if(n.action) h+='<dt>내용</dt><dd>'+n.action+'</dd>';
-  if(n.applicability) h+='<dt>적용 조건</dt><dd>'+n.applicability+'</dd>';
-  if(n.deadline) h+='<dt>기한</dt><dd>'+n.deadline+'</dd>';
-  if(n.output_documents&&n.output_documents.length)
-    h+='<dt>산출 문서</dt><dd>'+n.output_documents.join(' · ')+'</dd>';
-  if(n.blocker) h+='<dt>병목</dt><dd style="color:var(--warn)">'+n.blocker+'</dd>';
-  if(n.legal_basis&&n.legal_basis.length){
-    var basisLabel=n.basis_scope==='axis'?'축 전체 관련 제도 근거'
-      :(n.workflow_kind==='statutory'?'근거 조문':'관련 제도 근거');
-    h+='<dt>'+basisLabel+'</dt><dd>'+n.legal_basis.map(function(l){
-      var nm=l.url?'<a class="ref" href="'+l.url+'" target="_blank" rel="noopener">'+l.law+'</a>':l.law;
-      var meta=(l.kind?' <span class="badge plain muted">'+l.kind+'</span>':'')
-        +(l.scope_label?' <span class="badge info">'+l.scope_label+'</span>':'')
-        +(l.verification?' <span class="badge '+l.verification_tone+'">'+l.verification+'</span>':'');
-      return '<div style="margin-bottom:9px">'+nm+' <code>'+l.article+'</code>'+meta
-        +(l.note?'<div style="margin-top:3px;color:var(--muted)">'+l.note+'</div>':'')+'</div>';}).join('')+'</dd>';
-  }
-  if(n.guide_comparison) h+=n.guide_comparison;
-  if(typeof n.confidence==='number'){
-    h+='<dt>법령 근거 확신도</dt><dd>'+n.confidence.toFixed(2)
-      +(n.confidence<0.8?' <span class="badge warn">현장 검증 필요</span>':'')+'</dd>';
-  }
-  if(n.procurement_evidence) h+=n.procurement_evidence;
-  if(n.confidence_reason) h+='<dt>확신도 산정 근거</dt><dd>'+n.confidence_reason+'</dd>';
-  if(n.evidence_status) h+='<dt>근거 상태</dt><dd>'+n.evidence_status+'</dd>';
-  if(n.report_use) h+='<dt>보고서 반영</dt><dd>'+n.report_use+'</dd>';
-  if(n.permit_gates&&n.permit_gates.length){
-    h+='<dt>연결 Gate</dt><dd>'+n.permit_gates.map(function(g){
-      var dep=g.depends_on&&g.depends_on.length?' · 선행 Gate '+g.depends_on.map(function(x){return 'G'+x;}).join(', '):'';
-      return '<div style="margin-bottom:8px"><b>G'+g.order+' '+g.gate+'</b>'+dep
-        +'<div>'+g.decision+'</div><div style="color:var(--muted)">산출물 · '+g.output+'</div></div>';}).join('')+'</dd>';
-  }
-  if(n.open_questions&&n.open_questions.length){
-    h+='<dt>현장 확인질문</dt><dd>'+n.open_questions.map(function(q){
-      return '<div style="margin-bottom:10px"><span class="badge '+(q.blocking?'bad':'muted')+'">'
-        +(q.blocking?'Gate 차단':'추가 확인')+'</span> <code>'+q.id+'</code><div>'+q.question+'</div>'
-        +'<div style="color:var(--muted)">영향 · '+q.why+'</div>'
-        +'<div style="color:var(--muted)">확인기관 · '+q.confirm_with.join(' · ')+'</div>'
-        +'<div style="color:var(--muted)">증빙 · '+q.evidence.join(' · ')+'</div></div>';}).join('')+'</dd>';
-  }
-  var ins=EDGES.filter(function(x){return x.target===id}),
-      outs=EDGES.filter(function(x){return x.source===id});
-  /* 보드에서 순차 라벨을 접어 두므로 여기가 전이 문구를 빠짐없이 보는 자리다.
-     한 줄로 이어붙이면 묻히므로 연결 종류별 배지로 세워 준다. */
-  function edgeLine(otherId,x){
-    var tone=x.type==='loop'?'back':(x.type==='message'?'info':'muted');
-    return '<div style="margin-bottom:5px">'+(NODES[otherId]?NODES[otherId].name:otherId)
-      +(x.label?' <span class="badge '+tone+'">'+x.label+'</span>':'')+'</div>';
-  }
-  if(ins.length) h+='<dt>선행</dt><dd>'+ins.map(function(x){
-    return edgeLine(x.source,x);}).join('')+'</dd>';
-  if(outs.length) h+='<dt>후속</dt><dd>'+outs.map(function(x){
-    return edgeLine(x.target,x);}).join('')+'</dd>';
-  h+='</dl>';
-  document.getElementById('dbody').innerHTML=h;
-  document.getElementById('dlg').showModal();
-}
-
-/* 인접 카드 강조와 숨긴 순차 라벨 노출을 한 곳에서 처리한다. focus·blur를 함께
-   걸어 마우스 없이 Tab만으로도 같은 정보에 닿게 한다 — 카드는 button이라 원래
-   포커스를 받는데 지금까지 hover에만 반응해 키보드에서는 강조가 동작하지 않았다. */
-function peek(id,on){
-  var rel={};rel[id]=1;
-  EDGES.forEach(function(x){if(x.source===id)rel[x.target]=1;if(x.target===id)rel[x.source]=1;});
-  document.querySelectorAll('.node').forEach(function(o){o.classList.toggle('dim',on&&!rel[o.dataset.id])});
-  var sv=document.getElementById('edges'); if(!sv)return;
-  sv.querySelectorAll('.edge-label-group').forEach(function(g){
-    g.classList.toggle('lit', on && (g.getAttribute('data-edge-source')===id
-                                   ||g.getAttribute('data-edge-target')===id));
-  });
-}
-document.querySelectorAll('.node').forEach(function(b){
-  b.addEventListener('click',function(){openNode(b.dataset.id)});
-  b.addEventListener('mouseenter',function(){peek(b.dataset.id,true)});
-  b.addEventListener('focus',function(){peek(b.dataset.id,true)});
-  b.addEventListener('mouseleave',function(){peek(b.dataset.id,false)});
-  b.addEventListener('blur',function(){peek(b.dataset.id,false)});
-});
-var _all=document.getElementById('labelall');
-if(_all) _all.addEventListener('change',function(){
-  var bd=document.getElementById('board');
-  if(bd) bd.classList.toggle('show-all-labels',this.checked);
-});
-document.getElementById('dlg').addEventListener('click',function(ev){
-  if(ev.target===this) this.close();
-});
-
-// 리사이즈는 연속으로 쏟아지므로 프레임당 한 번으로 모은다.
-var _raf=0;
-function redraw(){ if(_raf)return; _raf=requestAnimationFrame(function(){_raf=0;draw();}); }
-addEventListener('load',draw); addEventListener('resize',redraw);
-if(document.fonts&&document.fonts.ready) document.fonts.ready.then(draw);
-new MutationObserver(redraw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
-
-(function () {
-  const dialog = document.getElementById('dlg');
-  function followShortcut() {
-    if (!location.hash.startsWith('#guide-')) return;
-    const id = location.hash.slice(7);
-    if (!Object.hasOwn(NODES, id) || !NODES[id].guide_comparison) return;
-    openNode(id);
-    const comparison = dialog.querySelector('details.guide-comparison');
-    comparison.open = true;
-    comparison.querySelector('summary').focus({preventScroll: true});
-    comparison.scrollIntoView({block: 'center'});
-  }
-  window.addEventListener('hashchange', () => {
-    if (location.hash.startsWith('#guide-')) followShortcut();
-    else if (dialog.open) dialog.close();
-  });
-  dialog.addEventListener('close', () => {
-    if (location.hash.startsWith('#guide-')) history.replaceState(history.state, '', location.href.split('#')[0]);
-  });
-  followShortcut();
-})();
 </script>
 </body></html>

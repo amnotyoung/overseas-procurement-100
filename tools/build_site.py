@@ -26,8 +26,8 @@ from urllib.parse import urlencode
 from procurement_evidence import REQUIREMENTS, finding_title, guide_comparisons
 
 ROOT = Path(__file__).resolve().parent.parent
-INST_DIR = ROOT / "data" / "institutions"
-CONSTRUCTION_DIR = ROOT / "data" / "construction-regulations"
+INST_DIR = ROOT / "research" / "data" / "institutions"
+CONSTRUCTION_DIR = ROOT / "research" / "data" / "construction-regulations"
 SITE = ROOT / "site"
 
 SITE_TITLE = "그 나라, 조달하고 건축하려면?"
@@ -1747,14 +1747,15 @@ INDEX_CSS = """
 
 JS_THEME = """
 (function(){
-  var t=localStorage.getItem('theme');
+  var t;
+  try { t=localStorage.getItem('theme'); } catch {}
   if(t) document.documentElement.setAttribute('data-theme',t);
   window.__toggleTheme=function(){
     var cur=document.documentElement.getAttribute('data-theme');
     if(!cur) cur=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';
     var nx=cur==='dark'?'light':'dark';
     document.documentElement.setAttribute('data-theme',nx);
-    localStorage.setItem('theme',nx);
+    try { localStorage.setItem('theme',nx); } catch {}
   };
 })();
 """
@@ -1773,7 +1774,7 @@ def page(title: str, body: str, *, depth: int = 0, nav: str = "", extra_js: str 
   <nav>
     <a href="{e(list_href) if list_href else up + 'index.html'}"{' aria-current="page"' if nav == "list" else ''}>제도 대장</a>
     <a href="{up}verification/index.html"{' aria-current="page"' if nav == "verify" else ''}>검증 대장</a>
-    <a href="{up}errata/index.html"{' aria-current="page"' if nav == "errata" else ''}>반영 출처</a>
+    <a href="{up}errata/index.html"{' aria-current="page"' if nav == "errata" else ''}>확인 원문</a>
     <button class="btn" style="padding:4px 10px;font-size:12px" onclick="__toggleTheme()">테마</button>
   </nav>
 </div></header>"""
@@ -1781,6 +1782,7 @@ def page(title: str, body: str, *, depth: int = 0, nav: str = "", extra_js: str 
 <html lang="ko"><head>
 <meta charset="utf-8">
 {'<base href="about:srcdoc">' if standalone else ''}
+<link rel="icon" href="data:,">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)}</title>
 <style>{CSS}{extra_css}</style>
@@ -1829,7 +1831,7 @@ def guide_shortcuts(model, *, catalog=False):
     return "".join(links)
 
 
-def build_index(items: list[dict]) -> str:
+def build_index(items: list[dict], *, reviewed: bool = False) -> str:
     countries: dict[str, int] = {}
     axes: dict[str, int] = {}
     for d in items:
@@ -1839,12 +1841,14 @@ def build_index(items: list[dict]) -> str:
     nodes = sum(len(d.get("process", {}).get("nodes", [])) for d in items)
     discs = sum(len(d["verification"].get("discrepancies", [])) for d in items)
     def index_grade(model):
+        if reviewed:
+            return model["verification"]["status"]
         if model["axis"] == "construction":
             return model["canvas"]["procedureStatus"]
         return model["verification"]["status"]
 
     verified = sum(index_grade(d) == "article-verified" for d in items)
-    asof = max(d["asOfDate"] for d in items)
+    asof = max((d["asOfDate"] for d in items), default="—")
     procurement_count = sum(1 for d in items if d["axis"] != "construction")
     construction_count = sum(1 for d in items if d["axis"] == "construction")
 
@@ -1854,7 +1858,9 @@ def build_index(items: list[dict]) -> str:
     rows = []
     for d in items:
         v = index_grade(d)
-        if d["axis"] == "construction":
+        if reviewed:
+            grade_label, grade_tone = d["publication"]["label"], "info"
+        elif d["axis"] == "construction":
             grade_label = CONSTRUCTION_PROCEDURE_STATUS_LABEL[v]
             grade_tone = CONSTRUCTION_PROCEDURE_STATUS_TONE[v]
         else:
@@ -1866,6 +1872,10 @@ def build_index(items: list[dict]) -> str:
             '<span class="badge muted plain">—</span>'
         )
         search_terms = [d["name"], d["oneLiner"], d["country"]["nameEn"]]
+        if reviewed:
+            for node in d["process"]["nodes"]:
+                search_terms.extend([node["name"], node["actor"], node["action"]])
+            disc_badge = f'<span class="badge plain">{len(d["process"]["nodes"])}개</span>'
         for comparison in guide_comparisons(d):
             search_terms.extend([comparison["title"], comparison["guideCitation"]["label"]])
         rows.append(f"""<tr data-c="{e(country_slug(d))}" data-a="{e(d['axis'])}"
@@ -1893,8 +1903,8 @@ def build_index(items: list[dict]) -> str:
     <div class="eyebrow">조달 절차와 건축 법·제도</div>
     <h1>{e(SITE_TITLE)}</h1>
     <p class="lede">협력국에서 처음 조달하거나 건축사업을 준비할 때, 어디서부터 확인해야 할까요?</p>
-    <p class="lede">입찰·사업형성과 건축 인허가 절차를 국가별로 찾아보세요. 각 제도에 조문을 대조한 범위와 공식 자료를 연결한 범위를 표시합니다.</p>
-    <p class="meta">조달 제도 {procurement_count}개 · 건축 제도 {construction_count}개 · 전체 {len(items)}개 제도 · 조문 대조 완료 {verified}개 · 기준일 {e(asof)}</p>
+    <p class="lede">국가와 분야를 선택하면 확인된 항목의 적용 범위와 근거 조문 또는 자료집 쪽수를 볼 수 있습니다.</p>
+    <p class="meta">조달 제도 {procurement_count}개 · 건축 제도 {construction_count}개 · 전체 {len(items)}개 제도 · {f"원문 확인 항목 {nodes}개" if reviewed else f"조문 대조 완료 {verified}개"} · 기준일 {e(asof)}</p>
   </div>
   <aside class="gearup-promo" aria-label="기업 ODA 진출 지원 외부 서비스">
     <a class="gearup-banner" href="https://www.gearup.co.kr/" target="_blank" rel="noopener noreferrer" aria-label="KOICA GearUp 바로가기, 새 창에서 열림">
@@ -1919,9 +1929,8 @@ def build_index(items: list[dict]) -> str:
   <div class="stats">
     <div class="stat"><b>{len(items)}</b><span>제도</span></div>
     <div class="stat"><b>{len(countries)}</b><span>국가</span></div>
-    <div class="stat"><b>{nodes}</b><span>절차 노드</span></div>
-    <div class="stat ok"><b>{verified}</b><span>조문 대조 완료</span></div>
-    <div class="stat bad"><b>{discs}</b><span>현행 기준 반영</span></div>
+    <div class="stat"><b>{nodes}</b><span>{"확인된 항목" if reviewed else "절차 노드"}</span></div>
+    {"" if reviewed else f'<div class="stat ok"><b>{verified}</b><span>조문 대조 완료</span></div><div class="stat bad"><b>{discs}</b><span>현행 기준 반영</span></div>'}
   </div>
 </div></div>
 
@@ -1943,7 +1952,7 @@ def build_index(items: list[dict]) -> str:
     <div class="panel">
     <div class="panel-hd">제도 대장 <span>· <span id="hcnt">{len(items)}</span>개 결과</span></div>
     <table>
-      <thead><tr><th>NO</th><th>제도</th><th>국가</th><th>축</th><th>검증</th><th>대조 결과</th></tr></thead>
+      <thead><tr><th>NO</th><th>제도</th><th>국가</th><th>축</th><th>검증 범위</th><th>{"확인 항목" if reviewed else "대조 결과"}</th></tr></thead>
       <tbody id="tb">{''.join(rows)}</tbody>
     </table>
     <div class="empty" id="none" hidden>조건에 맞는 제도가 없습니다.</div>
@@ -1958,6 +1967,8 @@ def build_index(items: list[dict]) -> str:
 # ─────────────────────────────────────────────────────────── 상세
 
 def build_detail(d: dict, items: list[dict], *, standalone: bool = False) -> str:
+    if "publication" in d:
+        return reviewed_detail(d, items, standalone=standalone)
     ordered_items = sorted(
         items,
         key=lambda item: (
@@ -3591,6 +3602,8 @@ def build_bundle(country_key: str, country_name: str, items: list[dict]) -> str:
         "조달법은 개정이 잦으므로 실제 입찰 전 발주처 공고문과 현행 법령을 확인해야 합니다."
     )
 
+    if "publication" in docs[0]:
+        bundle_subtitle = "공식 원문에서 확인한 항목과 출처"
     tabs, frames = [], []
     for i, d in enumerate(docs):
         inner = build_detail(d, items, standalone=True)
@@ -3643,7 +3656,7 @@ body{{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo
 </div>
 <div class="frames">{''.join(frames)}</div>
 <div class="foot">
-  자료집 기준일 기준으로 작성된 참고자료입니다. 법률 자문이나 해당국 정부·KOICA의 공식 해석이 아닙니다.
+  각 항목에 표시한 판본과 대조일을 기준으로 작성한 참고자료입니다.
   {e(bundle_warning)}
 </div>
 <script>
@@ -3669,7 +3682,7 @@ addEventListener('resize', function(){{ var a=document.querySelector('.fr.active
 
 # ─────────────────────────────────────────────────────────── main
 
-def main() -> int:
+def build_research_site(site: Path, dist: Path) -> int:
     procurement_items = []
     for f in sorted(INST_DIR.glob("*.json")):
         procurement_items.append(json.loads(f.read_text(encoding="utf-8")))
@@ -3692,30 +3705,30 @@ def main() -> int:
     items = procurement_items + construction_models
     items.sort(key=lambda d: (country_name_sort_key(d["country"]["name"]), d["priority"]))
 
-    if SITE.exists():
-        shutil.rmtree(SITE)
-    (SITE / "model").mkdir(parents=True)
-    (SITE / "verification").mkdir(parents=True)
-    (SITE / "errata").mkdir(parents=True)
-    (SITE / "construction").mkdir(parents=True)
+    if site.exists():
+        shutil.rmtree(site)
+    (site / "model").mkdir(parents=True)
+    (site / "verification").mkdir(parents=True)
+    (site / "errata").mkdir(parents=True)
+    (site / "construction").mkdir(parents=True)
 
-    (SITE / "index.html").write_text(
+    (site / "index.html").write_text(
         clean_generated_html(build_index(items)), encoding="utf-8"
     )
-    (SITE / "verification" / "index.html").write_text(
+    (site / "verification" / "index.html").write_text(
         clean_generated_html(build_verification(items)), encoding="utf-8"
     )
-    (SITE / "errata" / "index.html").write_text(
+    (site / "errata" / "index.html").write_text(
         clean_generated_html(build_errata(items)), encoding="utf-8"
     )
     for d in items:
-        out = SITE / "model" / d["slug"]
+        out = site / "model" / d["slug"]
         out.mkdir(parents=True, exist_ok=True)
         (out / "index.html").write_text(
             clean_generated_html(build_detail(d, items)), encoding="utf-8"
         )
     if construction_items:
-        (SITE / "construction" / "index.html").write_text(
+        (site / "construction" / "index.html").write_text(
             clean_generated_html(redirect_page(
                 "../index.html?axis=construction",
                 f"건축 법·제도 | {SITE_TITLE}",
@@ -3727,7 +3740,7 @@ def main() -> int:
                 item for item in construction_models if item["countryKey"] == d["slug"]
             ]
             primary_model = min(country_models, key=lambda item: item["priority"])
-            out = SITE / "construction" / d["slug"]
+            out = site / "construction" / d["slug"]
             out.mkdir(parents=True, exist_ok=True)
             (out / "index.html").write_text(
                 clean_generated_html(redirect_page(
@@ -3738,7 +3751,7 @@ def main() -> int:
             )
             legacy_slug = f'{d["slug"]}-construction-regulations'
             if legacy_slug != primary_model["slug"]:
-                legacy_out = SITE / "model" / legacy_slug
+                legacy_out = site / "model" / legacy_slug
                 legacy_out.mkdir(parents=True, exist_ok=True)
                 (legacy_out / "index.html").write_text(
                     clean_generated_html(redirect_page(
@@ -3748,19 +3761,18 @@ def main() -> int:
                     encoding="utf-8",
                 )
 
-    n = len(list(SITE.rglob("*.html")))
+    n = len(list(site.rglob("*.html")))
     print(f"빌드 완료 — {n}개 페이지")
-    print(f"  {SITE}/index.html")
-    print(f"  {SITE}/verification/index.html")
+    print(f"  {site}/index.html")
+    print(f"  {site}/verification/index.html")
     if construction_items:
-        print(f"  {SITE}/construction/index.html  (통합 대장으로 이동)")
+        print(f"  {site}/construction/index.html  (통합 대장으로 이동)")
         for d in construction_items:
-            print(f"  {SITE}/construction/{d['slug']}/index.html  (첫 건축 model로 이동)")
+            print(f"  {site}/construction/{d['slug']}/index.html  (첫 건축 model로 이동)")
     for d in items:
-        print(f"  {SITE}/model/{d['slug']}/index.html")
+        print(f"  {site}/model/{d['slug']}/index.html")
 
     # 배포용 단일 파일 — 국가별로 dist/{country}.html 생성 (네비 없는 자족 파일)
-    dist = ROOT / "dist"
     dist.mkdir(exist_ok=True)
     countries = {}  # country_slug(= 제도 slug 접두) → 국가 한글명
     for d in items:
@@ -3774,6 +3786,94 @@ def main() -> int:
         out.write_text(clean_generated_html(html_str), encoding="utf-8")
         size_kb = len(html_str.encode("utf-8")) // 1024
         print(f"  {out}  ({size_kb}KB, 자족·오프라인)")
+    return 0
+
+
+def reviewed_detail(model, items, *, standalone=False):
+    slug = model["slug"]
+    scope = model["publication"]
+    same_country = [m for m in items if country_slug(m) == country_slug(model)]
+    list_href = "../../index.html?" + urlencode({"country": country_slug(model)}) + "#results"
+    options = "".join(f'<option value="{e(m["slug"])}"{" selected" if m["slug"] == slug else ""}>{e(m["name"])}</option>'
+                      for m in same_country)
+    nav = "" if standalone else f"""<div class="subnav"><div class="wrap">
+  <a id="catalog-return" href="{e(list_href)}">국가 목록으로 돌아가기</a>
+  <label for="sel">제도 선택</label><select id="sel">{options}</select></div></div>"""
+    rows = []
+    for n in model["process"]["nodes"]:
+        refs = []
+        for b in n["legal_basis"]:
+            label = f'{b["publisher"]} · {b["law"]} · {b["edition"]} · {b["article"]}'
+            refs.append(link(e(label), b["url"]))
+        rows.append(f"""<li id="step-{e(n['id'])}" data-reviewed-step="{e(n['id'])}">
+  <h3>{e(n['name'])}</h3><p><b>{e(n['actor'])}</b> · {e(n['action'])}</p>
+  <p class="cite">근거 원문 · {'<br>'.join(refs)}</p></li>""")
+    body = f"""{nav}<main class="wrap">
+<section class="hero"><h1>{e(model['name'])}</h1><p class="lede">{e(scope['scope'])}</p>
+<p class="meta">{e(scope['label'])} · 대조일 <time>{e(scope['checkedOn'])}</time></p></section>
+<section class="blk"><h2>원문을 확인한 항목</h2>
+<p class="desc">각 항목에 적용 주체와 근거 위치를 표시합니다. 항목의 배열은 법정 선후관계를 뜻하지 않습니다.</p>
+<button id="copy-steps" class="btn" type="button">항목과 출처 복사</button> <small id="copy-status" role="status"></small>
+<ul class="plain" id="readable-steps">{''.join(rows)}</ul></section></main>"""
+    return page(model["name"] + " | " + SITE_TITLE, body, depth=2, extra_js=DETAIL_NAV_JS,
+                standalone=standalone, list_href=list_href)
+
+
+def reviewed_register(items, *, sources=False):
+    if sources:
+        refs = {}
+        for model in items:
+            for src in model["verification"]["sources"]:
+                refs[src["id"]] = src
+        rows = "".join(f'<li><b>{link(e(s["law"]), s["officialUrl"])}</b> · {e(s["publisher"])} · '
+                       f'{e(s["edition"])} · 대조일 {e(s["retrievedOn"])}</li>' for s in refs.values())
+        title, nav = "확인 원문", "errata"
+    else:
+        rows = "".join(f'<li><a href="../model/{e(m["slug"])}/index.html">{e(m["name"])}</a> · '
+                       f'{len(m["process"]["nodes"])}개 항목 · {e(m["publication"]["label"])} · '
+                       f'{e(m["asOfDate"])}</li>' for m in items)
+        title, nav = "공개 검증 대장", "verify"
+    return page(title + " | " + SITE_TITLE,
+                f'<main class="wrap"><section class="hero"><h1>{title}</h1></section>'
+                f'<section class="blk"><ul class="plain">{rows}</ul></section></main>', depth=1, nav=nav)
+
+
+def main() -> int:
+    from publication import reviewed_catalog, sync_public_data
+
+    items = sorted(reviewed_catalog(), key=lambda m: (country_name_sort_key(m["country"]["name"]), m["priority"]))
+    sync_public_data(items, check=True)
+    # Both generated trees belong to the build. Start clean so a withdrawn
+    # country's bundle, redirects or SVGs cannot survive a subsequent build.
+    dist = ROOT / "dist"
+    for output in (SITE, dist):
+        if output.exists():
+            shutil.rmtree(output)
+        output.mkdir(parents=True)
+
+    def write(relative, content):
+        path = SITE / relative
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(clean_generated_html(content), encoding="utf-8")
+
+    write("index.html", build_index(items, reviewed=True))
+    write("verification/index.html", reviewed_register(items))
+    write("errata/index.html", reviewed_register(items, sources=True))
+    groups = {}
+    for item in items:
+        groups.setdefault(country_slug(item), []).append(item)
+        write(f'model/{item["slug"]}/index.html', reviewed_detail(item, items))
+    for country, models in groups.items():
+        label = models[0]["country"]["name"]
+        bundle = build_bundle(country, label, items)
+        (dist / f"{country}.html").write_text(clean_generated_html(bundle), encoding="utf-8")
+        construction = [m for m in models if m["axis"] == "construction"]
+        if construction:
+            primary = construction[0]["slug"]
+            write(f"construction/{country}/index.html", redirect_page(f"../../model/{primary}/index.html", label))
+            write(f"model/{country}-construction-regulations/index.html", redirect_page(f"../{primary}/index.html", label))
+    write("construction/index.html", redirect_page("../index.html?axis=construction", SITE_TITLE))
+    print(f"공개 사이트 {len(items)}개 제도 · {sum(len(m['process']['nodes']) for m in items)}개 확인 항목")
     return 0
 
 

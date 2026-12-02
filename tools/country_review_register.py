@@ -7,7 +7,7 @@ from procurement_evidence import web_url
 from procurement_summary import MANIFEST, ROOT
 
 AXES = {"bidding": "입찰", "governance": "거버넌스", "pipeline": "사업형성"}
-CONSTRUCTION = ROOT / "data" / "construction-regulations"
+CONSTRUCTION = ROOT / "research" / "data" / "construction-regulations"
 
 
 def cell(value):
