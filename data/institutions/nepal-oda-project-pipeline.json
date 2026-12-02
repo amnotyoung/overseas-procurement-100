@@ -7,7 +7,7 @@
   "axisKey": "pipeline",
   "priority": 3,
   "type": "자료집 판본 대조",
-  "asOfDate": "2026-12-02",
+  "asOfDate": "2026-12-03",
   "status": "full",
   "country": {
     "name": "네팔",
@@ -19,12 +19,12 @@
     "coverage": "reviewed-steps-only",
     "label": "자료집 판본 대조",
     "scope": "KOICA 2026년 참여전략 자료집의 네팔 편에서 확인한 사업형성 안내. 해당 판본에 기재된 기관·행위에 한정한다.",
-    "checkedOn": "2026-12-02"
+    "checkedOn": "2026-12-03"
   },
   "canvas": {
     "purpose": "KOICA 2026년 참여전략 자료집의 네팔 편에서 확인한 사업형성 안내. 해당 판본에 기재된 기관·행위에 한정한다.",
     "applicability": "KOICA 2026년 참여전략 자료집의 네팔 편에서 확인한 사업형성 안내. 해당 판본에 기재된 기관·행위에 한정한다.",
-    "stakeholders": "KOICA",
+    "stakeholders": "수원기관 상급부처·네팔 재무부, KOICA",
     "legalBasis": [
       {
         "law": "2026 국가별 개발협력사업 참여전략 자료집 — 아시아 및 태평양 지역",
@@ -35,11 +35,16 @@
     ],
     "authorities": [
       {
+        "name": "수원기관 상급부처·네팔 재무부",
+        "role": "재무부 공한 첨부"
+      },
+      {
         "name": "KOICA",
         "role": "사업제안 검토"
       }
     ],
     "procedure": [
+      "수원기관 상급부처와 재무부가 검토한 뒤 재무부 공한과 함께 PCP를 KOICA 네팔사무소에 제출한다.",
       "제출한 PCP는 KOICA 검토위원회를 거치며 통과한 경우 예비조사를 실시한다."
     ],
     "submittedDocuments": [],
@@ -58,7 +63,7 @@
   "sourceQuotes": [],
   "verification": {
     "status": "source-document",
-    "verifiedAt": "2026-12-02",
+    "verifiedAt": "2026-12-03",
     "scope": "KOICA 2026년 참여전략 자료집의 네팔 편에서 확인한 사업형성 안내. 해당 판본에 기재된 기관·행위에 한정한다.",
     "method": "공개된 각 항목의 행위와 적용 범위를 표기한 판본과 원문 위치에서 대조했다.",
     "sources": [
@@ -81,12 +86,48 @@
   },
   "process": {
     "lanes": [
+      "수원기관 상급부처·네팔 재무부",
       "KOICA"
     ],
     "stages": [
       "원문 확인 항목"
     ],
     "nodes": [
+      {
+        "id": "P04",
+        "name": "재무부 공한 첨부",
+        "actor": "수원기관 상급부처·네팔 재무부",
+        "action": "수원기관 상급부처와 재무부가 검토한 뒤 재무부 공한과 함께 PCP를 KOICA 네팔사무소에 제출한다.",
+        "type": "action",
+        "status": "done",
+        "lane": "수원기관 상급부처·네팔 재무부",
+        "stage": "원문 확인 항목",
+        "legal_basis": [
+          {
+            "sourceId": "koica-2026-asia-pacific",
+            "law": "2026 국가별 개발협력사업 참여전략 자료집 — 아시아 및 태평양 지역",
+            "article": "PDF 8면",
+            "url": "https://raw.githubusercontent.com/amnotyoung/overseas-procurement-100/e1903a86ffd90159e4b41c1d391ca2f399211e5b/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91%28%EC%95%84%EC%8B%9C%EC%95%84%20%EB%B0%8F%20%ED%83%9C%ED%8F%89%EC%96%91%EC%A7%80%EC%97%AD%29.pdf#page=8",
+            "kind": "edition",
+            "edition": "2026년판",
+            "publisher": "한국국제협력단(KOICA)"
+          }
+        ],
+        "facts": [
+          {
+            "label": "검토 주체",
+            "value": "수원기관 상급부처와 재무부"
+          },
+          {
+            "label": "첨부 문서",
+            "value": "재무부 공한"
+          },
+          {
+            "label": "제안 접수처",
+            "value": "KOICA 네팔사무소"
+          }
+        ]
+      },
       {
         "id": "P07",
         "name": "사업제안 검토",
@@ -106,12 +147,46 @@
             "edition": "2026년판",
             "publisher": "한국국제협력단(KOICA)"
           }
+        ],
+        "facts": [
+          {
+            "label": "심의 대상",
+            "value": "제출한 PCP"
+          },
+          {
+            "label": "심의 기관",
+            "value": "KOICA 검토위원회"
+          },
+          {
+            "label": "통과하면",
+            "value": "예비조사를 실시한다"
+          }
         ]
       }
     ],
-    "edges": [],
+    "edges": [
+      {
+        "id": "P04-P07",
+        "source": "P04",
+        "target": "P07",
+        "type": "sequence",
+        "label": "PCP가 제출된 후",
+        "checkedOn": "2026-12-03",
+        "legal_basis": [
+          {
+            "sourceId": "koica-2026-asia-pacific",
+            "law": "2026 국가별 개발협력사업 참여전략 자료집 — 아시아 및 태평양 지역",
+            "article": "PDF 8면",
+            "url": "https://raw.githubusercontent.com/amnotyoung/overseas-procurement-100/e1903a86ffd90159e4b41c1d391ca2f399211e5b/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91%28%EC%95%84%EC%8B%9C%EC%95%84%20%EB%B0%8F%20%ED%83%9C%ED%8F%89%EC%96%91%EC%A7%80%EC%97%AD%29.pdf#page=8",
+            "kind": "edition",
+            "edition": "2026년판",
+            "publisher": "한국국제협력단(KOICA)"
+          }
+        ]
+      }
+    ],
     "warnings": [
-      "각 항목은 확인된 범위만 설명한다. 항목 사이의 선후관계와 전체 절차는 별도 확인 대상이다."
+      "선후관계는 별도로 근거를 확인한 연결에만 표시한다."
     ]
   }
 }

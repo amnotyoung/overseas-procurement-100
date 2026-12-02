@@ -143,9 +143,12 @@ select,.btn{font:inherit;font-size:13.5px;color:inherit;background:var(--bg);
 .review-map{margin:0}.review-map .map-toolbar{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 #workflow{scroll-margin-top:7rem}
 .review-map .map-toolbar h2{margin:0}.map-toolbar a{text-decoration:none}
+.map-picker{display:flex;align-items:center;gap:6px;max-width:100%;font-size:14px}.map-picker select{min-width:0;max-width:72vw;font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px}
 .review-map .map-help{margin:8px 0 14px;color:var(--muted);font-size:14px}
-.map-viewport{max-width:100%;width:fit-content;overflow-x:auto;border:1px solid var(--line);border-radius:12px}
-.map-viewport>svg{display:block;max-width:100%;height:auto}.map-viewport.has-flow>svg{min-width:550px}
+.map-viewport{width:100%;max-width:760px}
+.map-viewport>svg{display:block;width:100%;height:auto}
+.map-viewport>svg[data-layout="narrow"]{display:none}
+@media(max-width:640px){.map-viewport>svg[data-layout="wide"]{display:none}.map-viewport>svg[data-layout="narrow"]{display:block;width:100%;max-width:460px}}
 .map-evidence{margin:12px 0 0;max-width:82ch}.map-evidence summary{cursor:pointer;font-weight:650}
 .map-evidence li{margin-block:14px}.map-evidence h3,.map-evidence p{margin:4px 0}
 li[data-reviewed-step]{scroll-margin-top:6rem}

@@ -1370,9 +1370,12 @@ select,.btn{font:inherit;font-size:13.5px;color:inherit;background:var(--bg);
 .review-map{margin:0}.review-map .map-toolbar{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 #workflow{scroll-margin-top:7rem}
 .review-map .map-toolbar h2{margin:0}.map-toolbar a{text-decoration:none}
+.map-picker{display:flex;align-items:center;gap:6px;max-width:100%;font-size:14px}.map-picker select{min-width:0;max-width:72vw;font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px}
 .review-map .map-help{margin:8px 0 14px;color:var(--muted);font-size:14px}
-.map-viewport{max-width:100%;width:fit-content;overflow-x:auto;border:1px solid var(--line);border-radius:12px}
-.map-viewport>svg{display:block;max-width:100%;height:auto}.map-viewport.has-flow>svg{min-width:550px}
+.map-viewport{width:100%;max-width:760px}
+.map-viewport>svg{display:block;width:100%;height:auto}
+.map-viewport>svg[data-layout="narrow"]{display:none}
+@media(max-width:640px){.map-viewport>svg[data-layout="wide"]{display:none}.map-viewport>svg[data-layout="narrow"]{display:block;width:100%;max-width:460px}}
 .map-evidence{margin:12px 0 0;max-width:82ch}.map-evidence summary{cursor:pointer;font-weight:650}
 .map-evidence li{margin-block:14px}.map-evidence h3,.map-evidence p{margin:4px 0}
 li[data-reviewed-step]{scroll-margin-top:6rem}
@@ -3614,8 +3617,10 @@ def build_bundle(country_key: str, country_name: str, items: list[dict]) -> str:
         "조달법은 개정이 잦으므로 실제 입찰 전 발주처 공고문과 현행 법령을 확인해야 합니다."
     )
 
+    bundle_dialog = ""
     if "publication" in docs[0]:
         bundle_subtitle = "공식 원문에서 확인한 항목과 출처"
+        bundle_dialog = evidence_dialog("bundle-evidence")
     tabs, frames = [], []
     for i, d in enumerate(docs):
         inner = build_detail(d, items, standalone=True)
@@ -3660,6 +3665,11 @@ body{{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo
 .fr{{display:none;width:100%;border:0;min-height:80vh}}
 .fr.active{{display:block}}
 .foot{{font-size:11.5px;color:#6b7280;padding:14px 18px;line-height:1.7}}
+#bundle-evidence{{width:min(32rem,92vw);max-height:80vh;max-height:80dvh;overflow:auto;
+  padding:1.2rem 1.4rem;border:1px solid #788b7e;border-radius:12px;color:CanvasText;background:Canvas}}
+#bundle-evidence::backdrop{{background:rgba(0,0,0,.38)}}
+#bundle-evidence .close{{float:right;font:inherit;font-size:1.4rem;cursor:pointer;color:inherit;background:transparent;border:0}}
+#bundle-evidence .map-dialog-body{{line-height:1.65;overflow-wrap:anywhere}}
 </style>
 </head><body>
 <div class="top">
@@ -3667,6 +3677,7 @@ body{{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo
   <p class="sub">{e(bundle_subtitle)} · 기준일 {e(asof)}</p>
   <div class="tabs">{''.join(tabs)}</div>
 </div>
+{bundle_dialog}
 <div class="frames">{''.join(frames)}</div>
 <div class="foot">
   각 항목에 표시한 판본과 대조일을 기준으로 작성한 참고자료입니다.
@@ -3802,6 +3813,12 @@ def build_research_site(site: Path, dist: Path) -> int:
     return 0
 
 
+def evidence_dialog(dialog_id):
+    return (f'<dialog class="drawer" id="{dialog_id}" aria-labelledby="map-dialog-title"><div class="pane">'
+            '<form method="dialog"><button class="close" aria-label="상세 닫기">×</button></form>'
+            '<div class="map-dialog-body"></div></div></dialog>')
+
+
 def reviewed_detail(model, items, *, standalone=False):
     slug = model["slug"]
     scope = model["publication"]
@@ -3840,22 +3857,26 @@ def reviewed_detail(model, items, *, standalone=False):
                          f' · 연결 대조 {e(edge["checkedOn"])}</p></li>')
     evidence = (f'<details class="map-evidence"><summary>연결 근거 {len(edge_rows)}건</summary>'
                 f'<ul>{"".join(edge_rows)}</ul></details>' if edge_rows else "")
-    help_text = ("실선은 담당 관계, 화살표는 원문에서 확인한 연결을 표시합니다. 카드와 연결 조건을 선택하면 근거가 열립니다."
-                 if edge_rows else "선은 주체가 맡은 일을 표시합니다. 카드를 선택하면 해당 항목과 원문 근거가 열립니다.")
+    picker = ""
+    if len(nodes) >= 3:
+        choices = "".join(f'<option value="{e(n["id"])}">{e(n["name"])}</option>' for n in nodes.values())
+        picker = (f'<label class="map-picker">항목 바로가기 <select id="map-step">'
+                  f'<option value="">항목 선택</option>{choices}</select></label>')
+    help_text = ("조건을 선택하면 연결 근거가 열립니다. 화살표 옆 단계 이름을 선택하면 그 단계로 이동합니다."
+                 if edge_rows else "항목을 선택하면 전체 설명과 원문 근거가 열립니다.")
     body = f"""{nav}<main class="wrap">
 <section class="hero"><h1>{e(model['name'])}</h1><p class="lede">{e(scope['scope'])}</p>
 <p class="meta">{e(scope['label'])} · 대조일 <time>{e(scope['checkedOn'])}</time></p></section>
 <section class="blk" id="workflow"><figure class="review-map"><div class="map-toolbar">
-<h2>업무구조도</h2><a class="btn" href="{e(download)}" download="{e(slug)}.svg">SVG 저장</a></div>
+<h2>업무구조도</h2><a class="btn" href="{e(download)}" download="{e(slug)}.svg">SVG 저장</a>{picker}</div>
 <figcaption class="map-help">{help_text}</figcaption>
-<div class="map-viewport{' has-flow' if edge_rows else ''}" tabindex="0" role="region" aria-label="업무구조도">{diagram}</div>
+<div class="map-viewport" role="region" aria-label="업무구조도">{diagram}{svg_diagram(model, narrow=True)}</div>
 {evidence}</figure></section>
 <section class="blk"><h2>원문을 확인한 항목</h2>
 <p class="desc">각 항목에 적용 주체와 근거 위치를 표시합니다. 항목의 배열은 법정 선후관계를 뜻하지 않습니다.</p>
 <button id="copy-steps" class="btn" type="button">항목과 출처 복사</button> <small id="copy-status" role="status"></small>
 <ul class="plain" id="readable-steps">{''.join(rows)}</ul></section></main>
-<dialog class="drawer" id="map-dialog" aria-labelledby="map-dialog-title"><div class="pane">
-<button class="close" type="button" aria-label="상세 닫기">×</button><div class="map-dialog-body"></div></div></dialog>"""
+{evidence_dialog("map-dialog")}"""
     return page(model["name"] + " | " + SITE_TITLE, body, depth=2, extra_js=DETAIL_NAV_JS,
                 standalone=standalone, list_href=list_href)
 

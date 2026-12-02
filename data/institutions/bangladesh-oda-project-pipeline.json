@@ -7,7 +7,7 @@
   "axisKey": "pipeline",
   "priority": 3,
   "type": "자료집 판본 대조",
-  "asOfDate": "2026-12-02",
+  "asOfDate": "2026-12-03",
   "status": "full",
   "country": {
     "name": "방글라데시",
@@ -19,12 +19,12 @@
     "coverage": "reviewed-steps-only",
     "label": "자료집 판본 대조",
     "scope": "KOICA 2026년 참여전략 자료집의 방글라데시 편에서 확인한 사업형성 안내. 해당 판본에 기재된 기관·행위에 한정한다.",
-    "checkedOn": "2026-12-02"
+    "checkedOn": "2026-12-03"
   },
   "canvas": {
     "purpose": "KOICA 2026년 참여전략 자료집의 방글라데시 편에서 확인한 사업형성 안내. 해당 판본에 기재된 기관·행위에 한정한다.",
     "applicability": "KOICA 2026년 참여전략 자료집의 방글라데시 편에서 확인한 사업형성 안내. 해당 판본에 기재된 기관·행위에 한정한다.",
-    "stakeholders": "대외경제협력국(ERD)",
+    "stakeholders": "수원부처 또는 지방정부, 대외경제협력국(ERD)",
     "legalBasis": [
       {
         "law": "2026 국가별 개발협력사업 참여전략 자료집 — 아시아 및 태평양 지역",
@@ -35,11 +35,16 @@
     ],
     "authorities": [
       {
+        "name": "수원부처 또는 지방정부",
+        "role": "무상원조 승인 요청"
+      },
+      {
         "name": "대외경제협력국(ERD)",
         "role": "사업요청 검토"
       }
     ],
     "procedure": [
+      "무상원조 사업을 공여기관과 협의해 발굴한 뒤 수원부처 또는 지방정부가 공식 사업요청서(PCP)를 첨부해 ERD에 승인을 요청한다.",
       "ERD는 부처의 요청이 국가개발계획에 부합하는지 검토한 뒤 KOICA에 사업을 요청한다."
     ],
     "submittedDocuments": [],
@@ -58,7 +63,7 @@
   "sourceQuotes": [],
   "verification": {
     "status": "source-document",
-    "verifiedAt": "2026-12-02",
+    "verifiedAt": "2026-12-03",
     "scope": "KOICA 2026년 참여전략 자료집의 방글라데시 편에서 확인한 사업형성 안내. 해당 판본에 기재된 기관·행위에 한정한다.",
     "method": "공개된 각 항목의 행위와 적용 범위를 표기한 판본과 원문 위치에서 대조했다.",
     "sources": [
@@ -81,12 +86,44 @@
   },
   "process": {
     "lanes": [
+      "수원부처 또는 지방정부",
       "대외경제협력국(ERD)"
     ],
     "stages": [
       "원문 확인 항목"
     ],
     "nodes": [
+      {
+        "id": "P02",
+        "name": "무상원조 승인 요청",
+        "actor": "수원부처 또는 지방정부",
+        "action": "무상원조 사업을 공여기관과 협의해 발굴한 뒤 수원부처 또는 지방정부가 공식 사업요청서(PCP)를 첨부해 ERD에 승인을 요청한다.",
+        "type": "action",
+        "status": "done",
+        "lane": "수원부처 또는 지방정부",
+        "stage": "원문 확인 항목",
+        "legal_basis": [
+          {
+            "sourceId": "koica-2026-asia-pacific",
+            "law": "2026 국가별 개발협력사업 참여전략 자료집 — 아시아 및 태평양 지역",
+            "article": "PDF 50면",
+            "url": "https://raw.githubusercontent.com/amnotyoung/overseas-procurement-100/e1903a86ffd90159e4b41c1d391ca2f399211e5b/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91%28%EC%95%84%EC%8B%9C%EC%95%84%20%EB%B0%8F%20%ED%83%9C%ED%8F%89%EC%96%91%EC%A7%80%EC%97%AD%29.pdf#page=50",
+            "kind": "edition",
+            "edition": "2026년판",
+            "publisher": "한국국제협력단(KOICA)"
+          }
+        ],
+        "facts": [
+          {
+            "label": "첨부 문서",
+            "value": "공식 사업요청서(PCP)"
+          },
+          {
+            "label": "승인 요청처",
+            "value": "ERD"
+          }
+        ]
+      },
       {
         "id": "P04",
         "name": "사업요청 검토",
@@ -106,12 +143,42 @@
             "edition": "2026년판",
             "publisher": "한국국제협력단(KOICA)"
           }
+        ],
+        "facts": [
+          {
+            "label": "검토 기준",
+            "value": "국가개발계획에 부합하는지"
+          },
+          {
+            "label": "검토 후",
+            "value": "KOICA에 사업을 요청한다"
+          }
         ]
       }
     ],
-    "edges": [],
+    "edges": [
+      {
+        "id": "P02-P04",
+        "source": "P02",
+        "target": "P04",
+        "type": "sequence",
+        "label": "ERD가 요청서를 접수하면",
+        "checkedOn": "2026-12-03",
+        "legal_basis": [
+          {
+            "sourceId": "koica-2026-asia-pacific",
+            "law": "2026 국가별 개발협력사업 참여전략 자료집 — 아시아 및 태평양 지역",
+            "article": "PDF 50면",
+            "url": "https://raw.githubusercontent.com/amnotyoung/overseas-procurement-100/e1903a86ffd90159e4b41c1d391ca2f399211e5b/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91%28%EC%95%84%EC%8B%9C%EC%95%84%20%EB%B0%8F%20%ED%83%9C%ED%8F%89%EC%96%91%EC%A7%80%EC%97%AD%29.pdf#page=50",
+            "kind": "edition",
+            "edition": "2026년판",
+            "publisher": "한국국제협력단(KOICA)"
+          }
+        ]
+      }
+    ],
     "warnings": [
-      "각 항목은 확인된 범위만 설명한다. 항목 사이의 선후관계와 전체 절차는 별도 확인 대상이다."
+      "선후관계는 별도로 근거를 확인한 연결에만 표시한다."
     ]
   }
 }

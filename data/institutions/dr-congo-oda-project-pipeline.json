@@ -7,7 +7,7 @@
   "axisKey": "pipeline",
   "priority": 3,
   "type": "자료집 판본 대조",
-  "asOfDate": "2026-12-02",
+  "asOfDate": "2026-12-03",
   "status": "full",
   "country": {
     "name": "DR콩고",
@@ -19,12 +19,12 @@
     "coverage": "reviewed-steps-only",
     "label": "자료집 판본 대조",
     "scope": "KOICA 2026년 참여전략 자료집의 DR콩고 편에서 확인한 사업형성 안내. 해당 판본에 기재된 기관·행위에 한정한다.",
-    "checkedOn": "2026-12-02"
+    "checkedOn": "2026-12-03"
   },
   "canvas": {
     "purpose": "KOICA 2026년 참여전략 자료집의 DR콩고 편에서 확인한 사업형성 안내. 해당 판본에 기재된 기관·행위에 한정한다.",
     "applicability": "KOICA 2026년 참여전략 자료집의 DR콩고 편에서 확인한 사업형성 안내. 해당 판본에 기재된 기관·행위에 한정한다.",
-    "stakeholders": "KOICA DR콩고사무소",
+    "stakeholders": "관계부처·기관, KOICA DR콩고사무소",
     "legalBasis": [
       {
         "law": "2026 국가별 개발협력사업 참여전략 자료집 — 아프리카 지역",
@@ -35,11 +35,16 @@
     ],
     "authorities": [
       {
+        "name": "관계부처·기관",
+        "role": "사무소에 제안서·공문 제출"
+      },
+      {
         "name": "KOICA DR콩고사무소",
         "role": "기획부에 검토 요청"
       }
     ],
     "procedure": [
+      "각 부처나 기관이 KOICA DR콩고사무소에 사업제안서와 요청 공문을 함께 보낸다.",
       "사무소는 기획부에 접수 내역을 알리고, 기획부 명의의 신규사업 검토 요청 공문을 보내도록 요청한다."
     ],
     "submittedDocuments": [],
@@ -58,7 +63,7 @@
   "sourceQuotes": [],
   "verification": {
     "status": "source-document",
-    "verifiedAt": "2026-12-02",
+    "verifiedAt": "2026-12-03",
     "scope": "KOICA 2026년 참여전략 자료집의 DR콩고 편에서 확인한 사업형성 안내. 해당 판본에 기재된 기관·행위에 한정한다.",
     "method": "공개된 각 항목의 행위와 적용 범위를 표기한 판본과 원문 위치에서 대조했다.",
     "sources": [
@@ -81,12 +86,44 @@
   },
   "process": {
     "lanes": [
+      "관계부처·기관",
       "KOICA DR콩고사무소"
     ],
     "stages": [
       "원문 확인 항목"
     ],
     "nodes": [
+      {
+        "id": "P03",
+        "name": "사무소에 제안서·공문 제출",
+        "actor": "관계부처·기관",
+        "action": "각 부처나 기관이 KOICA DR콩고사무소에 사업제안서와 요청 공문을 함께 보낸다.",
+        "type": "action",
+        "status": "done",
+        "lane": "관계부처·기관",
+        "stage": "원문 확인 항목",
+        "legal_basis": [
+          {
+            "sourceId": "koica-2026-africa",
+            "law": "2026 국가별 개발협력사업 참여전략 자료집 — 아프리카 지역",
+            "article": "PDF 7면",
+            "url": "https://raw.githubusercontent.com/amnotyoung/overseas-procurement-100/e1903a86ffd90159e4b41c1d391ca2f399211e5b/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91%28%EC%95%84%ED%94%84%EB%A6%AC%EC%B9%B4%20%EC%A7%80%EC%97%AD%29.pdf#page=7",
+            "kind": "edition",
+            "edition": "2026년판",
+            "publisher": "한국국제협력단(KOICA)"
+          }
+        ],
+        "facts": [
+          {
+            "label": "제출 문서",
+            "value": "사업제안서와 요청 공문"
+          },
+          {
+            "label": "접수처",
+            "value": "KOICA DR콩고사무소"
+          }
+        ]
+      },
       {
         "id": "P04",
         "name": "기획부에 검토 요청",
@@ -106,12 +143,42 @@
             "edition": "2026년판",
             "publisher": "한국국제협력단(KOICA)"
           }
+        ],
+        "facts": [
+          {
+            "label": "접수 내역 통지",
+            "value": "기획부에 접수 내역을 알리고"
+          },
+          {
+            "label": "요청 문서",
+            "value": "기획부 명의의 신규사업 검토 요청 공문"
+          }
         ]
       }
     ],
-    "edges": [],
+    "edges": [
+      {
+        "id": "P03-P04",
+        "source": "P03",
+        "target": "P04",
+        "type": "sequence",
+        "label": "사무소가 부처별 제안을 접수하면",
+        "checkedOn": "2026-12-03",
+        "legal_basis": [
+          {
+            "sourceId": "koica-2026-africa",
+            "law": "2026 국가별 개발협력사업 참여전략 자료집 — 아프리카 지역",
+            "article": "PDF 7면",
+            "url": "https://raw.githubusercontent.com/amnotyoung/overseas-procurement-100/e1903a86ffd90159e4b41c1d391ca2f399211e5b/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91%28%EC%95%84%ED%94%84%EB%A6%AC%EC%B9%B4%20%EC%A7%80%EC%97%AD%29.pdf#page=7",
+            "kind": "edition",
+            "edition": "2026년판",
+            "publisher": "한국국제협력단(KOICA)"
+          }
+        ]
+      }
+    ],
     "warnings": [
-      "각 항목은 확인된 범위만 설명한다. 항목 사이의 선후관계와 전체 절차는 별도 확인 대상이다."
+      "선후관계는 별도로 근거를 확인한 연결에만 표시한다."
     ]
   }
 }

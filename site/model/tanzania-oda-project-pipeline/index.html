@@ -143,9 +143,12 @@ select,.btn{font:inherit;font-size:13.5px;color:inherit;background:var(--bg);
 .review-map{margin:0}.review-map .map-toolbar{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 #workflow{scroll-margin-top:7rem}
 .review-map .map-toolbar h2{margin:0}.map-toolbar a{text-decoration:none}
+.map-picker{display:flex;align-items:center;gap:6px;max-width:100%;font-size:14px}.map-picker select{min-width:0;max-width:72vw;font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px}
 .review-map .map-help{margin:8px 0 14px;color:var(--muted);font-size:14px}
-.map-viewport{max-width:100%;width:fit-content;overflow-x:auto;border:1px solid var(--line);border-radius:12px}
-.map-viewport>svg{display:block;max-width:100%;height:auto}.map-viewport.has-flow>svg{min-width:550px}
+.map-viewport{width:100%;max-width:760px}
+.map-viewport>svg{display:block;width:100%;height:auto}
+.map-viewport>svg[data-layout="narrow"]{display:none}
+@media(max-width:640px){.map-viewport>svg[data-layout="wide"]{display:none}.map-viewport>svg[data-layout="narrow"]{display:block;width:100%;max-width:460px}}
 .map-evidence{margin:12px 0 0;max-width:82ch}.map-evidence summary{cursor:pointer;font-weight:650}
 .map-evidence li{margin-block:14px}.map-evidence h3,.map-evidence p{margin:4px 0}
 li[data-reviewed-step]{scroll-margin-top:6rem}
@@ -495,36 +498,45 @@ footer.site a{color:var(--muted)}
   <a id="catalog-return" href="../../index.html?country=tanzania#results">국가 목록으로 돌아가기</a>
   <label for="sel">제도 선택</label><select id="sel"><option value="tanzania-bidding-system">탄자니아 공공입찰서 제출</option><option value="tanzania-procurement-governance">탄자니아 조달 불복 접수</option><option value="tanzania-oda-project-pipeline" selected>탄자니아 KOICA 사업형성</option></select></div></div><main class="wrap">
 <section class="hero"><h1>탄자니아 KOICA 사업형성</h1><p class="lede">KOICA 2026년 참여전략 자료집의 탄자니아 편에서 확인한 사업형성 안내. 해당 판본에 기재된 기관·행위에 한정한다.</p>
-<p class="meta">자료집 판본 대조 · 대조일 <time>2026-12-02</time></p></section>
+<p class="meta">자료집 판본 대조 · 대조일 <time>2026-12-03</time></p></section>
 <section class="blk" id="workflow"><figure class="review-map"><div class="map-toolbar">
 <h2>업무구조도</h2><a class="btn" href="../../boards/tanzania-oda-project-pipeline.svg" download="tanzania-oda-project-pipeline.svg">SVG 저장</a></div>
-<figcaption class="map-help">선은 주체가 맡은 일을 표시합니다. 카드를 선택하면 해당 항목과 원문 근거가 열립니다.</figcaption>
-<div class="map-viewport" tabindex="0" role="region" aria-label="업무구조도"><svg xmlns="http://www.w3.org/2000/svg" width="472" height="169" viewBox="0 0 472 169" data-reviewed-diagram="tanzania-oda-project-pipeline" class="reviewed-svg" role="group" aria-labelledby="map-title-tanzania-oda-project-pipeline map-desc-tanzania-oda-project-pipeline" font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif"><title id="map-title-tanzania-oda-project-pipeline">탄자니아 KOICA 사업형성 업무구조도</title><desc id="map-desc-tanzania-oda-project-pipeline">KOICA 2026년 참여전략 자료집의 탄자니아 편에서 확인한 사업형성 안내. 해당 판본에 기재된 기관·행위에 한정한다.</desc><style>.rb-bg{fill:var(--bg,#fff)}.rb-rule{stroke:var(--line,#dce4df)}
-.rb-head,.rb-id,.rb-cite,.rb-foot{fill:var(--muted,#53665a)}
-.rb-head{font-size:12px;font-weight:700}.rb-id{font-size:11px;font-weight:700;letter-spacing:.06em}
-.rb-actor{fill:var(--key-bg,#eaf5ee);stroke:var(--key,#20834a);stroke-opacity:.4}
-.rb-actor-name{fill:var(--fg,#18271d);font-size:15px;font-weight:600}
-.rb-card{fill:var(--bg,#fff);stroke:var(--muted,#738579);stroke-width:1.2}
-.rb-step-name{font-size:18px;font-weight:700;fill:var(--fg,#18271d)}.rb-cite,.rb-foot{font-size:12px}
-.rb-owner{fill:none;stroke:var(--muted,#78887e);stroke-width:1.5}
-.rb-flow{fill:none;stroke:var(--key,#157f3d);stroke-width:2.3;stroke-linejoin:round}
-.rb-flow-hit{fill:none;stroke:transparent;stroke-width:14;pointer-events:stroke}
-.rb-label-hit{fill:transparent;pointer-events:all}
-.rb-leader{stroke:var(--key,#157f3d);stroke-opacity:.45;stroke-dasharray:2 3}
-.rb-label{fill:var(--key,#116b35);font-size:13px;font-weight:650}.rb-tip{fill:var(--key,#157f3d)}
-.rb-link{cursor:pointer;text-decoration:none}
-.rb-link:hover .rb-card,.rb-link:focus .rb-card{fill:var(--key-bg,#eaf5ee);stroke:var(--key,#157f3d);stroke-width:2.5}
-.rb-connection:hover .rb-flow,.rb-connection:focus-within .rb-flow{stroke-width:4}
-.rb-link:hover .rb-label,.rb-link:focus .rb-label{text-decoration:underline}</style><rect width="472" height="169" class="rb-bg" /><text x="18" y="25" class="rb-head"><tspan x="18" dy="0">담당 주체</tspan></text><text x="206" y="25" class="rb-head"><tspan x="206" dy="0">확인된 단계</tspan></text><line x1="12" y1="35" x2="460" y2="35" class="rb-rule" /><g data-diagram-actor="KOICA·사업수행부처"><rect x="18" y="54" width="152" height="56" rx="8" class="rb-actor" /><text x="28" y="79" class="rb-actor-name"><tspan x="28" dy="0">KOICA·사업수행부</tspan><tspan x="28" dy="18">처</tspan></text><path d="M170 82 H187 V82" class="rb-owner" /></g><line x1="187" x2="206" y1="82" y2="82" data-actor-step="P05" data-actor="KOICA·사업수행부처" class="rb-owner" /><a href="https://raw.githubusercontent.com/amnotyoung/overseas-procurement-100/e1903a86ffd90159e4b41c1d391ca2f399211e5b/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91%28%EC%95%84%ED%94%84%EB%A6%AC%EC%B9%B4%20%EC%A7%80%EC%97%AD%29.pdf#page=191" target="_blank" rel="noopener" tabindex="0" data-diagram-node="P05" aria-label="예비조사 근거 보기" class="rb-link"><title>KOICA·사업수행부처 · 개별 부처가 제출한 PCP를 토대로 사업수행부처의 지원을 받아 예비조사를 하고 보고서를 작성한다. · 2026 국가별 개발협력사업 참여전략 자료집 — 아프리카 지역 PDF 191면</title><rect x="206" y="44" width="248" height="77" rx="9" class="rb-card" /><text x="219" y="61" class="rb-id"><tspan x="219" dy="0">P05</tspan></text><text x="219" y="84" class="rb-step-name"><tspan x="219" dy="0">예비조사</tspan></text><text x="219" y="105" class="rb-cite"><tspan x="219" dy="0">PDF 191면</tspan></text></a><line x1="12" y1="138" x2="460" y2="138" class="rb-rule" /><text x="18" y="158" class="rb-foot"><tspan x="18" dy="0">탄자니아 KOICA 사업형성 · 항목 대조 2026-12-02</tspan></text></svg></div>
-</figure></section>
+<figcaption class="map-help">조건을 선택하면 연결 근거가 열립니다. 화살표 옆 단계 이름을 선택하면 그 단계로 이동합니다.</figcaption>
+<div class="map-viewport" role="region" aria-label="업무구조도"><svg xmlns="http://www.w3.org/2000/svg" width="760" data-reviewed-diagram="tanzania-oda-project-pipeline" data-layout="wide" class="reviewed-svg" role="group" aria-labelledby="map-title-tanzania-oda-project-pipeline-wide map-desc-tanzania-oda-project-pipeline-wide" font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" height="668" viewBox="0 0 760 668"><title id="map-title-tanzania-oda-project-pipeline-wide">탄자니아 KOICA 사업형성 업무구조도</title><desc id="map-desc-tanzania-oda-project-pipeline-wide">KOICA 2026년 참여전략 자료집의 탄자니아 편에서 확인한 사업형성 안내. 해당 판본에 기재된 기관·행위에 한정한다.</desc><style>.rb-bg,.rb-card{fill:var(--bg,#fff)}.rb-card{stroke:var(--line,#c8d7d0);stroke-width:1.2}
+.rb-rule{stroke:var(--line,#d5dfd9)}
+.rb-title,.rb-name,.rb-value{fill:var(--fg,#172b23)}.rb-title,.rb-name{font-weight:750}
+.rb-value{font-weight:500}.rb-value[data-number]{fill:var(--key,#186541);font-weight:750}
+.rb-actor,.rb-condition,.rb-destination{fill:var(--key,#186541);font-weight:650}
+.rb-overview-card{fill:var(--key-bg,#e7f2ec);stroke:var(--key,#186541);stroke-opacity:.28}
+.rb-link:hover .rb-overview-card,.rb-link:focus .rb-overview-card{stroke-opacity:1;stroke-width:2}
+.rb-label,.rb-cite,.rb-foot{fill:var(--muted,#4a6155)}.rb-label{font-weight:650}
+.rb-link{cursor:pointer;text-decoration:none}.rb-link:focus .rb-card,.rb-link:hover .rb-card{stroke:var(--key,#186541);stroke-width:2.5}
+.rb-link:focus .rb-condition,.rb-link:hover .rb-condition,.rb-link:focus .rb-destination,.rb-link:hover .rb-destination{text-decoration:underline}
+.rb-flow{fill:none;stroke:var(--key,#21704e);stroke-width:2;stroke-linejoin:round}.rb-tip{fill:var(--key,#21704e)}
+.rb-flow-hit{fill:none;stroke:transparent;stroke-width:14;pointer-events:stroke}.rb-hit{fill:transparent;pointer-events:all}
+.rb-result{fill:var(--key-bg,#e7f2ec)}</style><rect width="100%" height="100%" class="rb-bg" /><text x="19" y="29" font-size="23" class="rb-title"><tspan x="19" dy="0">탄자니아 KOICA 사업형성</tspan></text><text x="19" y="56" font-size="15" class="rb-foot"><tspan x="19" dy="0">KOICA 2026년 참여전략 자료집의 탄자니아 편에서 확인한 사업형성 안내. 해당 판본에</tspan><tspan x="19" dy="20">기재된 기관·행위에 한정한다.</tspan></text><defs><marker id="flow-tanzania-oda-project-pipeline-wide" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 Z" class="rb-tip" /></marker></defs><a href="https://raw.githubusercontent.com/amnotyoung/overseas-procurement-100/e1903a86ffd90159e4b41c1d391ca2f399211e5b/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91%28%EC%95%84%ED%94%84%EB%A6%AC%EC%B9%B4%20%EC%A7%80%EC%97%AD%29.pdf#page=191" aria-label="KOICA·사업수행부처 · 예비조사 · 조사 근거 개별 부처가 제출한 PCP / 현지 협조 사업수행부처의 지원 / 산출물 보고서를 작성한다 · 근거 보기" tabindex="0" data-diagram-node="P05" id="tanzania-oda-project-pipeline-wide-P05" class="rb-link" target="_blank" rel="noopener"><rect x="14" y="96" width="710" rx="9" class="rb-card" height="272" /><text x="34" y="129" font-size="23" class="rb-name"><tspan x="34" dy="0">예비조사</tspan></text><g data-actor-step="P05" data-diagram-actor="KOICA·사업수행부처"><text x="34" y="153" font-size="15" class="rb-actor"><tspan x="34" dy="0">KOICA·사업수행부처</tspan></text></g><g data-diagram-fact="P05"><line x1="34" x2="704" y1="167" y2="167" class="rb-rule" /><text x="34" y="190" font-size="15" class="rb-label"><tspan x="34" dy="0">조사 근거</tspan></text><text x="210" y="192" font-size="18" class="rb-value"><tspan x="210" dy="0">개별 부처가 제출한 PCP</tspan></text></g><g data-diagram-fact="P05"><line x1="34" x2="704" y1="205" y2="205" class="rb-rule" /><text x="34" y="228" font-size="15" class="rb-label"><tspan x="34" dy="0">현지 협조</tspan></text><text x="210" y="230" font-size="18" class="rb-value"><tspan x="210" dy="0">사업수행부처의 지원</tspan></text></g><g data-diagram-fact="P05"><line x1="34" x2="704" y1="243" y2="243" class="rb-rule" /><text x="34" y="266" font-size="15" class="rb-label"><tspan x="34" dy="0">산출물</tspan></text><text x="210" y="268" font-size="18" class="rb-value"><tspan x="210" dy="0">보고서를 작성한다</tspan></text></g><text x="34" y="300" font-size="15" class="rb-cite"><tspan x="34" dy="0">PDF 191면</tspan></text></a><g><rect x="15" y="312" width="708" height="56" rx="4" class="rb-result" /><a href="https://raw.githubusercontent.com/amnotyoung/overseas-procurement-100/e1903a86ffd90159e4b41c1d391ca2f399211e5b/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91%28%EC%95%84%ED%94%84%EB%A6%AC%EC%B9%B4%20%EC%A7%80%EC%97%AD%29.pdf#page=191" aria-label="예비조사에서 사업 타당성을 인정한 경우 · 연결 근거 보기" tabindex="0" data-diagram-edge="P05-P06" data-source="P05" data-target="P06" class="rb-link" target="_blank" rel="noopener"><rect x="31" y="312" width="331" height="56" class="rb-hit" /><text x="34" y="336" font-size="16" class="rb-condition"><tspan x="34" dy="0">예비조사에서 사업 타당성을 인정한</tspan><tspan x="34" dy="20">경우</tspan></text></a><a href="#tanzania-oda-project-pipeline-wide-P06" aria-label="기획조사와 집행계획 보완 단계로 이동" tabindex="0" data-diagram-jump="P05-P06" class="rb-link"><rect x="368" y="318" width="337" height="50" class="rb-hit" /><text x="371" y="336" font-size="16" class="rb-destination"><tspan x="371" dy="0">→ 기획조사와 집행계획 보완</tspan></text></a></g><a href="https://raw.githubusercontent.com/amnotyoung/overseas-procurement-100/e1903a86ffd90159e4b41c1d391ca2f399211e5b/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91%28%EC%95%84%ED%94%84%EB%A6%AC%EC%B9%B4%20%EC%A7%80%EC%97%AD%29.pdf#page=191" aria-label="KOICA·사업수행부처 · 기획조사와 집행계획 보완 · 착수 조건 예비조사에서 타당성이 인정되면 / 협의 상대 사업수행부처 / 산출물 사업집행계획서를 보완한다 · 근거 보기" tabindex="0" data-diagram-node="P06" id="tanzania-oda-project-pipeline-wide-P06" class="rb-link" target="_blank" rel="noopener"><rect x="14" y="388" width="710" rx="9" class="rb-card" height="216" /><text x="34" y="421" font-size="23" class="rb-name"><tspan x="34" dy="0">기획조사와 집행계획 보완</tspan></text><g data-actor-step="P06" data-diagram-actor="KOICA·사업수행부처"><text x="34" y="445" font-size="15" class="rb-actor"><tspan x="34" dy="0">KOICA·사업수행부처</tspan></text></g><g data-diagram-fact="P06"><line x1="34" x2="704" y1="459" y2="459" class="rb-rule" /><text x="34" y="482" font-size="15" class="rb-label"><tspan x="34" dy="0">착수 조건</tspan></text><text x="210" y="484" font-size="18" class="rb-value"><tspan x="210" dy="0">예비조사에서 타당성이 인정되면</tspan></text></g><g data-diagram-fact="P06"><line x1="34" x2="704" y1="497" y2="497" class="rb-rule" /><text x="34" y="520" font-size="15" class="rb-label"><tspan x="34" dy="0">협의 상대</tspan></text><text x="210" y="522" font-size="18" class="rb-value"><tspan x="210" dy="0">사업수행부처</tspan></text></g><g data-diagram-fact="P06"><line x1="34" x2="704" y1="535" y2="535" class="rb-rule" /><text x="34" y="558" font-size="15" class="rb-label"><tspan x="34" dy="0">산출물</tspan></text><text x="210" y="560" font-size="18" class="rb-value"><tspan x="210" dy="0">사업집행계획서를 보완한다</tspan></text></g><text x="34" y="592" font-size="15" class="rb-cite"><tspan x="34" dy="0">PDF 191면</tspan></text></a><a href="https://raw.githubusercontent.com/amnotyoung/overseas-procurement-100/e1903a86ffd90159e4b41c1d391ca2f399211e5b/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91%28%EC%95%84%ED%94%84%EB%A6%AC%EC%B9%B4%20%EC%A7%80%EC%97%AD%29.pdf#page=191" aria-label="예비조사에서 사업 타당성을 인정한 경우" tabindex="-1" data-diagram-route="P05-P06" aria-hidden="true" class="rb-link" target="_blank" rel="noopener"><path d="M725 340 H732 V400 H726" class="rb-flow-hit" /><path d="M725 340 H732 V400 H726" marker-end="url(#flow-tanzania-oda-project-pipeline-wide)" class="rb-flow" /></a><a href="https://raw.githubusercontent.com/amnotyoung/overseas-procurement-100/e1903a86ffd90159e4b41c1d391ca2f399211e5b/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91%28%EC%95%84%ED%94%84%EB%A6%AC%EC%B9%B4%20%EC%A7%80%EC%97%AD%29.pdf" aria-label="2026 국가별 개발협력사업 참여전략 자료집 — 아프리카 지역 원문" class="rb-link" target="_blank" rel="noopener"><text x="19" y="639" font-size="15" class="rb-cite"><tspan x="19" dy="0">2026 국가별 개발협력사업 참여전략 자료집 — 아프리카 지역 · 2026년판</tspan></text></a><text x="19" y="658" font-size="12" class="rb-foot"><tspan x="19" dy="0">원문 대조 2026-12-03</tspan></text></svg><svg xmlns="http://www.w3.org/2000/svg" width="345" data-reviewed-diagram="tanzania-oda-project-pipeline" data-layout="narrow" class="reviewed-svg" role="group" aria-labelledby="map-title-tanzania-oda-project-pipeline-narrow map-desc-tanzania-oda-project-pipeline-narrow" font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" height="806" viewBox="0 0 345 806"><title id="map-title-tanzania-oda-project-pipeline-narrow">탄자니아 KOICA 사업형성 업무구조도</title><desc id="map-desc-tanzania-oda-project-pipeline-narrow">KOICA 2026년 참여전략 자료집의 탄자니아 편에서 확인한 사업형성 안내. 해당 판본에 기재된 기관·행위에 한정한다.</desc><style>.rb-bg,.rb-card{fill:var(--bg,#fff)}.rb-card{stroke:var(--line,#c8d7d0);stroke-width:1.2}
+.rb-rule{stroke:var(--line,#d5dfd9)}
+.rb-title,.rb-name,.rb-value{fill:var(--fg,#172b23)}.rb-title,.rb-name{font-weight:750}
+.rb-value{font-weight:500}.rb-value[data-number]{fill:var(--key,#186541);font-weight:750}
+.rb-actor,.rb-condition,.rb-destination{fill:var(--key,#186541);font-weight:650}
+.rb-overview-card{fill:var(--key-bg,#e7f2ec);stroke:var(--key,#186541);stroke-opacity:.28}
+.rb-link:hover .rb-overview-card,.rb-link:focus .rb-overview-card{stroke-opacity:1;stroke-width:2}
+.rb-label,.rb-cite,.rb-foot{fill:var(--muted,#4a6155)}.rb-label{font-weight:650}
+.rb-link{cursor:pointer;text-decoration:none}.rb-link:focus .rb-card,.rb-link:hover .rb-card{stroke:var(--key,#186541);stroke-width:2.5}
+.rb-link:focus .rb-condition,.rb-link:hover .rb-condition,.rb-link:focus .rb-destination,.rb-link:hover .rb-destination{text-decoration:underline}
+.rb-flow{fill:none;stroke:var(--key,#21704e);stroke-width:2;stroke-linejoin:round}.rb-tip{fill:var(--key,#21704e)}
+.rb-flow-hit{fill:none;stroke:transparent;stroke-width:14;pointer-events:stroke}.rb-hit{fill:transparent;pointer-events:all}
+.rb-result{fill:var(--key-bg,#e7f2ec)}</style><rect width="100%" height="100%" class="rb-bg" /><text x="11" y="27" font-size="21" class="rb-title"><tspan x="11" dy="0">탄자니아 KOICA 사업형성</tspan></text><text x="11" y="52" font-size="13" class="rb-foot"><tspan x="11" dy="0">KOICA 2026년 참여전략 자료집의 탄자니아</tspan><tspan x="11" dy="18">편에서 확인한 사업형성 안내. 해당 판본에</tspan><tspan x="11" dy="18">기재된 기관·행위에 한정한다.</tspan></text><defs><marker id="flow-tanzania-oda-project-pipeline-narrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10 Z" class="rb-tip" /></marker></defs><a href="https://raw.githubusercontent.com/amnotyoung/overseas-procurement-100/e1903a86ffd90159e4b41c1d391ca2f399211e5b/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91%28%EC%95%84%ED%94%84%EB%A6%AC%EC%B9%B4%20%EC%A7%80%EC%97%AD%29.pdf#page=191" aria-label="KOICA·사업수행부처 · 예비조사 · 조사 근거 개별 부처가 제출한 PCP / 현지 협조 사업수행부처의 지원 / 산출물 보고서를 작성한다 · 근거 보기" tabindex="0" data-diagram-node="P05" id="tanzania-oda-project-pipeline-narrow-P05" class="rb-link" target="_blank" rel="noopener"><rect x="6" y="108" width="316" rx="9" class="rb-card" height="340" /><text x="18" y="139" font-size="21" class="rb-name"><tspan x="18" dy="0">예비조사</tspan></text><g data-actor-step="P05" data-diagram-actor="KOICA·사업수행부처"><text x="18" y="161" font-size="13" class="rb-actor"><tspan x="18" dy="0">KOICA·사업수행부처</tspan></text></g><g data-diagram-fact="P05"><line x1="18" x2="310" y1="175" y2="175" class="rb-rule" /><text x="18" y="196" font-size="13" class="rb-label"><tspan x="18" dy="0">조사 근거</tspan></text><text x="18" y="219" font-size="17" class="rb-value"><tspan x="18" dy="0">개별 부처가 제출한 PCP</tspan></text></g><g data-diagram-fact="P05"><line x1="18" x2="310" y1="232" y2="232" class="rb-rule" /><text x="18" y="253" font-size="13" class="rb-label"><tspan x="18" dy="0">현지 협조</tspan></text><text x="18" y="276" font-size="17" class="rb-value"><tspan x="18" dy="0">사업수행부처의 지원</tspan></text></g><g data-diagram-fact="P05"><line x1="18" x2="310" y1="289" y2="289" class="rb-rule" /><text x="18" y="310" font-size="13" class="rb-label"><tspan x="18" dy="0">산출물</tspan></text><text x="18" y="333" font-size="17" class="rb-value"><tspan x="18" dy="0">보고서를 작성한다</tspan></text></g><text x="18" y="363" font-size="13" class="rb-cite"><tspan x="18" dy="0">PDF 191면</tspan></text></a><g><rect x="7" y="375" width="314" height="73" rx="4" class="rb-result" /><a href="https://raw.githubusercontent.com/amnotyoung/overseas-procurement-100/e1903a86ffd90159e4b41c1d391ca2f399211e5b/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91%28%EC%95%84%ED%94%84%EB%A6%AC%EC%B9%B4%20%EC%A7%80%EC%97%AD%29.pdf#page=191" aria-label="예비조사에서 사업 타당성을 인정한 경우 · 연결 근거 보기" tabindex="0" data-diagram-edge="P05-P06" data-source="P05" data-target="P06" class="rb-link" target="_blank" rel="noopener"><rect x="15" y="375" width="292" height="39" class="rb-hit" /><text x="18" y="397" font-size="14" class="rb-condition"><tspan x="18" dy="0">예비조사에서 사업 타당성을 인정한</tspan><tspan x="18" dy="18">경우</tspan></text></a><a href="#tanzania-oda-project-pipeline-narrow-P06" aria-label="기획조사와 집행계획 보완 단계로 이동" tabindex="0" data-diagram-jump="P05-P06" class="rb-link"><rect x="15" y="420" width="296" height="28" class="rb-hit" /><text x="18" y="436" font-size="14" class="rb-destination"><tspan x="18" dy="0">→ 기획조사와 집행계획 보완</tspan></text></a></g><a href="https://raw.githubusercontent.com/amnotyoung/overseas-procurement-100/e1903a86ffd90159e4b41c1d391ca2f399211e5b/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91%28%EC%95%84%ED%94%84%EB%A6%AC%EC%B9%B4%20%EC%A7%80%EC%97%AD%29.pdf#page=191" aria-label="KOICA·사업수행부처 · 기획조사와 집행계획 보완 · 착수 조건 예비조사에서 타당성이 인정되면 / 협의 상대 사업수행부처 / 산출물 사업집행계획서를 보완한다 · 근거 보기" tabindex="0" data-diagram-node="P06" id="tanzania-oda-project-pipeline-narrow-P06" class="rb-link" target="_blank" rel="noopener"><rect x="6" y="464" width="316" rx="9" class="rb-card" height="267" /><text x="18" y="495" font-size="21" class="rb-name"><tspan x="18" dy="0">기획조사와 집행계획 보완</tspan></text><g data-actor-step="P06" data-diagram-actor="KOICA·사업수행부처"><text x="18" y="517" font-size="13" class="rb-actor"><tspan x="18" dy="0">KOICA·사업수행부처</tspan></text></g><g data-diagram-fact="P06"><line x1="18" x2="310" y1="531" y2="531" class="rb-rule" /><text x="18" y="552" font-size="13" class="rb-label"><tspan x="18" dy="0">착수 조건</tspan></text><text x="18" y="575" font-size="17" class="rb-value"><tspan x="18" dy="0">예비조사에서 타당성이 인정되면</tspan></text></g><g data-diagram-fact="P06"><line x1="18" x2="310" y1="588" y2="588" class="rb-rule" /><text x="18" y="609" font-size="13" class="rb-label"><tspan x="18" dy="0">협의 상대</tspan></text><text x="18" y="632" font-size="17" class="rb-value"><tspan x="18" dy="0">사업수행부처</tspan></text></g><g data-diagram-fact="P06"><line x1="18" x2="310" y1="645" y2="645" class="rb-rule" /><text x="18" y="666" font-size="13" class="rb-label"><tspan x="18" dy="0">산출물</tspan></text><text x="18" y="689" font-size="17" class="rb-value"><tspan x="18" dy="0">사업집행계획서를 보완한다</tspan></text></g><text x="18" y="719" font-size="13" class="rb-cite"><tspan x="18" dy="0">PDF 191면</tspan></text></a><a href="https://raw.githubusercontent.com/amnotyoung/overseas-procurement-100/e1903a86ffd90159e4b41c1d391ca2f399211e5b/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91%28%EC%95%84%ED%94%84%EB%A6%AC%EC%B9%B4%20%EC%A7%80%EC%97%AD%29.pdf#page=191" aria-label="예비조사에서 사업 타당성을 인정한 경우" tabindex="-1" data-diagram-route="P05-P06" aria-hidden="true" class="rb-link" target="_blank" rel="noopener"><path d="M323 411 H330 V476 H324" class="rb-flow-hit" /><path d="M323 411 H330 V476 H324" marker-end="url(#flow-tanzania-oda-project-pipeline-narrow)" class="rb-flow" /></a><a href="https://raw.githubusercontent.com/amnotyoung/overseas-procurement-100/e1903a86ffd90159e4b41c1d391ca2f399211e5b/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91%28%EC%95%84%ED%94%84%EB%A6%AC%EC%B9%B4%20%EC%A7%80%EC%97%AD%29.pdf" aria-label="2026 국가별 개발협력사업 참여전략 자료집 — 아프리카 지역 원문" class="rb-link" target="_blank" rel="noopener"><text x="11" y="760" font-size="13" class="rb-cite"><tspan x="11" dy="0">2026 국가별 개발협력사업 참여전략 자료집 —</tspan><tspan x="11" dy="17">아프리카 지역 · 2026년판</tspan></text></a><text x="11" y="796" font-size="12" class="rb-foot"><tspan x="11" dy="0">원문 대조 2026-12-03</tspan></text></svg></div>
+<details class="map-evidence"><summary>연결 근거 1건</summary><ul><li id="relation-P05-P06" data-reviewed-transition="P05-P06"><h3>예비조사 → 기획조사와 집행계획 보완</h3><p>예비조사에서 사업 타당성을 인정한 경우</p><p class="cite"><a class="ref" href="https://raw.githubusercontent.com/amnotyoung/overseas-procurement-100/e1903a86ffd90159e4b41c1d391ca2f399211e5b/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91%28%EC%95%84%ED%94%84%EB%A6%AC%EC%B9%B4%20%EC%A7%80%EC%97%AD%29.pdf#page=191" target="_blank" rel="noopener">한국국제협력단(KOICA) · 2026 국가별 개발협력사업 참여전략 자료집 — 아프리카 지역 · 2026년판 · PDF 191면</a> · 연결 대조 2026-12-03</p></li></ul></details></figure></section>
 <section class="blk"><h2>원문을 확인한 항목</h2>
 <p class="desc">각 항목에 적용 주체와 근거 위치를 표시합니다. 항목의 배열은 법정 선후관계를 뜻하지 않습니다.</p>
 <button id="copy-steps" class="btn" type="button">항목과 출처 복사</button> <small id="copy-status" role="status"></small>
 <ul class="plain" id="readable-steps"><li id="step-P05" data-reviewed-step="P05">
   <h3>예비조사</h3><p><b>KOICA·사업수행부처</b> · 개별 부처가 제출한 PCP를 토대로 사업수행부처의 지원을 받아 예비조사를 하고 보고서를 작성한다.</p>
+  <p class="cite">근거 원문 · <a class="ref" href="https://raw.githubusercontent.com/amnotyoung/overseas-procurement-100/e1903a86ffd90159e4b41c1d391ca2f399211e5b/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91%28%EC%95%84%ED%94%84%EB%A6%AC%EC%B9%B4%20%EC%A7%80%EC%97%AD%29.pdf#page=191" target="_blank" rel="noopener">한국국제협력단(KOICA) · 2026 국가별 개발협력사업 참여전략 자료집 — 아프리카 지역 · 2026년판 · PDF 191면</a></p></li><li id="step-P06" data-reviewed-step="P06">
+  <h3>기획조사와 집행계획 보완</h3><p><b>KOICA·사업수행부처</b> · 예비조사에서 타당성이 인정되면 사업수행부처와 구체적 계획을 논의하는 기획조사를 실시하고 사업집행계획서를 보완한다.</p>
   <p class="cite">근거 원문 · <a class="ref" href="https://raw.githubusercontent.com/amnotyoung/overseas-procurement-100/e1903a86ffd90159e4b41c1d391ca2f399211e5b/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91%28%EC%95%84%ED%94%84%EB%A6%AC%EC%B9%B4%20%EC%A7%80%EC%97%AD%29.pdf#page=191" target="_blank" rel="noopener">한국국제협력단(KOICA) · 2026 국가별 개발협력사업 참여전략 자료집 — 아프리카 지역 · 2026년판 · PDF 191면</a></p></li></ul></section></main>
-<dialog class="drawer" id="map-dialog" aria-labelledby="map-dialog-title"><div class="pane">
-<button class="close" type="button" aria-label="상세 닫기">×</button><div class="map-dialog-body"></div></div></dialog>
+<dialog class="drawer" id="map-dialog" aria-labelledby="map-dialog-title"><div class="pane"><form method="dialog"><button class="close" aria-label="상세 닫기">×</button></form><div class="map-dialog-body"></div></div></dialog>
 <footer class="site"><div class="wrap">
   국가별 조달·ODA 건축 법제의 기준일 현재 참고자료입니다. 법률 자문이나 해당국 정부·KOICA의 공식 해석이 아닙니다.<br>
   자료별 현행·운영 상태는 표시된 확인일과 판단근거로 사이트가 관리합니다. 실제 사업에서는 기준일 이후 변경사항과 해당 공고·대상지에 대한 관할기관의 최종 적용판정을 확인해야 합니다.<br>
@@ -594,27 +606,62 @@ document.querySelector('#dbody')?.addEventListener('click', async event => {
   }
 });
 
-const map = document.querySelector('svg[data-reviewed-diagram]');
-const mapDialog = document.querySelector('#map-dialog');
+const map = document.querySelector('.map-viewport');
+const hostDialog = window.frameElement?.ownerDocument.querySelector('#bundle-evidence');
+const mapDialog = hostDialog || document.querySelector('#map-dialog');
+const mapPicker = document.querySelector('#map-step');
+function goToDiagramStep(key) {
+  if (!map || !/^[BP][0-9]{2,3}$/.test(key)) return;
+  const cards = map.querySelectorAll('[data-diagram-node="' + key + '"]');
+  const card = Array.from(cards).find(item => item.getClientRects().length);
+  if (!card) return;
+  card.scrollIntoView({block: 'center'});
+  card.focus({preventScroll: true});
+  if (mapPicker) mapPicker.value = key;
+}
+function openDiagramFragment() {
+  if (location.hash.startsWith('#workflow-')) goToDiagramStep(location.hash.slice(10));
+}
+function followDiagramStep(key) {
+  goToDiagramStep(key);
+  if (location.protocol === 'http:' || location.protocol === 'https:') {
+    history.replaceState(null, '', '#workflow-' + key);
+  }
+}
+if (map) {
+  window.addEventListener('hashchange', openDiagramFragment);
+  window.addEventListener('load', openDiagramFragment);
+  mapPicker?.addEventListener('change', () => {
+    if (!mapPicker.value) return;
+    followDiagramStep(mapPicker.value);
+  });
+}
 if (map && mapDialog && typeof mapDialog.showModal === 'function') {
-  let opener;
   map.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const jump = event.target.closest('a[data-diagram-jump], a[data-diagram-summary]');
+    if (jump) {
+      const key = document.getElementById(jump.getAttribute('href').slice(1))?.dataset.diagramNode;
+      if (!key) return;
+      event.preventDefault();
+      followDiagramStep(key);
+      return;
+    }
     const card = event.target.closest('a[data-diagram-node], a[data-diagram-edge], a[data-diagram-route]');
-    if (!card || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    if (!card) return;
     const edgeId = card.dataset.diagramEdge || card.dataset.diagramRoute;
     const target = edgeId ? 'relation-' + edgeId : 'step-' + card.dataset.diagramNode;
     const original = document.getElementById(target);
     if (!original) return;
     event.preventDefault();
-    opener = card.dataset.diagramRoute ? map.querySelector('[data-diagram-edge="' + edgeId + '"]') : card;
+    const opener = card.dataset.diagramRoute ? card.closest('svg').querySelector('[data-diagram-edge="' + edgeId + '"]') : card;
     const body = mapDialog.querySelector('.map-dialog-body');
     body.replaceChildren(...Array.from(original.children, child => child.cloneNode(true)));
     body.querySelector('h3').id = 'map-dialog-title';
+    mapDialog.onclick = event => { if (event.target === mapDialog) mapDialog.close(); };
+    mapDialog.addEventListener('close', () => opener?.focus({preventScroll: true}), {once: true});
     mapDialog.showModal();
   });
-  mapDialog.querySelector('.close').addEventListener('click', () => mapDialog.close());
-  mapDialog.addEventListener('click', event => { if (event.target === mapDialog) mapDialog.close(); });
-  mapDialog.addEventListener('close', () => opener?.focus({preventScroll: true}));
 }
 </script>
 </body></html>

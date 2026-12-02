@@ -44,6 +44,27 @@ def https_url(value):
     return url.scheme == "https" and bool(url.hostname) and not url.username and not url.password
 
 
+def reviewed_facts(step):
+    """Keep each displayed answer tied to the reviewed wording for this step."""
+    facts = step.get("facts")
+    if not isinstance(facts, list) or not facts:
+        raise ValueError(f"{step['id']}: missing diagram facts")
+    labels = set()
+    number = r"\d+(?:[.,]\d+)*"
+    reviewed_numbers = set(re.findall(number, step["action"]))
+    for fact in facts:
+        if (not isinstance(fact, dict) or set(fact) - {"label", "value", "overview"}
+                or ("overview" in fact and fact["overview"] is not True)):
+            raise ValueError(f"{step['id']}: invalid diagram fact")
+        required_text(fact, ("label", "value"), step["id"])
+        if fact["label"] in labels or fact["value"] not in step["action"]:
+            raise ValueError(f"{step['id']}: duplicate label or diagram answer absent from reviewed action")
+        if set(re.findall(number, fact["label"])) - reviewed_numbers:
+            raise ValueError(f"{step['id']}: diagram label contains an unreviewed number")
+        labels.add(fact["label"])
+    return facts
+
+
 @lru_cache(maxsize=8)
 def pdf_pages(path, expected_hash):
     if hashlib.sha256(path.read_bytes()).hexdigest() != expected_hash:
@@ -161,7 +182,7 @@ def reviewed_catalog(as_of=None):
                     bases[-1]["archiveUrl"] = archive_url
             nodes.append({"id": nid, "name": step["name"], "actor": step["actor"], "action": step["action"],
                           "type": "action", "status": "done", "lane": step["actor"], "stage": "원문 확인 항목",
-                          "legal_basis": bases})
+                          "legal_basis": bases, "facts": reviewed_facts(step)})
             if step.get("correction"):
                 nodes[-1]["correction"] = step["correction"]
         edges = reviewed_edges(entry, node_ids, nodes, sources, today)
@@ -268,7 +289,7 @@ def construction_pack(models, template):
             node_ids.append(n["id"])
             if n["actor"] not in authorities:
                 authorities[n["actor"]] = {"id": f"A{len(authorities) + 1:02}", "name": n["actor"], "nameKo": n["actor"]}
-            nodes.append({"id": n["id"], "label": n["name"], "action": n["action"], "lane": n["actor"],
+            nodes.append({"id": n["id"], "label": n["name"], "action": n["action"], "facts": n["facts"], "lane": n["actor"],
                           "stage": n["stage"], "emphasis": "normal", "basisScope": "node",
                           "kind": "statutory" if all(b["kind"] == "law" for b in n["legal_basis"]) else "official-guidance",
                           "authorityIds": [authorities[n["actor"]]["id"]],

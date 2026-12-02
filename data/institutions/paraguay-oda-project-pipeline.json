@@ -7,7 +7,7 @@
   "axisKey": "pipeline",
   "priority": 3,
   "type": "자료집 판본 대조",
-  "asOfDate": "2026-12-02",
+  "asOfDate": "2026-12-03",
   "status": "full",
   "country": {
     "name": "파라과이",
@@ -19,12 +19,12 @@
     "coverage": "reviewed-steps-only",
     "label": "자료집 판본 대조",
     "scope": "KOICA 2026년 참여전략 자료집의 파라과이 편에서 확인한 사업형성 안내. 해당 판본에 기재된 기관·행위에 한정한다.",
-    "checkedOn": "2026-12-02"
+    "checkedOn": "2026-12-03"
   },
   "canvas": {
     "purpose": "KOICA 2026년 참여전략 자료집의 파라과이 편에서 확인한 사업형성 안내. 해당 판본에 기재된 기관·행위에 한정한다.",
     "applicability": "KOICA 2026년 참여전략 자료집의 파라과이 편에서 확인한 사업형성 안내. 해당 판본에 기재된 기관·행위에 한정한다.",
-    "stakeholders": "경제재정부·공여기관",
+    "stakeholders": "경제재정부·공여기관, 사업부처·공여기관",
     "legalBasis": [
       {
         "law": "2026 국가별 개발협력사업 참여전략 자료집 — 중남미 지역",
@@ -37,10 +37,15 @@
       {
         "name": "경제재정부·공여기관",
         "role": "타당성조사 대상 검토"
+      },
+      {
+        "name": "사업부처·공여기관",
+        "role": "타당성조사 결과 공유"
       }
     ],
     "procedure": [
-      "경제재정부의 공식 요청 후 국가개발계획과 공여국 전략 등을 고려해 협의를 거쳐 타당성조사 대상을 선정한다."
+      "경제재정부의 공식 요청 후 국가개발계획과 공여국 전략 등을 고려해 협의를 거쳐 타당성조사 대상을 선정한다.",
+      "조사 대상이 선정되면 필요시 외부 전문가 조사단을 활용해 사업부처와 타당성조사를 진행한다. 조사 결과를 파라과이 외교부와 경제재정부에 공유한다."
     ],
     "submittedDocuments": [],
     "entryBarriers": [],
@@ -58,7 +63,7 @@
   "sourceQuotes": [],
   "verification": {
     "status": "source-document",
-    "verifiedAt": "2026-12-02",
+    "verifiedAt": "2026-12-03",
     "scope": "KOICA 2026년 참여전략 자료집의 파라과이 편에서 확인한 사업형성 안내. 해당 판본에 기재된 기관·행위에 한정한다.",
     "method": "공개된 각 항목의 행위와 적용 범위를 표기한 판본과 원문 위치에서 대조했다.",
     "sources": [
@@ -81,7 +86,8 @@
   },
   "process": {
     "lanes": [
-      "경제재정부·공여기관"
+      "경제재정부·공여기관",
+      "사업부처·공여기관"
     ],
     "stages": [
       "원문 확인 항목"
@@ -106,12 +112,77 @@
             "edition": "2026년판",
             "publisher": "한국국제협력단(KOICA)"
           }
+        ],
+        "facts": [
+          {
+            "label": "협의 시작",
+            "value": "경제재정부의 공식 요청 후"
+          },
+          {
+            "label": "검토 기준",
+            "value": "국가개발계획과 공여국 전략 등"
+          },
+          {
+            "label": "협의 결과",
+            "value": "타당성조사 대상을 선정한다"
+          }
+        ]
+      },
+      {
+        "id": "P05",
+        "name": "타당성조사 결과 공유",
+        "actor": "사업부처·공여기관",
+        "action": "조사 대상이 선정되면 필요시 외부 전문가 조사단을 활용해 사업부처와 타당성조사를 진행한다. 조사 결과를 파라과이 외교부와 경제재정부에 공유한다.",
+        "type": "action",
+        "status": "done",
+        "lane": "사업부처·공여기관",
+        "stage": "원문 확인 항목",
+        "legal_basis": [
+          {
+            "sourceId": "koica-2026-latin-america",
+            "law": "2026 국가별 개발협력사업 참여전략 자료집 — 중남미 지역",
+            "article": "PDF 103면",
+            "url": "https://raw.githubusercontent.com/amnotyoung/overseas-procurement-100/e1903a86ffd90159e4b41c1d391ca2f399211e5b/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91%28%EC%A4%91%EB%82%A8%EB%AF%B8%20%EC%A7%80%EC%97%AD%29.pdf#page=103",
+            "kind": "edition",
+            "edition": "2026년판",
+            "publisher": "한국국제협력단(KOICA)"
+          }
+        ],
+        "facts": [
+          {
+            "label": "조사 협조",
+            "value": "필요시 외부 전문가 조사단"
+          },
+          {
+            "label": "결과 공유처",
+            "value": "파라과이 외교부와 경제재정부"
+          }
         ]
       }
     ],
-    "edges": [],
+    "edges": [
+      {
+        "id": "P04-P05",
+        "source": "P04",
+        "target": "P05",
+        "type": "sequence",
+        "label": "대상으로 선정돼 조사를 실시할 때",
+        "checkedOn": "2026-12-03",
+        "legal_basis": [
+          {
+            "sourceId": "koica-2026-latin-america",
+            "law": "2026 국가별 개발협력사업 참여전략 자료집 — 중남미 지역",
+            "article": "PDF 103면",
+            "url": "https://raw.githubusercontent.com/amnotyoung/overseas-procurement-100/e1903a86ffd90159e4b41c1d391ca2f399211e5b/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91%28%EC%A4%91%EB%82%A8%EB%AF%B8%20%EC%A7%80%EC%97%AD%29.pdf#page=103",
+            "kind": "edition",
+            "edition": "2026년판",
+            "publisher": "한국국제협력단(KOICA)"
+          }
+        ]
+      }
+    ],
     "warnings": [
-      "각 항목은 확인된 범위만 설명한다. 항목 사이의 선후관계와 전체 절차는 별도 확인 대상이다."
+      "선후관계는 별도로 근거를 확인한 연결에만 표시한다."
     ]
   }
 }

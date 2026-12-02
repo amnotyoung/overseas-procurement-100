@@ -7,7 +7,7 @@
   "axisKey": "pipeline",
   "priority": 3,
   "type": "자료집 판본 대조",
-  "asOfDate": "2026-12-02",
+  "asOfDate": "2026-12-03",
   "status": "full",
   "country": {
     "name": "도미니카공화국",
@@ -19,12 +19,12 @@
     "coverage": "reviewed-steps-only",
     "label": "자료집 판본 대조",
     "scope": "KOICA 2026년 참여전략 자료집의 도미니카공화국 편에서 확인한 사업형성 안내. 해당 판본에 기재된 기관·행위에 한정한다.",
-    "checkedOn": "2026-12-02"
+    "checkedOn": "2026-12-03"
   },
   "canvas": {
     "purpose": "KOICA 2026년 참여전략 자료집의 도미니카공화국 편에서 확인한 사업형성 안내. 해당 판본에 기재된 기관·행위에 한정한다.",
     "applicability": "KOICA 2026년 참여전략 자료집의 도미니카공화국 편에서 확인한 사업형성 안내. 해당 판본에 기재된 기관·행위에 한정한다.",
-    "stakeholders": "수원기관·관계부처",
+    "stakeholders": "수원기관·관계부처, 경제기획개발부·수원기관",
     "legalBasis": [
       {
         "law": "2026 국가별 개발협력사업 참여전략 자료집 — 중남미 지역",
@@ -37,10 +37,15 @@
       {
         "name": "수원기관·관계부처",
         "role": "조사 협조"
+      },
+      {
+        "name": "경제기획개발부·수원기관",
+        "role": "합의 사업 접수·관리"
       }
     ],
     "procedure": [
-      "공여기관의 예비·심층기획조사에 맞춰 일정을 조정하고 자료와 현장 접근을 지원한다."
+      "공여기관의 예비·심층기획조사에 맞춰 일정을 조정하고 자료와 현장 접근을 지원한다.",
+      "경제기획개발부와 수원기관은 협의의사록 체결을 위한 정부 내부 절차에 참여하고 공여기관과 합의된 사업을 공식 접수·관리한다."
     ],
     "submittedDocuments": [],
     "entryBarriers": [],
@@ -58,7 +63,7 @@
   "sourceQuotes": [],
   "verification": {
     "status": "source-document",
-    "verifiedAt": "2026-12-02",
+    "verifiedAt": "2026-12-03",
     "scope": "KOICA 2026년 참여전략 자료집의 도미니카공화국 편에서 확인한 사업형성 안내. 해당 판본에 기재된 기관·행위에 한정한다.",
     "method": "공개된 각 항목의 행위와 적용 범위를 표기한 판본과 원문 위치에서 대조했다.",
     "sources": [
@@ -81,7 +86,8 @@
   },
   "process": {
     "lanes": [
-      "수원기관·관계부처"
+      "수원기관·관계부처",
+      "경제기획개발부·수원기관"
     ],
     "stages": [
       "원문 확인 항목"
@@ -106,12 +112,73 @@
             "edition": "2026년판",
             "publisher": "한국국제협력단(KOICA)"
           }
+        ],
+        "facts": [
+          {
+            "label": "협조 시점",
+            "value": "공여기관의 예비·심층기획조사"
+          },
+          {
+            "label": "지원 내용",
+            "value": "일정을 조정하고 자료와 현장 접근을 지원한다"
+          }
+        ]
+      },
+      {
+        "id": "P06",
+        "name": "합의 사업 접수·관리",
+        "actor": "경제기획개발부·수원기관",
+        "action": "경제기획개발부와 수원기관은 협의의사록 체결을 위한 정부 내부 절차에 참여하고 공여기관과 합의된 사업을 공식 접수·관리한다.",
+        "type": "action",
+        "status": "done",
+        "lane": "경제기획개발부·수원기관",
+        "stage": "원문 확인 항목",
+        "legal_basis": [
+          {
+            "sourceId": "koica-2026-latin-america",
+            "law": "2026 국가별 개발협력사업 참여전략 자료집 — 중남미 지역",
+            "article": "PDF 22면",
+            "url": "https://raw.githubusercontent.com/amnotyoung/overseas-procurement-100/e1903a86ffd90159e4b41c1d391ca2f399211e5b/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91%28%EC%A4%91%EB%82%A8%EB%AF%B8%20%EC%A7%80%EC%97%AD%29.pdf#page=22",
+            "kind": "edition",
+            "edition": "2026년판",
+            "publisher": "한국국제협력단(KOICA)"
+          }
+        ],
+        "facts": [
+          {
+            "label": "내부 절차",
+            "value": "협의의사록 체결"
+          },
+          {
+            "label": "공식 접수 대상",
+            "value": "공여기관과 합의된 사업"
+          }
         ]
       }
     ],
-    "edges": [],
+    "edges": [
+      {
+        "id": "P05-P06",
+        "source": "P05",
+        "target": "P06",
+        "type": "sequence",
+        "label": "자료집의 사업형성 단계 이후",
+        "checkedOn": "2026-12-03",
+        "legal_basis": [
+          {
+            "sourceId": "koica-2026-latin-america",
+            "law": "2026 국가별 개발협력사업 참여전략 자료집 — 중남미 지역",
+            "article": "PDF 22면",
+            "url": "https://raw.githubusercontent.com/amnotyoung/overseas-procurement-100/e1903a86ffd90159e4b41c1d391ca2f399211e5b/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91%28%EC%A4%91%EB%82%A8%EB%AF%B8%20%EC%A7%80%EC%97%AD%29.pdf#page=22",
+            "kind": "edition",
+            "edition": "2026년판",
+            "publisher": "한국국제협력단(KOICA)"
+          }
+        ]
+      }
+    ],
     "warnings": [
-      "각 항목은 확인된 범위만 설명한다. 항목 사이의 선후관계와 전체 절차는 별도 확인 대상이다."
+      "선후관계는 별도로 근거를 확인한 연결에만 표시한다."
     ]
   }
 }

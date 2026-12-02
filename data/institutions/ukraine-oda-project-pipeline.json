@@ -7,7 +7,7 @@
   "axisKey": "pipeline",
   "priority": 3,
   "type": "자료집 판본 대조",
-  "asOfDate": "2026-12-02",
+  "asOfDate": "2026-12-03",
   "status": "full",
   "country": {
     "name": "우크라이나",
@@ -19,12 +19,12 @@
     "coverage": "reviewed-steps-only",
     "label": "자료집 판본 대조",
     "scope": "KOICA 2026년 참여전략 자료집의 우크라이나 편에서 확인한 사업형성 안내. 해당 판본에 기재된 기관·행위에 한정한다.",
-    "checkedOn": "2026-12-02"
+    "checkedOn": "2026-12-03"
   },
   "canvas": {
     "purpose": "KOICA 2026년 참여전략 자료집의 우크라이나 편에서 확인한 사업형성 안내. 해당 판본에 기재된 기관·행위에 한정한다.",
     "applicability": "KOICA 2026년 참여전략 자료집의 우크라이나 편에서 확인한 사업형성 안내. 해당 판본에 기재된 기관·행위에 한정한다.",
-    "stakeholders": "내각사무처",
+    "stakeholders": "사업시행기관·수원기관, 내각사무처",
     "legalBasis": [
       {
         "law": "2026 국가별 개발협력사업 참여전략 자료집 — 중동·CIS 지역",
@@ -35,11 +35,16 @@
     ],
     "authorities": [
       {
+        "name": "사업시행기관·수원기관",
+        "role": "사업요청서 최종본 제출"
+      },
+      {
         "name": "내각사무처",
         "role": "공식 제안서 제출"
       }
     ],
     "procedure": [
+      "사업시행기관과 수원기관이 PCP 작성을 협의한 뒤 수원기관이 최종본을 우크라이나 내각사무처에 제출한다.",
       "개발 우선순위와 국가개발계획을 고려해 최종 검토한 PCP를 수원총괄기관 서한과 함께 한국 공관에 제출한다."
     ],
     "submittedDocuments": [],
@@ -58,7 +63,7 @@
   "sourceQuotes": [],
   "verification": {
     "status": "source-document",
-    "verifiedAt": "2026-12-02",
+    "verifiedAt": "2026-12-03",
     "scope": "KOICA 2026년 참여전략 자료집의 우크라이나 편에서 확인한 사업형성 안내. 해당 판본에 기재된 기관·행위에 한정한다.",
     "method": "공개된 각 항목의 행위와 적용 범위를 표기한 판본과 원문 위치에서 대조했다.",
     "sources": [
@@ -81,12 +86,44 @@
   },
   "process": {
     "lanes": [
+      "사업시행기관·수원기관",
       "내각사무처"
     ],
     "stages": [
       "원문 확인 항목"
     ],
     "nodes": [
+      {
+        "id": "P02",
+        "name": "사업요청서 최종본 제출",
+        "actor": "사업시행기관·수원기관",
+        "action": "사업시행기관과 수원기관이 PCP 작성을 협의한 뒤 수원기관이 최종본을 우크라이나 내각사무처에 제출한다.",
+        "type": "action",
+        "status": "done",
+        "lane": "사업시행기관·수원기관",
+        "stage": "원문 확인 항목",
+        "legal_basis": [
+          {
+            "sourceId": "koica-2026-middle-east-cis",
+            "law": "2026 국가별 개발협력사업 참여전략 자료집 — 중동·CIS 지역",
+            "article": "PDF 76면",
+            "url": "https://raw.githubusercontent.com/amnotyoung/overseas-procurement-100/e1903a86ffd90159e4b41c1d391ca2f399211e5b/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91%28%EC%A4%91%EB%8F%99%2CCIS%20%EC%A7%80%EC%97%AD%29.pdf#page=76",
+            "kind": "edition",
+            "edition": "2026년판",
+            "publisher": "한국국제협력단(KOICA)"
+          }
+        ],
+        "facts": [
+          {
+            "label": "공동 작성",
+            "value": "사업시행기관과 수원기관이 PCP 작성을 협의"
+          },
+          {
+            "label": "최종본 제출처",
+            "value": "우크라이나 내각사무처"
+          }
+        ]
+      },
       {
         "id": "P04",
         "name": "공식 제안서 제출",
@@ -106,12 +143,46 @@
             "edition": "2026년판",
             "publisher": "한국국제협력단(KOICA)"
           }
+        ],
+        "facts": [
+          {
+            "label": "검토 기준",
+            "value": "개발 우선순위와 국가개발계획"
+          },
+          {
+            "label": "제출 자료",
+            "value": "최종 검토한 PCP를 수원총괄기관 서한과 함께"
+          },
+          {
+            "label": "제출처",
+            "value": "한국 공관"
+          }
         ]
       }
     ],
-    "edges": [],
+    "edges": [
+      {
+        "id": "P02-P04",
+        "source": "P02",
+        "target": "P04",
+        "type": "sequence",
+        "label": "내각사무처가 최종본을 접수하면",
+        "checkedOn": "2026-12-03",
+        "legal_basis": [
+          {
+            "sourceId": "koica-2026-middle-east-cis",
+            "law": "2026 국가별 개발협력사업 참여전략 자료집 — 중동·CIS 지역",
+            "article": "PDF 76면",
+            "url": "https://raw.githubusercontent.com/amnotyoung/overseas-procurement-100/e1903a86ffd90159e4b41c1d391ca2f399211e5b/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91%28%EC%A4%91%EB%8F%99%2CCIS%20%EC%A7%80%EC%97%AD%29.pdf#page=76",
+            "kind": "edition",
+            "edition": "2026년판",
+            "publisher": "한국국제협력단(KOICA)"
+          }
+        ]
+      }
+    ],
     "warnings": [
-      "각 항목은 확인된 범위만 설명한다. 항목 사이의 선후관계와 전체 절차는 별도 확인 대상이다."
+      "선후관계는 별도로 근거를 확인한 연결에만 표시한다."
     ]
   }
 }

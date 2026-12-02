@@ -5,6 +5,7 @@ from pathlib import Path
 import sys
 from tempfile import TemporaryDirectory
 import unittest
+from xml.etree import ElementTree as ET
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
@@ -12,6 +13,32 @@ import publication as pub
 from build_site import reviewed_detail
 from check_public_site import check_detail, check_diagram
 from reviewed_diagram import svg_diagram
+
+
+class PublishedDecisionExamples(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.models = {m["slug"]: m for m in pub.reviewed_catalog()}
+
+    def test_koica_thresholds_and_notice_exception_stay_with_their_cases(self):
+        nodes = {n["id"]: n for n in self.models["koica-bidding-system"]["process"]["nodes"]}
+        thresholds = {f["label"]: f["value"] for f in nodes["P10"]["facts"] if f.get("overview")}
+        self.assertEqual(thresholds, {"추정가격 100억 원 이상": "92점", "추정가격 100억 원 미만": "95점"})
+        deadlines = [f["value"] for f in nodes["P04"]["facts"] if f.get("overview")]
+        self.assertEqual(deadlines, ["통보를 받은 날부터 7일 이내", "공고에서 제출방법이나 기한을 달리 정하면 공고를 따른다"])
+
+    def test_ghana_schedule_shows_all_six_source_rows_in_both_layouts(self):
+        model = self.models["ghana-oda-project-pipeline"]
+        expected = [("P01", "상시"), ("P04", "착수2년전(N-2년)"), ("P05", "N-2년"),
+                    ("P06", "N-2년"), ("P07", "N-1년부터N년사이"), ("P08", "N년")]
+        for narrow in (False, True):
+            root = ET.fromstring(svg_diagram(model, narrow=narrow))
+            tiles = root.findall('.//*[@data-diagram-overview="schedule"]/*[@data-diagram-summary]')
+            self.assertEqual([(a.get("data-diagram-summary"),
+                               "".join("".join(a.find('.//*[@data-overview-fact]').itertext()).split())) for a in tiles],
+                             expected)
+            self.assertEqual([p.get("data-summary-edge") for p in root.findall(".//*[@data-summary-edge]")],
+                             ["P01-P04", "P04-P05", "P05-P06", "P06-P07", "P07-P08"])
 
 
 class PublicationBoundary(unittest.TestCase):
@@ -22,7 +49,8 @@ class PublicationBoundary(unittest.TestCase):
         (self.reg / "models").mkdir(parents=True)
         self.entry = {"slug": "koica-oda-project-pipeline", "name": "Test model", "scope": "Reviewed scope",
                       "checkedOn": "2026-12-02", "steps": [{"id": "P01", "name": "First", "actor": "Agency",
-                      "action": "Reviewed action", "references": [{"source": "rule", "locator": "Article 1"}]}]}
+                      "action": "Reviewed action", "facts": [{"label": "Duty", "value": "Reviewed action"}],
+                      "references": [{"source": "rule", "locator": "Article 1"}]}]}
         self.sources = {"rule": {"title": "Test rule", "publisher": "Agency", "kind": "law", "edition": "Test edition",
                         "url": "https://example.org/rule", "statusUrl": "https://example.org/editions",
                         "checkedOn": "2026-12-02", "country": "KOR", "sha256": "a" * 64}}
@@ -107,6 +135,7 @@ class PublicationBoundary(unittest.TestCase):
     def test_partial_withdrawal_keeps_only_independently_supported_steps(self):
         self.sources["other-rule"] = dict(self.sources["rule"], sha256="b" * 64, title="Second rule")
         self.entry["steps"].append({"id": "P07", "name": "Second", "actor": "Agency", "action": "Another action",
+                                    "facts": [{"label": "Duty", "value": "Another action"}],
                                     "references": [{"source": "other-rule", "locator": "Article 2"}]})
         self.save_review()
         source = self.sources["other-rule"]
@@ -142,6 +171,28 @@ class PublicationBoundary(unittest.TestCase):
         check_detail(page, model, standalone=True)
         with self.assertRaisesRegex(ValueError, "inline diagram"):
             check_detail(page.replace(svg, ""), model, standalone=True)
+
+    def test_visible_rule_and_exception_are_required_in_both_layouts(self):
+        step = self.entry["steps"][0]
+        step["action"] = "File within seven days. If the notice gives another date, follow the notice."
+        step["facts"] = [{"label": "Default deadline", "value": "within seven days"},
+                         {"label": "If the notice gives another date", "value": "follow the notice"}]
+        self.save_review()
+        model = pub.reviewed_catalog()[0]
+        for narrow in (False, True):
+            svg = svg_diagram(model, narrow=narrow)
+            check_diagram(svg, model, narrow=narrow)
+            with self.assertRaisesRegex(ValueError, "visible decision facts"):
+                check_diagram(svg.replace("follow the notice</tspan>", "within one day</tspan>"),
+                              model, narrow=narrow)
+        step["facts"][0]["value"] = "within one day"
+        self.save_review()
+        with self.assertRaisesRegex(ValueError, "absent from reviewed action"):
+            pub.reviewed_catalog()
+        step["facts"][0] = {"label": "Up to 90 days", "value": "within seven days"}
+        self.save_review()
+        with self.assertRaisesRegex(ValueError, "unreviewed number"):
+            pub.reviewed_catalog()
 
     def test_transition_requires_reviewed_endpoints_and_the_exact_source_locator(self):
         second = dict(self.entry["steps"][0], id="P02", name="Second")
