@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Render construction processBoard records with the actual korea100studio CLI.
+// Publish the reviewed diagrams; use korea100studio for the full research-board audit.
 
 import { execFileSync } from "node:child_process";
 import {

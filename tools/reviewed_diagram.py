@@ -197,7 +197,7 @@ def write_boards(models, directory, *, shard=0, count=1):
     names = {m["slug"] + ".svg" for m in models}
     for path in directory.glob("*.svg"):
         if path.name not in names:
-            path.unlink()
+            path.unlink(missing_ok=True)
     for i, model in enumerate(sorted(models, key=lambda m: m["slug"])):
         if i % count == shard:
             (directory / (model["slug"] + ".svg")).write_text(svg_diagram(model) + "\n", encoding="utf-8")
