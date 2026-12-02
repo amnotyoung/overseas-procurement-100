@@ -93,6 +93,10 @@ def reviewed_catalog(as_of=None):
             raise ValueError(f"{key}: invalid review date or source fingerprint")
         if source.get("effectiveOn") and date.fromisoformat(source["effectiveOn"]) > date.fromisoformat(source["checkedOn"]):
             raise ValueError(f"{key}: not effective on the date of review")
+        for proof in source.get("statusProof", []):
+            required_text(proof, ("url", "title", "field", "value"), key)
+            if not https_url(proof["url"]):
+                raise ValueError(f"{key}: invalid official status record URL")
     seen = set()
     models = []
     for entry in entries:
@@ -138,9 +142,23 @@ def reviewed_catalog(as_of=None):
                     if ref["locator"] != f"PDF {page}면":
                         raise ValueError(f"{slug}/{nid}: contradictory PDF locator")
                     url += f"#page={page}"
+                archive_url = None
+                if source.get("snapshot"):
+                    path = (ROOT / source["snapshot"]).resolve()
+                    if (ROOT / "sources" / "laws").resolve() not in path.parents or not https_url(source["snapshotUrl"]):
+                        raise ValueError(f"{key}: invalid archived official document")
+                    pages = pdf_pages(path, source["sha256"])
+                    page = ref["page"]
+                    witness = re.sub(r"\s+", "", ref["witness"])
+                    if not (type(page) is int and 1 <= page <= len(pages) and len(witness) >= 10
+                            and witness in pages[page - 1] and f"PDF {page}면" in ref["locator"]):
+                        raise ValueError(f"{slug}/{nid}: official text absent on referenced archive page")
+                    archive_url = f'{source["snapshotUrl"]}#page={page}'
                 model_sources[key] = source
                 bases.append({"sourceId": key, "law": source["title"], "article": ref["locator"], "url": url,
                               "kind": source["kind"], "edition": source["edition"], "publisher": source["publisher"]})
+                if archive_url:
+                    bases[-1]["archiveUrl"] = archive_url
             nodes.append({"id": nid, "name": step["name"], "actor": step["actor"], "action": step["action"],
                           "type": "action", "status": "done", "lane": step["actor"], "stage": "원문 확인 항목",
                           "legal_basis": bases})
@@ -173,6 +191,8 @@ def make_model(entry, country, axis, priority, nodes, sources):
                      "articlesChecked": ", ".join(clauses)})
         if "instrumentKind" in src:
             refs[-1]["instrumentKind"] = src["instrumentKind"]
+        if "snapshotUrl" in src:
+            refs[-1]["archiveUrl"] = src["snapshotUrl"]
     verified = "article-verified" if kinds == {"law"} else "source-document"
     return {
         "slug": entry["slug"], "countryKey": country["slug"], "name": entry["name"], "oneLiner": scope,
@@ -326,7 +346,10 @@ def sync_public_data(models, *, check):
 
 def public_documents(models):
     def source_line(ref):
-        return f"{ref['publisher']} · {ref['edition']} · [{ref['article']}](<{ref['url']}>)"
+        label = f"{ref['publisher']} · {ref['edition']} · [{ref['article']}](<{ref['url']}>)"
+        if ref.get("archiveUrl"):
+            label += f" · [보관 사본](<{ref['archiveUrl']}>)"
+        return label
 
     models = sorted(models, key=lambda m: (m["countryKey"], m["priority"]))
     docs = {}
@@ -341,6 +364,8 @@ def public_documents(models):
         register.append(f"| [{model['name']}]({url}) | {model['oneLiner']} | {len(nodes)} | {model['asOfDate']} |")
         for src in model["verification"]["sources"]:
             source_rows[src["id"]] = f"- [{src['law']}](<{src['officialUrl']}>) · {src['publisher']} · {src['edition']} · 대조 {src['retrievedOn']}"
+            if src.get("archiveUrl"):
+                source_rows[src["id"]] += f" · [동일 판본 보관 사본](<{src['archiveUrl']}>)"
         if model["axis"] == "construction":
             lines = building[model["countryKey"]]
             if not lines:

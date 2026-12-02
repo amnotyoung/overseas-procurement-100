@@ -3806,6 +3806,8 @@ def reviewed_detail(model, items, *, standalone=False):
         for b in n["legal_basis"]:
             label = f'{b["publisher"]} · {b["law"]} · {b["edition"]} · {b["article"]}'
             refs.append(link(e(label), b["url"]))
+            if b.get("archiveUrl"):
+                refs.append(link("같은 원문 보관 사본", b["archiveUrl"]))
         rows.append(f"""<li id="step-{e(n['id'])}" data-reviewed-step="{e(n['id'])}">
   <h3>{e(n['name'])}</h3><p><b>{e(n['actor'])}</b> · {e(n['action'])}</p>
   <p class="cite">근거 원문 · {'<br>'.join(refs)}</p></li>""")

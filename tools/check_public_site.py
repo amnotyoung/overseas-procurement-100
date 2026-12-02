@@ -71,12 +71,18 @@ def check_detail(html, model):
     for node in nodes:
         text = "".join(page.step_text[node["id"]])
         refs = node["legal_basis"]
-        labels = [f'{r["publisher"]} · {r["law"]} · {r["edition"]} · {r["article"]}' for r in refs]
+        labels, urls = [], []
+        for ref in refs:
+            labels.append(f'{ref["publisher"]} · {ref["law"]} · {ref["edition"]} · {ref["article"]}')
+            urls.append(ref["url"])
+            if ref.get("archiveUrl"):
+                labels.append("같은 원문 보관 사본")
+                urls.append(ref["archiveUrl"])
         expected = node["name"] + node["actor"] + " · " + node["action"] + "근거 원문 · " + "".join(labels)
         expected_main.append(expected)
         if re.sub(r"\s+", "", text) != re.sub(r"\s+", "", expected):
             raise ValueError(f'{model["slug"]}/{node["id"]}: published wording differs')
-        if page.step_refs[node["id"]] != [r["url"] for r in node["legal_basis"]]:
+        if page.step_refs[node["id"]] != urls:
             raise ValueError(f'{model["slug"]}/{node["id"]}: source links differ')
         if any(r["article"] not in text for r in node["legal_basis"]):
             raise ValueError(f'{model["slug"]}/{node["id"]}: missing locator')
