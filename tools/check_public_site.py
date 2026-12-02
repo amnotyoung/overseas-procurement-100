@@ -2,12 +2,15 @@
 from collections import defaultdict
 from html import unescape
 from html.parser import HTMLParser
+import base64
 import re
 import os
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
+from xml.etree import ElementTree as ET
 
 from publication import ROOT, reviewed_catalog, sync_public_data
+from reviewed_diagram import svg_diagram
 
 
 class Page(HTMLParser):
@@ -16,8 +19,12 @@ class Page(HTMLParser):
         self.steps = []
         self.links = []
         self.frames = []
+        self.downloads = []
         self.step_text = {}
         self.step_refs = defaultdict(list)
+        self.transitions = []
+        self.edge_refs = defaultdict(list)
+        self.transition = None
         self.current = None
         self.in_main = False
         self.main_text = []
@@ -32,10 +39,17 @@ class Page(HTMLParser):
             self.current = attrs["data-reviewed-step"]
             self.steps.append(self.current)
             self.step_text[self.current] = []
+        if tag == "li" and "data-reviewed-transition" in attrs:
+            self.transition = attrs["data-reviewed-transition"]
+            self.transitions.append(self.transition)
         if tag == "a" and attrs.get("href"):
             self.links.append(attrs["href"])
+            if attrs.get("download"):
+                self.downloads.append((attrs["download"], attrs["href"]))
             if self.current:
                 self.step_refs[self.current].append(attrs["href"])
+            if self.transition:
+                self.edge_refs[self.transition].append(attrs["href"])
         if tag == "iframe":
             self.frames.append(attrs.get("srcdoc", ""))
 
@@ -50,6 +64,7 @@ class Page(HTMLParser):
             self.in_main = False
         if tag == "li":
             self.current = None
+            self.transition = None
 
 
 def exact(actual, expected, label):
@@ -57,17 +72,94 @@ def exact(actual, expected, label):
         raise ValueError(f"{label}: unexpected {set(actual) - set(expected)}, missing {set(expected) - set(actual)} or duplicates")
 
 
-def check_detail(html, model):
-    page = Page(html)
+def compact(value):
+    return "".join(value.split())
+
+
+def check_diagram(xml, model):
+    root = ET.fromstring(xml)
+    ns = "{http://www.w3.org/2000/svg}"
+    if root.tag != ns + "svg" or root.get("data-reviewed-diagram") != model["slug"]:
+        raise ValueError(f'{model["slug"]}: invalid diagram identity')
+    nodes = {n["id"]: n for n in model["process"]["nodes"]}
+    edges = {e["id"]: e for e in model["process"]["edges"]}
+    cards = root.findall(f'.//{ns}a[@data-diagram-node]')
+    arrows = root.findall(f'.//{ns}a[@data-diagram-edge]')
+    exact([c.get("data-diagram-node") for c in cards], nodes, "diagram cards")
+    exact([a.get("data-diagram-edge") for a in arrows], edges, "diagram transitions")
+    exact([(l.get("data-actor-step"), l.get("data-actor")) for l in root.findall(".//*[@data-actor-step]")],
+          [(n["id"], n["actor"]) for n in nodes.values()], "diagram actor connections")
+    bounds = {}
+    for card in cards:
+        node = nodes[card.get("data-diagram-node")]
+        labels = {t.get("class"): compact("".join(t.itertext())) for t in card.findall(ns + "text")}
+        expected = {"rb-id": node["id"], "rb-step-name": compact(node["name"]),
+                    "rb-cite": compact(" · ".join(r["article"] for r in node["legal_basis"]))}
+        if labels != expected or card.get("href") != node["legal_basis"][0]["url"]:
+            raise ValueError(f'{model["slug"]}/{node["id"]}: incorrect diagram label or evidence')
+        rect = card.find(ns + "rect")
+        bounds[node["id"]] = (float(rect.get("x")) + float(rect.get("width")), float(rect.get("y")), float(rect.get("height")))
+    if len(root.findall(".//*[@marker-end]")) != len(edges):
+        raise ValueError(f'{model["slug"]}: arrow without a reviewed transition')
+    for arrow in arrows:
+        edge = edges[arrow.get("data-diagram-edge")]
+        start, end = edge["source"], edge["target"]
+        if (arrow.get("data-source"), arrow.get("data-target"), arrow.get("href")) != (start, end, edge["legal_basis"][0]["url"]):
+            raise ValueError(f'{model["slug"]}: transition endpoints or citation differ')
+        label = arrow.find(ns + "text")
+        if compact("".join(label.itertext())) != compact(end + " · " + edge["label"]):
+            raise ValueError(f'{model["slug"]}: incorrect visible transition condition')
+        path = arrow.find(ns + "path")
+        match = re.fullmatch(r"M(\d+) (\d+) H(\d+) V(\d+) H(\d+)", path.get("d"))
+        if not match or path.get("marker-end") != f'url(#flow-{model["slug"]})':
+            raise ValueError(f'{model["slug"]}: missing directed route')
+        x1, y1, rail, y2, x2 = map(int, match.groups())
+        right1, top1, h1 = bounds[start]
+        right2, top2, h2 = bounds[end]
+        if not (right1 <= x1 <= right1+3 and right2 <= x2 <= right2+3 and rail > max(x1,x2)
+                and top1 < y1 < top1+h1 and top2 < y2 < top2+h2):
+            raise ValueError(f'{model["slug"]}: arrow is not attached to the reviewed source and target cards')
+
+
+def check_detail(html, model, *, standalone=False):
+    diagrams = re.findall(r"<svg\b.*?</svg>", html, re.S)
+    if len(diagrams) != 1 or diagrams[0] != svg_diagram(model):
+        raise ValueError(f'{model["slug"]}: missing or changed inline diagram')
+    check_diagram(diagrams[0], model)
+    page = Page(html.replace(diagrams[0], "", 1))
+    asset = model["slug"] + ".svg"
+    download = ("data:image/svg+xml;base64," + base64.b64encode(diagrams[0].encode()).decode()
+                if standalone else "../../boards/" + asset)
+    if page.downloads != [(asset, download)]:
+        raise ValueError(f'{model["slug"]}: incorrect diagram download')
     nodes = model["process"]["nodes"]
     if page.steps != [n["id"] for n in nodes]:
         raise ValueError(f'{model["slug"]}: missing, extra or reordered steps')
     if model["publication"]["scope"] not in unescape(html) or model["asOfDate"] not in html:
         raise ValueError(f'{model["slug"]}: review scope or date missing')
     expected_main = [model["name"], model["publication"]["scope"], model["publication"]["label"],
-                     "· 대조일", model["asOfDate"], "원문을 확인한 항목",
-                     "각 항목에 적용 주체와 근거 위치를 표시합니다. 항목의 배열은 법정 선후관계를 뜻하지 않습니다.",
-                     "항목과 출처 복사"]
+                     "· 대조일", model["asOfDate"], "업무구조도", "SVG 저장"]
+    edges = model["process"]["edges"]
+    if page.transitions != [edge["id"] for edge in edges]:
+        raise ValueError(f'{model["slug"]}: transition evidence list differs')
+    expected_main.append("실선은 담당 관계, 화살표는 원문에서 확인한 연결을 표시합니다. 카드와 연결 조건을 선택하면 근거가 열립니다."
+                         if edges else "선은 주체가 맡은 일을 표시합니다. 카드를 선택하면 해당 항목과 원문 근거가 열립니다.")
+    if edges:
+        names = {n["id"]: n["name"] for n in nodes}
+        expected_main.append(f"연결 근거 {len(edges)}건")
+        for edge in edges:
+            ref = edge["legal_basis"][0]
+            label = f'{ref["publisher"]} · {ref["law"]} · {ref["edition"]} · {ref["article"]}'
+            urls = [ref["url"]]
+            if ref.get("archiveUrl"):
+                label += " · 같은 원문 보관 사본"
+                urls.append(ref["archiveUrl"])
+            if page.edge_refs[edge["id"]] != urls:
+                raise ValueError(f'{model["slug"]}: incorrect source URL for transition {edge["id"]}')
+            expected_main.extend([names[edge["source"]] + " → " + names[edge["target"]], edge["label"], label,
+                                  " · 연결 대조 " + edge["checkedOn"]])
+    expected_main.extend(["원문을 확인한 항목", "각 항목에 적용 주체와 근거 위치를 표시합니다. 항목의 배열은 법정 선후관계를 뜻하지 않습니다.",
+                          "항목과 출처 복사"])
     for node in nodes:
         text = "".join(page.step_text[node["id"]])
         refs = node["legal_basis"]
@@ -96,12 +188,18 @@ def check_site(models, site, dist):
     expected = {"index.html", "verification/index.html", "errata/index.html", "construction/index.html"}
     catalog_links = Page((site / "index.html").read_text()).links
     model_paths = {f'model/{m["slug"]}/index.html' for m in models}
-    exact([u for u in catalog_links if u.startswith("model/")], model_paths, "catalogue links")
+    exact([u for u in catalog_links if u.startswith("model/")], model_paths | {p + "#workflow" for p in model_paths},
+          "catalogue detail and diagram links")
     for m in models:
         countries[m["countryKey"]].append(m)
         name = f'model/{m["slug"]}/index.html'
         expected.add(name)
         check_detail((site / name).read_text(), m)
+        asset = f'boards/{m["slug"]}.svg'
+        expected.add(asset)
+        stored = (site / asset).read_text(encoding="utf-8")
+        if stored != svg_diagram(m) + "\n":
+            raise ValueError(f"{asset}: downloadable diagram differs")
     for key, subset in countries.items():
         if any(m["axis"] == "construction" for m in subset):
             expected.update({f"construction/{key}/index.html", f"model/{key}-construction-regulations/index.html"})
@@ -110,10 +208,12 @@ def check_site(models, site, dist):
         if len(frames) != len(ordered):
             raise ValueError(f"{key}: offline model set differs")
         for frame, model in zip(frames, ordered):
-            check_detail(frame, model)
+            check_detail(frame, model, standalone=True)
     exact([p.relative_to(site).as_posix() for p in site.rglob("*") if p.is_file()], expected, "published files")
     exact([p.name for p in dist.iterdir()], [key + ".html" for key in countries], "offline downloads")
     for relative in expected:
+        if relative.endswith(".svg"):
+            continue
         p = site / relative
         for url in Page(p.read_text()).links:
             parts = urlsplit(url)

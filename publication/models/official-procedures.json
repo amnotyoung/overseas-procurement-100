@@ -113,6 +113,63 @@
           }
         ]
       }
+    ],
+    "transitions": [
+      {
+        "source": "P01",
+        "target": "P02",
+        "label": "공고일부터 열람",
+        "checkedOn": "2026-12-03",
+        "basis": {
+          "step": "P02",
+          "source": "koica-local",
+          "locator": "제3조 제1~3항"
+        }
+      },
+      {
+        "source": "P04",
+        "target": "P05",
+        "label": "첨부 누락·불명확 시",
+        "checkedOn": "2026-12-03",
+        "basis": {
+          "step": "P05",
+          "source": "koica-local",
+          "locator": "제4조 제2·3항"
+        }
+      },
+      {
+        "source": "P04",
+        "target": "P14",
+        "label": "제출서류가 허위로 판명된 경우",
+        "checkedOn": "2026-12-03",
+        "basis": {
+          "step": "P14",
+          "source": "koica-local",
+          "locator": "제11조 제1항"
+        }
+      },
+      {
+        "source": "P10",
+        "target": "P09",
+        "label": "선정된 대상 중 추정가격 50억 원 이상",
+        "checkedOn": "2026-12-03",
+        "basis": {
+          "step": "P09",
+          "source": "koica-local",
+          "locator": "제7조 제2·4항"
+        }
+      },
+      {
+        "source": "P10",
+        "target": "P13",
+        "label": "부적격 통보 후 재심사를 요청한 경우",
+        "checkedOn": "2026-12-03",
+        "basis": {
+          "step": "P13",
+          "source": "koica-local",
+          "locator": "제9조 제1·3항"
+        }
+      }
     ]
   },
   {
@@ -204,6 +261,30 @@
             "locator": "제47조 제3항"
           }
         ]
+      }
+    ],
+    "transitions": [
+      {
+        "source": "P04",
+        "target": "P08",
+        "label": "수원국 시스템 이용 시 정보 제공",
+        "checkedOn": "2026-12-03",
+        "basis": {
+          "step": "P08",
+          "source": "koica-int",
+          "locator": "제47조 제1항"
+        }
+      },
+      {
+        "source": "P04",
+        "target": "P09",
+        "label": "수원국 시스템에서 낙찰자 선정 전",
+        "checkedOn": "2026-12-03",
+        "basis": {
+          "step": "P09",
+          "source": "koica-int",
+          "locator": "제47조 제2항"
+        }
       }
     ]
   },
@@ -363,6 +444,19 @@
         ],
         "correction": "종전 시행령 175/2024/NĐ-CP를 현행으로 표시한 기록을 철회했다. 신규 적용과 경과조치는 시행령 217/2026/NĐ-CP에서 확인한다."
       }
+    ],
+    "transitions": [
+      {
+        "source": "B15",
+        "target": "B16",
+        "label": "신청서 접수 후",
+        "checkedOn": "2026-12-03",
+        "basis": {
+          "step": "B16",
+          "source": "vn217",
+          "locator": "제54조 제1항 a목"
+        }
+      }
     ]
   },
   {
@@ -394,6 +488,19 @@
             "locator": "제28조 제1항 및 부록 VII"
           }
         ]
+      }
+    ],
+    "transitions": [
+      {
+        "source": "B20",
+        "target": "B21",
+        "label": "준공 인수검사 후",
+        "checkedOn": "2026-12-03",
+        "basis": {
+          "step": "B21",
+          "source": "vn207",
+          "locator": "제28조 제1항 및 부록 VII"
+        }
       }
     ]
   },
@@ -446,6 +553,19 @@
             "locator": "제83.2항"
           }
         ]
+      }
+    ],
+    "transitions": [
+      {
+        "source": "P06",
+        "target": "P07",
+        "label": "재고 요청 기각 후 불복하는 경우",
+        "checkedOn": "2026-12-03",
+        "basis": {
+          "step": "P07",
+          "source": "ph-irr",
+          "locator": "제83.2항"
+        }
       }
     ]
   },
@@ -727,6 +847,19 @@
           }
         ]
       }
+    ],
+    "transitions": [
+      {
+        "source": "B16",
+        "target": "B17",
+        "label": "허가조건대로 조성한 경우",
+        "checkedOn": "2026-12-03",
+        "basis": {
+          "step": "B17",
+          "source": "sen-urban",
+          "locator": "도시계획법 L.276조"
+        }
+      }
     ]
   },
   {
@@ -779,6 +912,19 @@
           }
         ]
       }
+    ],
+    "transitions": [
+      {
+        "source": "B10",
+        "target": "B11",
+        "label": "신청 후 계획 심사",
+        "checkedOn": "2026-12-03",
+        "basis": {
+          "step": "B11",
+          "source": "uga-amendment",
+          "locator": "건축허가 신청과 위원회의 계획 심사 안내"
+        }
+      }
     ]
   },
   {
@@ -810,6 +956,19 @@
             "locator": "An occupation permit comes at the end of the project"
           }
         ]
+      }
+    ],
+    "transitions": [
+      {
+        "source": "B20",
+        "target": "B21",
+        "label": "공사 완료 후 사용 신청",
+        "checkedOn": "2026-12-03",
+        "basis": {
+          "step": "B21",
+          "source": "uga-amendment",
+          "locator": "An occupation permit comes at the end of the project"
+        }
       }
     ]
   },
@@ -906,6 +1065,19 @@
             "witness": "PPK dan Penyedia menandatangani Surat/Bukti Pesanan secara elektronik"
           }
         ]
+      }
+    ],
+    "transitions": [
+      {
+        "source": "P01",
+        "target": "P07",
+        "label": "제14조 전자구매 결과에 따라",
+        "checkedOn": "2026-12-03",
+        "basis": {
+          "step": "P07",
+          "source": "id-lkpp-reg2",
+          "locator": "제19조 제2항 · PDF 14면"
+        }
       }
     ]
   },

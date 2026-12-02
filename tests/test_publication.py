@@ -10,7 +10,8 @@ from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 import publication as pub
 from build_site import reviewed_detail
-from check_public_site import check_detail
+from check_public_site import check_detail, check_diagram
+from reviewed_diagram import svg_diagram
 
 
 class PublicationBoundary(unittest.TestCase):
@@ -129,3 +130,61 @@ class PublicationBoundary(unittest.TestCase):
         self.save_review()
         with self.assertRaisesRegex(ValueError, "absent on cited original PDF page"):
             pub.reviewed_catalog()
+
+    def test_single_step_has_a_diagram_without_a_timeline(self):
+        model = pub.reviewed_catalog()[0]
+        svg = svg_diagram(model)
+        check_diagram(svg, model)
+        self.assertIn('data-actor-step="P01"', svg)
+        self.assertIn('data-diagram-node="P01"', svg)
+        self.assertNotIn('marker-end=', svg)
+        page = reviewed_detail(model, [model], standalone=True)
+        check_detail(page, model, standalone=True)
+        with self.assertRaisesRegex(ValueError, "inline diagram"):
+            check_detail(page.replace(svg, ""), model, standalone=True)
+
+    def test_transition_requires_reviewed_endpoints_and_the_exact_source_locator(self):
+        second = dict(self.entry["steps"][0], id="P02", name="Second")
+        self.entry["steps"].append(second)
+        edge = {"source": "P01", "target": "P02", "label": "After filing", "checkedOn": "2026-12-02",
+                "basis": {"step": "P02", "source": "rule", "locator": "Article 1"}}
+        self.entry["transitions"] = [edge]
+        self.write("models/test.json", [self.entry])
+        with self.assertRaisesRegex(ValueError, "reviewed edition"):
+            pub.reviewed_catalog()
+        self.save_review()
+        model = pub.reviewed_catalog()[0]
+        svg = svg_diagram(model)
+        check_diagram(svg, model)
+        self.assertEqual(svg.count('marker-end='), 1)
+        with self.assertRaisesRegex(ValueError, "endpoints"):
+            check_diagram(svg.replace('data-target="P02"', 'data-target="P01"'), model)
+        edge["basis"]["locator"] = "Article 99"
+        self.save_review()
+        with self.assertRaisesRegex(ValueError, "missing reviewed transition evidence"):
+            pub.reviewed_catalog()
+        edge["target"] = "P03"
+        self.save_review()
+        with self.assertRaisesRegex(ValueError, "invalid or duplicate transition"):
+            pub.reviewed_catalog()
+
+    def test_withdrawn_middle_step_does_not_create_a_shortcut(self):
+        original = self.entry["steps"][0]
+        self.sources["withdrawn"] = dict(self.sources["rule"], sha256="b" * 64)
+        self.entry["steps"] += [
+            dict(original, id="P02", references=[{"source": "withdrawn", "locator": "Article 2"}]),
+            dict(original, id="P03"),
+        ]
+        self.entry["transitions"] = [
+            {"source": "P01", "target": "P02", "label": "After filing", "checkedOn": "2026-12-02",
+             "basis": {"step": "P01", "source": "rule", "locator": "Article 1"}},
+            {"source": "P02", "target": "P03", "label": "After review", "checkedOn": "2026-12-02",
+             "basis": {"step": "P03", "source": "rule", "locator": "Article 1"}},
+        ]
+        self.save_review()
+        self.write("withdrawals.json", [{"sha256": "b" * 64, "effectiveOn": "2026-12-02", "reason": "Test",
+                   "officialUrl": self.sources["rule"]["url"], "locator": "Test article"}])
+        model = pub.reviewed_catalog()[0]
+        self.assertEqual([n["id"] for n in model["process"]["nodes"]], ["P01", "P03"])
+        self.assertEqual(model["process"]["edges"], [])
+        check_diagram(svg_diagram(model), model)

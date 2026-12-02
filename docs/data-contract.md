@@ -5,3 +5,5 @@
 `process.nodes[]`에는 원문과 대조한 주체·행위 및 `legal_basis[]`가 있다. 각 근거의 발행기관·판본·위치·URL을 함께 읽는다. `verification.sources[]`에는 확인일과 원문 지문이 있다. 연도별 KOICA 사업 안내와 국가의 법적 의무는 `publication.label`과 `scope`로 식별한다. 확인한 연결이 없는 항목의 `edges`는 빈 배열이다.
 
 `data/catalog.json`에서 건축을 포함한 공개 범위와 모델별 항목 수를 확인할 수 있다. 미등재 축의 이전 파일과 상세 주소는 제공하지 않는다. [원문 검토 기준](../publication/README.md)
+
+각 모델의 `process.edges[]`에는 별도로 확인한 출발·도착 ID, 연결 조건, 대조일과 `legal_basis`가 있다. 공개된 단계가 한 건이어도 업무구조도를 제공한다. `data/catalog.json`의 `diagramPath`는 공개 사이트 루트 기준 SVG 경로이고 `transitions`는 확인된 화살표 수다.

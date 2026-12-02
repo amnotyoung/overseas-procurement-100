@@ -164,14 +164,49 @@ def reviewed_catalog(as_of=None):
                           "legal_basis": bases})
             if step.get("correction"):
                 nodes[-1]["correction"] = step["correction"]
+        edges = reviewed_edges(entry, node_ids, nodes, sources, today)
         if nodes:
-            models.append(make_model(entry, country, axis, priority, nodes, model_sources))
+            models.append(make_model(entry, country, axis, priority, nodes, edges, model_sources))
     if seen != set(reviews):
         raise ValueError("The publication register and its reviewed model IDs differ")
     return models
 
 
-def make_model(entry, country, axis, priority, nodes, sources):
+def reviewed_edges(entry, declared_ids, nodes, sources, as_of):
+    published = {node["id"]: node for node in nodes}
+    pairs = set()
+    result = []
+    transitions = entry.get("transitions", [])
+    if not isinstance(transitions, list):
+        raise ValueError(f"{entry['slug']}: transitions must be a list")
+    for edge in transitions:
+        if not isinstance(edge, dict):
+            raise ValueError(f"{entry['slug']}: invalid transition")
+        required_text(edge, ("source", "target", "label", "checkedOn"), entry["slug"])
+        start, end = edge["source"], edge["target"]
+        if start not in declared_ids or end not in declared_ids or start == end or (start, end) in pairs:
+            raise ValueError(f"{entry['slug']}: invalid or duplicate transition {start} → {end}")
+        pairs.add((start, end))
+        ref = edge.get("basis", {})
+        if not isinstance(ref, dict):
+            raise ValueError(f"{entry['slug']}: invalid transition citation")
+        required_text(ref, ("step", "source", "locator"), f"{entry['slug']}/{start}-{end}")
+        reviewed_on = date.fromisoformat(edge["checkedOn"])
+        if (ref["step"] not in (start, end) or ref["source"] not in sources
+                or not date.fromisoformat(sources[ref["source"]]["checkedOn"]) <= reviewed_on <= as_of):
+            raise ValueError(f"{entry['slug']}: invalid transition evidence or review date")
+        if start not in published or end not in published:
+            continue
+        basis = [b for b in published[ref["step"]]["legal_basis"]
+                 if b["sourceId"] == ref["source"] and b["article"] == ref["locator"]]
+        if len(basis) != 1:
+            raise ValueError(f"{entry['slug']}: missing reviewed transition evidence for {start} → {end}")
+        result.append({"id": f"{start}-{end}", "source": start, "target": end, "type": "sequence",
+                       "label": edge["label"], "checkedOn": edge["checkedOn"], "legal_basis": basis})
+    return result
+
+
+def make_model(entry, country, axis, priority, nodes, edges, sources):
     scope = entry["scope"]
     kinds = {s["kind"] for s in sources.values()}
     coverage = "공식 원문 확인 범위"
@@ -209,8 +244,9 @@ def make_model(entry, country, axis, priority, nodes, sources):
         "verification": {"status": verified, "verifiedAt": entry["checkedOn"], "scope": scope,
                          "method": "공개된 각 항목의 행위와 적용 범위를 표기한 판본과 원문 위치에서 대조했다.",
                          "sources": refs, "discrepancies": [], "unresolved": []},
-        "process": {"lanes": actors, "stages": ["원문 확인 항목"], "nodes": nodes, "edges": [],
-                    "warnings": ["각 항목은 확인된 범위만 설명한다. 항목 사이의 선후관계와 전체 절차는 별도 확인 대상이다."]},
+        "process": {"lanes": actors, "stages": ["원문 확인 항목"], "nodes": nodes, "edges": edges,
+                    "warnings": ["선후관계는 별도로 근거를 확인한 연결에만 표시한다." if edges else
+                                 "각 항목은 확인된 범위만 설명한다. 항목 사이의 선후관계와 전체 절차는 별도 확인 대상이다."]},
     }
 
 def construction_pack(models, template):
@@ -241,7 +277,7 @@ def construction_pack(models, template):
                       "priority": model["priority"], "oneLiner": model["oneLiner"], "purpose": model["oneLiner"],
                       "procedureScope": model["oneLiner"], "verificationScope": model["oneLiner"],
                       "procedureStatus": "article-linked" if model["verification"]["status"] == "article-verified" else "official-source-linked",
-                      "nodeIds": node_ids, "edges": [], "requirementIds": [], "conclusionIds": [],
+                      "nodeIds": node_ids, "edges": model["process"]["edges"], "requirementIds": [], "conclusionIds": [],
                       "siteOverlayIds": [], "questionIds": [], "fieldworkChecklistIds": []})
     checked = min(m["asOfDate"] for m in models)
     grade = "law-linked" if all(m["procedureStatus"] == "article-linked" for m in specs) else "source-linked"
@@ -250,7 +286,8 @@ def construction_pack(models, template):
         "verification": {"status": grade, "verifiedAt": checked, "method": "제도축별로 공개한 항목과 원문 위치를 대조했다.",
                          "scope": "원문을 확인한 항목에 한정한다.", "limitations": ["개별 필지·사업의 적용 여부는 관할기관이 판단한다."]},
         "publicModels": specs, "processBoard": {"schema_version": 1, "profile": "gov", "title": country["name"]+" 건축 제도",
-                         "lanes": list(authorities), "stages": ["원문 확인 항목"], "nodes": nodes, "edges": []},
+                         "lanes": list(authorities), "stages": ["원문 확인 항목"], "nodes": nodes,
+                         "edges": [edge for spec in specs for edge in spec["edges"]]},
         "instruments": list(instruments.values()), "authorities": list(authorities.values()),
         "requirements": [], "permitPath": [], "siteOverlays": [], "openQuestions": [], "fieldworkChecklist": [], "reportReadyConclusions": [],
     }
@@ -315,7 +352,8 @@ def expected_data(models):
     output[Path("catalog.json")] = {
         "coverage": "reviewed-steps-only", "checkedThrough": updated,
         "models": [{"slug": m["slug"], "country": m["country"]["iso3"], "axis": m["axisKey"],
-                    "scope": m["oneLiner"], "checkedOn": m["asOfDate"], "steps": len(m["process"]["nodes"]),
+                   "scope": m["oneLiner"], "checkedOn": m["asOfDate"], "steps": len(m["process"]["nodes"]),
+                   "transitions": len(m["process"]["edges"]), "diagramPath": f'boards/{m["slug"]}.svg',
                     "path": ("construction-regulations/" + m["countryKey"] if m["axis"] == "construction" else "institutions/" + m["slug"]) + ".json"}
                    for m in models],
     }

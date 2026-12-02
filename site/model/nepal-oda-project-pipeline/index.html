@@ -140,6 +140,15 @@ select,.btn{font:inherit;font-size:13.5px;color:inherit;background:var(--bg);
 [id="summary"],[id="practice"],[id="sources"],[id="results"]{scroll-margin-top:6rem}
 .section-nav{display:flex;flex-wrap:wrap;gap:16px;margin:18px 0;font-size:14px}
 .scope-note{border-left:3px solid var(--key);padding:8px 14px;max-width:85ch;font-size:14px;line-height:1.8;background:var(--soft)}
+.review-map{margin:0}.review-map .map-toolbar{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+#workflow{scroll-margin-top:7rem}
+.review-map .map-toolbar h2{margin:0}.map-toolbar a{text-decoration:none}
+.review-map .map-help{margin:8px 0 14px;color:var(--muted);font-size:14px}
+.map-viewport{max-width:100%;width:fit-content;overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+.map-viewport>svg{display:block;max-width:100%;height:auto}.map-viewport.has-flow>svg{min-width:550px}
+.map-evidence{margin:12px 0 0;max-width:82ch}.map-evidence summary{cursor:pointer;font-weight:650}
+.map-evidence li{margin-block:14px}.map-evidence h3,.map-evidence p{margin:4px 0}
+li[data-reviewed-step]{scroll-margin-top:6rem}
 .edition-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,265px),1fr));gap:1.2rem}.edition-pair>div{padding:12px;background:var(--soft);border-radius:8px}[id^="edition-"]{scroll-margin-top:6rem}
 .source-fold{border-bottom:1px solid var(--line);padding:12px 0}.source-fold>summary{font-weight:700;cursor:pointer;padding:6px 0}
 .source-fold[open]>summary{margin-bottom:12px}
@@ -487,12 +496,33 @@ footer.site a{color:var(--muted)}
   <label for="sel">제도 선택</label><select id="sel"><option value="nepal-oda-project-pipeline" selected>네팔 KOICA 사업형성</option></select></div></div><main class="wrap">
 <section class="hero"><h1>네팔 KOICA 사업형성</h1><p class="lede">KOICA 2026년 참여전략 자료집의 네팔 편에서 확인한 사업형성 안내. 해당 판본에 기재된 기관·행위에 한정한다.</p>
 <p class="meta">자료집 판본 대조 · 대조일 <time>2026-12-02</time></p></section>
+<section class="blk" id="workflow"><figure class="review-map"><div class="map-toolbar">
+<h2>업무구조도</h2><a class="btn" href="../../boards/nepal-oda-project-pipeline.svg" download="nepal-oda-project-pipeline.svg">SVG 저장</a></div>
+<figcaption class="map-help">선은 주체가 맡은 일을 표시합니다. 카드를 선택하면 해당 항목과 원문 근거가 열립니다.</figcaption>
+<div class="map-viewport" tabindex="0" role="region" aria-label="업무구조도"><svg xmlns="http://www.w3.org/2000/svg" width="472" height="169" viewBox="0 0 472 169" data-reviewed-diagram="nepal-oda-project-pipeline" class="reviewed-svg" role="group" aria-labelledby="map-title-nepal-oda-project-pipeline map-desc-nepal-oda-project-pipeline" font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif"><title id="map-title-nepal-oda-project-pipeline">네팔 KOICA 사업형성 업무구조도</title><desc id="map-desc-nepal-oda-project-pipeline">KOICA 2026년 참여전략 자료집의 네팔 편에서 확인한 사업형성 안내. 해당 판본에 기재된 기관·행위에 한정한다.</desc><style>.rb-bg{fill:var(--bg,#fff)}.rb-rule{stroke:var(--line,#dce4df)}
+.rb-head,.rb-id,.rb-cite,.rb-foot{fill:var(--muted,#53665a)}
+.rb-head{font-size:12px;font-weight:700}.rb-id{font-size:11px;font-weight:700;letter-spacing:.06em}
+.rb-actor{fill:var(--key-bg,#eaf5ee);stroke:var(--key,#20834a);stroke-opacity:.4}
+.rb-actor-name{fill:var(--fg,#18271d);font-size:15px;font-weight:600}
+.rb-card{fill:var(--bg,#fff);stroke:var(--muted,#738579);stroke-width:1.2}
+.rb-step-name{font-size:18px;font-weight:700;fill:var(--fg,#18271d)}.rb-cite,.rb-foot{font-size:12px}
+.rb-owner{fill:none;stroke:var(--muted,#78887e);stroke-width:1.5}
+.rb-flow{fill:none;stroke:var(--key,#157f3d);stroke-width:2.3;stroke-linejoin:round}
+.rb-leader{stroke:var(--key,#157f3d);stroke-opacity:.45;stroke-dasharray:2 3}
+.rb-label{fill:var(--key,#116b35);font-size:13px;font-weight:650}.rb-tip{fill:var(--key,#157f3d)}
+.rb-link{cursor:pointer;text-decoration:none}
+.rb-link:hover .rb-card,.rb-link:focus .rb-card{fill:var(--key-bg,#eaf5ee);stroke:var(--key,#157f3d);stroke-width:2.5}
+.rb-link:hover .rb-flow,.rb-link:focus .rb-flow{stroke-width:4}
+.rb-link:hover .rb-label,.rb-link:focus .rb-label{text-decoration:underline}</style><rect width="472" height="169" class="rb-bg" /><text x="18" y="25" class="rb-head"><tspan x="18" dy="0">담당 주체</tspan></text><text x="206" y="25" class="rb-head"><tspan x="206" dy="0">확인된 단계</tspan></text><line x1="12" y1="35" x2="460" y2="35" class="rb-rule" /><g data-diagram-actor="KOICA"><rect x="18" y="63" width="152" height="38" rx="8" class="rb-actor" /><text x="28" y="88" class="rb-actor-name"><tspan x="28" dy="0">KOICA</tspan></text><path d="M170 82 H187 V82" class="rb-owner" /></g><line x1="187" x2="206" y1="82" y2="82" data-actor-step="P07" data-actor="KOICA" class="rb-owner" /><a href="https://raw.githubusercontent.com/amnotyoung/overseas-procurement-100/e1903a86ffd90159e4b41c1d391ca2f399211e5b/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91%28%EC%95%84%EC%8B%9C%EC%95%84%20%EB%B0%8F%20%ED%83%9C%ED%8F%89%EC%96%91%EC%A7%80%EC%97%AD%29.pdf#page=8" target="_blank" rel="noopener" tabindex="0" data-diagram-node="P07" aria-label="사업제안 검토 근거 보기" class="rb-link"><title>KOICA · 제출한 PCP는 KOICA 검토위원회를 거치며 통과한 경우 예비조사를 실시한다.</title><rect x="206" y="44" width="248" height="77" rx="9" class="rb-card" /><text x="219" y="61" class="rb-id"><tspan x="219" dy="0">P07</tspan></text><text x="219" y="84" class="rb-step-name"><tspan x="219" dy="0">사업제안 검토</tspan></text><text x="219" y="105" class="rb-cite"><tspan x="219" dy="0">PDF 8면</tspan></text></a><line x1="12" y1="138" x2="460" y2="138" class="rb-rule" /><text x="18" y="158" class="rb-foot"><tspan x="18" dy="0">네팔 KOICA 사업형성 · 항목 대조 2026-12-02</tspan></text></svg></div>
+</figure></section>
 <section class="blk"><h2>원문을 확인한 항목</h2>
 <p class="desc">각 항목에 적용 주체와 근거 위치를 표시합니다. 항목의 배열은 법정 선후관계를 뜻하지 않습니다.</p>
 <button id="copy-steps" class="btn" type="button">항목과 출처 복사</button> <small id="copy-status" role="status"></small>
 <ul class="plain" id="readable-steps"><li id="step-P07" data-reviewed-step="P07">
   <h3>사업제안 검토</h3><p><b>KOICA</b> · 제출한 PCP는 KOICA 검토위원회를 거치며 통과한 경우 예비조사를 실시한다.</p>
   <p class="cite">근거 원문 · <a class="ref" href="https://raw.githubusercontent.com/amnotyoung/overseas-procurement-100/e1903a86ffd90159e4b41c1d391ca2f399211e5b/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91%28%EC%95%84%EC%8B%9C%EC%95%84%20%EB%B0%8F%20%ED%83%9C%ED%8F%89%EC%96%91%EC%A7%80%EC%97%AD%29.pdf#page=8" target="_blank" rel="noopener">한국국제협력단(KOICA) · 2026 국가별 개발협력사업 참여전략 자료집 — 아시아 및 태평양 지역 · 2026년판 · PDF 8면</a></p></li></ul></section></main>
+<dialog class="drawer" id="map-dialog" aria-labelledby="map-dialog-title"><div class="pane">
+<button class="close" type="button" aria-label="상세 닫기">×</button><div class="map-dialog-body"></div></div></dialog>
 <footer class="site"><div class="wrap">
   국가별 조달·ODA 건축 법제의 기준일 현재 참고자료입니다. 법률 자문이나 해당국 정부·KOICA의 공식 해석이 아닙니다.<br>
   자료별 현행·운영 상태는 표시된 확인일과 판단근거로 사이트가 관리합니다. 실제 사업에서는 기준일 이후 변경사항과 해당 공고·대상지에 대한 관할기관의 최종 적용판정을 확인해야 합니다.<br>
@@ -561,5 +591,28 @@ document.querySelector('#dbody')?.addEventListener('click', async event => {
     status.textContent = '선택된 문장과 출처를 복사하세요.';
   }
 });
+
+const map = document.querySelector('svg[data-reviewed-diagram]');
+const mapDialog = document.querySelector('#map-dialog');
+if (map && mapDialog && typeof mapDialog.showModal === 'function') {
+  let opener;
+  map.addEventListener('click', event => {
+    const card = event.target.closest('a[data-diagram-node], a[data-diagram-edge]');
+    if (!card || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const target = card.hasAttribute('data-diagram-node')
+      ? 'step-' + card.dataset.diagramNode : 'relation-' + card.dataset.diagramEdge;
+    const original = document.getElementById(target);
+    if (!original) return;
+    event.preventDefault();
+    opener = card;
+    const body = mapDialog.querySelector('.map-dialog-body');
+    body.replaceChildren(...Array.from(original.children, child => child.cloneNode(true)));
+    body.querySelector('h3').id = 'map-dialog-title';
+    mapDialog.showModal();
+  });
+  mapDialog.querySelector('.close').addEventListener('click', () => mapDialog.close());
+  mapDialog.addEventListener('click', event => { if (event.target === mapDialog) mapDialog.close(); });
+  mapDialog.addEventListener('close', () => opener?.focus({preventScroll: true}));
+}
 </script>
 </body></html>

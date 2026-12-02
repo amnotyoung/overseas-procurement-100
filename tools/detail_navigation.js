@@ -60,3 +60,26 @@ document.querySelector('#dbody')?.addEventListener('click', async event => {
     status.textContent = '선택된 문장과 출처를 복사하세요.';
   }
 });
+
+const map = document.querySelector('svg[data-reviewed-diagram]');
+const mapDialog = document.querySelector('#map-dialog');
+if (map && mapDialog && typeof mapDialog.showModal === 'function') {
+  let opener;
+  map.addEventListener('click', event => {
+    const card = event.target.closest('a[data-diagram-node], a[data-diagram-edge]');
+    if (!card || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const target = card.hasAttribute('data-diagram-node')
+      ? 'step-' + card.dataset.diagramNode : 'relation-' + card.dataset.diagramEdge;
+    const original = document.getElementById(target);
+    if (!original) return;
+    event.preventDefault();
+    opener = card;
+    const body = mapDialog.querySelector('.map-dialog-body');
+    body.replaceChildren(...Array.from(original.children, child => child.cloneNode(true)));
+    body.querySelector('h3').id = 'map-dialog-title';
+    mapDialog.showModal();
+  });
+  mapDialog.querySelector('.close').addEventListener('click', () => mapDialog.close());
+  mapDialog.addEventListener('click', event => { if (event.target === mapDialog) mapDialog.close(); });
+  mapDialog.addEventListener('close', () => opener?.focus({preventScroll: true}));
+}

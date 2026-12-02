@@ -16,6 +16,7 @@
 from __future__ import annotations
 
 import html
+import base64
 import copy
 import json
 import re
@@ -24,6 +25,7 @@ from pathlib import Path
 from urllib.parse import urlencode
 
 from procurement_evidence import REQUIREMENTS, finding_title, guide_comparisons
+from reviewed_diagram import svg_diagram, write_boards
 
 ROOT = Path(__file__).resolve().parent.parent
 INST_DIR = ROOT / "research" / "data" / "institutions"
@@ -1365,6 +1367,15 @@ select,.btn{font:inherit;font-size:13.5px;color:inherit;background:var(--bg);
 [id="summary"],[id="practice"],[id="sources"],[id="results"]{scroll-margin-top:6rem}
 .section-nav{display:flex;flex-wrap:wrap;gap:16px;margin:18px 0;font-size:14px}
 .scope-note{border-left:3px solid var(--key);padding:8px 14px;max-width:85ch;font-size:14px;line-height:1.8;background:var(--soft)}
+.review-map{margin:0}.review-map .map-toolbar{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+#workflow{scroll-margin-top:7rem}
+.review-map .map-toolbar h2{margin:0}.map-toolbar a{text-decoration:none}
+.review-map .map-help{margin:8px 0 14px;color:var(--muted);font-size:14px}
+.map-viewport{max-width:100%;width:fit-content;overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+.map-viewport>svg{display:block;max-width:100%;height:auto}.map-viewport.has-flow>svg{min-width:550px}
+.map-evidence{margin:12px 0 0;max-width:82ch}.map-evidence summary{cursor:pointer;font-weight:650}
+.map-evidence li{margin-block:14px}.map-evidence h3,.map-evidence p{margin:4px 0}
+li[data-reviewed-step]{scroll-margin-top:6rem}
 .edition-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,265px),1fr));gap:1.2rem}.edition-pair>div{padding:12px;background:var(--soft);border-radius:8px}[id^="edition-"]{scroll-margin-top:6rem}
 .source-fold{border-bottom:1px solid var(--line);padding:12px 0}.source-fold>summary{font-weight:700;cursor:pointer;padding:6px 0}
 .source-fold[open]>summary{margin-bottom:12px}
@@ -1875,7 +1886,8 @@ def build_index(items: list[dict], *, reviewed: bool = False) -> str:
         if reviewed:
             for node in d["process"]["nodes"]:
                 search_terms.extend([node["name"], node["actor"], node["action"]])
-            disc_badge = f'<span class="badge plain">{len(d["process"]["nodes"])}개</span>'
+            disc_badge = (f'<a href="model/{e(d["slug"])}/index.html#workflow" class="guide-shortcut" '
+                          f'aria-label="{e(d["name"])} 업무구조도">도식 보기 · {len(d["process"]["nodes"])}개 항목</a>')
         for comparison in guide_comparisons(d):
             search_terms.extend([comparison["title"], comparison["guideCitation"]["label"]])
         rows.append(f"""<tr data-c="{e(country_slug(d))}" data-a="{e(d['axis'])}"
@@ -1952,7 +1964,7 @@ def build_index(items: list[dict], *, reviewed: bool = False) -> str:
     <div class="panel">
     <div class="panel-hd">제도 대장 <span>· <span id="hcnt">{len(items)}</span>개 결과</span></div>
     <table>
-      <thead><tr><th>NO</th><th>제도</th><th>국가</th><th>축</th><th>검증 범위</th><th>{"확인 항목" if reviewed else "대조 결과"}</th></tr></thead>
+      <thead><tr><th>NO</th><th>제도</th><th>국가</th><th>축</th><th>검증 범위</th><th>{"업무구조도" if reviewed else "대조 결과"}</th></tr></thead>
       <tbody id="tb">{''.join(rows)}</tbody>
     </table>
     <div class="empty" id="none" hidden>조건에 맞는 제도가 없습니다.</div>
@@ -3811,13 +3823,39 @@ def reviewed_detail(model, items, *, standalone=False):
         rows.append(f"""<li id="step-{e(n['id'])}" data-reviewed-step="{e(n['id'])}">
   <h3>{e(n['name'])}</h3><p><b>{e(n['actor'])}</b> · {e(n['action'])}</p>
   <p class="cite">근거 원문 · {'<br>'.join(refs)}</p></li>""")
+    diagram = svg_diagram(model)
+    download = ("data:image/svg+xml;base64," + base64.b64encode(diagram.encode("utf-8")).decode("ascii")
+                if standalone else f"../../boards/{slug}.svg")
+    nodes = {n["id"]: n for n in model["process"]["nodes"]}
+    edge_rows = []
+    for edge in model["process"]["edges"]:
+        ref = edge["legal_basis"][0]
+        title = f'{nodes[edge["source"]]["name"]} → {nodes[edge["target"]]["name"]}'
+        label = f'{ref["publisher"]} · {ref["law"]} · {ref["edition"]} · {ref["article"]}'
+        citation = link(e(label), ref["url"])
+        if ref.get("archiveUrl"):
+            citation += " · " + link("같은 원문 보관 사본", ref["archiveUrl"])
+        edge_rows.append(f'<li id="relation-{e(edge["id"])}" data-reviewed-transition="{e(edge["id"])}"><h3>{e(title)}</h3>'
+                         f'<p>{e(edge["label"])}</p><p class="cite">{citation}'
+                         f' · 연결 대조 {e(edge["checkedOn"])}</p></li>')
+    evidence = (f'<details class="map-evidence"><summary>연결 근거 {len(edge_rows)}건</summary>'
+                f'<ul>{"".join(edge_rows)}</ul></details>' if edge_rows else "")
+    help_text = ("실선은 담당 관계, 화살표는 원문에서 확인한 연결을 표시합니다. 카드와 연결 조건을 선택하면 근거가 열립니다."
+                 if edge_rows else "선은 주체가 맡은 일을 표시합니다. 카드를 선택하면 해당 항목과 원문 근거가 열립니다.")
     body = f"""{nav}<main class="wrap">
 <section class="hero"><h1>{e(model['name'])}</h1><p class="lede">{e(scope['scope'])}</p>
 <p class="meta">{e(scope['label'])} · 대조일 <time>{e(scope['checkedOn'])}</time></p></section>
+<section class="blk" id="workflow"><figure class="review-map"><div class="map-toolbar">
+<h2>업무구조도</h2><a class="btn" href="{e(download)}" download="{e(slug)}.svg">SVG 저장</a></div>
+<figcaption class="map-help">{help_text}</figcaption>
+<div class="map-viewport{' has-flow' if edge_rows else ''}" tabindex="0" role="region" aria-label="업무구조도">{diagram}</div>
+{evidence}</figure></section>
 <section class="blk"><h2>원문을 확인한 항목</h2>
 <p class="desc">각 항목에 적용 주체와 근거 위치를 표시합니다. 항목의 배열은 법정 선후관계를 뜻하지 않습니다.</p>
 <button id="copy-steps" class="btn" type="button">항목과 출처 복사</button> <small id="copy-status" role="status"></small>
-<ul class="plain" id="readable-steps">{''.join(rows)}</ul></section></main>"""
+<ul class="plain" id="readable-steps">{''.join(rows)}</ul></section></main>
+<dialog class="drawer" id="map-dialog" aria-labelledby="map-dialog-title"><div class="pane">
+<button class="close" type="button" aria-label="상세 닫기">×</button><div class="map-dialog-body"></div></div></dialog>"""
     return page(model["name"] + " | " + SITE_TITLE, body, depth=2, extra_js=DETAIL_NAV_JS,
                 standalone=standalone, list_href=list_href)
 
@@ -3862,6 +3900,7 @@ def main() -> int:
     write("index.html", build_index(items, reviewed=True))
     write("verification/index.html", reviewed_register(items))
     write("errata/index.html", reviewed_register(items, sources=True))
+    write_boards(items, SITE / "boards")
     groups = {}
     for item in items:
         groups.setdefault(country_slug(item), []).append(item)
