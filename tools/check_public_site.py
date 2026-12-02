@@ -85,8 +85,10 @@ def check_diagram(xml, model):
     edges = {e["id"]: e for e in model["process"]["edges"]}
     cards = root.findall(f'.//{ns}a[@data-diagram-node]')
     arrows = root.findall(f'.//{ns}a[@data-diagram-edge]')
+    routes = {a.get("data-diagram-route"): a for a in root.findall(f'.//{ns}a[@data-diagram-route]')}
     exact([c.get("data-diagram-node") for c in cards], nodes, "diagram cards")
     exact([a.get("data-diagram-edge") for a in arrows], edges, "diagram transitions")
+    exact(routes, edges, "diagram routes")
     exact([(l.get("data-actor-step"), l.get("data-actor")) for l in root.findall(".//*[@data-actor-step]")],
           [(n["id"], n["actor"]) for n in nodes.values()], "diagram actor connections")
     groups = root.findall(f'.//{ns}g[@data-diagram-actor]')
@@ -118,7 +120,14 @@ def check_diagram(xml, model):
         label = arrow.find(ns + "text")
         if compact("".join(label.itertext())) != compact(end + " · " + edge["label"]):
             raise ValueError(f'{model["slug"]}: incorrect visible transition condition')
-        path = arrow.find(ns + "path")
+        route = routes[edge["id"]]
+        hit = arrow.find(ns + "rect")
+        if route.get("href") != arrow.get("href") or hit is None or float(hit.get("height")) < 24:
+            raise ValueError(f'{model["slug"]}: invalid transition click target')
+        path = route.find(f'{ns}path[@marker-end]')
+        wide_path = route.find(f'{ns}path[@class="rb-flow-hit"]')
+        if path is None or wide_path is None or wide_path.get("d") != path.get("d"):
+            raise ValueError(f'{model["slug"]}: invalid clickable route')
         match = re.fullmatch(r"M(\d+) (\d+) H(\d+) V(\d+) H(\d+)", path.get("d"))
         if not match or path.get("marker-end") != f'url(#flow-{model["slug"]})':
             raise ValueError(f'{model["slug"]}: missing directed route')

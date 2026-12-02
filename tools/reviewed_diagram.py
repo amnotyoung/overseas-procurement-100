@@ -74,11 +74,13 @@ STYLE = """
 .rb-step-name{font-size:18px;font-weight:700;fill:var(--fg,#18271d)}.rb-cite,.rb-foot{font-size:12px}
 .rb-owner{fill:none;stroke:var(--muted,#78887e);stroke-width:1.5}
 .rb-flow{fill:none;stroke:var(--key,#157f3d);stroke-width:2.3;stroke-linejoin:round}
+.rb-flow-hit{fill:none;stroke:transparent;stroke-width:14;pointer-events:stroke}
+.rb-label-hit{fill:transparent;pointer-events:all}
 .rb-leader{stroke:var(--key,#157f3d);stroke-opacity:.45;stroke-dasharray:2 3}
 .rb-label{fill:var(--key,#116b35);font-size:13px;font-weight:650}.rb-tip{fill:var(--key,#157f3d)}
 .rb-link{cursor:pointer;text-decoration:none}
 .rb-link:hover .rb-card,.rb-link:focus .rb-card{fill:var(--key-bg,#eaf5ee);stroke:var(--key,#157f3d);stroke-width:2.5}
-.rb-link:hover .rb-flow,.rb-link:focus .rb-flow{stroke-width:4}
+.rb-connection:hover .rb-flow,.rb-connection:focus-within .rb-flow{stroke-width:4}
 .rb-link:hover .rb-label,.rb-link:focus .rb-label{text-decoration:underline}
 """.strip()
 
@@ -104,7 +106,7 @@ def svg_diagram(model):
         name = lines(n["name"], 24)
         cite = lines(" · ".join(b["article"] for b in n["legal_basis"]), 34)
         actor = lines(n["actor"], 17)
-        slots = [(e["id"], max(16, 4 + 15 * len(label_lines[e["id"]])) if e["source"] == key else 16)
+        slots = [(e["id"], max(26, 4 + 15 * len(label_lines[e["id"]])) if e["source"] == key else 16)
                  for e in incident[key]]
         size = max(40 + 22 * len(name) + 15 * len(cite), 26 + 18 * len(actor), sum(s for _, s in slots) + 14)
         mid = y + size // 2
@@ -176,15 +178,24 @@ def svg_diagram(model):
         eid, start, end = e["id"], e["source"], e["target"]
         sy, ty, rail = routing[eid]
         ref = e["legal_basis"][0]
-        link = element(root, "a", href=ref.get("archiveUrl") or ref["url"], target="_blank", rel="noopener", tabindex=0,
+        url = ref.get("archiveUrl") or ref["url"]
+        group = element(root, "g")
+        group.set("class", "rb-connection")
+        route = element(group, "a", href=url, target="_blank", rel="noopener", tabindex=-1,
+                        data_diagram_route=eid, aria_hidden="true")
+        route.set("class", "rb-link")
+        points = f"M{right+1} {sy} H{rail} V{ty} H{right+2}"
+        element(route, "path", d=points).set("class", "rb-flow-hit")
+        element(route, "path", d=points, marker_end=f"url(#flow-{slug})").set("class", "rb-flow")
+        element(group, "line", x1=rail+3, x2=label_x-5, y1=sy, y2=sy).set("class", "rb-leader")
+        link = element(group, "a", href=url, target="_blank", rel="noopener", tabindex=0,
                        data_diagram_edge=eid, data_source=start, data_target=end,
                        aria_label=f'{start}에서 {end} · {e["label"]} 연결 근거 보기')
         link.set("class", "rb-link")
         element(link, "title").text = f'{by_id[start]["name"]} → {by_id[end]["name"]} · {e["label"]} · {ref["law"]} {ref["article"]}'
-        line = element(link, "path", d=f"M{right+1} {sy} H{rail} V{ty} H{right+2}", marker_end=f"url(#flow-{slug})")
-        line.set("class", "rb-flow")
-        element(link, "line", x1=rail+3, x2=label_x-5, y1=sy, y2=sy).set("class", "rb-leader")
         label = label_lines[eid]
+        hit_height = max(24, 2 + len(label)*15)
+        element(link, "rect", x=label_x-4, y=sy-hit_height//2, width=216, height=hit_height).set("class", "rb-label-hit")
         write_text(link, label_x, sy + 4 - (len(label)-1)*15//2, "rb-label", label, 15)
 
     element(root, "line", x1=12, y1=y+1, x2=width-12, y2=y+1).set("class", "rb-rule")

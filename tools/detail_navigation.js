@@ -66,14 +66,14 @@ const mapDialog = document.querySelector('#map-dialog');
 if (map && mapDialog && typeof mapDialog.showModal === 'function') {
   let opener;
   map.addEventListener('click', event => {
-    const card = event.target.closest('a[data-diagram-node], a[data-diagram-edge]');
+    const card = event.target.closest('a[data-diagram-node], a[data-diagram-edge], a[data-diagram-route]');
     if (!card || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    const target = card.hasAttribute('data-diagram-node')
-      ? 'step-' + card.dataset.diagramNode : 'relation-' + card.dataset.diagramEdge;
+    const edgeId = card.dataset.diagramEdge || card.dataset.diagramRoute;
+    const target = edgeId ? 'relation-' + edgeId : 'step-' + card.dataset.diagramNode;
     const original = document.getElementById(target);
     if (!original) return;
     event.preventDefault();
-    opener = card;
+    opener = card.dataset.diagramRoute ? map.querySelector('[data-diagram-edge="' + edgeId + '"]') : card;
     const body = mapDialog.querySelector('.map-dialog-body');
     body.replaceChildren(...Array.from(original.children, child => child.cloneNode(true)));
     body.querySelector('h3').id = 'map-dialog-title';

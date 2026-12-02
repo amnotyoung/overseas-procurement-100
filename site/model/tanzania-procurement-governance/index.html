@@ -508,11 +508,13 @@ footer.site a{color:var(--muted)}
 .rb-step-name{font-size:18px;font-weight:700;fill:var(--fg,#18271d)}.rb-cite,.rb-foot{font-size:12px}
 .rb-owner{fill:none;stroke:var(--muted,#78887e);stroke-width:1.5}
 .rb-flow{fill:none;stroke:var(--key,#157f3d);stroke-width:2.3;stroke-linejoin:round}
+.rb-flow-hit{fill:none;stroke:transparent;stroke-width:14;pointer-events:stroke}
+.rb-label-hit{fill:transparent;pointer-events:all}
 .rb-leader{stroke:var(--key,#157f3d);stroke-opacity:.45;stroke-dasharray:2 3}
 .rb-label{fill:var(--key,#116b35);font-size:13px;font-weight:650}.rb-tip{fill:var(--key,#157f3d)}
 .rb-link{cursor:pointer;text-decoration:none}
 .rb-link:hover .rb-card,.rb-link:focus .rb-card{fill:var(--key-bg,#eaf5ee);stroke:var(--key,#157f3d);stroke-width:2.5}
-.rb-link:hover .rb-flow,.rb-link:focus .rb-flow{stroke-width:4}
+.rb-connection:hover .rb-flow,.rb-connection:focus-within .rb-flow{stroke-width:4}
 .rb-link:hover .rb-label,.rb-link:focus .rb-label{text-decoration:underline}</style><rect width="472" height="169" class="rb-bg" /><text x="18" y="25" class="rb-head"><tspan x="18" dy="0">담당 주체</tspan></text><text x="206" y="25" class="rb-head"><tspan x="206" dy="0">확인된 단계</tspan></text><line x1="12" y1="35" x2="460" y2="35" class="rb-rule" /><g data-diagram-actor="입찰자"><rect x="18" y="63" width="152" height="38" rx="8" class="rb-actor" /><text x="28" y="88" class="rb-actor-name"><tspan x="28" dy="0">입찰자</tspan></text><path d="M170 82 H187 V82" class="rb-owner" /></g><line x1="187" x2="206" y1="82" y2="82" data-actor-step="P06" data-actor="입찰자" class="rb-owner" /><a href="https://www.mof.go.tz/uploads/documents/en-1758539549-GN%20No.%20261%20OF%202025%20-%20THE%20PUBLIC%20PROCUREMENT%20REGULATIONS%20%20-%20ENGLISH%20VERSION.pdf" target="_blank" rel="noopener" tabindex="0" data-diagram-node="P06" aria-label="회계책임자에게 심사 신청 근거 보기" class="rb-link"><title>입찰자 · 불복 원인을 알았거나 알았어야 할 때부터 5근무일 안에 전자조달시스템으로 회계책임자에게 심사를 신청하고 조달청에 사본을 보낸다. · 2024년 공공조달규정 규칙 제108조 제1항</title><rect x="206" y="44" width="248" height="77" rx="9" class="rb-card" /><text x="219" y="61" class="rb-id"><tspan x="219" dy="0">P06</tspan></text><text x="219" y="84" class="rb-step-name"><tspan x="219" dy="0">회계책임자에게 심사 신청</tspan></text><text x="219" y="105" class="rb-cite"><tspan x="219" dy="0">규칙 제108조 제1항</tspan></text></a><line x1="12" y1="138" x2="460" y2="138" class="rb-rule" /><text x="18" y="158" class="rb-foot"><tspan x="18" dy="0">탄자니아 조달 불복 접수 · 항목 대조 2026-12-02</tspan></text></svg></div>
 </figure></section>
 <section class="blk"><h2>원문을 확인한 항목</h2>
@@ -597,14 +599,14 @@ const mapDialog = document.querySelector('#map-dialog');
 if (map && mapDialog && typeof mapDialog.showModal === 'function') {
   let opener;
   map.addEventListener('click', event => {
-    const card = event.target.closest('a[data-diagram-node], a[data-diagram-edge]');
+    const card = event.target.closest('a[data-diagram-node], a[data-diagram-edge], a[data-diagram-route]');
     if (!card || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    const target = card.hasAttribute('data-diagram-node')
-      ? 'step-' + card.dataset.diagramNode : 'relation-' + card.dataset.diagramEdge;
+    const edgeId = card.dataset.diagramEdge || card.dataset.diagramRoute;
+    const target = edgeId ? 'relation-' + edgeId : 'step-' + card.dataset.diagramNode;
     const original = document.getElementById(target);
     if (!original) return;
     event.preventDefault();
-    opener = card;
+    opener = card.dataset.diagramRoute ? map.querySelector('[data-diagram-edge="' + edgeId + '"]') : card;
     const body = mapDialog.querySelector('.map-dialog-body');
     body.replaceChildren(...Array.from(original.children, child => child.cloneNode(true)));
     body.querySelector('h3').id = 'map-dialog-title';
