@@ -7,7 +7,7 @@
 - [2026 국가별 개발협력사업 참여전략 자료집 — 아프리카 지역](<https://raw.githubusercontent.com/amnotyoung/overseas-procurement-100/e1903a86ffd90159e4b41c1d391ca2f399211e5b/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91%28%EC%95%84%ED%94%84%EB%A6%AC%EC%B9%B4%20%EC%A7%80%EC%97%AD%29.pdf>) · 한국국제협력단(KOICA) · 2026년판 · 대조 2026-12-02
 - [SECOP II 공개 검색 안내](<https://www.colombiacompra.gov.co/secop/secop-ii/busqueda-publica>) · 콜롬비아 국가조달청(Colombia Compra Eficiente) · Búsqueda pública · 대조 2026-12-02
 - [공공기관 GHANEPS 이용 지침](<https://ppa.gov.gh/wp-content/uploads/2023/11/Mandatory-Use-of-the-Ghana-Electronic-Procurement-System-1-1.pdf>) · 가나 공공조달청(PPA) · 2023년 PPA 회람 · 대조 2026-12-02
-- [전자카탈로그 상품 게시 안내](<https://www.lkpp.go.id/layanan/mendaftarkan-produk-ke-katalog-lkpp>) · 인도네시아 정부조달정책청(LKPP) · Menayangkan Produk ke Katalog LKPP · 대조 2026-12-02
+- [정부 조달 전자카탈로그 규정 제2/2026호](<https://peraturan.bpk.go.id/Download/422207/no-2-tahun-2026.pdf>) · 인도네시아 정부조달정책청(LKPP) · 2026년 관보 제608호 · 대조 2026-12-03
 - [공공조달 심사 서비스 헌장](<https://ppra.go.ke/service-charter/>) · 케냐 공공조달규제청(PPRA) · Service Charter · 대조 2026-12-02
 - [현지입찰 시공자 선정 적격심사지침](<https://www.alio.go.kr/download/rulefiledown.json?fileNo=232138>) · 한국국제협력단 · 지침 제597호, 2026-03-05 개정 · 대조 2026-12-02
 - [대외무상협력사업에 관한 조달 및 계약규정](<https://www.alio.go.kr/download/rulefiledown.json?fileNo=238323>) · 한국국제협력단 · 규정 제575호, 2026-07-02 개정 · 대조 2026-12-02

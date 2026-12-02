@@ -24,7 +24,7 @@
 | [가나 공공기관의 전자조달 시스템 이용](https://amnotyoung.github.io/overseas-procurement-100/model/ghana-bidding-system/) | 가나 공공조달청이 공공기관에 발송한 GHANEPS 사용 회람의 적용 범위다. | 1 | 2026-12-02 |
 | [가나 KOICA 사업형성](https://amnotyoung.github.io/overseas-procurement-100/model/ghana-oda-project-pipeline/) | KOICA 2026년 참여전략 자료집의 가나 편에서 확인한 사업형성 안내. 해당 판본에 기재된 기관·행위에 한정한다. | 1 | 2026-12-02 |
 | [과테말라 KOICA 사업형성](https://amnotyoung.github.io/overseas-procurement-100/model/guatemala-oda-project-pipeline/) | KOICA 2026년 참여전략 자료집의 과테말라 편에서 확인한 사업형성 안내. 해당 판본에 기재된 기관·행위에 한정한다. | 1 | 2026-12-02 |
-| [인도네시아 정부 전자카탈로그 상품 게시](https://amnotyoung.github.io/overseas-procurement-100/model/indonesia-bidding-system/) | LKPP 전자카탈로그에 상품을 게시하려는 공급자에게 적용되는 운영 안내다. | 1 | 2026-12-02 |
+| [인도네시아 전자카탈로그 구매](https://amnotyoung.github.io/overseas-procurement-100/model/indonesia-bidding-system/) | 정부 전자카탈로그에서 규정 제2/2026호 제14조에 따라 전자구매하는 경우의 방식과 주문 확인에 한정한다. | 2 | 2026-12-03 |
 | [인도네시아 KOICA 사업형성](https://amnotyoung.github.io/overseas-procurement-100/model/indonesia-oda-project-pipeline/) | KOICA 2026년 참여전략 자료집의 인도네시아 편에서 확인한 사업형성 안내. 해당 판본에 기재된 기관·행위에 한정한다. | 1 | 2026-12-02 |
 | [요르단 KOICA 사업형성](https://amnotyoung.github.io/overseas-procurement-100/model/jordan-oda-project-pipeline/) | KOICA 2026년 참여전략 자료집의 요르단 편에서 확인한 사업형성 안내. 해당 판본에 기재된 기관·행위에 한정한다. | 1 | 2026-12-02 |
 | [케냐 공공조달 불복 심사](https://amnotyoung.github.io/overseas-procurement-100/model/kenya-procurement-governance/) | 케냐 공공조달규제청의 서비스 헌장에서 확인한 심사 신청 양식과 결정문 조회에 한정한다. | 2 | 2026-12-02 |

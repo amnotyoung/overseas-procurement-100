@@ -100,7 +100,7 @@
 | guatemala-permit-environment-construction-regulations | 미등재 | 0 |
 | guatemala-procurement-governance | 미등재 | 0 |
 | guatemala-site-urban-construction-regulations | 미등재 | 0 |
-| indonesia-bidding-system | 확인 범위 공개 | 1 |
+| indonesia-bidding-system | 확인 범위 공개 | 2 |
 | indonesia-control-completion-construction-regulations | 미등재 | 0 |
 | indonesia-oda-project-pipeline | 확인 범위 공개 | 1 |
 | indonesia-permit-environment-construction-regulations | 미등재 | 0 |
