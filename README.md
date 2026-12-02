@@ -268,6 +268,9 @@ ODA 준비·현지확인 항목은 절차 노드가 아니라 별도 접이식 �
 
 ## 소비자 저장소 업데이트 알림
 
+국가보고서 스킬의 개발과 자동 연동은 현재 보류 중이다. 2026년 11월 12일에
+이 저장소의 발신 워크플로와 국가보고서 저장소의 수신 워크플로가 수동 중지됐다.
+
 이 저장소의 `Notify dependency consumers`와 국가보고서 저장소의
 `Update repository dependencies`가 활성화돼 있으면, `main`의 CI 성공 뒤에
 `dependency-updated` 이벤트로 원천 커밋 SHA를 전달한다. 국가보고서 저장소는
@@ -275,9 +278,8 @@ ODA 준비·현지확인 항목은 절차 노드가 아니라 별도 접이식 �
 잠금파일의 SHA는 마지막으로 계약을 검증한 판본이다. 국가보고서의 조달 모델 조회기는
 원천 저장소의 `main`에서 모델을 읽는다. [조회기 소스](https://github.com/amnotyoung/io-mcp/blob/c3d3813963f0c5758b2a22f9bef3e966ab143414/src/procurement-client.mjs#L10)
 
-저장소 관리자는 `country-report-skill`의 **Contents: write**만 허용한
-fine-grained personal access token을 Actions secret
-`DEPENDENCY_DISPATCH_TOKEN`으로 등록해야 한다.
+자동 연동을 운영할 때는 `country-report-skill`의 **Contents: write**만 허용한
+fine-grained personal access token을 Actions secret `DEPENDENCY_DISPATCH_TOKEN`으로 사용한다.
 
 ## 라이선스
 
