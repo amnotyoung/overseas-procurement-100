@@ -45,8 +45,7 @@
 원천 데이터와 검증 계약은 조달 3축과 분리하되, 공개 사이트에서는 같은 국가의 1~3번 조달 제도 뒤에 4번부터 이어서 보여준다. ODA 건축 전문가가 사업기획·현지조사·설계·인허가·시공·준공·운영 단계에서 사용할 국가별 법·제도 데이터팩이다.
 
 - 공개 화면: [통합 제도 대장](https://amnotyoung.github.io/overseas-procurement-100/?axis=construction) → [세네갈 04 도시계획·부지규제](https://amnotyoung.github.io/overseas-procurement-100/model/senegal-site-urban-construction-regulations/)
-- 생성 문서: [세네갈 건축 법·제도 브리프](docs/construction-regulations/senegal.md)
-- 범위: 법령·공식자료 14종·관할기관 14개·생애주기 의무 20건·미확정 질문 12건·제도 구조도 18노드
+- 세네갈의 국가 검증 등급, 제도축별 절차, 법령·관할기관·현장 확인질문은 국가 JSON에서 생성한다. [세네갈 건축 법·제도 브리프](docs/construction-regulations/senegal.md)
 - 구조도: [`korea100studio`](https://github.com/amnotyoung/korea100studio) `gov` 프로필로 구성 품질을 검사하고, 공개 화면은 기존 model 템플릿의 선명한 HTML 카드·동적 연결선·클릭 상세 패널로 렌더링한다.
 - 사업 적용: Diamniadio AI Transition Center의 Gate 1 자료요청, 인허가 경로, 현지 책임건축사, ERP·소방, 환경평가, 기술검사·보험, 준공·개장 조건
 - 원칙: 법령의 현행·폐지·개정예고를 구분하고, 조문 확인과 사업 적용판단을 분리하며, 필지·면적·용도처럼 받지 못한 정보는 ‘해당 없음’으로 처리하지 않는다.
@@ -54,7 +53,7 @@
 
 데이터 구조와 확장 규칙은 [국가별 건축 법·제도 데이터 계약](docs/construction-regulations-data-contract.md)에 정리돼 있다. 국가 파일 하나를 추가하면 검증기와 생성기가 같은 형식의 전문가 브리프를 만든다.
 
-공개 화면의 **업무구조도**는 `processBoard`와 `publicModels`에 정리한 해당 국가·지방 관할의 실제 공식 건축 인허가·검사 절차를 보여준다. 43개 catalog 국가는 `catalog/official-procedures/{country}.json`에 3축 전용 절차를 두고, 세네갈은 수기 조문대조 상세판을 유지한다. 전용 절차가 하나라도 없으면 배포 품질 게이트가 실패하므로 공통 예시 흐름은 공개될 수 없다. 현지자료 요청·사업별 적용판단·설계통합 같은 ODA 사업팀의 업무는 **ODA 사업별 적용 확인사항** 카드에 별도로 둔다. `permitPath`의 **공식 결정 Gate**는 신청·심사 단계와 분리해 관할기관의 결정·산출물·선행조건을 보여준다. 단계·Gate·결과분기·보완회귀 수는 국가별 확인 근거에 따라 달라지며, 분기와 회귀는 근거가 있는 경우에만 표시한다. 화면의 노드 번호는 각 제도축에서 `B01`부터 다시 시작하며, 원천 ID는 참조 추적을 위해 별도로 유지한다. 독자용 절차 문구는 한국어 번역을 먼저 쓰고 원어·약어는 제도 페이지별 최초 1회만 괄호에 병기하며, 법령 정식명과 조문 인용은 원문을 보존한다.
+공개 화면의 **업무구조도**는 `processBoard`와 `publicModels`에 정리한 해당 국가·지방 관할의 실제 공식 건축 인허가·검사 절차를 보여준다. 43개 catalog 국가는 `catalog/official-procedures/{country}.json`에 3축 전용 절차를 두고, 세네갈은 국가 JSON에 제도축별 절차와 근거를 직접 기록한다. 전용 절차가 하나라도 없으면 배포 품질 게이트가 실패하므로 공통 예시 흐름은 공개될 수 없다. 현지자료 요청·사업별 적용판단·설계통합 같은 ODA 사업팀의 업무는 **ODA 사업별 적용 확인사항** 카드에 별도로 둔다. `permitPath`의 **공식 결정 Gate**는 신청·심사 단계와 분리해 관할기관의 결정·산출물·선행조건을 보여준다. 단계·Gate·결과분기·보완회귀 수는 국가별 확인 근거에 따라 달라지며, 분기와 회귀는 근거가 있는 경우에만 표시한다. 화면의 노드 번호는 각 제도축에서 `B01`부터 다시 시작하며, 원천 ID는 참조 추적을 위해 별도로 유지한다. 독자용 절차 문구는 한국어 번역을 먼저 쓰고 원어·약어는 제도 페이지별 최초 1회만 괄호에 병기하며, 법령 정식명과 조문 인용은 원문을 보존한다.
 
 ## 원작
 
@@ -246,7 +245,7 @@ python3 -m http.server 8765 --directory site
 6. `python3 tools/validate_construction_regulations.py`와 `python3 tools/build_construction_regulations.py`를 실행한다.
 7. `build_site.py`가 같은 국가의 조달 1~3번 뒤에 도시계획·부지, 건축허가·환경, 기술검사·보험·준공 3종을 4~6번으로 자동 배치한다.
 
-세네갈 조문대조 상세판은 국가 JSON을 직접 관리한다. 나머지 국가는
+세네갈은 국가 JSON을 직접 관리한다. 나머지 국가는
 `data/construction-regulations/catalog/baselines.json`에 공식 출처·기관·판단을 두고,
 `data/construction-regulations/catalog/official-procedures/{country}.json`에 세 제도축의 실제
 단계·Gate·분기·보완회귀와 노드별 근거를 기록한다. `build_construction_baselines.py`가 이를
@@ -269,10 +268,12 @@ ODA 준비·현지확인 항목은 절차 노드가 아니라 별도 접이식 �
 
 ## 소비자 저장소 업데이트 알림
 
-`main`의 검증·보드 검사·사이트 빌드가 모두 성공하면 불변 커밋 SHA를
-`country-report-skill`에 `dependency-updated` 이벤트로 전달한다. 소비자
-저장소는 파이프라인·조달 거버넌스 데이터 계약을 다시 검증한 뒤 잠금파일
-갱신 PR을 만든다.
+이 저장소의 `Notify dependency consumers`와 국가보고서 저장소의
+`Update repository dependencies`가 활성화돼 있으면, `main`의 CI 성공 뒤에
+`dependency-updated` 이벤트로 원천 커밋 SHA를 전달한다. 국가보고서 저장소는
+세 조달 제도축의 데이터 계약을 검증하고 해당 SHA를 기록하는 잠금파일 갱신 PR을 만든다.
+잠금파일의 SHA는 마지막으로 계약을 검증한 판본이다. 국가보고서의 조달 모델 조회기는
+원천 저장소의 `main`에서 모델을 읽는다. [조회기 소스](https://github.com/amnotyoung/io-mcp/blob/c3d3813963f0c5758b2a22f9bef3e966ab143414/src/procurement-client.mjs#L10)
 
 저장소 관리자는 `country-report-skill`의 **Contents: write**만 허용한
 fine-grained personal access token을 Actions secret

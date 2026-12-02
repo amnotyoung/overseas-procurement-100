@@ -14,18 +14,64 @@ END = "<!-- procurement-summary:end -->"
 
 def sync_manifest(manifest, records):
     by_slug = {record["slug"]: record for record in records}
+    coverage = {axis["key"]: Counter() for axis in manifest["axes"]}
+    completed = Counter()
+    severities = Counter()
+    pending = 0
+    by_country = {}
     seen = set()
     for country in manifest["countries"]:
+        group = "donor" if country.get("isDonor") else "partner"
+        done_axes = set()
+        country_severities = Counter()
         for axis, item in country["institutions"].items():
             slug = item["slug"]
             record = by_slug.get(slug)
-            if record is None or slug in seen or record["axis"] != axis or record["country"]["iso3"] != country["iso3"]:
+            if (
+                axis not in coverage or record is None or slug in seen
+                or record["axis"] != axis or record["country"]["iso3"] != country["iso3"]
+            ):
                 raise ValueError(f"매니페스트 국가·제도 연결 오류: {slug}")
             seen.add(slug)
-            item["verification"] = record["verification"]["status"]
-            item["discrepancies"] = len(record["verification"]["discrepancies"])
+            verification = record["verification"]
+            findings = verification["discrepancies"]
+            item["verification"] = verification["status"]
+            item["discrepancies"] = len(findings)
+            if item["status"] == "done" and record["status"] == "full":
+                done_axes.add(axis)
+                coverage[axis][group] += 1
+            for finding in findings:
+                country_severities[finding["severity"]] += 1
+                if (finding.get("upstream") or {}).get("state") in {"not-reported", "reported", "acknowledged"}:
+                    pending += 1
+        if done_axes == coverage.keys():
+            completed[group] += 1
+        severities.update(country_severities)
+        row = {
+            "institutions": len(done_axes),
+            "discrepancies": sum(country_severities.values()),
+            "high": country_severities["high"],
+        }
+        for flag in ("supplemental", "isDonor"):
+            if country.get(flag):
+                row[flag] = True
+        by_country[country["slug"]] = row
     if seen != set(by_slug):
         raise ValueError(f"매니페스트에 없는 제도: {sorted(set(by_slug) - seen)}")
+    for axis in manifest["axes"]:
+        counts = coverage[axis["key"]]
+        axis["coverage"] = f"협력국 {counts['partner']}개국 · 발주자 {counts['donor']}곳"
+    manifest["progress"].update({
+        "countriesDone": completed["partner"],
+        "donorDone": completed["donor"],
+        "institutionsDone": sum(row["institutions"] for row in by_country.values()),
+        "discrepanciesFound": sum(severities.values()),
+        "discrepanciesHigh": severities["high"],
+        "discrepanciesMedium": severities["medium"],
+        "discrepanciesLow": severities["low"],
+        "upstreamPending": pending,
+        "byCountry": by_country,
+    })
 
 
 def readme_summary(records):
@@ -56,7 +102,7 @@ def summary_errors(records):
         return [str(exc)]
     errors = []
     if json.dumps(manifest) != original:
-        errors.append("data/manifest.json의 검증 상태·확인사항 집계 불일치")
+        errors.append("data/manifest.json의 제도 범위·검증 상태·확인사항 집계 불일치")
     if readme != current:
         errors.append("README의 조달 집계 불일치")
     return errors

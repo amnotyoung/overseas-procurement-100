@@ -2,25 +2,25 @@
   "project": "overseas-procurement-100",
   "description": "협력국 조달제도를 국가당 3축(입찰제도·조달 거버넌스·ODA 사업형성)으로 정규화한 데이터셋. 발주자(KOICA) 자신의 조달 규정도 같은 3축으로 정리해 협력국 제도와 대비한다.",
   "schemaVersion": "0.1",
-  "updatedAt": "2026-07-28",
+  "updatedAt": "2026-12-02",
   "axes": [
     {
       "key": "bidding",
       "suffix": "-bidding-system",
       "name": "입찰제도",
-      "coverage": "아시아·태평양 12/12 · 미얀마 1차자료 보강 · 탄자니아 확인"
+      "coverage": "협력국 44개국 · 발주자 1곳"
     },
     {
       "key": "governance",
       "suffix": "-procurement-governance",
       "name": "조달 거버넌스",
-      "coverage": "아시아·태평양 12/12 · 미얀마 1차자료 보강 · 탄자니아 확인"
+      "coverage": "협력국 44개국 · 발주자 1곳"
     },
     {
       "key": "pipeline",
       "suffix": "-oda-project-pipeline",
       "name": "ODA 사업형성 절차",
-      "coverage": "아시아·태평양 12/12 · 미얀마 1차자료 보강 · 탄자니아 확인"
+      "coverage": "협력국 44개국 · 발주자 1곳"
     }
   ],
   "axisSelection": {
@@ -1484,6 +1484,7 @@
       "iso3": "MMR",
       "region": "아시아·태평양",
       "sourceDocument": "myanmar-primary-sources",
+      "supplemental": true,
       "institutions": {
         "bidding": {
           "slug": "myanmar-bidding-system",
@@ -1549,35 +1550,235 @@
     }
   ],
   "progress": {
-    "note": "KOICA 2026 자료집 4개 지역본을 확보했다. 아시아 및 태평양 12개국을 기본 조사대상으로 두고, 미얀마는 자료집 미수록 1차자료 보강국으로 관리한다. 발주자(KOICA) 편은 협력국과 별도로 집계한다.",
-    "countriesDone": 4,
+    "note": "원천 모델이 full이고 대장이 done인 제도를 완료로 센다. 공통 조달 3축을 모두 완료한 협력국과 발주자를 따로 집계한다. 발행처 조치 대기는 미제보·제보·접수 상태를 포함한다.",
+    "countriesDone": 44,
     "donorDone": 1,
-    "institutionsDone": 15,
-    "discrepanciesFound": 16,
-    "discrepanciesHigh": 4,
-    "discrepanciesMedium": 9,
+    "institutionsDone": 135,
+    "discrepanciesFound": 173,
+    "discrepanciesHigh": 134,
+    "discrepanciesMedium": 36,
     "discrepanciesLow": 3,
-    "upstreamPending": 16,
+    "upstreamPending": 151,
     "byCountry": {
       "nepal": {
         "institutions": 3,
         "discrepancies": 9,
         "high": 2
       },
-      "tanzania": {
+      "timor-leste": {
         "institutions": 3,
-        "discrepancies": 5,
+        "discrepancies": 6,
+        "high": 6
+      },
+      "laos": {
+        "institutions": 3,
+        "discrepancies": 3,
+        "high": 2
+      },
+      "bangladesh": {
+        "institutions": 3,
+        "discrepancies": 3,
+        "high": 2
+      },
+      "vietnam": {
+        "institutions": 3,
+        "discrepancies": 3,
+        "high": 3
+      },
+      "sri-lanka": {
+        "institutions": 3,
+        "discrepancies": 6,
+        "high": 6
+      },
+      "indonesia": {
+        "institutions": 3,
+        "discrepancies": 3,
         "high": 2
       },
       "cambodia": {
         "institutions": 3,
-        "discrepancies": 2,
+        "discrepancies": 3,
         "high": 0
+      },
+      "thailand": {
+        "institutions": 3,
+        "discrepancies": 6,
+        "high": 4
+      },
+      "pakistan": {
+        "institutions": 3,
+        "discrepancies": 6,
+        "high": 3
+      },
+      "fiji": {
+        "institutions": 3,
+        "discrepancies": 3,
+        "high": 2
+      },
+      "philippines": {
+        "institutions": 3,
+        "discrepancies": 3,
+        "high": 3
+      },
+      "dr-congo": {
+        "institutions": 3,
+        "discrepancies": 3,
+        "high": 3
+      },
+      "ghana": {
+        "institutions": 3,
+        "discrepancies": 3,
+        "high": 2
+      },
+      "nigeria": {
+        "institutions": 3,
+        "discrepancies": 3,
+        "high": 3
+      },
+      "rwanda": {
+        "institutions": 3,
+        "discrepancies": 6,
+        "high": 6
+      },
+      "morocco": {
+        "institutions": 3,
+        "discrepancies": 3,
+        "high": 2
+      },
+      "mozambique": {
+        "institutions": 3,
+        "discrepancies": 3,
+        "high": 3
+      },
+      "senegal": {
+        "institutions": 3,
+        "discrepancies": 6,
+        "high": 6
+      },
+      "ethiopia": {
+        "institutions": 3,
+        "discrepancies": 3,
+        "high": 2
+      },
+      "uganda": {
+        "institutions": 3,
+        "discrepancies": 3,
+        "high": 2
+      },
+      "egypt": {
+        "institutions": 3,
+        "discrepancies": 3,
+        "high": 3
+      },
+      "cameroon": {
+        "institutions": 3,
+        "discrepancies": 3,
+        "high": 1
+      },
+      "kenya": {
+        "institutions": 3,
+        "discrepancies": 3,
+        "high": 2
+      },
+      "cote-divoire": {
+        "institutions": 3,
+        "discrepancies": 3,
+        "high": 3
+      },
+      "tanzania": {
+        "institutions": 3,
+        "discrepancies": 5,
+        "high": 3
+      },
+      "tunisia": {
+        "institutions": 3,
+        "discrepancies": 6,
+        "high": 4
+      },
+      "guatemala": {
+        "institutions": 3,
+        "discrepancies": 3,
+        "high": 3
+      },
+      "dominican-republic": {
+        "institutions": 3,
+        "discrepancies": 3,
+        "high": 3
+      },
+      "bolivia": {
+        "institutions": 3,
+        "discrepancies": 3,
+        "high": 1
+      },
+      "ecuador": {
+        "institutions": 3,
+        "discrepancies": 3,
+        "high": 3
+      },
+      "el-salvador": {
+        "institutions": 3,
+        "discrepancies": 3,
+        "high": 3
+      },
+      "colombia": {
+        "institutions": 3,
+        "discrepancies": 3,
+        "high": 3
+      },
+      "paraguay": {
+        "institutions": 3,
+        "discrepancies": 6,
+        "high": 3
+      },
+      "peru": {
+        "institutions": 3,
+        "discrepancies": 6,
+        "high": 6
+      },
+      "mongolia": {
+        "institutions": 3,
+        "discrepancies": 3,
+        "high": 3
+      },
+      "azerbaijan": {
+        "institutions": 3,
+        "discrepancies": 3,
+        "high": 0
+      },
+      "jordan": {
+        "institutions": 3,
+        "discrepancies": 3,
+        "high": 3
+      },
+      "uzbekistan": {
+        "institutions": 3,
+        "discrepancies": 3,
+        "high": 3
+      },
+      "ukraine": {
+        "institutions": 3,
+        "discrepancies": 3,
+        "high": 3
+      },
+      "kyrgyzstan": {
+        "institutions": 3,
+        "discrepancies": 3,
+        "high": 2
+      },
+      "tajikistan": {
+        "institutions": 3,
+        "discrepancies": 6,
+        "high": 6
+      },
+      "palestine": {
+        "institutions": 3,
+        "discrepancies": 6,
+        "high": 6
       },
       "myanmar": {
         "institutions": 3,
-        "discrepancies": 0,
-        "high": 0,
+        "discrepancies": 3,
+        "high": 3,
         "supplemental": true
       },
       "koica": {
