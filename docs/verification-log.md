@@ -22,5 +22,5 @@
 - [전자정부조달 지침](<https://www.ppda.go.ug/wp-content/uploads/2026/06/Guideline-No.-2-of-2026-on-Electronic-Government-Procurement-.pdf>) · 우간다 공공조달·공공자산처분청(PPDA) · 2026년 제2호 지침 · 대조 2026-12-02
 - [건축허가·사용허가 신청 안내](<https://nbrb.go.ug/faqs/>) · 우간다 국가건축심의위원회(NBRB) · NBRB FAQ · 대조 2026-12-02
 - [2026년 개정 건축관리법 시행 안내](<https://nbrb.go.ug/the-building-control-amendment-act-2026-what-it-means-for-you/>) · 우간다 국가건축심의위원회(NBRB) · NBRB 개정 안내 · 대조 2026-12-02
-- [건설활동 관리 시행령 217/2026/NĐ-CP](<https://moc.gov.vn/Images/FileVanBan/217-ndcp.signed.pdf>) · 베트남 정부 · 2026-07-01 시행 · 대조 2026-12-02
-- [품질·시공·유지관리 시행령 207/2026/NĐ-CP](<https://moc.gov.vn/Images/FileVanBan/207-ndcp.signed.pdf>) · 베트남 정부 · 2026-07-01 시행 · 대조 2026-12-02
+- [건설활동 관리 시행령 217/2026/NĐ-CP](<https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/6/217-ndcp.signed.pdf>) · 베트남 정부 · 2026-07-01 시행 · 대조 2026-12-03
+- [품질·시공·유지관리 시행령 207/2026/NĐ-CP](<https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/6/207-ndcp.signed.pdf>) · 베트남 정부 · 2026-07-01 시행 · 대조 2026-12-03

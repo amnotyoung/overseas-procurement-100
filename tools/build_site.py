@@ -3624,6 +3624,7 @@ def build_bundle(country_key: str, country_name: str, items: list[dict]) -> str:
 <html lang="ko"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
 <title>{e(country_name)} {e(bundle_label)} | {e(SITE_TITLE)}</title>
 <style>
 *,*::before,*::after{{box-sizing:border-box}}

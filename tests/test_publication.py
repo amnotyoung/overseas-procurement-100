@@ -19,9 +19,12 @@ class PublicationBoundary(unittest.TestCase):
         self.addCleanup(self.temp.cleanup)
         self.reg = Path(self.temp.name) / "publication"
         (self.reg / "models").mkdir(parents=True)
-        self.entry = deepcopy(next(x for x in pub.proposals() if x["slug"] == "koica-oda-project-pipeline"))
-        self.sources = pub.read(pub.REGISTER / "sources.json")
-        self.sources = {r["source"]: self.sources[r["source"]] for n in self.entry["steps"] for r in n["references"]}
+        self.entry = {"slug": "koica-oda-project-pipeline", "name": "Test model", "scope": "Reviewed scope",
+                      "checkedOn": "2026-12-02", "steps": [{"id": "P01", "name": "First", "actor": "Agency",
+                      "action": "Reviewed action", "references": [{"source": "rule", "locator": "Article 1"}]}]}
+        self.sources = {"rule": {"title": "Test rule", "publisher": "Agency", "kind": "law", "edition": "Test edition",
+                        "url": "https://example.org/rule", "statusUrl": "https://example.org/editions",
+                        "checkedOn": "2026-12-02", "country": "KOR", "sha256": "a" * 64}}
         self.write("withdrawals.json", [])
         self.save_review()
         self.addCleanup(patch.stopall)
@@ -101,23 +104,28 @@ class PublicationBoundary(unittest.TestCase):
             check_detail(page.replace("</main>", "<p>미확인 추가 조건</p></main>"), models[0])
 
     def test_partial_withdrawal_keeps_only_independently_supported_steps(self):
-        self.entry = next(m for m in pub.read(pub.ROOT / "publication/models/official-procedures.json")
-                          if m["slug"] == "koica-procurement-governance")
-        self.sources = pub.read(pub.ROOT / "publication/sources.json")
+        self.sources["other-rule"] = dict(self.sources["rule"], sha256="b" * 64, title="Second rule")
+        self.entry["steps"].append({"id": "P07", "name": "Second", "actor": "Agency", "action": "Another action",
+                                    "references": [{"source": "other-rule", "locator": "Article 2"}]})
         self.save_review()
-        source = self.sources["koica-int"]
+        source = self.sources["other-rule"]
         self.write("withdrawals.json", [{"sha256": source["sha256"], "effectiveOn": "2026-12-02",
                    "reason": "Test", "officialUrl": source["statusUrl"], "locator": "Test article"}])
         remaining = pub.reviewed_catalog()[0]["process"]
-        self.assertEqual([n["id"] for n in remaining["nodes"]], ["P01", "P07"])
+        self.assertEqual([n["id"] for n in remaining["nodes"]], ["P01"])
         self.assertEqual(remaining["edges"], [])
 
     def test_guide_fragment_must_occur_on_exact_country_pdf_page(self):
-        source_reg = pub.ROOT / "publication"
-        real = next(m for m in pub.read(source_reg / "models/koica-country-guides.json") if m["slug"] == "ghana-oda-project-pipeline")
-        self.entry = deepcopy(real)
-        self.sources = pub.read(source_reg / "sources.json")
-        self.entry["steps"][0]["references"][0]["witness"] = "가나 원본 자료집에 존재하지 않는 절차입니다."
+        manifest = pub.read(pub.RESEARCH / "manifest.json")
+        country = next(c for c in manifest["countries"] if c["slug"] == "ghana")
+        key = country["sourceDocument"]
+        original = next(s for s in manifest["sourceDocuments"] if s["id"] == key)
+        self.sources = {key: dict(self.sources["rule"], kind="edition", country="KOICA",
+                                  path=original["path"], sha256=original["sha256"])}
+        self.entry["slug"] = "ghana-oda-project-pipeline"
+        page = int(country["pdfPages"].split("-")[0])
+        self.entry["steps"][0]["references"] = [{"source": key, "locator": f"PDF {page}면", "page": page,
+            "witness": "가나 원본 자료집에 존재하지 않는 절차입니다."}]
         self.save_review()
         with self.assertRaisesRegex(ValueError, "absent on cited original PDF page"):
             pub.reviewed_catalog()

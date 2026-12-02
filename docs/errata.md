@@ -10,4 +10,4 @@
 
 종전 시행령 175/2024/NĐ-CP를 현행으로 표시한 기록을 철회했다. 신규 적용과 경과조치는 시행령 217/2026/NĐ-CP에서 확인한다.
 
-베트남 정부 · 2026-07-01 시행 · [제75조 제1·2항 및 제76조 제2항](<https://moc.gov.vn/Images/FileVanBan/217-ndcp.signed.pdf>)
+베트남 정부 · 2026-07-01 시행 · [제75조 제1·2항 및 제76조 제2항](<https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/6/217-ndcp.signed.pdf>)

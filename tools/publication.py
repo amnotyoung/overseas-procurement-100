@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import argparse
 from collections import defaultdict
-from datetime import date
+from datetime import date, datetime
 from functools import lru_cache
 import hashlib
 import json
@@ -11,6 +11,7 @@ from pathlib import Path
 import re
 import subprocess
 from urllib.parse import urlsplit
+from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parent.parent
 RESEARCH = ROOT / "research" / "data"
@@ -77,7 +78,7 @@ def reviewed_catalog(as_of=None):
     reviews = read(REGISTER / "reviews.json")
     entries = proposals()
     candidates = identities()
-    today = as_of or date.today()
+    today = as_of or datetime.now(ZoneInfo("Asia/Seoul")).date()
     withdrawals = read(REGISTER / "withdrawals.json")
     for item in withdrawals:
         required_text(item, ("sha256", "effectiveOn", "reason", "officialUrl", "locator"), "withdrawal")

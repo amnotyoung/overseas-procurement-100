@@ -3,6 +3,7 @@ from collections import defaultdict
 from html import unescape
 from html.parser import HTMLParser
 import re
+import os
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
@@ -121,6 +122,13 @@ def main():
     models = reviewed_catalog()
     sync_public_data(models, check=True)
     check_site(models, ROOT / "site", ROOT / "dist")
+    if os.environ.get("GITHUB_STEP_SUMMARY"):
+        from publication import identities
+        steps = sum(len(m["process"]["nodes"]) for m in models)
+        withheld = len(identities()) - len(models)
+        with Path(os.environ["GITHUB_STEP_SUMMARY"]).open("a", encoding="utf-8") as summary:
+            summary.write(f"## 공개 범위 검증\n\n공개 {len(models)}개 모델 및 {steps}개 항목, 미등재 {withheld}개 모델. "
+                          "공개 목록·상세·호환 주소·원문 위치·오프라인 파일을 대조했습니다.\n")
     print(f"공개 상세·목록·원문·오프라인 파일과 전체 경로 통과 ({len(models)}개 모델)")
     return 0
 
