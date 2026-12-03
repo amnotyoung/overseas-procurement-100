@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Render construction processBoard records with the actual korea100studio CLI.
+// Use the locked Korea 100 Studio renderer for public portraits and research boards.
 
 import { execFileSync } from "node:child_process";
 import {
@@ -17,8 +17,10 @@ import { fileURLToPath } from "node:url";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = dirname(HERE);
-const DATA_DIR = join(ROOT, "data", "construction-regulations");
-const OUTPUT_DIR = join(ROOT, "site", "boards");
+const researchIndex = process.argv.indexOf("--research-output");
+const research = researchIndex >= 0;
+const DATA_DIR = join(ROOT, "research", "data", "construction-regulations");
+const OUTPUT_DIR = process.argv[researchIndex + 1];
 const BOARD_CLI = join(ROOT, "node_modules", "korea100studio", "scripts", "board.mjs");
 const VERBOSE = process.argv.includes("--verbose");
 const shardArg = process.argv.find((value) => value.startsWith("--shard="));
@@ -67,10 +69,16 @@ function displayEdges(edges) {
   });
 }
 
-if (!existsSync(BOARD_CLI)) {
-  fail("korea100studio is not installed; run `npm ci` first");
+if (!research) {
+  // The web and offline feature maps use the same reviewed inputs as these portraits.
+  const args = [join(HERE, "reviewed_diagram.py")];
+  if (shardArg) args.push(shardArg);
+  execFileSync("python3", args, { stdio: "inherit" });
+  process.exit(0);
 }
-
+if (!existsSync(BOARD_CLI)) {
+  fail("korea100studio is not installed; run npm ci first");
+}
 mkdirSync(OUTPUT_DIR, { recursive: true });
 const files = readdirSync(DATA_DIR)
   .filter((name) => name.endsWith(".json") && name !== "manifest.json")

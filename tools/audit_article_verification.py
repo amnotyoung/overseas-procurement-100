@@ -23,7 +23,7 @@ from pathlib import Path
 from procurement_evidence import node_errors
 
 ROOT = Path(__file__).resolve().parent.parent
-INST_DIR = ROOT / "data" / "institutions"
+INST_DIR = ROOT / "research" / "data" / "institutions"
 AXES = {"bidding", "governance", "pipeline"}
 REQUIRED_REQUIREMENTS = {
     "thresholds",

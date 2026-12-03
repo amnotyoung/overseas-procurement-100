@@ -15,7 +15,7 @@ from build_site import (
 )
 
 ROOT = Path(__file__).resolve().parent.parent
-DATA_DIR = ROOT / "data" / "construction-regulations"
+DATA_DIR = ROOT / "research" / "data" / "construction-regulations"
 
 
 def reader_strings(value, parent_key: str = ""):

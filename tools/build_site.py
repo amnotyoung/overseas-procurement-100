@@ -8,7 +8,7 @@
   /construction/       이전 주소 호환용 리디렉션
   /construction/{slug}/이전 주소 호환용 리디렉션
 
-의존성 없음. 빌드 후 site/를 그대로 열거나 정적 호스팅에 올리면 된다.
+공개 세로판 빌드는 패키지 잠금파일의 korea100studio를 사용한다. 생성한 site/는 정적 호스팅하거나 직접 열 수 있다.
 
 사용법:
     python3 tools/build_site.py
@@ -16,6 +16,7 @@
 from __future__ import annotations
 
 import html
+import base64
 import copy
 import json
 import re
@@ -24,10 +25,11 @@ from pathlib import Path
 from urllib.parse import urlencode
 
 from procurement_evidence import REQUIREMENTS, finding_title, guide_comparisons
+from reviewed_diagram import save_boards, studio_diagrams, svg_diagram
 
 ROOT = Path(__file__).resolve().parent.parent
-INST_DIR = ROOT / "data" / "institutions"
-CONSTRUCTION_DIR = ROOT / "data" / "construction-regulations"
+INST_DIR = ROOT / "research" / "data" / "institutions"
+CONSTRUCTION_DIR = ROOT / "research" / "data" / "construction-regulations"
 SITE = ROOT / "site"
 
 SITE_TITLE = "그 나라, 조달하고 건축하려면?"
@@ -1365,6 +1367,16 @@ select,.btn{font:inherit;font-size:13.5px;color:inherit;background:var(--bg);
 [id="summary"],[id="practice"],[id="sources"],[id="results"]{scroll-margin-top:6rem}
 .section-nav{display:flex;flex-wrap:wrap;gap:16px;margin:18px 0;font-size:14px}
 .scope-note{border-left:3px solid var(--key);padding:8px 14px;max-width:85ch;font-size:14px;line-height:1.8;background:var(--soft)}
+#workflow{scroll-margin-top:7rem}
+.map-toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px;margin:12px 0}.map-toolbar a{text-decoration:none}
+.map-picker{display:flex;align-items:center;gap:6px;max-width:100%;font-size:14px}.map-picker select{min-width:0;max-width:72vw;font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px}
+.map-purpose{margin:2px 0 12px;max-width:80ch;font-size:16px;line-height:1.6}
+.map-views{display:inline-flex;border:1px solid var(--line);border-radius:7px;overflow:hidden}
+.map-views button{padding:6px 11px;background:var(--bg);color:var(--muted);border:0;font:inherit;font-size:13px;cursor:pointer}
+.map-views button[aria-pressed="true"]{background:var(--fg);color:var(--bg);font-weight:700}
+.map-evidence{margin:12px 0 0;max-width:82ch}.map-evidence summary{cursor:pointer;font-weight:650}
+.map-evidence li{margin-block:14px}.map-evidence h3,.map-evidence p{margin:4px 0}
+li[data-reviewed-step]{scroll-margin-top:6rem}
 .edition-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,265px),1fr));gap:1.2rem}.edition-pair>div{padding:12px;background:var(--soft);border-radius:8px}[id^="edition-"]{scroll-margin-top:6rem}
 .source-fold{border-bottom:1px solid var(--line);padding:12px 0}.source-fold>summary{font-weight:700;cursor:pointer;padding:6px 0}
 .source-fold[open]>summary{margin-bottom:12px}
@@ -1453,6 +1465,56 @@ section.blk > .desc{color:var(--muted);font-size:13.5px;margin:0 0 20px}
   max-width:100vw;max-height:100vh;margin:0;padding:0;border:0;background:transparent;overflow:hidden}
 .drawer[open]{display:block}
 .drawer::backdrop{background:rgba(0,0,0,.34)}
+.feature-map[data-view="features"] .board-scroll-hint{display:none}
+.feature-map[data-view="features"] .boardwrap{max-width:var(--flow-max)}
+.board[data-view="features"]{min-width:0!important;display:grid;grid-template-columns:repeat(var(--stage-count),minmax(0,1fr));
+  gap:36px 26px;padding:0 15px 24px;align-items:center;background:var(--bg)}
+.board[data-view="features"] .brow,.board[data-view="features"] .bcell[data-stage]{display:contents}
+.board[data-view="features"] .brow>.bcell:first-child{display:none}
+.board[data-view="features"] .brow.head .bcell[data-feature]{display:block;position:static;grid-row:1;grid-column:var(--col);
+  align-self:stretch;padding:8px 5px;border:0;border-bottom:2px solid var(--line);background:var(--soft)}
+.board[data-view="features"] .node{grid-row:var(--rank);grid-column:var(--col);align-self:center}
+.board[data-view="features"] .brow.head [data-context]{border-bottom-style:dashed}.feature-map [data-context] .stage-k{color:var(--muted)}
+.feature-map .node .nm,.node-purpose,.node-owner,.node-signal{display:block}
+.feature-map .stage-k:not(:empty){margin-right:.45em}.feature-map .node-case{border-left:2px solid var(--line);padding-left:6px}
+.node-purpose{margin-top:4px;font-size:12px;line-height:1.45;font-weight:450;color:var(--fg);word-break:keep-all;overflow-wrap:anywhere}
+.node-owner{margin-top:7px;font-size:11px;line-height:1.4;color:var(--muted)}
+.node-signal{margin-top:4px;font-size:11.5px;line-height:1.45;overflow-wrap:anywhere}.node-signal b{color:var(--key)}
+.board[data-view="actors"] .node-owner{display:none}
+.feature-map .node[aria-pressed="true"]{outline:2px solid var(--key);outline-offset:2px}
+.feature-map .edge-path{stroke-width:2.1;opacity:.9}
+.feature-map .edge-path.map-related{stroke-width:3;opacity:1}.feature-map .edge-path.map-muted{opacity:.16}
+.feature-map .edge-label-group.map-muted:not([data-edge-kind="sequence"]){opacity:.25}
+.feature-map .edge-hit{pointer-events:stroke;cursor:pointer}
+.feature-map .edge-label-group:not([data-edge-kind="sequence"]),.feature-map .edge-label-group.lit,
+.feature-map .show-all-labels .edge-label-group{pointer-events:all;cursor:pointer}
+.map-inspector{border-left:3px solid var(--key);margin:14px 0;padding:10px 16px;background:var(--soft);scroll-margin-top:6rem}
+.map-inspector h3,.map-inspector p{margin:4px 0}.map-inspector .map-path{font-size:12px;color:var(--muted)}
+.map-inspector .inspector-head{display:flex;gap:12px;justify-content:space-between;align-items:baseline}
+.map-inspector .map-connections{display:flex;flex-wrap:wrap;gap:8px 24px;font-size:13px}
+.map-connections p{display:flex;gap:6px;flex-wrap:wrap;align-items:baseline}.map-connections a{font-weight:650}
+.map-inspector .btn{font-size:12px;margin-top:6px}.map-portrait{margin:12px 0}.map-portrait summary{cursor:pointer;font-size:14px}
+.feature-map .compact-detail{display:none}.edge-captions:not(:empty){display:flex;gap:5px 8px;flex-wrap:wrap;margin:8px 0;font-size:12px}
+.edge-captions button{text-align:left;white-space:normal}
+.feature-map:not(.all-conditions) .edge-captions [data-kind="sequence"]:not(.lit){display:none}
+.feature-map[data-dense]:not(.all-conditions) .edge-label-group[data-edge-kind="sequence-branch"]:not(.lit){opacity:0;pointer-events:none}
+.feature-map[data-dense]:not(.all-conditions) .edge-captions [data-kind="sequence-branch"]:not(.lit){display:none}
+.map-portrait img{display:block;max-width:100%;height:auto}.feature-map .legend{margin:8px 0}
+@media(max-width:760px){
+  .board[data-view="features"]{grid-template-columns:minmax(56px,21%) minmax(0,1fr);gap:32px 17px;padding:14px 18px 24px 6px}
+  .board[data-view="features"] .brow.head .bcell[data-feature]{grid-column:1;grid-row:var(--mobile-row) / span var(--span);
+    border:0;border-left:2px solid var(--line);padding:6px;overflow-wrap:anywhere}
+  .board[data-view="features"] .node{grid-column:2;grid-row:var(--mobile-row)}
+  .board[data-view="features"] .stage-k:not(:empty){display:block;margin:0 0 3px}
+  .feature-map .node-purpose{font-size:13px}.feature-map .node-signal,.feature-map .node-owner{font-size:12px}
+  .feature-map[data-view="features"] .compact-detail{display:inline-flex}
+  .board[data-view="features"][data-compact]{grid-template-columns:52px repeat(2,minmax(0,1fr));gap:28px 12px;padding:10px 14px 22px 4px}
+  .board[data-view="features"][data-compact] .brow.head .bcell[data-feature]{grid-row:var(--small-row) / span var(--small-span);padding-inline:4px}
+  .board[data-view="features"][data-compact] .node{grid-column:var(--small-col) / span var(--small-span);grid-row:var(--small-row);min-height:46px;padding:7px}
+  .board[data-view="features"][data-compact]:not(.show-node-roles) .node-purpose,
+  .board[data-view="features"][data-compact]:not(.show-node-roles) .node-owner,
+  .board[data-view="features"][data-compact]:not(.show-node-roles) .node-signal{display:none}
+}
 .drawer .pane{position:absolute;right:0;top:0;bottom:0;width:min(440px,92vw);background:var(--bg);
   border-left:1px solid var(--line);padding:24px;overflow:auto}
 .guide-entry{margin:12px 0;display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px}
@@ -1708,6 +1770,7 @@ GUIDE_SHORTCUT_JS = """
 """
 
 CATALOG_JS = Path(__file__).with_name("catalog_navigation.js").read_text(encoding="utf-8")
+PROCESS_BOARD_JS = Path(__file__).with_name("process_board.js").read_text(encoding="utf-8")
 DETAIL_NAV_JS = Path(__file__).with_name("detail_navigation.js").read_text(encoding="utf-8")
 
 INDEX_CSS = """
@@ -1747,14 +1810,15 @@ INDEX_CSS = """
 
 JS_THEME = """
 (function(){
-  var t=localStorage.getItem('theme');
+  var t;
+  try { t=localStorage.getItem('theme'); } catch {}
   if(t) document.documentElement.setAttribute('data-theme',t);
   window.__toggleTheme=function(){
     var cur=document.documentElement.getAttribute('data-theme');
     if(!cur) cur=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';
     var nx=cur==='dark'?'light':'dark';
     document.documentElement.setAttribute('data-theme',nx);
-    localStorage.setItem('theme',nx);
+    try { localStorage.setItem('theme',nx); } catch {}
   };
 })();
 """
@@ -1773,7 +1837,7 @@ def page(title: str, body: str, *, depth: int = 0, nav: str = "", extra_js: str 
   <nav>
     <a href="{e(list_href) if list_href else up + 'index.html'}"{' aria-current="page"' if nav == "list" else ''}>제도 대장</a>
     <a href="{up}verification/index.html"{' aria-current="page"' if nav == "verify" else ''}>검증 대장</a>
-    <a href="{up}errata/index.html"{' aria-current="page"' if nav == "errata" else ''}>반영 출처</a>
+    <a href="{up}errata/index.html"{' aria-current="page"' if nav == "errata" else ''}>확인 원문</a>
     <button class="btn" style="padding:4px 10px;font-size:12px" onclick="__toggleTheme()">테마</button>
   </nav>
 </div></header>"""
@@ -1781,6 +1845,7 @@ def page(title: str, body: str, *, depth: int = 0, nav: str = "", extra_js: str 
 <html lang="ko"><head>
 <meta charset="utf-8">
 {'<base href="about:srcdoc">' if standalone else ''}
+<link rel="icon" href="data:,">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)}</title>
 <style>{CSS}{extra_css}</style>
@@ -1829,7 +1894,7 @@ def guide_shortcuts(model, *, catalog=False):
     return "".join(links)
 
 
-def build_index(items: list[dict]) -> str:
+def build_index(items: list[dict], *, reviewed: bool = False) -> str:
     countries: dict[str, int] = {}
     axes: dict[str, int] = {}
     for d in items:
@@ -1839,12 +1904,14 @@ def build_index(items: list[dict]) -> str:
     nodes = sum(len(d.get("process", {}).get("nodes", [])) for d in items)
     discs = sum(len(d["verification"].get("discrepancies", [])) for d in items)
     def index_grade(model):
+        if reviewed:
+            return model["verification"]["status"]
         if model["axis"] == "construction":
             return model["canvas"]["procedureStatus"]
         return model["verification"]["status"]
 
     verified = sum(index_grade(d) == "article-verified" for d in items)
-    asof = max(d["asOfDate"] for d in items)
+    asof = max((d["asOfDate"] for d in items), default="—")
     procurement_count = sum(1 for d in items if d["axis"] != "construction")
     construction_count = sum(1 for d in items if d["axis"] == "construction")
 
@@ -1854,7 +1921,9 @@ def build_index(items: list[dict]) -> str:
     rows = []
     for d in items:
         v = index_grade(d)
-        if d["axis"] == "construction":
+        if reviewed:
+            grade_label, grade_tone = d["publication"]["label"], "info"
+        elif d["axis"] == "construction":
             grade_label = CONSTRUCTION_PROCEDURE_STATUS_LABEL[v]
             grade_tone = CONSTRUCTION_PROCEDURE_STATUS_TONE[v]
         else:
@@ -1866,6 +1935,12 @@ def build_index(items: list[dict]) -> str:
             '<span class="badge muted plain">—</span>'
         )
         search_terms = [d["name"], d["oneLiner"], d["country"]["nameEn"]]
+        if reviewed:
+            search_terms.append(d["process"]["purpose"])
+            for node in d["process"]["nodes"]:
+                search_terms.extend([node["name"], node["actor"], node["action"], node["stage"], node["purpose"]])
+            disc_badge = (f'<a href="model/{e(d["slug"])}/index.html#workflow" class="guide-shortcut" '
+                          f'aria-label="{e(d["name"])} 업무구조도">도식 보기 · {len(d["process"]["nodes"])}개 항목</a>')
         for comparison in guide_comparisons(d):
             search_terms.extend([comparison["title"], comparison["guideCitation"]["label"]])
         rows.append(f"""<tr data-c="{e(country_slug(d))}" data-a="{e(d['axis'])}"
@@ -1893,8 +1968,8 @@ def build_index(items: list[dict]) -> str:
     <div class="eyebrow">조달 절차와 건축 법·제도</div>
     <h1>{e(SITE_TITLE)}</h1>
     <p class="lede">협력국에서 처음 조달하거나 건축사업을 준비할 때, 어디서부터 확인해야 할까요?</p>
-    <p class="lede">입찰·사업형성과 건축 인허가 절차를 국가별로 찾아보세요. 각 제도에 조문을 대조한 범위와 공식 자료를 연결한 범위를 표시합니다.</p>
-    <p class="meta">조달 제도 {procurement_count}개 · 건축 제도 {construction_count}개 · 전체 {len(items)}개 제도 · 조문 대조 완료 {verified}개 · 기준일 {e(asof)}</p>
+    <p class="lede">국가와 분야를 선택하면 확인된 항목의 적용 범위와 근거 조문 또는 자료집 쪽수를 볼 수 있습니다.</p>
+    <p class="meta">조달 제도 {procurement_count}개 · 건축 제도 {construction_count}개 · 전체 {len(items)}개 제도 · {f"원문 확인 항목 {nodes}개" if reviewed else f"조문 대조 완료 {verified}개"} · 기준일 {e(asof)}</p>
   </div>
   <aside class="gearup-promo" aria-label="기업 ODA 진출 지원 외부 서비스">
     <a class="gearup-banner" href="https://www.gearup.co.kr/" target="_blank" rel="noopener noreferrer" aria-label="KOICA GearUp 바로가기, 새 창에서 열림">
@@ -1919,9 +1994,8 @@ def build_index(items: list[dict]) -> str:
   <div class="stats">
     <div class="stat"><b>{len(items)}</b><span>제도</span></div>
     <div class="stat"><b>{len(countries)}</b><span>국가</span></div>
-    <div class="stat"><b>{nodes}</b><span>절차 노드</span></div>
-    <div class="stat ok"><b>{verified}</b><span>조문 대조 완료</span></div>
-    <div class="stat bad"><b>{discs}</b><span>현행 기준 반영</span></div>
+    <div class="stat"><b>{nodes}</b><span>{"확인된 항목" if reviewed else "절차 노드"}</span></div>
+    {"" if reviewed else f'<div class="stat ok"><b>{verified}</b><span>조문 대조 완료</span></div><div class="stat bad"><b>{discs}</b><span>현행 기준 반영</span></div>'}
   </div>
 </div></div>
 
@@ -1943,7 +2017,7 @@ def build_index(items: list[dict]) -> str:
     <div class="panel">
     <div class="panel-hd">제도 대장 <span>· <span id="hcnt">{len(items)}</span>개 결과</span></div>
     <table>
-      <thead><tr><th>NO</th><th>제도</th><th>국가</th><th>축</th><th>검증</th><th>대조 결과</th></tr></thead>
+      <thead><tr><th>NO</th><th>제도</th><th>국가</th><th>축</th><th>검증 범위</th><th>{"업무구조도" if reviewed else "대조 결과"}</th></tr></thead>
       <tbody id="tb">{''.join(rows)}</tbody>
     </table>
     <div class="empty" id="none" hidden>조건에 맞는 제도가 없습니다.</div>
@@ -1957,7 +2031,83 @@ def build_index(items: list[dict]) -> str:
 
 # ─────────────────────────────────────────────────────────── 상세
 
-def build_detail(d: dict, items: list[dict], *, standalone: bool = False) -> str:
+def process_board_grid(model):
+    process = model["process"]
+    lanes, stages, nodes = process["lanes"], process["stages"], process["nodes"]
+    reviewed = "publication" in model
+    connected = {edge[key] for edge in process["edges"] for key in ("source", "target")}
+    positions, headers = {}, []
+    mobile_row = small_row = 1
+    compact_map = reviewed and len(nodes) >= 6
+    grid_cols = f"180px repeat({len(stages)},minmax(190px,1fr))"
+    axis = "행위주체 \\ 절차 구간" if model["axis"] == "construction" else "레인 \\ 게이트"
+    corner = f'<div class="bcell"><span class="lane-t">{e(axis)}</span></div>'
+    for column, stage in enumerate(stages, 1):
+        members = [n for n in nodes if n["stage"] == stage]
+        code, label = stage.split(" ", 1) if re.match(r"^[A-Z]\d+ ", stage) else ("", stage)
+        context = reviewed and connected and not any(n["id"] in connected for n in members)
+        if context and not code:
+            code = "관련 기능"
+        small_height = (len(members) + 1) // 2
+        coords = (f' data-feature="{e(stage)}" style="--col:{column};--mobile-row:{mobile_row};--span:{len(members)};--small-row:{small_row};--small-span:{small_height}"'
+                  if reviewed else "")
+        if context:
+            coords += ' data-context="true"'
+        headers.append(f'<div class="bcell"{coords}><span class="stage-k">{e(code)}</span>'
+                       f'<span class="stage-t">{e(label)}</span></div>')
+        for rank, n in enumerate(members):
+            positions[n["id"]] = f'--col:{column};--rank:{rank+2};--mobile-row:{mobile_row+rank}'
+            if compact_map:
+                positions[n["id"]] += (f';--small-col:{2+rank%2};--small-row:{small_row+rank//2};'
+                                        f'--small-span:{2 if len(members)==1 else 1}')
+        mobile_row += len(members)
+        small_row += small_height
+    head = f'<div class="brow head" style="grid-template-columns:{grid_cols}">{corner}{"".join(headers)}</div>'
+    rows = []
+    for lane in lanes:
+        cells = [f'<div class="bcell"><span class="lane-t">{e(lane)}</span></div>']
+        for stage in stages:
+            cards = []
+            for n in nodes:
+                if n["lane"] != lane or n["stage"] != stage:
+                    continue
+                tone = ({"key": "key", "bottleneck": "warn", "loop": "back"}.get(n["emphasis"], "")
+                        if reviewed else NODE_TONE.get(n["status"], ""))
+                tag = {"key": "핵심", "warn": "유의", "back": "회귀"}.get(tone, "")
+                kind = n.get("workflow_kind_label", "") if model["axis"] == "construction" else ""
+                if model["axis"] != "construction" and n.get("basisStatus") == "pending":
+                    kind = "근거 확인 필요"
+                badges = (f'<span class="kind-tag">{e(kind)}</span>' if kind else "") + (f'<span class="tag">{tag}</span>' if tag else "")
+                props = f' data-tone="{tone}"' if tone else ""
+                extra = ""
+                if reviewed:
+                    props += (f' style="{positions[n["id"]]}" data-feature="{e(stage)}" aria-pressed="false"'
+                              f' aria-description="{e(n["purpose"])}"')
+                    facts = {f["label"]: f["value"] for f in n["facts"]}
+                    signals = "".join(f'<span class="node-signal"><b>{e(label)}</b> {e(facts[label])}</span>'
+                                      for label in n["signals"])
+                    cases = "".join(f'<span class="node-signal node-case"><b>{e(label)}</b> → {e(facts[label])}</span>'
+                                    for label in n["outcomes"])
+                    extra = (f'<span class="node-purpose">{e(n["purpose"])}</span>{signals}{cases}'
+                             f'<span class="node-owner">{e(n["actor"])}</span>')
+                cards.append(f'<button class="node" data-id="{e(n["id"])}" type="button"{props}>'
+                             f'<span class="id"><span>{e(n.get("display_id") or n["id"])}</span><span class="tags">{badges}</span></span>'
+                             f'<span class="nm">{e(n["name"])}</span>{extra}</button>')
+            cells.append(f'<div class="bcell" data-lane="{e(lane)}" data-stage="{e(stage)}">{"".join(cards)}</div>')
+        rows.append(f'<div class="brow" style="grid-template-columns:{grid_cols}">{"".join(cells)}</div>')
+    mode = ' data-view="features"' if reviewed else ""
+    if compact_map:
+        mode += ' data-compact="true"'
+    region = ' role="region" aria-label="업무 흐름도" tabindex="0"' if reviewed else ""
+    return (f'<div class="board-scroll-hint" aria-hidden="true">← 좌우로 넘겨 전체 절차 보기 →</div>'
+            f'<div class="boardwrap"{region}><div class="board" id="board"{mode} '
+            f'style="min-width:{180+190*len(stages)}px;--mobile-board-width:{130+190*len(stages)}px;--stage-count:{len(stages)}">'
+            f'<svg class="edges" id="edges" aria-hidden="true"></svg>{head}{"".join(rows)}</div></div>')
+
+
+def build_detail(d: dict, items: list[dict], *, standalone: bool = False, studio_svg=None) -> str:
+    if "publication" in d:
+        return reviewed_detail(d, items, standalone=standalone, studio_svg=studio_svg)
     ordered_items = sorted(
         items,
         key=lambda item: (
@@ -2034,41 +2184,6 @@ def build_detail(d: dict, items: list[dict], *, standalone: bool = False) -> str
         f'<option value="{e(x["slug"])}"{" selected" if x is d else ""}>'
         f'{x["priority"]:02d} · {e(construction_navigation_label(x["name"]) if x["axis"] == "construction" else country_display_name(x["country"]["name"]) + " " + AXIS_LABEL[x["axis"]])}</option>'
         for x in same_country)
-
-    # 업무구조도 그리드
-    board_width = 180 + 190 * len(stages)
-    mobile_board_width = 130 + 190 * len(stages)
-    grid_cols = f"180px repeat({len(stages)},minmax(190px,1fr))"
-    if d["axis"] == "construction":
-        stage_heading = "행위주체 \\ 절차 구간"
-    else:
-        stage_heading = "레인 \\ 게이트"
-    head = f'<div class="brow head" style="grid-template-columns:{grid_cols}">' \
-           f'<div class="bcell"><span class="lane-t">{e(stage_heading)}</span></div>'
-    for s in stages:
-        k, _, t = s.partition(" ")
-        head += f'<div class="bcell"><span class="stage-k">{e(k)}</span><span class="stage-t">{e(t or s)}</span></div>'
-    head += "</div>"
-
-    rows = ""
-    for lane in lanes:
-        rows += f'<div class="brow" style="grid-template-columns:{grid_cols}">' \
-                f'<div class="bcell"><span class="lane-t">{e(lane)}</span></div>'
-        for st in stages:
-            cell = ""
-            for n in nodes:
-                if n["lane"] != lane or n["stage"] != st:
-                    continue
-                tone = NODE_TONE.get(n["status"], "")
-                tag = {"key": "핵심", "warn": "유의", "back": "회귀"}.get(tone, "")
-                kind_tag = n.get("workflow_kind_label", "") if d["axis"] == "construction" else ""
-                if d["axis"] != "construction" and n.get("basisStatus") == "pending":
-                    kind_tag = "근거 확인 필요"
-                cell += f"""<button class="node" data-id="{e(n['id'])}"{f' data-tone="{tone}"' if tone else ''}>
-  <span class="id"><span>{e(n.get('display_id') or n['id'])}</span><span class="tags">{f'<span class="kind-tag">{e(kind_tag)}</span>' if kind_tag else ''}{f'<span class="tag">{tag}</span>' if tag else ''}</span></span>
-  <span class="nm">{e(n['name'])}</span></button>"""
-            rows += f'<div class="bcell" data-lane="{e(lane)}" data-stage="{e(st)}">{cell}</div>'
-        rows += "</div>"
 
     # 캔버스 — 법령명은 verification.sources의 원문 URL과 자동으로 이어 붙인다
     surl = source_urls(d)
@@ -2429,11 +2544,7 @@ def build_detail(d: dict, items: list[dict], *, standalone: bool = False) -> str
       <label class="legend-toggle"><input type="checkbox" id="labelall">순차 라벨 모두 보기</label>
     </div>
   </div>
-  <div class="board-scroll-hint" aria-hidden="true">← 좌우로 넘겨 전체 절차 보기 →</div>
-  <div class="boardwrap"><div class="board" id="board" style="min-width:{board_width}px;--mobile-board-width:{mobile_board_width}px;--stage-count:{len(stages)}">
-    <svg class="edges" id="edges" aria-hidden="true"></svg>
-    {head}{rows}
-  </div></div>
+  {process_board_grid(d)}
   {decision_branch_panel}
 </section>
 
@@ -2588,399 +2699,6 @@ var EDGES={script_json(edge_view)};
 
 {DETAIL_NAV_JS}
 
-/* 엣지 그리기 — 노드 DOM 위치를 재서 SVG로 연결 */
-function draw(){{
-  var board=document.getElementById('board'),svg=document.getElementById('edges');
-  if(!board||!svg)return;
-  var bb=board.getBoundingClientRect();
-  svg.setAttribute('viewBox','0 0 '+board.scrollWidth+' '+board.scrollHeight);
-  svg.setAttribute('width',board.scrollWidth); svg.setAttribute('height',board.scrollHeight);
-  var cs=getComputedStyle(document.documentElement);
-  var C={{sequence:cs.getPropertyValue('--muted').trim(),
-         message:cs.getPropertyValue('--info').trim(),
-         loop:cs.getPropertyValue('--back').trim()}};
-  var BG=cs.getPropertyValue('--bg').trim();
-  var d='<defs>';
-  ['sequence','message','loop'].forEach(function(t){{
-    d+='<marker id="m-'+t+'" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">'
-      +'<path d="M0 0 L8 4 L0 8 z" fill="'+C[t]+'"/></marker>';
-  }});
-  d+='</defs>';
-  var GAP=5;
-  function rel(rc){{return {{x:rc.left-bb.left+board.scrollLeft, y:rc.top-bb.top+board.scrollTop,
-                            r:rc.right-bb.left+board.scrollLeft, b:rc.bottom-bb.top+board.scrollTop,
-                            w:rc.width, h:rc.height}};}}
-  function box(id){{
-    var el=Array.prototype.find.call(
-      board.querySelectorAll('.node'),function(node){{return node.dataset.id===id;}}
-    );
-    if(!el)return null; return rel(el.getBoundingClientRect());
-  }}
-
-  /* 라우팅은 korea100studio의 거터 라우팅을 우리 그리드에 이식한 것이다.
-     핵심: 카드를 지나야 하는 선은 카드가 없는 거터(행 하단·열 측면)로 우회한다.
-     DOM에서 노드·행·열을 실측할 수 있어, 여러 직교 경로 후보를 만들고
-     무관한 카드를 가장 적게 관통하는(동수면 가장 짧은) 것을 고른다. */
-
-  // 장애물(모든 노드)과 거터(노드 없는 띠) 실측
-  var OB=[];
-  board.querySelectorAll('.node').forEach(function(el){{ var r=box(el.dataset.id); r.id=el.dataset.id; OB.push(r); }});
-  // 단계 머리글과 각 행의 행위주체 셀도 텍스트 장애물이다. 카드만 피하면
-  // 긴 회귀 라벨이 머리글 뒤로 올라가거나 행위주체명을 가릴 수 있다.
-  var TB=[];
-  board.querySelectorAll('.brow.head .bcell,.brow:not(.head) .bcell:first-child').forEach(function(el){{
-    TB.push(rel(el.getBoundingClientRect()));
-  }});
-  var rowGut=[], colGut=[];
-  board.querySelectorAll('.brow:not(.head)').forEach(function(el){{ var r=rel(el.getBoundingClientRect());
-    rowGut.push(r.y+9); rowGut.push(r.b-9); }});
-  var hc=board.querySelectorAll('.brow.head .bcell');
-  for(var i=1;i<hc.length;i++){{ var r=rel(hc[i].getBoundingClientRect()); colGut.push(r.x+11); colGut.push(r.r-11); }}
-
-  function segHit(ax,ay,bx,by,e1,e2){{
-    var n=0, M=3;
-    for(var i=0;i<OB.length;i++){{ var o=OB[i]; if(o.id===e1||o.id===e2) continue;
-      var L=o.x+M,R=o.r-M,T=o.y+M,B=o.b-M;
-      if(Math.abs(ay-by)<0.5){{ if(ay>T&&ay<B && Math.max(ax,bx)>L && Math.min(ax,bx)<R) n++; }}
-      else {{ if(ax>L&&ax<R && Math.max(ay,by)>T && Math.min(ay,by)<B) n++; }}
-    }} return n;
-  }}
-  function uniq(pts){{ return pts.filter(function(p,i){{ return i===0 || Math.abs(p.x-pts[i-1].x)>0.5 || Math.abs(p.y-pts[i-1].y)>0.5; }}); }}
-  function score(pts,e1,e2){{ pts=uniq(pts); var p=0,l=0;
-    for(var i=0;i<pts.length-1;i++){{ p+=segHit(pts[i].x,pts[i].y,pts[i+1].x,pts[i+1].y,e1,e2);
-      l+=Math.abs(pts[i].x-pts[i+1].x)+Math.abs(pts[i].y-pts[i+1].y); }}
-    return {{pts:pts,p:p,l:l}}; }}
-
-  function route(a,b,ed){{
-    var acx=a.x+a.w/2,acy=a.y+a.h/2,bcx=b.x+b.w/2,bcy=b.y+b.h/2, e1=ed.source,e2=ed.target, cs=[];
-    // 보완 회귀는 source 오른쪽 거터로 빠진 뒤 target 행의 위·아래 여백을
-    // 거쳐 진입한다. target 중심 높이로 곧장 되돌리면 같은 행의 중간 카드를
-    // 관통할 수 있으므로, 실측한 행 거터 후보를 장애물 수·길이로 비교한다.
-    if(ed.type==='loop'&&ed.label){{
-      var maxRight=Math.max(a.r,b.r), gx0=Math.min(board.scrollWidth-4,maxRight+28);
-      var gxVals=[gx0,board.scrollWidth-4], loopCandidates=[];
-      colGut.forEach(function(gx){{if(gx>maxRight+10)gxVals.push(gx);}});
-      gxVals=gxVals.filter(function(gx,i){{return gx>maxRight+6&&gxVals.indexOf(gx)===i;}});
-      var gyVals=rowGut.filter(function(gy){{return gy<b.y-6||gy>b.b+6;}});
-      gxVals.forEach(function(gx){{
-        gyVals.forEach(function(gy){{
-          var above=gy<b.y;
-          var tp={{x:bcx,y:above?b.y:b.b}};
-          var pre={{x:bcx,y:tp.y+(above?-GAP:GAP)}};
-          loopCandidates.push(score([
-            {{x:a.r,y:acy}},{{x:gx,y:acy}},{{x:gx,y:gy}},{{x:bcx,y:gy}},pre,tp
-          ],e1,e2));
-        }});
-      }});
-      // 극단적으로 거터 후보가 없는 단일 행 보드에서도 선은 계속 표시한다.
-      loopCandidates.push(score([
-        {{x:a.r,y:acy}},{{x:gx0,y:acy}},{{x:gx0,y:bcy}},{{x:b.r+GAP,y:bcy}},{{x:b.r,y:bcy}}
-      ],e1,e2));
-      loopCandidates.sort(function(x,y){{return x.p-y.p||x.l-y.l;}});
-      return loopCandidates[0];
-    }}
-    // 세로 계열 — a의 위/아래 변에서 나가 b의 위/아래 변으로
-    var below=bcy>acy, sp={{x:acx,y:below?a.b:a.y}}, tp={{x:bcx,y:below?b.y:b.b}}, tg={{x:tp.x,y:tp.y+(below?-GAP:GAP)}};
-    cs.push(score([sp,{{x:sp.x,y:tg.y}},tg,tp],e1,e2));                                   // 직선/L
-    rowGut.forEach(function(my){{ if(my>Math.min(sp.y,tp.y)+6&&my<Math.max(sp.y,tp.y)-6)   // 행 거터 크로스
-      cs.push(score([sp,{{x:sp.x,y:my}},{{x:tp.x,y:my}},tg,tp],e1,e2)); }});
-    colGut.forEach(function(gx){{                                                          // 열 측면 탈출
-      var as={{x:gx>acx?a.r:a.x,y:acy}};
-      cs.push(score([as,{{x:gx,y:acy}},{{x:gx,y:tg.y}},tg,tp],e1,e2)); }});
-    // 가로 계열 — a의 좌/우 변에서 나가 b의 좌/우 변으로
-    var right=bcx>acx, sp2={{x:right?a.r:a.x,y:acy}}, tp2={{x:right?b.x:b.r,y:bcy}}, tg2={{x:tp2.x+(right?-GAP:GAP),y:tp2.y}};
-    cs.push(score([sp2,{{x:tg2.x,y:sp2.y}},tg2,tp2],e1,e2));
-    colGut.forEach(function(mx){{ if(mx>Math.min(sp2.x,tp2.x)+6&&mx<Math.max(sp2.x,tp2.x)-6)
-      cs.push(score([sp2,{{x:mx,y:sp2.y}},{{x:mx,y:tp2.y}},tg2,tp2],e1,e2)); }});
-    rowGut.forEach(function(gy){{                                                          // 행 거터 우회
-      var as={{x:acx,y:gy>acy?a.b:a.y}};
-      cs.push(score([as,{{x:acx,y:gy}},{{x:tp2.x,y:gy}},tg2,tp2],e1,e2)); }});
-    cs=cs.filter(function(c){{return c.pts.length>=2;}});
-    cs.sort(function(x,y){{ return x.p-y.p || x.l-y.l; }});
-    return cs[0];
-  }}
-
-  function rnd(v){{return Math.round(v*10)/10;}}
-  function orthPath(pts){{                    // 직교 경로 + 모서리 라운딩
-    pts=uniq(pts); if(pts.length<2)return '';
-    var d='M'+rnd(pts[0].x)+' '+rnd(pts[0].y);
-    for(var i=1;i<pts.length-1;i++){{
-      var p=pts[i-1],c=pts[i],n=pts[i+1];
-      var d1=Math.hypot(c.x-p.x,c.y-p.y)||1, d2=Math.hypot(n.x-c.x,n.y-c.y)||1, r=Math.min(7,d1/2,d2/2);
-      d+=' L'+rnd(c.x-(c.x-p.x)/d1*r)+' '+rnd(c.y-(c.y-p.y)/d1*r);
-      d+=' Q'+rnd(c.x)+' '+rnd(c.y)+' '+rnd(c.x+(n.x-c.x)/d2*r)+' '+rnd(c.y+(n.y-c.y)/d2*r);
-    }}
-    var e=pts[pts.length-1]; return d+' L'+rnd(e.x)+' '+rnd(e.y);
-  }}
-
-  var labelJobs=[],pathSegs=[],allArrows=[];
-  EDGES.forEach(function(ed){{
-    var a=box(ed.source),b=box(ed.target); if(!a||!b)return;
-    var t=ed.type||'sequence', rt=route(a,b,ed), pts=uniq(rt.pts);
-    /* 라벨 배경이 남의 연결선을 덮어 선이 끊겨 보이는 것을 막으려면 모든
-       연결선의 위치를 알아야 한다. 라벨 없는 엣지도 덮이면 똑같이 끊겨
-       보이므로 전부 모은다. 엣지 객체 참조를 그대로 담아 자기 경로인지
-       판정한다 — id 문자열 비교는 id가 없을 때 전부 자기 것이 된다. */
-    for(var si=0;si<pts.length-1;si++)
-      pathSegs.push({{x1:pts[si].x,y1:pts[si].y,x2:pts[si+1].x,y2:pts[si+1].y,ed:ed}});
-    var tip=pts[pts.length-1];
-    allArrows.push({{x:tip.x-11,y:tip.y-11,r:tip.x+11,b:tip.y+11}});
-    d+='<path class="edge-path" data-edge-id="'+ed.id+'" d="'+orthPath(rt.pts)
-      +'" fill="none" stroke="'+C[t]+'" stroke-width="1.5" opacity="'
-      +(t==='sequence'?'.55':'.8')+'"'+(t!=='sequence'?' stroke-dasharray="4 3"':'')
-      +' marker-end="url(#m-'+t+')"/>';
-    if(ed.label) labelJobs.push({{ed:ed,rt:rt,color:C[t],sourceBox:a,targetBox:b}});
-  }});
-  svg.innerHTML=d;
-
-  // 한 노드에서 순차선이 두 갈래 이상 나가면 그건 전이가 아니라 결정이다.
-  // 그 라벨("상세평가 면제"/"상세평가 요구")이 없으면 왜 선이 갈라지는지
-  // 읽을 수 없으므로, 갈림길의 순차 라벨은 접지 않고 상시 표시한다.
-  var seqOut={{}};
-  EDGES.forEach(function(x){{ if((x.type||'sequence')==='sequence') seqOut[x.source]=(seqOut[x.source]||0)+1; }});
-  function isBranch(ed){{ return (ed.type||'sequence')==='sequence' && seqOut[ed.source]>1; }}
-
-  // 보완·분기선은 긴 우회 경로를 쓰므로 먼저 라벨 자리를 확보한다.
-  // 상시 표시되는 갈림길 라벨이 그다음, 접힌 순차 라벨이 마지막이다.
-  // 최신 엔진의 안정 정렬로 원래 상대순서는 유지된다.
-  labelJobs.sort(function(a,b){{
-    function tier(j){{ var t=j.ed.type||'sequence'; return t!=='sequence'?0:(isBranch(j.ed)?1:2); }}
-    return tier(a)-tier(b);
-  }});
-
-  /* 라벨은 경로와 별도 2차 배치한다. 실제 글자 폭을 잰 뒤 카드·화살촉·
-     다른 라벨과 겹치지 않는 후보를 고르므로 세로선 중점에 긴 문구를
-     얹어 카드 뒤로 잘리던 문제를 막는다. */
-  var NS='http://www.w3.org/2000/svg', labelBoxes=[],leaderSegments=[];
-  // 라벨 없는 엣지의 화살촉도 가려지면 안 되므로 전체 엣지 기준으로 둔다.
-  var arrowBoxes=allArrows;
-  function overlaps(a,b){{return a.x<b.r&&a.r>b.x&&a.y<b.b&&a.b>b.y;}}
-  function overlapArea(a,b){{
-    return Math.max(0,Math.min(a.r,b.r)-Math.max(a.x,b.x))*
-           Math.max(0,Math.min(a.b,b.b)-Math.max(a.y,b.y));
-  }}
-  function labelCandidates(rt,w,h,sourceBox,targetBox){{
-    var pts=uniq(rt.pts),segs=[],fractions=[.5,.33,.67,.2,.8];
-    // 인접 카드 사이 거터가 좁은 경우에도 카드 한 줄 밖까지 탐색한다.
-    var sideOffsets=[3,7,19,31,43,55,71,87,103,119,135,151,167,183,199,215];
-    for(var i=0;i<pts.length-1;i++){{
-      var a=pts[i],b=pts[i+1],horizontal=Math.abs(a.y-b.y)<.5;
-      var length=Math.abs(a.x-b.x)+Math.abs(a.y-b.y);
-      if(length>8) segs.push({{a:a,b:b,horizontal:horizontal,length:length}});
-    }}
-    segs.sort(function(a,b){{return (b.horizontal-a.horizontal)||b.length-a.length;}});
-    var out=[];
-    if(rt.label) out.push({{x:rt.label.x,y:rt.label.y,offset:0,anchor:rt.label}});
-    // 같은 행·열의 카드 사이 라벨은 카드 사이의 실제 연결선에 먼저 붙인다.
-    // 그 자리가 막힐 때만 카드 바깥 후보를 써서 라벨이 고아처럼 멀어지지
-    // 않으면서도 카드나 단계 제목 뒤에 가려지지 않게 한다.
-    if(sourceBox&&targetBox){{
-      var sx=sourceBox.x+sourceBox.w/2,sy=sourceBox.y+sourceBox.h/2;
-      var tx=targetBox.x+targetBox.w/2,ty=targetBox.y+targetBox.h/2;
-      if(Math.abs(sy-ty)<=Math.max(sourceBox.h,targetBox.h)*.45){{
-        var left=sx<=tx?sourceBox:targetBox,right=sx<=tx?targetBox:sourceBox;
-        var gapX=(left.r+right.x)/2;
-        var attachY=(sy+ty)/2;
-        for(var hi=0;hi<segs.length;hi++){{
-          var hs=segs[hi];
-          if(hs.horizontal&&gapX>=Math.min(hs.a.x,hs.b.x)-.5&&gapX<=Math.max(hs.a.x,hs.b.x)+.5){{
-            attachY=hs.a.y; break;
-          }}
-        }}
-        var hAnchor={{x:gapX,y:attachY}};
-        out.push({{x:gapX,y:Math.min(sourceBox.y,targetBox.y)-h/2-5,offset:4,anchor:hAnchor}});
-        out.push({{x:gapX,y:Math.max(sourceBox.b,targetBox.b)+h/2+5,offset:8,anchor:hAnchor}});
-      }}
-      if(Math.abs(sx-tx)<=Math.max(sourceBox.w,targetBox.w)*.45){{
-        var top=sy<=ty?sourceBox:targetBox,bottom=sy<=ty?targetBox:sourceBox;
-        var gapY=(top.b+bottom.y)/2;
-        var attachX=(sx+tx)/2;
-        for(var vi=0;vi<segs.length;vi++){{
-          var vs=segs[vi];
-          if(!vs.horizontal&&gapY>=Math.min(vs.a.y,vs.b.y)-.5&&gapY<=Math.max(vs.a.y,vs.b.y)+.5){{
-            attachX=vs.a.x; break;
-          }}
-        }}
-        var vAnchor={{x:attachX,y:gapY}};
-        out.push({{x:attachX+w/2+7,y:gapY,offset:2,anchor:vAnchor}});
-        out.push({{x:attachX-w/2-7,y:gapY,offset:3,anchor:vAnchor}});
-        out.push({{x:Math.min(sourceBox.x,targetBox.x)-w/2-7,y:gapY,offset:6,anchor:vAnchor}});
-        out.push({{x:Math.max(sourceBox.r,targetBox.r)+w/2+7,y:gapY,offset:10,anchor:vAnchor}});
-      }}
-    }}
-    segs.forEach(function(seg){{
-      fractions.forEach(function(f){{
-        var x=seg.a.x+(seg.b.x-seg.a.x)*f,y=seg.a.y+(seg.b.y-seg.a.y)*f;
-        // 빈 선 구간에는 흰 배경 라벨을 선 위에 직접 놓는다. 라벨과 선의
-        // 소속관계가 가장 분명하고, 충돌 시에만 아래의 측면 후보로 밀린다.
-        var anchor={{x:x,y:y}};
-        out.push({{x:x,y:y,offset:0,anchor:anchor}});
-        if(seg.horizontal){{
-          sideOffsets.forEach(function(gap){{
-            [-(h/2+gap),h/2+gap].forEach(function(o){{
-              out.push({{x:x,y:y+o,offset:Math.abs(o),anchor:anchor}});
-            }});
-          }});
-        }}else{{
-          sideOffsets.forEach(function(gap){{
-            [-(w/2+gap),w/2+gap].forEach(function(o){{
-              out.push({{x:x+o,y:y,offset:Math.abs(o),anchor:anchor}});
-            }});
-          }});
-        }}
-      }});
-    }});
-    return out;
-  }}
-  function candidateBox(p,w,h){{
-    return {{x:p.x-w/2,y:p.y-h/2,r:p.x+w/2,b:p.y+h/2,w:w,h:h}};
-  }}
-  function leaderSegment(box,p){{
-    var anchor=p.anchor;
-    if(!anchor)return null;
-    var x2=Math.max(box.x,Math.min(anchor.x,box.r));
-    var y2=Math.max(box.y,Math.min(anchor.y,box.b));
-    if(Math.hypot(anchor.x-x2,anchor.y-y2)<=24)return null;
-    return {{x1:anchor.x,y1:anchor.y,x2:x2,y2:y2}};
-  }}
-  function segmentHitsBox(seg,o){{
-    // 테두리를 따라가는 선은 허용하되 카드·머리글·행위주체 셀 내부를
-    // 통과하는 리더선은 source/target 구분 없이 후보 점수에 반영한다.
-    var M=1.5,L=o.x+M,R=o.r-M,T=o.y+M,B=o.b-M;
-    if(L>=R||T>=B)return false;
-    var dx=seg.x2-seg.x1,dy=seg.y2-seg.y1,t0=0,t1=1;
-    function clip(p,q){{
-      if(Math.abs(p)<.000001)return q>=0;
-      var t=q/p;
-      if(p<0){{if(t>t1)return false;if(t>t0)t0=t;}}
-      else {{if(t<t0)return false;if(t<t1)t1=t;}}
-      return true;
-    }}
-    return clip(-dx,seg.x1-L)&&clip(dx,R-seg.x1)
-      &&clip(-dy,seg.y1-T)&&clip(dy,B-seg.y1)&&t1>=t0;
-  }}
-  function segmentCoverLength(s,box){{
-    // 직교 세그먼트가 라벨 박스에 가려지는 길이. route()의 점은 전부 직교라
-    // 나눗셈 없이 겹친 구간 길이만 재면 된다. 테두리에 스치는 선은 제외한다.
-    var M=1;
-    if(Math.abs(s.y1-s.y2)<.5){{
-      if(s.y1<=box.y+M||s.y1>=box.b-M)return 0;
-      return Math.max(0,Math.min(Math.max(s.x1,s.x2),box.r)-Math.max(Math.min(s.x1,s.x2),box.x));
-    }}
-    if(Math.abs(s.x1-s.x2)<.5){{
-      if(s.x1<=box.x+M||s.x1>=box.r-M)return 0;
-      return Math.max(0,Math.min(Math.max(s.y1,s.y2),box.b)-Math.max(Math.min(s.y1,s.y2),box.y));
-    }}
-    return 0;
-  }}
-  function labelPenalty(box,p,own,limit){{
-    var score=p.offset||0;
-    if(limit===undefined)limit=Infinity;
-    if(box.x<4)score+=(4-box.x)*100000;
-    if(box.y<4)score+=(4-box.y)*100000;
-    if(box.r>board.scrollWidth-4)score+=(box.r-board.scrollWidth+4)*100000;
-    if(box.b>board.scrollHeight-4)score+=(box.b-board.scrollHeight+4)*100000;
-    if(score>=limit)return score;
-    OB.forEach(function(o){{
-      var padded={{x:o.x-6,y:o.y-6,r:o.r+6,b:o.b+6}};
-      if(overlaps(box,padded))score+=1000000+overlapArea(box,padded)*1000;
-    }});
-    if(score>=limit)return score;
-    TB.forEach(function(o){{
-      var padded={{x:o.x-4,y:o.y-4,r:o.r+4,b:o.b+4}};
-      if(overlaps(box,padded))score+=1000000+overlapArea(box,padded)*1000;
-    }});
-    if(score>=limit)return score;
-    /* 남의 연결선을 덮으면 그 선이 끊어져 보인다. 가린 길이에 비례해 매긴다 —
-       수직 교차는 라벨 높이(~18px)만 가려 점선처럼 보이지만, 평행하게 얹히면
-       라벨 폭 전체가 사라져 "선이 끊겼다"로 읽힌다. 자기 경로 위에 얹는 것은
-       라벨과 선의 소속을 분명히 하려는 의도된 배치이므로 제외한다. */
-    pathSegs.forEach(function(s){{
-      if(s.ed===own)return;
-      var cov=segmentCoverLength(s,box);
-      if(cov>2)score+=80000+cov*5000;
-    }});
-    if(score>=limit)return score;
-    arrowBoxes.forEach(function(o){{if(overlaps(box,o))score+=250000+overlapArea(box,o)*100;}});
-    labelBoxes.forEach(function(o){{if(overlaps(box,o))score+=750000+overlapArea(box,o)*1000;}});
-    var leader=leaderSegment(box,p);
-    if(leader){{
-      // 일반 거리 점수와 화살촉 패널티보다 크게 두되 라벨·카드 겹침보다는
-      // 낮게 두어, 카드 내부를 가로지르는 리더선보다 빈 거터를 우선한다.
-      OB.forEach(function(o){{if(segmentHitsBox(leader,o))score+=500000;}});
-      TB.forEach(function(o){{if(segmentHitsBox(leader,o))score+=500000;}});
-      labelBoxes.forEach(function(o){{if(segmentHitsBox(leader,o))score+=500000;}});
-    }}
-    // 현재 라벨도 앞서 확정된 리더선을 덮지 않게 하여 어느 연결선의
-    // 설명인지 시각적으로 뒤바뀌는 일을 막는다.
-    leaderSegments.forEach(function(seg){{if(segmentHitsBox(seg,box))score+=500000;}});
-    return score;
-  }}
-  labelJobs.forEach(function(job){{
-    var group=document.createElementNS(NS,'g'); group.setAttribute('class','edge-label-group');
-    group.setAttribute('data-edge-id',job.ed.id);
-    group.setAttribute('data-edge-kind',isBranch(job.ed)?'sequence-branch':(job.ed.type||'sequence'));
-    group.setAttribute('data-edge-source',job.ed.source);
-    group.setAttribute('data-edge-target',job.ed.target);
-    var bg=document.createElementNS(NS,'rect'); bg.setAttribute('class','edge-label-bg');
-    bg.setAttribute('rx','4'); bg.setAttribute('fill',BG); bg.setAttribute('fill-opacity','.96');
-    var txt=document.createElementNS(NS,'text'); txt.setAttribute('class','edge-label');
-    txt.setAttribute('x','0'); txt.setAttribute('y','0'); txt.setAttribute('text-anchor','middle');
-    txt.setAttribute('dominant-baseline','central'); txt.setAttribute('fill',job.color);
-    txt.setAttribute('font-size','10'); txt.setAttribute('font-weight','700');
-    txt.style.visibility='hidden'; txt.textContent=job.ed.label;
-    var title=document.createElementNS(NS,'title'); title.textContent=txt.textContent;
-    group.appendChild(bg); group.appendChild(txt); group.appendChild(title); svg.appendChild(group);
-    var measured=txt.getBBox(),w=Math.max(measured.width,txt.getComputedTextLength())+7;
-    var h=Math.max(measured.height,12)+5;
-    var candidates=labelCandidates(job.rt,w,h,job.sourceBox,job.targetBox);
-    /* 점수는 offset에 음이 아닌 패널티만 더하므로 score >= offset 이 늘 성립한다.
-       offset 오름차순으로 보면 bestScore <= 현재 offset 인 순간 남은 후보는
-       전부 개선 불가다. 후보 수백 개 중 대개 수십 개만 평가하고 끝난다. */
-    candidates.sort(function(x,y){{return (x.offset||0)-(y.offset||0);}});
-    var best=null,bestScore=Infinity;
-    for(var ci=0;ci<candidates.length;ci++){{
-      var p=candidates[ci];
-      if(bestScore<=(p.offset||0))break;
-      var b=candidateBox(p,w,h),s=labelPenalty(b,p,job.ed,bestScore);
-      if(s<bestScore){{best={{p:p,box:b}};bestScore=s;}}
-    }}
-    if(!best){{
-      var first=uniq(job.rt.pts)[0]; best={{p:{{x:first.x,y:first.y,anchor:first}},box:candidateBox(first,w,h)}};
-    }}
-    var lead=leaderSegment(best.box,best.p);
-    if(lead){{
-      var leader=document.createElementNS(NS,'line');
-      leader.setAttribute('class','edge-label-leader');
-      leader.setAttribute('x1',rnd(lead.x1)); leader.setAttribute('y1',rnd(lead.y1));
-      leader.setAttribute('x2',rnd(lead.x2)); leader.setAttribute('y2',rnd(lead.y2));
-      leader.setAttribute('stroke',job.color); leader.setAttribute('stroke-width','1');
-      leader.setAttribute('stroke-dasharray','2 2'); leader.setAttribute('opacity','.55');
-      group.insertBefore(leader,bg);
-      leaderSegments.push(lead);
-    }}
-    labelBoxes.push(best.box);
-    bg.setAttribute('x',rnd(best.box.x)); bg.setAttribute('y',rnd(best.box.y));
-    bg.setAttribute('width',rnd(w)); bg.setAttribute('height',rnd(h));
-    bg.setAttribute('stroke',job.color); bg.setAttribute('stroke-opacity','.18');
-    txt.setAttribute('x',rnd(best.p.x)); txt.setAttribute('y',rnd(best.p.y));
-    /* 패널티로도 못 피한 겹침이 남으면 불투명 사각형을 고집하지 않는다.
-       배경을 낮추고 글자 획 주변만 배경색으로 둘러(헤일로) 선이 라벨 뒤로
-       이어져 보이게 한다. 지도 라벨의 표준 기법이며, 가리는 면적이 사각형
-       전체에서 글자 윤곽으로 줄어 "선이 끊겼다"로 읽히지 않는다. */
-    var residual=0;
-    pathSegs.forEach(function(s){{ if(s.ed!==job.ed) residual+=segmentCoverLength(s,best.box); }});
-    if(residual>2){{
-      bg.setAttribute('fill-opacity','.55');
-      txt.setAttribute('paint-order','stroke');
-      txt.setAttribute('stroke',BG); txt.setAttribute('stroke-width','3');
-      txt.setAttribute('stroke-linejoin','round');
-      group.setAttribute('data-covers',rnd(residual));
-    }}
-    txt.style.visibility='visible';
-  }});
-}}
-
 function openNode(id){{
   var n=NODES[id]; if(!n)return;
   var h='<span class="badge plain muted">'+(n.display_id||n.id)+'</span> '
@@ -3049,41 +2767,14 @@ function openNode(id){{
   document.getElementById('dlg').showModal();
 }}
 
-/* 인접 카드 강조와 숨긴 순차 라벨 노출을 한 곳에서 처리한다. focus·blur를 함께
-   걸어 마우스 없이 Tab만으로도 같은 정보에 닿게 한다 — 카드는 button이라 원래
-   포커스를 받는데 지금까지 hover에만 반응해 키보드에서는 강조가 동작하지 않았다. */
-function peek(id,on){{
-  var rel={{}};rel[id]=1;
-  EDGES.forEach(function(x){{if(x.source===id)rel[x.target]=1;if(x.target===id)rel[x.source]=1;}});
-  document.querySelectorAll('.node').forEach(function(o){{o.classList.toggle('dim',on&&!rel[o.dataset.id])}});
-  var sv=document.getElementById('edges'); if(!sv)return;
-  sv.querySelectorAll('.edge-label-group').forEach(function(g){{
-    g.classList.toggle('lit', on && (g.getAttribute('data-edge-source')===id
-                                   ||g.getAttribute('data-edge-target')===id));
-  }});
-}}
 document.querySelectorAll('.node').forEach(function(b){{
   b.addEventListener('click',function(){{openNode(b.dataset.id)}});
-  b.addEventListener('mouseenter',function(){{peek(b.dataset.id,true)}});
-  b.addEventListener('focus',function(){{peek(b.dataset.id,true)}});
-  b.addEventListener('mouseleave',function(){{peek(b.dataset.id,false)}});
-  b.addEventListener('blur',function(){{peek(b.dataset.id,false)}});
-}});
-var _all=document.getElementById('labelall');
-if(_all) _all.addEventListener('change',function(){{
-  var bd=document.getElementById('board');
-  if(bd) bd.classList.toggle('show-all-labels',this.checked);
 }});
 document.getElementById('dlg').addEventListener('click',function(ev){{
   if(ev.target===this) this.close();
 }});
 
-// 리사이즈는 연속으로 쏟아지므로 프레임당 한 번으로 모은다.
-var _raf=0;
-function redraw(){{ if(_raf)return; _raf=requestAnimationFrame(function(){{_raf=0;draw();}}); }}
-addEventListener('load',draw); addEventListener('resize',redraw);
-if(document.fonts&&document.fonts.ready) document.fonts.ready.then(draw);
-new MutationObserver(redraw).observe(document.documentElement,{{attributes:true,attributeFilter:['data-theme']}});
+{PROCESS_BOARD_JS}
 """
     if node_comparisons:
         js += GUIDE_SHORTCUT_JS
@@ -3567,7 +3258,7 @@ def build_errata(items: list[dict]) -> str:
 
 # ─────────────────────────────────────────────────────────── 배포용 단일 파일
 
-def build_bundle(country_key: str, country_name: str, items: list[dict]) -> str:
+def build_bundle(country_key: str, country_name: str, items: list[dict], *, studio_svgs=None) -> str:
     """한 국가의 제도들을 네비게이션 없는 자족 단일 HTML로 묶는다.
 
     각 제도를 standalone HTML로 만들어 iframe srcdoc에 임베드한다 — iframe이
@@ -3591,9 +3282,13 @@ def build_bundle(country_key: str, country_name: str, items: list[dict]) -> str:
         "조달법은 개정이 잦으므로 실제 입찰 전 발주처 공고문과 현행 법령을 확인해야 합니다."
     )
 
+    bundle_dialog = ""
+    if "publication" in docs[0]:
+        bundle_subtitle = "공식 원문에서 확인한 항목과 출처"
+        bundle_dialog = evidence_dialog("bundle-evidence")
     tabs, frames = [], []
     for i, d in enumerate(docs):
-        inner = build_detail(d, items, standalone=True)
+        inner = build_detail(d, items, standalone=True, studio_svg=studio_svgs[d["slug"]] if studio_svgs else None)
         srcdoc = html.escape(inner, quote=True)
         active = " active" if i == 0 else ""
         tab_label = AXIS_LABEL[d["axis"]]
@@ -3611,6 +3306,7 @@ def build_bundle(country_key: str, country_name: str, items: list[dict]) -> str:
 <html lang="ko"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
 <title>{e(country_name)} {e(bundle_label)} | {e(SITE_TITLE)}</title>
 <style>
 *,*::before,*::after{{box-sizing:border-box}}
@@ -3634,6 +3330,11 @@ body{{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo
 .fr{{display:none;width:100%;border:0;min-height:80vh}}
 .fr.active{{display:block}}
 .foot{{font-size:11.5px;color:#6b7280;padding:14px 18px;line-height:1.7}}
+#bundle-evidence{{width:min(32rem,92vw);max-height:80vh;max-height:80dvh;overflow:auto;
+  padding:1.2rem 1.4rem;border:1px solid #788b7e;border-radius:12px;color:CanvasText;background:Canvas}}
+#bundle-evidence::backdrop{{background:rgba(0,0,0,.38)}}
+#bundle-evidence .close{{float:right;font:inherit;font-size:1.4rem;cursor:pointer;color:inherit;background:transparent;border:0}}
+#bundle-evidence .map-dialog-body{{line-height:1.65;overflow-wrap:anywhere}}
 </style>
 </head><body>
 <div class="top">
@@ -3641,9 +3342,10 @@ body{{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo
   <p class="sub">{e(bundle_subtitle)} · 기준일 {e(asof)}</p>
   <div class="tabs">{''.join(tabs)}</div>
 </div>
+{bundle_dialog}
 <div class="frames">{''.join(frames)}</div>
 <div class="foot">
-  자료집 기준일 기준으로 작성된 참고자료입니다. 법률 자문이나 해당국 정부·KOICA의 공식 해석이 아닙니다.
+  각 항목에 표시한 판본과 대조일을 기준으로 작성한 참고자료입니다.
   {e(bundle_warning)}
 </div>
 <script>
@@ -3669,7 +3371,7 @@ addEventListener('resize', function(){{ var a=document.querySelector('.fr.active
 
 # ─────────────────────────────────────────────────────────── main
 
-def main() -> int:
+def build_research_site(site: Path, dist: Path) -> int:
     procurement_items = []
     for f in sorted(INST_DIR.glob("*.json")):
         procurement_items.append(json.loads(f.read_text(encoding="utf-8")))
@@ -3692,30 +3394,30 @@ def main() -> int:
     items = procurement_items + construction_models
     items.sort(key=lambda d: (country_name_sort_key(d["country"]["name"]), d["priority"]))
 
-    if SITE.exists():
-        shutil.rmtree(SITE)
-    (SITE / "model").mkdir(parents=True)
-    (SITE / "verification").mkdir(parents=True)
-    (SITE / "errata").mkdir(parents=True)
-    (SITE / "construction").mkdir(parents=True)
+    if site.exists():
+        shutil.rmtree(site)
+    (site / "model").mkdir(parents=True)
+    (site / "verification").mkdir(parents=True)
+    (site / "errata").mkdir(parents=True)
+    (site / "construction").mkdir(parents=True)
 
-    (SITE / "index.html").write_text(
+    (site / "index.html").write_text(
         clean_generated_html(build_index(items)), encoding="utf-8"
     )
-    (SITE / "verification" / "index.html").write_text(
+    (site / "verification" / "index.html").write_text(
         clean_generated_html(build_verification(items)), encoding="utf-8"
     )
-    (SITE / "errata" / "index.html").write_text(
+    (site / "errata" / "index.html").write_text(
         clean_generated_html(build_errata(items)), encoding="utf-8"
     )
     for d in items:
-        out = SITE / "model" / d["slug"]
+        out = site / "model" / d["slug"]
         out.mkdir(parents=True, exist_ok=True)
         (out / "index.html").write_text(
             clean_generated_html(build_detail(d, items)), encoding="utf-8"
         )
     if construction_items:
-        (SITE / "construction" / "index.html").write_text(
+        (site / "construction" / "index.html").write_text(
             clean_generated_html(redirect_page(
                 "../index.html?axis=construction",
                 f"건축 법·제도 | {SITE_TITLE}",
@@ -3727,7 +3429,7 @@ def main() -> int:
                 item for item in construction_models if item["countryKey"] == d["slug"]
             ]
             primary_model = min(country_models, key=lambda item: item["priority"])
-            out = SITE / "construction" / d["slug"]
+            out = site / "construction" / d["slug"]
             out.mkdir(parents=True, exist_ok=True)
             (out / "index.html").write_text(
                 clean_generated_html(redirect_page(
@@ -3738,7 +3440,7 @@ def main() -> int:
             )
             legacy_slug = f'{d["slug"]}-construction-regulations'
             if legacy_slug != primary_model["slug"]:
-                legacy_out = SITE / "model" / legacy_slug
+                legacy_out = site / "model" / legacy_slug
                 legacy_out.mkdir(parents=True, exist_ok=True)
                 (legacy_out / "index.html").write_text(
                     clean_generated_html(redirect_page(
@@ -3748,19 +3450,18 @@ def main() -> int:
                     encoding="utf-8",
                 )
 
-    n = len(list(SITE.rglob("*.html")))
+    n = len(list(site.rglob("*.html")))
     print(f"빌드 완료 — {n}개 페이지")
-    print(f"  {SITE}/index.html")
-    print(f"  {SITE}/verification/index.html")
+    print(f"  {site}/index.html")
+    print(f"  {site}/verification/index.html")
     if construction_items:
-        print(f"  {SITE}/construction/index.html  (통합 대장으로 이동)")
+        print(f"  {site}/construction/index.html  (통합 대장으로 이동)")
         for d in construction_items:
-            print(f"  {SITE}/construction/{d['slug']}/index.html  (첫 건축 model로 이동)")
+            print(f"  {site}/construction/{d['slug']}/index.html  (첫 건축 model로 이동)")
     for d in items:
-        print(f"  {SITE}/model/{d['slug']}/index.html")
+        print(f"  {site}/model/{d['slug']}/index.html")
 
     # 배포용 단일 파일 — 국가별로 dist/{country}.html 생성 (네비 없는 자족 파일)
-    dist = ROOT / "dist"
     dist.mkdir(exist_ok=True)
     countries = {}  # country_slug(= 제도 slug 접두) → 국가 한글명
     for d in items:
@@ -3774,6 +3475,156 @@ def main() -> int:
         out.write_text(clean_generated_html(html_str), encoding="utf-8")
         size_kb = len(html_str.encode("utf-8")) // 1024
         print(f"  {out}  ({size_kb}KB, 자족·오프라인)")
+    return 0
+
+
+def evidence_dialog(dialog_id):
+    return (f'<dialog class="drawer" id="{dialog_id}" aria-labelledby="map-dialog-title"><div class="pane">'
+            '<form method="dialog"><button class="close" aria-label="상세 닫기">×</button></form>'
+            '<div class="map-dialog-body"></div></div></dialog>')
+
+
+def reviewed_detail(model, items, *, standalone=False, studio_svg=None):
+    slug = model["slug"]
+    scope = model["publication"]
+    same_country = [m for m in items if country_slug(m) == country_slug(model)]
+    list_href = "../../index.html?" + urlencode({"country": country_slug(model)}) + "#results"
+    options = "".join(f'<option value="{e(m["slug"])}"{" selected" if m["slug"] == slug else ""}>{e(m["name"])}</option>'
+                      for m in same_country)
+    nav = "" if standalone else f"""<div class="subnav"><div class="wrap">
+  <a id="catalog-return" href="{e(list_href)}">국가 목록으로 돌아가기</a>
+  <label for="sel">제도 선택</label><select id="sel">{options}</select></div></div>"""
+    rows = []
+    for n in model["process"]["nodes"]:
+        refs = []
+        for b in n["legal_basis"]:
+            label = f'{b["publisher"]} · {b["law"]} · {b["edition"]} · {b["article"]}'
+            refs.append(link(e(label), b["url"]))
+            if b.get("archiveUrl"):
+                refs.append(link("같은 원문 보관 사본", b["archiveUrl"]))
+        fields = "".join(f'<dt>{e(f["label"])}</dt><dd>{e(f["value"])}</dd>' for f in n["facts"])
+        rows.append(f"""<li id="step-{e(n['id'])}" data-reviewed-step="{e(n['id'])}">
+  <h3>{e(n['name'])}</h3><p><b>{e(n['actor'])}</b> · {e(n['action'])}</p><dl class="kv">{fields}</dl>
+  <p class="cite">근거 원문 · {'<br>'.join(refs)}</p></li>""")
+    download = f"../../boards/{slug}.svg"
+    if standalone:
+        svg = studio_svg if studio_svg is not None else svg_diagram(model)
+        download = "data:image/svg+xml;base64," + base64.b64encode(svg.encode("utf-8")).decode("ascii")
+    nodes = {n["id"]: n for n in model["process"]["nodes"]}
+    edge_rows = []
+    for edge in model["process"]["edges"]:
+        ref = edge["legal_basis"][0]
+        title = f'{nodes[edge["source"]]["name"]} → {nodes[edge["target"]]["name"]}'
+        label = f'{ref["publisher"]} · {ref["law"]} · {ref["edition"]} · {ref["article"]}'
+        citation = link(e(label), ref["url"])
+        if ref.get("archiveUrl"):
+            citation += " · " + link("같은 원문 보관 사본", ref["archiveUrl"])
+        edge_rows.append(f'<li id="relation-{e(edge["id"])}" data-reviewed-transition="{e(edge["id"])}"><h3>{e(title)}</h3>'
+                         f'<p>{e(edge["label"])}</p><p class="cite">{citation}'
+                         f' · 연결 대조 {e(edge["checkedOn"])}</p></li>')
+    evidence = (f'<details class="map-evidence"><summary>연결 근거 {len(edge_rows)}건</summary>'
+                f'<ul>{"".join(edge_rows)}</ul></details>' if edge_rows else "")
+    picker = ""
+    if len(nodes) >= 3:
+        choices = "".join(f'<option value="{e(n["id"])}">{e(n["name"])}</option>' for n in nodes.values())
+        picker = (f'<label class="map-picker">항목 바로가기 <select id="map-step">'
+                  f'<option value="">항목 선택</option>{choices}</select></label>')
+    process = model["process"]
+    map_edges = [{k: edge[k] for k in ("id", "source", "target", "type", "label")} for edge in process["edges"]]
+    labels = ('<label class="legend-toggle"><input type="checkbox" id="labelall">연결 조건 모두 보기</label>'
+              if edge_rows else "")
+    mobile_detail = ('<label class="legend-toggle compact-detail"><input type="checkbox" id="map-density">노드 설명 펼치기</label>'
+                     if len(nodes) >= 6 else "")
+    map_description = ("화살표는 원문에서 확인한 연결입니다. 노드를 선택하면 앞뒤 업무와 전달 조건을 볼 수 있습니다."
+                       if edge_rows else "원문에서 확인된 기능을 표시합니다. 노드를 선택하면 담당 업무와 근거를 볼 수 있습니다.")
+    flow_width = max(425, len(process["stages"])*255 + 22)
+    density = ' data-dense="true"' if len(map_edges) > 8 else ""
+    body = f"""{nav}<main class="wrap">
+<section class="hero"><h1>{e(model['name'])}</h1><p class="lede">{e(scope['scope'])}</p>
+<p class="meta">{e(scope['label'])} · 대조일 <time>{e(scope['checkedOn'])}</time></p></section>
+<section class="blk" id="workflow"><h2>{e(model["name"])} 업무구조도</h2><p class="map-purpose">{e(process['purpose'])}</p>
+<div class="feature-map" data-view="features" data-model="{e(model["name"])}"{density} style="--flow-max:{flow_width}px">
+<div class="map-toolbar"><div class="map-views" role="group" aria-label="흐름도 보기">
+<button type="button" data-map-view="features" aria-pressed="true">기능별 흐름</button>
+<button type="button" data-map-view="actors" aria-pressed="false">담당 주체별</button></div>{picker}{labels}{mobile_detail}</div>
+{process_board_grid(model)}
+<div class="edge-captions" aria-label="연결 조건"></div>
+<p class="desc">{map_description}</p>
+<section class="map-inspector" id="map-inspector" aria-labelledby="map-selection-name" hidden>
+<p class="map-path"></p><div class="inspector-head"><h3 id="map-selection-name" tabindex="-1"></h3>
+<button type="button" class="btn" data-map-reset>전체 흐름으로</button></div><p class="selected-purpose"></p>
+<div class="map-connections"></div><div class="selected-facts"></div><button type="button" class="btn" data-map-proof>원문 근거 보기</button></section></div>
+{evidence}
+<details class="map-portrait"><summary>세로판 보기 · Korea 100 Studio</summary>
+<img alt="{e(model['name'])} 행위주체별 세로판" src="{e(download)}" loading="lazy"></details>
+<a class="btn" href="{e(download)}" download="{e(slug)}.svg">SVG 저장</a></section>
+<section class="blk"><h2>원문을 확인한 항목</h2>
+<p class="desc">각 항목에 적용 주체와 근거 위치를 표시합니다. 항목의 배열은 법정 선후관계를 뜻하지 않습니다.</p>
+<button id="copy-steps" class="btn" type="button">항목과 출처 복사</button> <small id="copy-status" role="status"></small>
+<ul class="plain" id="readable-steps">{''.join(rows)}</ul></section></main>
+{evidence_dialog("map-dialog")}"""
+    js = "var EDGES=" + script_json(map_edges) + ";\n" + DETAIL_NAV_JS + "\n" + PROCESS_BOARD_JS
+    return page(model["name"] + " | " + SITE_TITLE, body, depth=2, extra_js=js,
+                standalone=standalone, list_href=list_href)
+
+
+def reviewed_register(items, *, sources=False):
+    if sources:
+        refs = {}
+        for model in items:
+            for src in model["verification"]["sources"]:
+                refs[src["id"]] = src
+        rows = "".join(f'<li><b>{link(e(s["law"]), s["officialUrl"])}</b> · {e(s["publisher"])} · '
+                       f'{e(s["edition"])} · 대조일 {e(s["retrievedOn"])}</li>' for s in refs.values())
+        title, nav = "확인 원문", "errata"
+    else:
+        rows = "".join(f'<li><a href="../model/{e(m["slug"])}/index.html">{e(m["name"])}</a> · '
+                       f'{len(m["process"]["nodes"])}개 항목 · {e(m["publication"]["label"])} · '
+                       f'{e(m["asOfDate"])}</li>' for m in items)
+        title, nav = "공개 검증 대장", "verify"
+    return page(title + " | " + SITE_TITLE,
+                f'<main class="wrap"><section class="hero"><h1>{title}</h1></section>'
+                f'<section class="blk"><ul class="plain">{rows}</ul></section></main>', depth=1, nav=nav)
+
+
+def main() -> int:
+    from publication import reviewed_catalog, sync_public_data
+
+    items = sorted(reviewed_catalog(), key=lambda m: (country_name_sort_key(m["country"]["name"]), m["priority"]))
+    sync_public_data(items, check=True)
+    studio_svgs = studio_diagrams(items)
+    # Both generated trees belong to the build. Start clean so a withdrawn
+    # country's bundle, redirects or SVGs cannot survive a subsequent build.
+    dist = ROOT / "dist"
+    for output in (SITE, dist):
+        if output.exists():
+            shutil.rmtree(output)
+        output.mkdir(parents=True)
+
+    def write(relative, content):
+        path = SITE / relative
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(clean_generated_html(content), encoding="utf-8")
+
+    write("index.html", build_index(items, reviewed=True))
+    write("verification/index.html", reviewed_register(items))
+    write("errata/index.html", reviewed_register(items, sources=True))
+    save_boards(SITE / "boards", studio_svgs)
+    groups = {}
+    for item in items:
+        groups.setdefault(country_slug(item), []).append(item)
+        write(f'model/{item["slug"]}/index.html', reviewed_detail(item, items))
+    for country, models in groups.items():
+        label = models[0]["country"]["name"]
+        bundle = build_bundle(country, label, items, studio_svgs=studio_svgs)
+        (dist / f"{country}.html").write_text(clean_generated_html(bundle), encoding="utf-8")
+        construction = [m for m in models if m["axis"] == "construction"]
+        if construction:
+            primary = construction[0]["slug"]
+            write(f"construction/{country}/index.html", redirect_page(f"../../model/{primary}/index.html", label))
+            write(f"model/{country}-construction-regulations/index.html", redirect_page(f"../{primary}/index.html", label))
+    write("construction/index.html", redirect_page("../index.html?axis=construction", SITE_TITLE))
+    print(f"공개 사이트 {len(items)}개 제도 · {sum(len(m['process']['nodes']) for m in items)}개 확인 항목")
     return 0
 
 

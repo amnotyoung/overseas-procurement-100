@@ -1,11 +1,13 @@
 {
   "slug": "colombia-bidding-system",
-  "name": "콜롬비아 공공조달 입찰제도",
-  "oneLiner": "콜롬비아 자료집에 기재된 공공조달 입찰제도를 기관·단계·문서 기준으로 구조화한 1차 다이어그램",
+  "countryKey": "colombia",
+  "name": "콜롬비아 SECOP II 입찰 조회",
+  "oneLiner": "국가조달청이 안내하는 SECOP II 공개 검색의 범위다.",
   "axis": "bidding",
-  "type": "경쟁조달형",
+  "axisKey": "bidding",
   "priority": 1,
-  "asOfDate": "2026-01-01",
+  "type": "기관 운영안내 대조",
+  "asOfDate": "2026-12-03",
   "status": "full",
   "country": {
     "name": "콜롬비아",
@@ -13,410 +15,118 @@
     "iso3": "COL",
     "region": "중남미"
   },
+  "publication": {
+    "coverage": "reviewed-steps-only",
+    "label": "기관 운영안내 대조",
+    "scope": "국가조달청이 안내하는 SECOP II 공개 검색의 범위다.",
+    "checkedOn": "2026-12-03"
+  },
   "canvas": {
-    "purpose": "콜롬비아 자료집에 기재된 공개·제한·지명·직접구매 등 조달방식과 입찰 참여요건을 한 흐름으로 정리한다.",
-    "stakeholders": "국가공공조달청(ANCP–Colombia Compra Eficiente), 개별 국가기관·지방정부 발주기관, 발주기관, 입찰자",
+    "purpose": "국가조달청이 안내하는 SECOP II 공개 검색의 범위다.",
+    "applicability": "국가조달청이 안내하는 SECOP II 공개 검색의 범위다.",
+    "stakeholders": "공급자·시민",
     "legalBasis": [
       {
-        "law": "KOICA 2026 국가별 개발협력사업 참여전략 자료집(중남미)",
-        "lawKo": "KOICA 참여전략 자료집",
-        "kind": "donor-rule"
-      },
-      {
-        "law": "Ley 80 de 1993 — Estatuto General de Contratación de la Administración Pública",
-        "kind": "act"
-      },
-      {
-        "law": "Ley 1150 de 2007",
-        "kind": "act"
+        "law": "SECOP II 공개 검색 안내",
+        "articles": "Buscar Procesos de Contratación",
+        "url": "https://www.colombiacompra.gov.co/secop/secop-ii/busqueda-publica",
+        "kind": "official-guidance"
       }
     ],
     "authorities": [
       {
-        "name": "국가공공조달청(ANCP–Colombia Compra Eficiente)",
-        "role": "국가 조달정책·도구·표준문서와 SECOP 전자조달 체계를 총괄한다."
-      },
-      {
-        "name": "개별 국가기관·지방정부 발주기관",
-        "role": "법정 방식에 따라 계획·공고·평가·낙찰·계약관리를 수행한다.",
-        "processNodes": [
-          "P05",
-          "P06"
-        ]
+        "name": "공급자·시민",
+        "role": "계약절차 검색"
       }
     ],
     "procedure": [
-      "1. 조달계획·방식 결정 · 발주기관 — 발주기관이 적용 규정과 사업 규모에 맞는 조달방식을 결정한다.",
-      "2. 입찰공고·서류 발행 · 발주기관 — 발주기관이 지정 채널에 공고하고 입찰조건·평가기준·계약조건을 공개한다.",
-      "3. 자격·제안서 준비 · 입찰자 — 입찰자가 공고별 자격, 등록, 보증, 기술·가격 서류를 준비한다.",
-      "4. 입찰서 제출 · 입찰자 — 입찰자가 공고에 정한 방식과 기한에 맞춰 입찰서를 제출한다.",
-      "5. 개찰·적격심사 · 개별 국가기관·지방정부 발주기관 — 담당 기관이 입찰서를 개찰하고 필수요건과 적격 여부를 확인한다. (단계 근거 확인 필요)",
-      "6. 평가·낙찰 · 개별 국가기관·지방정부 발주기관 — 공고된 평가기준으로 기술·가격을 평가하고 낙찰자를 결정·통지한다.",
-      "7. 계약 체결·이행 · 발주기관 — 낙찰자가 요구 보증·등록을 완료하고 발주기관과 계약을 체결·이행한다."
+      "공개 검색에서 발주기관명, 절차 번호 또는 조달 대상 설명 등으로 계약절차를 찾을 수 있다."
     ],
-    "applicability": "자료집에 기재된 콜롬비아의 공공조달 또는 개발협력 사업을 대상으로 한다. 자료집 발췌: 국제입찰 및 외국인의 입찰 참가 요건(입찰법 제3조 및 15조)",
-    "submittedDocuments": [
-      {
-        "actor": "참여기관·입찰자",
-        "documents": [
-          "입찰공고",
-          "입찰서 및 자격증빙",
-          "가격·기술 제안",
-          "낙찰통지서",
-          "계약서"
-        ]
-      }
-    ],
-    "bottlenecks": [
-      "자료집 기반 1차 구조화이므로 실제 참여 전 발주기관 공고와 현행 규정을 다시 확인해야 한다.",
-      "금액·기한·제출서류와 외국기업 참여요건은 개별 공고에서 재확인해야 한다."
-    ],
-    "entryBarriers": [
-      "외국 기업의 등록·인허가·현지어·현지대리인 요건은 개별 공고와 담당 기관에서 확인해야 한다."
-    ],
-    "stakeholdersFromAuthorities": true,
-    "procedureFromNodes": true
+    "submittedDocuments": [],
+    "entryBarriers": [],
+    "bottlenecks": []
   },
   "sourceRefs": [
     {
-      "document": "KOICA 2026 국가별 개발협력사업 참여전략 자료집(중남미)",
-      "pages": "81-97",
-      "pdfPages": "81-97",
-      "section": "Ⅲ. 협력국 개발협력 조달시장 참여방안 - 협력국 입찰 제도"
+      "document": "SECOP II 공개 검색 안내",
+      "section": "Buscar Procesos de Contratación",
+      "url": "https://www.colombiacompra.gov.co/secop/secop-ii/busqueda-publica"
     }
   ],
-  "related": [
-    "colombia-procurement-governance",
-    "colombia-oda-project-pipeline"
-  ],
-  "fieldVerification": [
-    {
-      "item": "현행 기관·법령 및 핵심 적용체계",
-      "question": "연결한 공식 법령·기관 역할이 현재 모델의 핵심 경로와 일치하는가?",
-      "status": "confirmed"
-    },
-    {
-      "item": "금액·기한·보증·제출서류와 개별 공고",
-      "question": "최신 하위규정과 실제 공고에서 정량 요건·예외가 동일하게 적용되는가?",
-      "status": "confirmed"
-    }
-  ],
+  "related": [],
+  "fieldVerification": [],
+  "sourceQuotes": [],
   "verification": {
-    "status": "article-verified",
-    "verifiedAt": "2026-07-29",
-    "method": "Función Pública 현행 통합본에서 Ley 80/1993, Ley 1150/2007 및 Decreto 1082/2015의 적용·방식·금액·기한·보증·이의·예외 조문을 직접 대조하고 2026년 Decreto 287의 최신 개정 범위를 확인했다.",
-    "scope": "Ley 80 arts.1~3, 13, 20, 23~30, 32~41, 60~77; Ley 1150 arts.1~7, 9~11, 20, 31~33; Decreto 1082 arts.2.2.1.1.1.3.1~2.2.1.2.5.2.1 중 계획·선정·보증 조문을 확인했다.",
-    "notes": [
-      "menor cuantía는 기관 연간예산 구간에 따라 280~1,000 SMMLV이고 mínima cuantía는 그 10% 이하이므로 기관별 PAA·예산을 함께 확인해야 한다.",
-      "입찰보증과 계약이행보증은 원칙적으로 각각 제안가·계약가의 최소 10%이며 초대형 계약과 최소금액·직접계약에는 법정 조정·면제가 있다.",
-      "2026 Decreto 287은 장애인 고용·참여 우대조항을 개정했으며 이번에 확인한 기준금액·보증·이의 조문은 변경하지 않았다."
-    ],
+    "status": "source-document",
+    "verifiedAt": "2026-12-03",
+    "scope": "국가조달청이 안내하는 SECOP II 공개 검색의 범위다.",
+    "method": "공개된 각 항목의 행위와 적용 범위를 표기한 판본과 원문 위치에서 대조했다.",
     "sources": [
       {
-        "law": "KOICA 2026 국가별 개발협력사업 참여전략 자료집(중남미)",
-        "kind": "donor-rule",
-        "publisher": "한국국제협력단(KOICA)",
-        "officialUrl": "https://www.koica.go.kr/",
-        "retrievedOn": "2026-07-28"
-      },
-      {
-        "law": "Ley 80 de 1993 — Estatuto General de Contratación de la Administración Pública",
-        "kind": "act",
-        "publisher": "Agencia Nacional de Contratación Pública — Colombia Compra Eficiente",
-        "officialUrl": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=304",
-        "retrievedOn": "2026-07-29",
-        "articlesChecked": "arts.1~3, 13, 20, 23~30, 32~41, 60~77; 특히 arts.24~25, 30, 60~61, 75~77"
-      },
-      {
-        "law": "Ley 1150 de 2007",
-        "kind": "act",
-        "publisher": "Agencia Nacional de Contratación Pública — Colombia Compra Eficiente",
-        "officialUrl": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=184686",
-        "retrievedOn": "2026-07-29",
-        "articlesChecked": "arts.1~7, 9~11, 20, 31~33; 특히 art.2 방식·금액, art.7 보증, art.20 국제협력재원"
-      },
-      {
-        "law": "Decreto 1082 de 2015 — Decreto Único Reglamentario del Sector Planeación Nacional",
-        "kind": "regulation",
-        "publisher": "Departamento Administrativo de la Función Pública",
-        "officialUrl": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=77653",
-        "retrievedOn": "2026-07-29",
-        "articlesChecked": "arts.2.2.1.1.1.4.1~2.2.1.1.2.3.1, 2.2.1.2.1.1.1~2.2.1.2.1.5.5, 2.2.1.2.3.1.1~2.2.1.2.3.1.17"
-      },
-      {
-        "law": "Decreto 287 de 2026 — modificación del Decreto 1082 de 2015",
-        "kind": "regulation",
-        "publisher": "Departamento Administrativo de la Función Pública",
-        "officialUrl": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=273496",
-        "retrievedOn": "2026-07-29",
-        "articlesChecked": "arts.1~2; Decreto 1082 arts.2.2.1.2.4.2.6~2.2.1.2.4.2.8 개정 범위"
+        "id": "co-secop",
+        "law": "SECOP II 공개 검색 안내",
+        "officialName": "SECOP II 공개 검색 안내",
+        "publisher": "콜롬비아 국가조달청(Colombia Compra Eficiente)",
+        "officialUrl": "https://www.colombiacompra.gov.co/secop/secop-ii/busqueda-publica",
+        "statusUrl": "https://www.colombiacompra.gov.co/secop/secop-ii/busqueda-publica",
+        "edition": "Búsqueda pública",
+        "kind": "official-guidance",
+        "retrievedOn": "2026-12-02",
+        "sha256": "d046f0f6d22e9b1ca1a7a10b0727bb294e013c4c9dc37962fe8782f2bc92036e",
+        "articlesChecked": "Buscar Procesos de Contratación"
       }
     ],
-    "articleAudit": {
-      "instrumentStatus": [
-        {
-          "instrument": "Ley 80 de 1993 — Estatuto General de Contratación",
-          "status": "amended",
-          "checkedOn": "2026-07-29",
-          "effectiveDate": "Effective 1993-10-28; partially amended and repealed by Ley 1150 de 2007 and later laws",
-          "evidenceUrl": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=304",
-          "finding": "Función Pública의 2026-07-28 생성 통합본이 현행 조문과 Ley 1150·Ley 1882 등 개정·부분폐지 주석을 제공하며 법 전체의 폐지 표시는 없다."
-        },
-        {
-          "instrument": "Ley 1150 de 2007",
-          "status": "amended",
-          "checkedOn": "2026-07-29",
-          "effectiveDate": "Promulgated 2007-07-16; generally effective six months later under art.33, with arts.9 and 17 effective on promulgation",
-          "evidenceUrl": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=184686",
-          "finding": "2026-07-28 생성 통합본에서 현행 선정방식·전자조달·보증·국제협력재원 규칙과 후속 개정사항을 확인했다."
-        },
-        {
-          "instrument": "Decreto 1082 de 2015",
-          "status": "amended",
-          "checkedOn": "2026-07-29",
-          "effectiveDate": "Published and effective 2015-05-26; modified most recently in relevant current registry by Decreto 287 de 2026 effective 2026-03-20",
-          "evidenceUrl": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=273496",
-          "finding": "Decreto 287/2026은 장애인 참여 우대 관련 arts.2.2.1.2.4.2.6~8을 개정하며 본 감사의 금액·기한·보증 조문은 변경하지 않는다."
-        },
-        {
-          "instrument": "Decreto 1510 de 2013 procurement regulations",
-          "status": "superseded",
-          "checkedOn": "2026-07-29",
-          "effectiveDate": "Compiled and superseded by Decreto 1082 de 2015 art.3.1.1 from 2015-05-26",
-          "evidenceUrl": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=77653",
-          "finding": "Decreto 1082 art.3.1.1이 동일 분야 규정을 통합 폐지하며 각 현행 조문은 1510/2013의 원조문 출처를 주석으로 남긴다."
-        }
-      ],
-      "requirements": {
-        "thresholds": {
-          "status": "confirmed",
-          "articles": "Ley 1150 art.2(2)(b) and art.2(5); Decreto 1082 arts.2.2.1.2.1.5.1~5.5",
-          "finding": "기관 연간예산이 120,000 SMMLV 미만이면 menor cuantía 280 SMMLV, 이후 예산구간별 450·650·850, 1,200,000 SMMLV 이상이면 1,000 SMMLV다. mínima cuantía는 해당 기관 menor cuantía의 10% 이하이다.",
-          "evidenceUrl": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=184686"
-        },
-        "deadlines": {
-          "status": "confirmed",
-          "articles": "Ley 80 art.30(4)~(9); Ley 1150 art.2(5); Decreto 1082 arts.2.2.1.1.2.1.4, 2.2.1.1.2.2.1 and 2.2.1.2.1.5.2",
-          "finding": "입찰초안 의견기간은 공개입찰 10영업일, 간이선정·컨설턴트선정 5영업일이고 공개입찰 평가보고서 의견기간은 5영업일이다. mínima cuantía는 초청공고·제안서 제출·평가보고서 의견에 각각 최소 1영업일을 둔다.",
-          "evidenceUrl": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=77653"
-        },
-        "bidSecurity": {
-          "status": "confirmed",
-          "articles": "Ley 1150 art.7; Decreto 1082 arts.2.2.1.2.3.1.6 and 2.2.1.2.3.1.9",
-          "finding": "입찰보증은 원칙적으로 제안가의 최소 10%이며 계약이행보증 승인까지 유효해야 한다. 100만 SMMLV 초과 제안은 규모에 따라 2.5%·1%·0.5%까지 낮출 수 있고 mínima cuantía는 발주기관이 요구 여부를 결정한다.",
-          "evidenceUrl": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=77653"
-        },
-        "performanceSecurity": {
-          "status": "confirmed",
-          "articles": "Ley 1150 art.7; Decreto 1082 arts.2.2.1.2.3.1.7 and 2.2.1.2.3.1.12~17",
-          "finding": "계약이행보증은 원칙적으로 계약가의 최소 10%이고 계약청산까지 유효하다. 100만 SMMLV 초과 계약은 2.5%·1%·0.5% 구간이 가능하며 선급·임금·공사안정성 등은 별도 담보율·기간을 적용한다.",
-          "evidenceUrl": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=77653"
-        },
-        "complaints": {
-          "status": "confirmed",
-          "articles": "Ley 80 arts.24(2)~(7), 30(8)~(10) and 77; Decreto 1082 arts.2.2.1.2.1.1.2 and 2.2.1.2.1.5.2(6)",
-          "finding": "입찰자는 공개된 평가보고서에 공개입찰 5영업일, 간이·컨설턴트선정 3영업일, mínima cuantía 최소 1영업일 동안 의견을 제출한다. 계약행정행위는 원칙적으로 reposición 대상이나 낙찰행위는 행정상 불복이 없고 취소·권리회복 소송으로 다툰다.",
-          "evidenceUrl": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=304"
-        },
-        "exceptions": {
-          "status": "confirmed",
-          "articles": "Ley 1150 arts.2(2)~(5), 7 and 20; Decreto 1082 arts.2.2.1.2.1.4.1~11, 2.2.1.2.1.4.5 and 2.2.1.2.1.5.5",
-          "finding": "간이선정·컨설턴트선정·직접계약·최소금액 사유가 공개입찰 원칙의 예외다. 직접계약과 mínima cuantía 보증은 의무가 아니며, 국제협력기관 재원이 50% 이상이면 해당 기관 규칙을 적용할 수 있고 그 미만이면 Ley 80 절차를 따른다.",
-          "evidenceUrl": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=184686"
-        }
-      }
-    },
-    "discrepancies": [
-      {
-        "field": "canvas.legalBasis·authorities / 현행 조달법·기관",
-        "sourceText": "자료집 추출본은 법령을 '년 법률'로 잘못 절단하고 연간조달계획(PAA)을 담당기관처럼 배열한다.",
-        "actualText": "현행 공공계약의 기본축은 Ley 80 de 1993과 Ley 1150 de 2007이며, 국가공공조달청 ANCP–Colombia Compra Eficiente가 조달정책·도구와 SECOP를 총괄한다. PAA는 기관이 아니라 연간조달계획이다.",
-        "citation": "Ley 80 de 1993; Ley 1150 de 2007; Colombia Compra Eficiente official legal portal",
-        "impact": "법적 근거와 책임기관을 혼동하면 SECOP 공고·계획과 기관 결정을 잘못 해석할 수 있다.",
-        "action": "절단된 법령명과 PAA 기관 오인을 제거하고 ANCP-CCE와 개별 발주기관의 역할을 분리했다.",
-        "userAction": "개별 절차는 SECOP 공고와 적용 법률을 확인하고, 국제협력기관 재원 계약은 Ley 1150 art.20의 재원비율별 적용을 별도 검토한다.",
-        "severity": "high",
-        "review": {
-          "topic": "Current procurement law and responsible authorities",
-          "guideSays": "The extracted guide truncates the law title and lists the Annual Procurement Plan as if it were an authority.",
-          "lawSays": "Laws 80 of 1993 and 1150 of 2007 form the core framework; ANCP–Colombia Compra Eficiente leads national procurement policy and SECOP, while each contracting entity conducts its procedure.",
-          "impact": "Confusing a planning instrument with an authority obscures responsibility and the applicable legal route.",
-          "verify": "Check the SECOP notice and applicable statute; separately assess Law 1150 article 20 for internationally funded contracts."
-        },
-        "upstream": {
-          "priority": "정정 요망",
-          "state": "not-reported",
-          "suggestedText": "절단된 법령명과 PAA 기관 오인을 제거하고 ANCP-CCE와 개별 발주기관의 역할을 분리했다."
-        },
-        "id": "colombia-bidding-system-D01",
-        "sourcePage": "",
-        "sourceSection": "",
-        "citationSources": [
-          {
-            "title": "Ley 80 de 1993 — Estatuto General de Contratación de la Administración Pública",
-            "url": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=304"
-          },
-          {
-            "title": "Ley 1150 de 2007",
-            "url": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=184686"
-          }
-        ]
-      }
-    ],
+    "discrepancies": [],
     "unresolved": []
   },
   "process": {
+    "purpose": "공급자와 시민이 SECOP II에서 발주기관명·절차 번호·조달 대상 설명으로 계약절차를 찾는다.",
     "lanes": [
-      "발주기관",
-      "입찰자",
-      "평가·계약기관"
+      "공급자·시민"
     ],
     "stages": [
-      "G1 준비·공고",
-      "G2 제출",
-      "G3 평가",
-      "G4 계약"
+      "계약절차 검색"
     ],
     "nodes": [
       {
         "id": "P01",
-        "name": "조달계획·방식 결정",
-        "lane": "발주기관",
-        "stage": "G1 준비·공고",
-        "type": "gateway",
-        "status": "current",
-        "actor": "발주기관",
-        "action": "발주기관이 적용 규정과 사업 규모에 맞는 조달방식을 결정한다.",
-        "requirementRefs": [
-          "thresholds"
-        ]
-      },
-      {
-        "id": "P02",
-        "name": "입찰공고·서류 발행",
-        "lane": "발주기관",
-        "stage": "G1 준비·공고",
-        "type": "notice",
-        "status": "current",
-        "actor": "발주기관",
-        "action": "발주기관이 지정 채널에 공고하고 입찰조건·평가기준·계약조건을 공개한다.",
-        "requirementRefs": [
-          "deadlines"
-        ]
-      },
-      {
-        "id": "P03",
-        "name": "자격·제안서 준비",
-        "lane": "입찰자",
-        "stage": "G2 제출",
-        "type": "task",
-        "status": "risk",
-        "actor": "입찰자",
-        "action": "입찰자가 공고별 자격, 등록, 보증, 기술·가격 서류를 준비한다.",
-        "requirementRefs": [
-          "bidSecurity"
-        ]
-      },
-      {
-        "id": "P04",
-        "name": "입찰서 제출",
-        "lane": "입찰자",
-        "stage": "G2 제출",
-        "type": "task",
-        "status": "waiting",
-        "actor": "입찰자",
-        "action": "입찰자가 공고에 정한 방식과 기한에 맞춰 입찰서를 제출한다.",
-        "requirementRefs": [
-          "deadlines"
-        ]
-      },
-      {
-        "id": "P05",
-        "name": "개찰·적격심사",
-        "lane": "평가·계약기관",
-        "stage": "G3 평가",
-        "type": "task",
-        "status": "waiting",
-        "actor": "개별 국가기관·지방정부 발주기관",
-        "action": "담당 기관이 입찰서를 개찰하고 필수요건과 적격 여부를 확인한다.",
-        "actorScope": "authority",
-        "basisStatus": "pending",
-        "basisReview": {
-          "checkedOn": "2026-11-16",
-          "finding": "법률 1882/2018 제1조에서 공공공사 이중봉투 방식의 자격평가와 가격봉투 개봉을 확인했다. 일반 입찰의 개찰 담당자를 지정하는 원문을 추가 확인한다."
-        }
-      },
-      {
-        "id": "P06",
-        "name": "평가·낙찰",
-        "lane": "평가·계약기관",
-        "stage": "G3 평가",
-        "type": "gateway",
-        "status": "waiting",
-        "actor": "개별 국가기관·지방정부 발주기관",
-        "action": "공고된 평가기준으로 기술·가격을 평가하고 낙찰자를 결정·통지한다.",
-        "actorScope": "authority",
-        "guideRef": {
-          "path": "sources/koica-2026/latin-america/colombia.txt",
-          "start": 290,
-          "end": 294,
-          "excerpt": "입찰자격심사 법적 자격, 실적, 재정적·조직적 역량 등을 기준으로 심사 기술적, 경제적 요소를 중심으로 평가 낙찰자 선정 - (필수) 가격, 품질, 국가산업 진흥 요소 평가사항 (Selection) - (선택) 지속가능한 요소 (장애인기업, 중소기업 우대 등)"
-        }
-      },
-      {
-        "id": "P07",
-        "name": "계약 체결·이행",
-        "lane": "발주기관",
-        "stage": "G4 계약",
-        "type": "task",
-        "status": "waiting",
-        "actor": "발주기관",
-        "action": "낙찰자가 요구 보증·등록을 완료하고 발주기관과 계약을 체결·이행한다.",
-        "requirementRefs": [
-          "performanceSecurity"
-        ]
+        "name": "계약절차 검색",
+        "actor": "공급자·시민",
+        "action": "공개 검색에서 발주기관명, 절차 번호 또는 조달 대상 설명 등으로 계약절차를 찾을 수 있다.",
+        "type": "action",
+        "status": "done",
+        "lane": "공급자·시민",
+        "legal_basis": [
+          {
+            "sourceId": "co-secop",
+            "law": "SECOP II 공개 검색 안내",
+            "article": "Buscar Procesos de Contratación",
+            "url": "https://www.colombiacompra.gov.co/secop/secop-ii/busqueda-publica",
+            "kind": "official-guidance",
+            "edition": "Búsqueda pública",
+            "publisher": "콜롬비아 국가조달청(Colombia Compra Eficiente)"
+          }
+        ],
+        "facts": [
+          {
+            "label": "조회 대상",
+            "value": "계약절차"
+          },
+          {
+            "label": "검색 조건",
+            "value": "발주기관명, 절차 번호 또는 조달 대상 설명 등"
+          }
+        ],
+        "stage": "계약절차 검색",
+        "purpose": "발주기관이나 절차 번호 등으로 공개 계약절차를 찾는다.",
+        "emphasis": "key",
+        "signals": [],
+        "outcomes": []
       }
     ],
-    "edges": [
-      {
-        "id": "E01",
-        "source": "P01",
-        "target": "P02",
-        "type": "sequence"
-      },
-      {
-        "id": "E02",
-        "source": "P02",
-        "target": "P03",
-        "type": "sequence"
-      },
-      {
-        "id": "E03",
-        "source": "P03",
-        "target": "P04",
-        "type": "sequence"
-      },
-      {
-        "id": "E04",
-        "source": "P04",
-        "target": "P05",
-        "type": "sequence"
-      },
-      {
-        "id": "E05",
-        "source": "P05",
-        "target": "P06",
-        "type": "sequence"
-      },
-      {
-        "id": "E06",
-        "source": "P06",
-        "target": "P07",
-        "type": "sequence"
-      }
-    ],
+    "edges": [],
     "warnings": [
-      "개별 입찰·사업 착수 전 담당 기관에 절차, 서류, 기한을 재확인해야 한다."
+      "각 항목은 확인된 범위만 설명한다. 항목 사이의 선후관계와 전체 절차는 별도 확인 대상이다."
     ]
   }
 }

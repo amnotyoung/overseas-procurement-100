@@ -1,526 +1,78 @@
-# 협력국 검수 대장
-
-협력국 44개국 · 발행기관 원본 대기 1건 · 조달 근거 미연결 125단계
-
-조달 데이터 스키마 v0.1 · 44개국 × 3축 · 전체 132개 모델에 캔버스와 절차도 적용
-
-## 발행기관 원본 대기
-
-- **모잠비크** · [제Ⅰ시리즈 제148호 · Decreto n.º 46/2026 (2026-08-05)](<https://www.inm.gov.mz/pt-br/content/br-n%C2%BA-148-de-050826-boletim-da-rep%C3%BAblica-i-serie>) · 재공포 조달규정 제53조 제1·2항 (MOZ-BR-2026-148-ART53)
-  - 2026-11-16 확인 · INM 공식 목차에서 제46/2026호의 시작 면(1327쪽)을 확인했다. 제53조의 발행기관 제공 본문은 확보 대기 중이다.
-  - 다음 작업 · INM 전자판에서 제53조 제1·2항 전문을 확보한다. 일반 공개입찰의 최소 21일과 공고일·서류 제공일 중 늦은 날부터 계산한다는 문언을 확인하고 원본 위치를 기록한다.
-  - 영향 제도 · [입찰](../data/institutions/mozambique-bidding-system.json), [거버넌스](../data/institutions/mozambique-procurement-governance.json), [사업형성](../data/institutions/mozambique-oda-project-pipeline.json)
-
-## 국가별 검수 현황
-
-국가명을 누르면 근거 미연결 단계가 열린다. 날짜는 원천 모델에 기록된 검증일이며 대장 생성일이나 국가 전체의 재검수일을 뜻하지 않는다. 건축 자료는 기존 국가 등급과 확인일을 표시한다.
-
-| 국가 | 원본 대기 | 입찰 | 거버넌스 | 사업형성 | 조달 모델 확인일 (입찰 / 거버넌스 / 사업형성) | 건축 등급 · 확인일 |
-|---|---:|---:|---:|---:|---|---|
-| [DR콩고](#pending-dr-congo) | 0 | 0 | 2 | 1 | [2026-07-29](../data/institutions/dr-congo-bidding-system.json) / [2026-07-29](../data/institutions/dr-congo-procurement-governance.json) / [2026-07-29](../data/institutions/dr-congo-oda-project-pipeline.json) | [law-linked · 2026-08-07](../data/construction-regulations/dr-congo.json) |
-| [가나](#pending-ghana) | 0 | 0 | 2 | 0 | [2026-07-29](../data/institutions/ghana-bidding-system.json) / [2026-07-29](../data/institutions/ghana-procurement-governance.json) / [2026-07-29](../data/institutions/ghana-oda-project-pipeline.json) | [law-linked · 2026-08-07](../data/construction-regulations/ghana.json) |
-| [과테말라](#pending-guatemala) | 0 | 0 | 2 | 2 | [2026-07-29](../data/institutions/guatemala-bidding-system.json) / [2026-07-29](../data/institutions/guatemala-procurement-governance.json) / [2026-07-29](../data/institutions/guatemala-oda-project-pipeline.json) | [law-linked · 2026-08-07](../data/construction-regulations/guatemala.json) |
-| [나이지리아](#pending-nigeria) | 0 | 0 | 0 | 2 | [2026-07-29](../data/institutions/nigeria-bidding-system.json) / [2026-07-29](../data/institutions/nigeria-procurement-governance.json) / [2026-07-29](../data/institutions/nigeria-oda-project-pipeline.json) | [law-linked · 2026-08-07](../data/construction-regulations/nigeria.json) |
-| [네팔](#pending-nepal) | 0 | 0 | 0 | 1 | [2026-07-22](../data/institutions/nepal-bidding-system.json) / [2026-07-22](../data/institutions/nepal-procurement-governance.json) / [2026-07-23](../data/institutions/nepal-oda-project-pipeline.json) | [law-linked · 2026-08-07](../data/construction-regulations/nepal.json) |
-| [도미니카공화국](#pending-dominican-republic) | 0 | 0 | 0 | 2 | [2026-07-29](../data/institutions/dominican-republic-bidding-system.json) / [2026-07-29](../data/institutions/dominican-republic-procurement-governance.json) / [2026-07-29](../data/institutions/dominican-republic-oda-project-pipeline.json) | [law-linked · 2026-08-07](../data/construction-regulations/dominican-republic.json) |
-| [동티모르](#pending-timor-leste) | 0 | 0 | 2 | 1 | [2026-07-29](../data/institutions/timor-leste-bidding-system.json) / [2026-07-29](../data/institutions/timor-leste-procurement-governance.json) / [2026-07-29](../data/institutions/timor-leste-oda-project-pipeline.json) | [law-linked · 2026-08-07](../data/construction-regulations/timor-leste.json) |
-| [라오스](#pending-laos) | 0 | 0 | 0 | 2 | [2026-07-29](../data/institutions/laos-bidding-system.json) / [2026-07-29](../data/institutions/laos-procurement-governance.json) / [2026-07-29](../data/institutions/laos-oda-project-pipeline.json) | [law-linked · 2026-08-07](../data/construction-regulations/laos.json) |
-| [르완다](#pending-rwanda) | 0 | 0 | 1 | 1 | [2026-07-29](../data/institutions/rwanda-bidding-system.json) / [2026-07-29](../data/institutions/rwanda-procurement-governance.json) / [2026-07-29](../data/institutions/rwanda-oda-project-pipeline.json) | [law-linked · 2026-08-07](../data/construction-regulations/rwanda.json) |
-| [모로코](#pending-morocco) | 0 | 0 | 2 | 1 | [2026-07-29](../data/institutions/morocco-bidding-system.json) / [2026-07-29](../data/institutions/morocco-procurement-governance.json) / [2026-07-29](../data/institutions/morocco-oda-project-pipeline.json) | [law-linked · 2026-08-07](../data/construction-regulations/morocco.json) |
-| [모잠비크](#pending-mozambique) | 1 | 2 | 2 | 1 | [2026-07-29](../data/institutions/mozambique-bidding-system.json) / [2026-07-29](../data/institutions/mozambique-procurement-governance.json) / [2026-07-29](../data/institutions/mozambique-oda-project-pipeline.json) | [law-linked · 2026-08-07](../data/construction-regulations/mozambique.json) |
-| [몽골](#pending-mongolia) | 0 | 0 | 2 | 0 | [2026-07-29](../data/institutions/mongolia-bidding-system.json) / [2026-07-29](../data/institutions/mongolia-procurement-governance.json) / [2026-07-29](../data/institutions/mongolia-oda-project-pipeline.json) | [article-verified · 2026-08-07](../data/construction-regulations/mongolia.json) |
-| [미얀마](#pending-myanmar) | 0 | 0 | 4 | 2 | [2026-07-29](../data/institutions/myanmar-bidding-system.json) / [2026-07-29](../data/institutions/myanmar-procurement-governance.json) / [2026-07-29](../data/institutions/myanmar-oda-project-pipeline.json) | [law-linked · 2026-08-07](../data/construction-regulations/myanmar.json) |
-| [방글라데시](#pending-bangladesh) | 0 | 0 | 2 | 3 | [2026-07-28](../data/institutions/bangladesh-bidding-system.json) / [2026-07-28](../data/institutions/bangladesh-procurement-governance.json) / [2026-07-28](../data/institutions/bangladesh-oda-project-pipeline.json) | [law-linked · 2026-08-07](../data/construction-regulations/bangladesh.json) |
-| [베트남](#pending-vietnam) | 0 | 1 | 1 | 3 | [2026-07-29](../data/institutions/vietnam-bidding-system.json) / [2026-07-29](../data/institutions/vietnam-procurement-governance.json) / [2026-07-29](../data/institutions/vietnam-oda-project-pipeline.json) | [law-linked · 2026-08-07](../data/construction-regulations/vietnam.json) |
-| [볼리비아](#pending-bolivia) | 0 | 0 | 2 | 2 | [2026-07-29](../data/institutions/bolivia-bidding-system.json) / [2026-07-29](../data/institutions/bolivia-procurement-governance.json) / [2026-07-29](../data/institutions/bolivia-oda-project-pipeline.json) | [law-linked · 2026-08-07](../data/construction-regulations/bolivia.json) |
-| [세네갈](#pending-senegal) | 0 | 0 | 2 | 1 | [2026-07-29](../data/institutions/senegal-bidding-system.json) / [2026-07-29](../data/institutions/senegal-procurement-governance.json) / [2026-07-29](../data/institutions/senegal-oda-project-pipeline.json) | [law-linked · 2026-08-07](../data/construction-regulations/senegal.json) |
-| [스리랑카](#pending-sri-lanka) | 0 | 0 | 0 | 4 | [2026-07-29](../data/institutions/sri-lanka-bidding-system.json) / [2026-07-29](../data/institutions/sri-lanka-procurement-governance.json) / [2026-07-29](../data/institutions/sri-lanka-oda-project-pipeline.json) | [law-linked · 2026-08-07](../data/construction-regulations/sri-lanka.json) |
-| [아제르바이잔](#pending-azerbaijan) | 0 | 0 | 1 | 0 | [2026-07-28](../data/institutions/azerbaijan-bidding-system.json) / [2026-07-28](../data/institutions/azerbaijan-procurement-governance.json) / [2026-07-28](../data/institutions/azerbaijan-oda-project-pipeline.json) | [law-linked · 2026-08-07](../data/construction-regulations/azerbaijan.json) |
-| [에콰도르](#pending-ecuador) | 0 | 0 | 1 | 1 | [2026-07-29](../data/institutions/ecuador-bidding-system.json) / [2026-07-29](../data/institutions/ecuador-procurement-governance.json) / [2026-07-29](../data/institutions/ecuador-oda-project-pipeline.json) | [law-linked · 2026-08-07](../data/construction-regulations/ecuador.json) |
-| [에티오피아](#pending-ethiopia) | 0 | 0 | 1 | 0 | [2026-07-29](../data/institutions/ethiopia-bidding-system.json) / [2026-07-29](../data/institutions/ethiopia-procurement-governance.json) / [2026-07-29](../data/institutions/ethiopia-oda-project-pipeline.json) | [law-linked · 2026-08-07](../data/construction-regulations/ethiopia.json) |
-| [엘살바도르](#pending-el-salvador) | 0 | 0 | 0 | 5 | [2026-07-29](../data/institutions/el-salvador-bidding-system.json) / [2026-07-29](../data/institutions/el-salvador-procurement-governance.json) / [2026-07-29](../data/institutions/el-salvador-oda-project-pipeline.json) | [law-linked · 2026-08-07](../data/construction-regulations/el-salvador.json) |
-| [요르단](#pending-jordan) | 0 | 0 | 2 | 1 | [2026-07-29](../data/institutions/jordan-bidding-system.json) / [2026-07-29](../data/institutions/jordan-procurement-governance.json) / [2026-07-29](../data/institutions/jordan-oda-project-pipeline.json) | [law-linked · 2026-08-07](../data/construction-regulations/jordan.json) |
-| [우간다](#pending-uganda) | 0 | 0 | 1 | 0 | [2026-07-29](../data/institutions/uganda-bidding-system.json) / [2026-07-29](../data/institutions/uganda-procurement-governance.json) / [2026-07-29](../data/institutions/uganda-oda-project-pipeline.json) | [law-linked · 2026-08-07](../data/construction-regulations/uganda.json) |
-| [우즈베키스탄](#pending-uzbekistan) | 0 | 0 | 1 | 3 | [2026-07-29](../data/institutions/uzbekistan-bidding-system.json) / [2026-07-29](../data/institutions/uzbekistan-procurement-governance.json) / [2026-07-29](../data/institutions/uzbekistan-oda-project-pipeline.json) | [law-linked · 2026-08-07](../data/construction-regulations/uzbekistan.json) |
-| [우크라이나](#pending-ukraine) | 0 | 0 | 2 | 1 | [2026-07-29](../data/institutions/ukraine-bidding-system.json) / [2026-07-29](../data/institutions/ukraine-procurement-governance.json) / [2026-07-29](../data/institutions/ukraine-oda-project-pipeline.json) | [law-linked · 2026-08-07](../data/construction-regulations/ukraine.json) |
-| [이집트](#pending-egypt) | 0 | 0 | 2 | 1 | [2026-07-29](../data/institutions/egypt-bidding-system.json) / [2026-07-29](../data/institutions/egypt-procurement-governance.json) / [2026-07-29](../data/institutions/egypt-oda-project-pipeline.json) | [law-linked · 2026-08-07](../data/construction-regulations/egypt.json) |
-| [인도네시아](#pending-indonesia) | 0 | 1 | 2 | 3 | [2026-07-29](../data/institutions/indonesia-bidding-system.json) / [2026-07-29](../data/institutions/indonesia-procurement-governance.json) / [2026-07-29](../data/institutions/indonesia-oda-project-pipeline.json) | [law-linked · 2026-08-07](../data/construction-regulations/indonesia.json) |
-| [카메룬](#pending-cameroon) | 0 | 0 | 2 | 0 | [2026-07-29](../data/institutions/cameroon-bidding-system.json) / [2026-07-29](../data/institutions/cameroon-procurement-governance.json) / [2026-07-29](../data/institutions/cameroon-oda-project-pipeline.json) | [law-linked · 2026-08-07](../data/construction-regulations/cameroon.json) |
-| [캄보디아](#pending-cambodia) | 0 | 0 | 2 | 0 | [2026-07-29](../data/institutions/cambodia-bidding-system.json) / [2026-07-29](../data/institutions/cambodia-procurement-governance.json) / [2026-07-29](../data/institutions/cambodia-oda-project-pipeline.json) | [law-linked · 2026-08-07](../data/construction-regulations/cambodia.json) |
-| [케냐](#pending-kenya) | 0 | 0 | 1 | 1 | [2026-07-29](../data/institutions/kenya-bidding-system.json) / [2026-07-29](../data/institutions/kenya-procurement-governance.json) / [2026-07-29](../data/institutions/kenya-oda-project-pipeline.json) | [law-linked · 2026-08-07](../data/construction-regulations/kenya.json) |
-| [코트디부아르](#pending-cote-divoire) | 0 | 0 | 0 | 3 | [2026-07-29](../data/institutions/cote-divoire-bidding-system.json) / [2026-07-29](../data/institutions/cote-divoire-procurement-governance.json) / [2026-07-29](../data/institutions/cote-divoire-oda-project-pipeline.json) | [law-linked · 2026-08-07](../data/construction-regulations/cote-divoire.json) |
-| [콜롬비아](#pending-colombia) | 0 | 1 | 0 | 1 | [2026-07-29](../data/institutions/colombia-bidding-system.json) / [2026-07-29](../data/institutions/colombia-procurement-governance.json) / [2026-07-29](../data/institutions/colombia-oda-project-pipeline.json) | [law-linked · 2026-08-07](../data/construction-regulations/colombia.json) |
-| [키르기스스탄](#pending-kyrgyzstan) | 0 | 2 | 3 | 2 | [2026-07-29](../data/institutions/kyrgyzstan-bidding-system.json) / [2026-07-29](../data/institutions/kyrgyzstan-procurement-governance.json) / [2026-07-29](../data/institutions/kyrgyzstan-oda-project-pipeline.json) | [law-linked · 2026-08-07](../data/construction-regulations/kyrgyzstan.json) |
-| [타지키스탄](#pending-tajikistan) | 0 | 0 | 3 | 0 | [2026-07-29](../data/institutions/tajikistan-bidding-system.json) / [2026-07-29](../data/institutions/tajikistan-procurement-governance.json) / [2026-07-29](../data/institutions/tajikistan-oda-project-pipeline.json) | [article-verified · 2026-08-07](../data/construction-regulations/tajikistan.json) |
-| 탄자니아 | 0 | 0 | 0 | 0 | [2026-07-23](../data/institutions/tanzania-bidding-system.json) / [2026-07-23](../data/institutions/tanzania-procurement-governance.json) / [2026-07-28](../data/institutions/tanzania-oda-project-pipeline.json) | [law-linked · 2026-08-07](../data/construction-regulations/tanzania.json) |
-| [태국](#pending-thailand) | 0 | 0 | 1 | 0 | [2026-07-29](../data/institutions/thailand-bidding-system.json) / [2026-07-29](../data/institutions/thailand-procurement-governance.json) / [2026-07-29](../data/institutions/thailand-oda-project-pipeline.json) | [law-linked · 2026-08-07](../data/construction-regulations/thailand.json) |
-| [튀니지](#pending-tunisia) | 0 | 0 | 1 | 2 | [2026-07-29](../data/institutions/tunisia-bidding-system.json) / [2026-07-29](../data/institutions/tunisia-procurement-governance.json) / [2026-07-29](../data/institutions/tunisia-oda-project-pipeline.json) | [law-linked · 2026-08-07](../data/construction-regulations/tunisia.json) |
-| [파라과이](#pending-paraguay) | 0 | 0 | 1 | 0 | [2026-07-29](../data/institutions/paraguay-bidding-system.json) / [2026-07-29](../data/institutions/paraguay-procurement-governance.json) / [2026-07-29](../data/institutions/paraguay-oda-project-pipeline.json) | [law-linked · 2026-08-07](../data/construction-regulations/paraguay.json) |
-| [파키스탄](#pending-pakistan) | 0 | 0 | 1 | 0 | [2026-07-29](../data/institutions/pakistan-bidding-system.json) / [2026-07-29](../data/institutions/pakistan-procurement-governance.json) / [2026-07-29](../data/institutions/pakistan-oda-project-pipeline.json) | [law-linked · 2026-08-07](../data/construction-regulations/pakistan.json) |
-| [팔레스타인](#pending-palestine) | 0 | 0 | 2 | 0 | [2026-07-29](../data/institutions/palestine-bidding-system.json) / [2026-07-29](../data/institutions/palestine-procurement-governance.json) / [2026-07-29](../data/institutions/palestine-oda-project-pipeline.json) | [law-linked · 2026-08-07](../data/construction-regulations/palestine.json) |
-| [페루](#pending-peru) | 0 | 0 | 3 | 0 | [2026-07-29](../data/institutions/peru-bidding-system.json) / [2026-07-29](../data/institutions/peru-procurement-governance.json) / [2026-07-29](../data/institutions/peru-oda-project-pipeline.json) | [law-linked · 2026-08-07](../data/construction-regulations/peru.json) |
-| [피지](#pending-fiji) | 0 | 0 | 2 | 2 | [2026-07-28](../data/institutions/fiji-bidding-system.json) / [2026-07-28](../data/institutions/fiji-procurement-governance.json) / [2026-07-28](../data/institutions/fiji-oda-project-pipeline.json) | [law-linked · 2026-08-07](../data/construction-regulations/fiji.json) |
-| [필리핀](#pending-philippines) | 0 | 0 | 2 | 0 | [2026-07-28](../data/institutions/philippines-bidding-system.json) / [2026-07-28](../data/institutions/philippines-procurement-governance.json) / [2026-07-28](../data/institutions/philippines-oda-project-pipeline.json) | [law-linked · 2026-08-07](../data/construction-regulations/philippines.json) |
-| **합계** | **1** | **7** | **63** | **55** | | |
-
-## 근거 미연결 단계
-
-각 행의 원천 JSON에서 단계 ID를 찾는다. 담당과 행동을 뒷받침하는 조문 또는 자료집 발췌 위치를 확인해 연결하고 검증을 실행한다. 근거가 아직 없는 단계는 다음 검수에 남는다.
-
-<a id="pending-dr-congo"></a>
-
-### DR콩고 · 3단계
-
-| 조달 원천 | 단계 ID | 확인할 절차 | 원천에 기재된 담당 |
-|---|---|---|---|
-| [거버넌스](../data/institutions/dr-congo-procurement-governance.json) | P01 | 조달계획 수립 | 발주기관 |
-| [거버넌스](../data/institutions/dr-congo-procurement-governance.json) | P05 | 절차 감독·감사 | 공공조달규제청(ARMP) |
-| [사업형성](../data/institutions/dr-congo-oda-project-pipeline.json) | P03 | 국가 우선순위 검토 | 사업유형별 우선순위 심사기관 |
-
-<a id="pending-ghana"></a>
-
-### 가나 · 2단계
-
-| 조달 원천 | 단계 ID | 확인할 절차 | 원천에 기재된 담당 |
-|---|---|---|---|
-| [거버넌스](../data/institutions/ghana-procurement-governance.json) | P01 | 조달계획 수립 | 발주기관 |
-| [거버넌스](../data/institutions/ghana-procurement-governance.json) | P05 | 절차 감독·감사 | 공공조달청(PPA) |
-
-<a id="pending-guatemala"></a>
-
-### 과테말라 · 4단계
-
-| 조달 원천 | 단계 ID | 확인할 절차 | 원천에 기재된 담당 |
-|---|---|---|---|
-| [거버넌스](../data/institutions/guatemala-procurement-governance.json) | P01 | 조달계획 수립 | 발주기관 |
-| [거버넌스](../data/institutions/guatemala-procurement-governance.json) | P05 | 절차 감독·감사 | 해당 조달의 감독·감사기관 |
-| [사업형성](../data/institutions/guatemala-oda-project-pipeline.json) | P04 | 공식 사업요청 | 대통령실 기획청(SEGEPLAN) 협력·개발파트너십 차관실 |
-| [사업형성](../data/institutions/guatemala-oda-project-pipeline.json) | P06 | 기획·사업 확정 | KOICA |
-
-<a id="pending-nigeria"></a>
-
-### 나이지리아 · 2단계
-
-| 조달 원천 | 단계 ID | 확인할 절차 | 원천에 기재된 담당 |
-|---|---|---|---|
-| [사업형성](../data/institutions/nigeria-oda-project-pipeline.json) | P05 | 예비조사·타당성 검토 | KOICA |
-| [사업형성](../data/institutions/nigeria-oda-project-pipeline.json) | P06 | 기획·사업 확정 | KOICA |
-
-<a id="pending-nepal"></a>
-
-### 네팔 · 1단계
-
-| 조달 원천 | 단계 ID | 확인할 절차 | 원천에 기재된 담당 |
-|---|---|---|---|
-| [사업형성](../data/institutions/nepal-oda-project-pipeline.json) | P11 | 예산요구 | KOICA → 대한민국 재정당국 |
-
-<a id="pending-dominican-republic"></a>
-
-### 도미니카공화국 · 2단계
-
-| 조달 원천 | 단계 ID | 확인할 절차 | 원천에 기재된 담당 |
-|---|---|---|---|
-| [사업형성](../data/institutions/dominican-republic-oda-project-pipeline.json) | P02 | PCP·요청서 작성 | 수원부처 |
-| [사업형성](../data/institutions/dominican-republic-oda-project-pipeline.json) | P04 | 공식 사업요청 | 대통령부(MINPRE) 국제협력 담당조직 |
-
-<a id="pending-timor-leste"></a>
-
-### 동티모르 · 3단계
-
-| 조달 원천 | 단계 ID | 확인할 절차 | 원천에 기재된 담당 |
-|---|---|---|---|
-| [거버넌스](../data/institutions/timor-leste-procurement-governance.json) | P01 | 조달계획 수립 | 발주기관 |
-| [거버넌스](../data/institutions/timor-leste-procurement-governance.json) | P05 | 절차 감독·감사 | 해당 조달의 감독·감사기관 |
-| [사업형성](../data/institutions/timor-leste-oda-project-pipeline.json) | P07 | RD·MOU 공식화 | 해당 협정의 양측 서명권자 |
-
-<a id="pending-laos"></a>
-
-### 라오스 · 2단계
-
-| 조달 원천 | 단계 ID | 확인할 절차 | 원천에 기재된 담당 |
-|---|---|---|---|
-| [사업형성](../data/institutions/laos-oda-project-pipeline.json) | P02 | PCP·요청서 작성 | 수원부처 |
-| [사업형성](../data/institutions/laos-oda-project-pipeline.json) | P03 | 국가 우선순위 검토 | 사업유형별 우선순위 심사기관 |
-
-<a id="pending-rwanda"></a>
-
-### 르완다 · 2단계
-
-| 조달 원천 | 단계 ID | 확인할 절차 | 원천에 기재된 담당 |
-|---|---|---|---|
-| [거버넌스](../data/institutions/rwanda-procurement-governance.json) | P01 | 조달계획 수립 | 발주기관 |
-| [사업형성](../data/institutions/rwanda-oda-project-pipeline.json) | P03 | 국가 우선순위 검토 | 사업유형별 우선순위 심사기관 |
-
-<a id="pending-morocco"></a>
-
-### 모로코 · 3단계
-
-| 조달 원천 | 단계 ID | 확인할 절차 | 원천에 기재된 담당 |
-|---|---|---|---|
-| [거버넌스](../data/institutions/morocco-procurement-governance.json) | P01 | 조달계획 수립 | 발주기관 |
-| [거버넌스](../data/institutions/morocco-procurement-governance.json) | P05 | 절차 감독·감사 | 재정경제부·왕국총재무국(TGR) |
-| [사업형성](../data/institutions/morocco-oda-project-pipeline.json) | P03 | 국가 우선순위 검토 | 사업유형별 우선순위 심사기관 |
-
-<a id="pending-mozambique"></a>
-
-### 모잠비크 · 5단계
-
-| 조달 원천 | 단계 ID | 확인할 절차 | 원천에 기재된 담당 |
-|---|---|---|---|
-| [입찰](../data/institutions/mozambique-bidding-system.json) | P05 | 개찰·적격심사 | 각 공공기관의 조달관리집행단위(UGEA) |
-| [입찰](../data/institutions/mozambique-bidding-system.json) | P06 | 평가·낙찰 | 각 공공기관의 조달관리집행단위(UGEA) |
-| [거버넌스](../data/institutions/mozambique-procurement-governance.json) | P01 | 조달계획 수립 | 발주기관 |
-| [거버넌스](../data/institutions/mozambique-procurement-governance.json) | P04 | 입찰 집행·기록 | 발주기관 |
-| [사업형성](../data/institutions/mozambique-oda-project-pipeline.json) | P03 | 국가 우선순위 검토 | 사업유형별 우선순위 심사기관 |
-
-검수 후 대기 사유
-
-- 입찰 P05 · 2026-11-16 · 2026년 재공포를 인용하는 공사 입찰서가 있다. 관보 제148호 재공포본에서 개찰과 자격심사의 담당을 확인한다.
-- 입찰 P06 · 2026-11-16 · 2026년 공고가 인용한 재공포본에서 심사위원회의 평가 권고와 낙찰 결정권자의 권한을 확인한다.
-- 거버넌스 P04 · 2026-11-16 · 정부 공고가 2026년 재공포 규정을 인용한다. 관보 제148호 원본에서 입찰 집행과 조서 작성의 담당을 확인한다.
-
-<a id="pending-mongolia"></a>
-
-### 몽골 · 2단계
-
-| 조달 원천 | 단계 ID | 확인할 절차 | 원천에 기재된 담당 |
-|---|---|---|---|
-| [거버넌스](../data/institutions/mongolia-procurement-governance.json) | P01 | 조달계획 수립 | 발주기관 |
-| [거버넌스](../data/institutions/mongolia-procurement-governance.json) | P05 | 절차 감독·감사 | 해당 조달의 감독·감사기관 |
-
-<a id="pending-myanmar"></a>
-
-### 미얀마 · 6단계
-
-| 조달 원천 | 단계 ID | 확인할 절차 | 원천에 기재된 담당 |
-|---|---|---|---|
-| [거버넌스](../data/institutions/myanmar-procurement-governance.json) | P02 | 방식·서류 확정 | 입찰위원회 |
-| [거버넌스](../data/institutions/myanmar-procurement-governance.json) | P04 | 공고·입찰 집행 | 입찰위원회 |
-| [거버넌스](../data/institutions/myanmar-procurement-governance.json) | P05 | 개찰·평가보고 | 입찰접수·평가위원회 |
-| [거버넌스](../data/institutions/myanmar-procurement-governance.json) | P06 | 품질검사·인수 | 품질평가·인수위원회 |
-| [사업형성](../data/institutions/myanmar-oda-project-pipeline.json) | P09 | PMU·PSC 이행 | 수원부처 · 개발파트너 · PMU/PSC |
-| [사업형성](../data/institutions/myanmar-oda-project-pipeline.json) | P10 | 분기보고·조정 | FERD 개발관리조정과 |
-
-<a id="pending-bangladesh"></a>
-
-### 방글라데시 · 5단계
-
-| 조달 원천 | 단계 ID | 확인할 절차 | 원천에 기재된 담당 |
-|---|---|---|---|
-| [거버넌스](../data/institutions/bangladesh-procurement-governance.json) | P01 | 조달계획 수립 | 발주기관 |
-| [거버넌스](../data/institutions/bangladesh-procurement-governance.json) | P05 | 절차 감독·감사 | 방글라데시 공공조달청(BPPA, Bangladesh Public Procurement Authority) |
-| [사업형성](../data/institutions/bangladesh-oda-project-pipeline.json) | P05 | 예비조사·타당성 검토 | KOICA |
-| [사업형성](../data/institutions/bangladesh-oda-project-pipeline.json) | P06 | 기획·사업 확정 | KOICA |
-| [사업형성](../data/institutions/bangladesh-oda-project-pipeline.json) | P07 | RD·MOU 공식화 | 해당 협정의 양측 서명권자 |
-
-<a id="pending-vietnam"></a>
-
-### 베트남 · 5단계
-
-| 조달 원천 | 단계 ID | 확인할 절차 | 원천에 기재된 담당 |
-|---|---|---|---|
-| [입찰](../data/institutions/vietnam-bidding-system.json) | P05 | 개찰·적격심사 | 사업주·발주기관·전문조달조직 |
-| [거버넌스](../data/institutions/vietnam-procurement-governance.json) | P01 | 조달계획 수립 | 발주기관 |
-| [사업형성](../data/institutions/vietnam-oda-project-pipeline.json) | P04 | 공식 사업요청 | 사업유형별 공식 요청기관 |
-| [사업형성](../data/institutions/vietnam-oda-project-pipeline.json) | P06 | 기획·사업 확정 | KOICA |
-| [사업형성](../data/institutions/vietnam-oda-project-pipeline.json) | P07 | RD·MOU 공식화 | 해당 협정의 양측 서명권자 |
-
-검수 후 대기 사유
-
-- 입찰 P05 · 2026-11-16 · 2026년 9월 통합 시행령 36/2026/VBHN-NĐ-BTC 제2장 제28조 제4항은 비전자 단일봉투 계약자 입찰의 개찰을 규정한다. 이 조문과 입찰법 제80조의 전문가단 평가 권한만으로는 이 모델이 포괄하는 전자입찰·투자자 선정의 개찰 담당까지 확정할 수 없어 대기한다.
-
-<a id="pending-bolivia"></a>
-
-### 볼리비아 · 4단계
-
-| 조달 원천 | 단계 ID | 확인할 절차 | 원천에 기재된 담당 |
-|---|---|---|---|
-| [거버넌스](../data/institutions/bolivia-procurement-governance.json) | P01 | 조달계획 수립 | 발주기관 |
-| [거버넌스](../data/institutions/bolivia-procurement-governance.json) | P05 | 절차 감독·감사 | 해당 조달의 감독·감사기관 |
-| [사업형성](../data/institutions/bolivia-oda-project-pipeline.json) | P03 | 국가 우선순위 검토 | 공공투자·외부재원부(VIPFE) |
-| [사업형성](../data/institutions/bolivia-oda-project-pipeline.json) | P07 | RD·MOU 공식화 | 해당 협정의 양측 서명권자 |
-
-<a id="pending-senegal"></a>
-
-### 세네갈 · 3단계
-
-| 조달 원천 | 단계 ID | 확인할 절차 | 원천에 기재된 담당 |
-|---|---|---|---|
-| [거버넌스](../data/institutions/senegal-procurement-governance.json) | P01 | 조달계획 수립 | 발주기관 |
-| [거버넌스](../data/institutions/senegal-procurement-governance.json) | P05 | 절차 감독·감사 | 공공계약규제청(ARCOP) |
-| [사업형성](../data/institutions/senegal-oda-project-pipeline.json) | P03 | 국가 우선순위 검토 | 사업유형별 우선순위 심사기관 |
-
-<a id="pending-sri-lanka"></a>
-
-### 스리랑카 · 4단계
-
-| 조달 원천 | 단계 ID | 확인할 절차 | 원천에 기재된 담당 |
-|---|---|---|---|
-| [사업형성](../data/institutions/sri-lanka-oda-project-pipeline.json) | P03 | 국가 우선순위 검토 | 국가기획국(NPD) |
-| [사업형성](../data/institutions/sri-lanka-oda-project-pipeline.json) | P05 | 예비조사·타당성 검토 | KOICA |
-| [사업형성](../data/institutions/sri-lanka-oda-project-pipeline.json) | P06 | 기획·사업 확정 | KOICA |
-| [사업형성](../data/institutions/sri-lanka-oda-project-pipeline.json) | P07 | RD·MOU 공식화 | 해당 협정의 양측 서명권자 |
-
-<a id="pending-azerbaijan"></a>
-
-### 아제르바이잔 · 1단계
-
-| 조달 원천 | 단계 ID | 확인할 절차 | 원천에 기재된 담당 |
-|---|---|---|---|
-| [거버넌스](../data/institutions/azerbaijan-procurement-governance.json) | P01 | 조달계획 수립 | 발주기관 |
-
-<a id="pending-ecuador"></a>
-
-### 에콰도르 · 2단계
-
-| 조달 원천 | 단계 ID | 확인할 절차 | 원천에 기재된 담당 |
-|---|---|---|---|
-| [거버넌스](../data/institutions/ecuador-procurement-governance.json) | P01 | 조달계획 수립 | 발주기관 |
-| [사업형성](../data/institutions/ecuador-oda-project-pipeline.json) | P02 | PCP·요청서 작성 | 수원부처 |
-
-<a id="pending-ethiopia"></a>
-
-### 에티오피아 · 1단계
-
-| 조달 원천 | 단계 ID | 확인할 절차 | 원천에 기재된 담당 |
-|---|---|---|---|
-| [거버넌스](../data/institutions/ethiopia-procurement-governance.json) | P01 | 조달계획 수립 | 발주기관 |
-
-<a id="pending-el-salvador"></a>
-
-### 엘살바도르 · 5단계
-
-| 조달 원천 | 단계 ID | 확인할 절차 | 원천에 기재된 담당 |
-|---|---|---|---|
-| [사업형성](../data/institutions/el-salvador-oda-project-pipeline.json) | P02 | PCP·요청서 작성 | 수원부처 |
-| [사업형성](../data/institutions/el-salvador-oda-project-pipeline.json) | P03 | 국가 우선순위 검토 | 사업유형별 우선순위 심사기관 |
-| [사업형성](../data/institutions/el-salvador-oda-project-pipeline.json) | P04 | 공식 사업요청 | 엘살바도르 국제협력청(ESCO) |
-| [사업형성](../data/institutions/el-salvador-oda-project-pipeline.json) | P05 | 예비조사·타당성 검토 | KOICA |
-| [사업형성](../data/institutions/el-salvador-oda-project-pipeline.json) | P06 | 기획·사업 확정 | KOICA |
-
-<a id="pending-jordan"></a>
-
-### 요르단 · 3단계
-
-| 조달 원천 | 단계 ID | 확인할 절차 | 원천에 기재된 담당 |
-|---|---|---|---|
-| [거버넌스](../data/institutions/jordan-procurement-governance.json) | P01 | 조달계획 수립 | 발주기관 |
-| [거버넌스](../data/institutions/jordan-procurement-governance.json) | P05 | 절차 감독·감사 | 해당 조달의 감독·감사기관 |
-| [사업형성](../data/institutions/jordan-oda-project-pipeline.json) | P07 | RD·MOU 공식화 | 해당 협정의 양측 서명권자 |
-
-<a id="pending-uganda"></a>
-
-### 우간다 · 1단계
-
-| 조달 원천 | 단계 ID | 확인할 절차 | 원천에 기재된 담당 |
-|---|---|---|---|
-| [거버넌스](../data/institutions/uganda-procurement-governance.json) | P01 | 조달계획 수립 | 발주기관 |
-
-<a id="pending-uzbekistan"></a>
-
-### 우즈베키스탄 · 4단계
-
-| 조달 원천 | 단계 ID | 확인할 절차 | 원천에 기재된 담당 |
-|---|---|---|---|
-| [거버넌스](../data/institutions/uzbekistan-procurement-governance.json) | P05 | 절차 감독·감사 | 경제재정부 |
-| [사업형성](../data/institutions/uzbekistan-oda-project-pipeline.json) | P05 | 예비조사·타당성 검토 | KOICA |
-| [사업형성](../data/institutions/uzbekistan-oda-project-pipeline.json) | P06 | 기획·사업 확정 | KOICA |
-| [사업형성](../data/institutions/uzbekistan-oda-project-pipeline.json) | P07 | RD·MOU 공식화 | 해당 협정의 양측 서명권자 |
-
-<a id="pending-ukraine"></a>
-
-### 우크라이나 · 3단계
-
-| 조달 원천 | 단계 ID | 확인할 절차 | 원천에 기재된 담당 |
-|---|---|---|---|
-| [거버넌스](../data/institutions/ukraine-procurement-governance.json) | P01 | 조달계획 수립 | 발주기관 |
-| [거버넌스](../data/institutions/ukraine-procurement-governance.json) | P05 | 절차 감독·감사 | 반독점위원회(AMCU)·국가감사원 |
-| [사업형성](../data/institutions/ukraine-oda-project-pipeline.json) | P07 | RD·MOU 공식화 | 해당 협정의 양측 서명권자 |
-
-<a id="pending-egypt"></a>
-
-### 이집트 · 3단계
-
-| 조달 원천 | 단계 ID | 확인할 절차 | 원천에 기재된 담당 |
-|---|---|---|---|
-| [거버넌스](../data/institutions/egypt-procurement-governance.json) | P01 | 조달계획 수립 | 발주기관 |
-| [거버넌스](../data/institutions/egypt-procurement-governance.json) | P05 | 절차 감독·감사 | 정부서비스청(GAGS) |
-| [사업형성](../data/institutions/egypt-oda-project-pipeline.json) | P03 | 국가 우선순위 검토 | 무상원조 우선순위 심사기관 (확인 필요) |
-
-<a id="pending-indonesia"></a>
-
-### 인도네시아 · 6단계
-
-| 조달 원천 | 단계 ID | 확인할 절차 | 원천에 기재된 담당 |
-|---|---|---|---|
-| [입찰](../data/institutions/indonesia-bidding-system.json) | P05 | 개찰·적격심사 | 예산사용자·계약담당관(PA/KPA·PPK) 및 조달작업반 |
-| [거버넌스](../data/institutions/indonesia-procurement-governance.json) | P01 | 조달계획 수립 | 발주기관 |
-| [거버넌스](../data/institutions/indonesia-procurement-governance.json) | P05 | 절차 감독·감사 | 정부조달정책원(LKPP) |
-| [사업형성](../data/institutions/indonesia-oda-project-pipeline.json) | P04 | 공식 사업요청 | 국가개발기획부/국가개발기획청(Bappenas) 외부재원·무상원조국 |
-| [사업형성](../data/institutions/indonesia-oda-project-pipeline.json) | P05 | 예비조사·타당성 검토 | KOICA |
-| [사업형성](../data/institutions/indonesia-oda-project-pipeline.json) | P07 | RD·MOU 공식화 | 해당 협정의 양측 서명권자 |
-
-검수 후 대기 사유
-
-- 입찰 P05 · 2026-11-16 · LKPP 4/2024의 설계·시공 통합입찰 서식에서는 Pokja가 개찰·심사한다. 일반 물품·공사 입찰에도 적용되는 담당 조항을 확인한다.
-
-<a id="pending-cameroon"></a>
-
-### 카메룬 · 2단계
-
-| 조달 원천 | 단계 ID | 확인할 절차 | 원천에 기재된 담당 |
-|---|---|---|---|
-| [거버넌스](../data/institutions/cameroon-procurement-governance.json) | P01 | 조달계획 수립 | 발주기관 |
-| [거버넌스](../data/institutions/cameroon-procurement-governance.json) | P05 | 절차 감독·감사 | 공공계약부(MINMAP, Ministry of Public Contracts) |
-
-<a id="pending-cambodia"></a>
-
-### 캄보디아 · 2단계
-
-| 조달 원천 | 단계 ID | 확인할 절차 | 원천에 기재된 담당 |
-|---|---|---|---|
-| [거버넌스](../data/institutions/cambodia-procurement-governance.json) | P03 | 재원 구분 | 발주 정부기관 |
-| [거버넌스](../data/institutions/cambodia-procurement-governance.json) | P04 | 재정지원약정 체결 | 발주기관 · DP |
-
-<a id="pending-kenya"></a>
-
-### 케냐 · 2단계
-
-| 조달 원천 | 단계 ID | 확인할 절차 | 원천에 기재된 담당 |
-|---|---|---|---|
-| [거버넌스](../data/institutions/kenya-procurement-governance.json) | P01 | 조달계획 수립 | 발주기관 |
-| [사업형성](../data/institutions/kenya-oda-project-pipeline.json) | P03 | 국가 우선순위 검토 | 국가재무부 자원동원부 |
-
-<a id="pending-cote-divoire"></a>
-
-### 코트디부아르 · 3단계
-
-| 조달 원천 | 단계 ID | 확인할 절차 | 원천에 기재된 담당 |
-|---|---|---|---|
-| [사업형성](../data/institutions/cote-divoire-oda-project-pipeline.json) | P03 | 국가 우선순위 검토 | 사업유형별 우선순위 심사기관 |
-| [사업형성](../data/institutions/cote-divoire-oda-project-pipeline.json) | P04 | 공식 사업요청 | 사업유형별 공식 요청기관 |
-| [사업형성](../data/institutions/cote-divoire-oda-project-pipeline.json) | P07 | RD·MOU 공식화 | 해당 협정의 양측 서명권자 |
-
-<a id="pending-colombia"></a>
-
-### 콜롬비아 · 2단계
-
-| 조달 원천 | 단계 ID | 확인할 절차 | 원천에 기재된 담당 |
-|---|---|---|---|
-| [입찰](../data/institutions/colombia-bidding-system.json) | P05 | 개찰·적격심사 | 개별 국가기관·지방정부 발주기관 |
-| [사업형성](../data/institutions/colombia-oda-project-pipeline.json) | P05 | 예비조사·타당성 검토 | KOICA |
-
-검수 후 대기 사유
-
-- 입찰 P05 · 2026-11-16 · 법률 1882/2018 제1조에서 공공공사 이중봉투 방식의 자격평가와 가격봉투 개봉을 확인했다. 일반 입찰의 개찰 담당자를 지정하는 원문을 추가 확인한다.
-
-<a id="pending-kyrgyzstan"></a>
-
-### 키르기스스탄 · 7단계
-
-| 조달 원천 | 단계 ID | 확인할 절차 | 원천에 기재된 담당 |
-|---|---|---|---|
-| [입찰](../data/institutions/kyrgyzstan-bidding-system.json) | P05 | 개찰·적격심사 | 조달기관·조달위원회 |
-| [입찰](../data/institutions/kyrgyzstan-bidding-system.json) | P06 | 평가·낙찰 | 조달기관·조달위원회 |
-| [거버넌스](../data/institutions/kyrgyzstan-procurement-governance.json) | P01 | 조달계획 수립 | 발주기관 |
-| [거버넌스](../data/institutions/kyrgyzstan-procurement-governance.json) | P04 | 입찰 집행·기록 | 발주기관 |
-| [거버넌스](../data/institutions/kyrgyzstan-procurement-governance.json) | P05 | 절차 감독·감사 | 재무부 공공조달 담당부서 |
-| [사업형성](../data/institutions/kyrgyzstan-oda-project-pipeline.json) | P04 | 공식 사업요청 | 사업유형별 공식 요청기관 |
-| [사업형성](../data/institutions/kyrgyzstan-oda-project-pipeline.json) | P05 | 예비조사·타당성 검토 | KOICA |
-
-검수 후 대기 사유
-
-- 입찰 P05 · 2026-11-16 · 법률 27호 구판 제25조는 포털 자동 개찰을 규정한다. 2026년 개정이 반영된 공식 본문에서 개찰과 후속 적격심사의 담당을 확인한다.
-- 입찰 P06 · 2026-11-16 · 법률 27호 구판 제26조의 평가 절차와 2026년 개정법의 시행시점을 대조해 현행 평가·낙찰 권한을 확인한다.
-- 거버넌스 P04 · 2026-11-16 · 포털의 자동 개찰 사례는 확인했다. 2026년 개정이 반영된 공식 원문에서 개찰조서 생성 주체와 적용 범위를 확인한다.
-
-<a id="pending-tajikistan"></a>
-
-### 타지키스탄 · 3단계
-
-| 조달 원천 | 단계 ID | 확인할 절차 | 원천에 기재된 담당 |
-|---|---|---|---|
-| [거버넌스](../data/institutions/tajikistan-procurement-governance.json) | P01 | 조달계획 수립 | 발주기관 |
-| [거버넌스](../data/institutions/tajikistan-procurement-governance.json) | P04 | 입찰 집행·기록 | 발주기관 |
-| [거버넌스](../data/institutions/tajikistan-procurement-governance.json) | P05 | 절차 감독·감사 | 정부 산하 물품·공사·서비스 공공조달청 |
-
-검수 후 대기 사유
-
-- 거버넌스 P04 · 2026-11-16 · 정부 결정 제362호의 2026년 개정은 확인했다. 개정 부속 규칙에서 개찰조서나 평가보고서 작성 주체를 확인한다.
-
-<a id="pending-thailand"></a>
-
-### 태국 · 1단계
-
-| 조달 원천 | 단계 ID | 확인할 절차 | 원천에 기재된 담당 |
-|---|---|---|---|
-| [거버넌스](../data/institutions/thailand-procurement-governance.json) | P05 | 절차 감독·감사 | 해당 조달의 감독·감사기관 |
-
-<a id="pending-tunisia"></a>
-
-### 튀니지 · 3단계
-
-| 조달 원천 | 단계 ID | 확인할 절차 | 원천에 기재된 담당 |
-|---|---|---|---|
-| [거버넌스](../data/institutions/tunisia-procurement-governance.json) | P01 | 조달계획 수립 | 발주기관 |
-| [사업형성](../data/institutions/tunisia-oda-project-pipeline.json) | P05 | 예비조사·타당성 검토 | KOICA |
-| [사업형성](../data/institutions/tunisia-oda-project-pipeline.json) | P07 | RD·MOU 공식화 | 해당 협정의 양측 서명권자 |
-
-<a id="pending-paraguay"></a>
-
-### 파라과이 · 1단계
-
-| 조달 원천 | 단계 ID | 확인할 절차 | 원천에 기재된 담당 |
-|---|---|---|---|
-| [거버넌스](../data/institutions/paraguay-procurement-governance.json) | P01 | 조달계획 수립 | 발주기관 |
-
-<a id="pending-pakistan"></a>
-
-### 파키스탄 · 1단계
-
-| 조달 원천 | 단계 ID | 확인할 절차 | 원천에 기재된 담당 |
-|---|---|---|---|
-| [거버넌스](../data/institutions/pakistan-procurement-governance.json) | P05 | 절차 감독·감사 | 공공조달규제청(PPRA) |
-
-<a id="pending-palestine"></a>
-
-### 팔레스타인 · 2단계
-
-| 조달 원천 | 단계 ID | 확인할 절차 | 원천에 기재된 담당 |
-|---|---|---|---|
-| [거버넌스](../data/institutions/palestine-procurement-governance.json) | P01 | 조달계획 수립 | 발주기관 |
-| [거버넌스](../data/institutions/palestine-procurement-governance.json) | P05 | 절차 감독·감사 | 공공조달정책고등위원회(HCPPP) |
-
-<a id="pending-peru"></a>
-
-### 페루 · 3단계
-
-| 조달 원천 | 단계 ID | 확인할 절차 | 원천에 기재된 담당 |
-|---|---|---|---|
-| [거버넌스](../data/institutions/peru-procurement-governance.json) | P01 | 조달계획 수립 | 발주기관 |
-| [거버넌스](../data/institutions/peru-procurement-governance.json) | P04 | 입찰 집행·기록 | 발주기관 |
-| [거버넌스](../data/institutions/peru-procurement-governance.json) | P05 | 절차 감독·감사 | 효율적공공계약전문기관(OECE) |
-
-검수 후 대기 사유
-
-- 거버넌스 P04 · 2026-11-16 · 평가위원의 심사와 Pladicop 의사록 등록은 확인했다. 일반 선정 절차의 의사록 작성자를 지정한 원문을 확인한다.
-
-<a id="pending-fiji"></a>
-
-### 피지 · 4단계
-
-| 조달 원천 | 단계 ID | 확인할 절차 | 원천에 기재된 담당 |
-|---|---|---|---|
-| [거버넌스](../data/institutions/fiji-procurement-governance.json) | P01 | 조달계획 수립 | 발주기관 |
-| [거버넌스](../data/institutions/fiji-procurement-governance.json) | P05 | 절차 감독·감사 | 해당 조달의 감독·감사기관 |
-| [사업형성](../data/institutions/fiji-oda-project-pipeline.json) | P01 | 수요 발굴 | 수원부처 |
-| [사업형성](../data/institutions/fiji-oda-project-pipeline.json) | P05 | 예비조사·타당성 검토 | KOICA |
-
-<a id="pending-philippines"></a>
-
-### 필리핀 · 2단계
-
-| 조달 원천 | 단계 ID | 확인할 절차 | 원천에 기재된 담당 |
-|---|---|---|---|
-| [거버넌스](../data/institutions/philippines-procurement-governance.json) | P01 | 조달계획 수립 | 발주기관 |
-| [거버넌스](../data/institutions/philippines-procurement-governance.json) | P05 | 절차 감독·감사 | 해당 조달의 감독·감사기관 |
+# 공개 제도 검수 대장
+
+공식 원문을 대조한 항목과 그 적용 범위다.
+
+| 국가·제도 | 확인 범위 | 항목 수 | 원문 대조일 |
+|---|---|---:|---|
+| [아제르바이잔 KOICA 사업형성](https://amnotyoung.github.io/overseas-procurement-100/model/azerbaijan-oda-project-pipeline/) | KOICA 2026년 참여전략 자료집의 아제르바이잔 편에서 확인한 사업형성 안내. 해당 판본에 기재된 기관·행위에 한정한다. | 3 | 2026-12-03 |
+| [방글라데시 전자조달 등록·제출](https://amnotyoung.github.io/overseas-procurement-100/model/bangladesh-bidding-system/) | 방글라데시 공공조달청이 안내하는 e-GP 시스템의 기능에 한정한다. | 2 | 2026-12-03 |
+| [방글라데시 KOICA 사업형성](https://amnotyoung.github.io/overseas-procurement-100/model/bangladesh-oda-project-pipeline/) | KOICA 2026년 참여전략 자료집의 방글라데시 편에서 확인한 사업형성 안내. 해당 판본에 기재된 기관·행위에 한정한다. | 2 | 2026-12-03 |
+| [볼리비아 KOICA 사업형성](https://amnotyoung.github.io/overseas-procurement-100/model/bolivia-oda-project-pipeline/) | KOICA 2026년 참여전략 자료집의 볼리비아 편에서 확인한 사업형성 안내. 해당 판본에 기재된 기관·행위에 한정한다. | 3 | 2026-12-03 |
+| [캄보디아 KOICA 사업형성](https://amnotyoung.github.io/overseas-procurement-100/model/cambodia-oda-project-pipeline/) | KOICA 2026년 참여전략 자료집의 캄보디아 편에서 확인한 사업형성 안내. 해당 판본에 기재된 기관·행위에 한정한다. | 3 | 2026-12-03 |
+| [카메룬 KOICA 사업형성](https://amnotyoung.github.io/overseas-procurement-100/model/cameroon-oda-project-pipeline/) | KOICA 2026년 참여전략 자료집의 카메룬 편에서 확인한 사업형성 안내. 해당 판본에 기재된 기관·행위에 한정한다. | 2 | 2026-12-03 |
+| [콜롬비아 SECOP II 입찰 조회](https://amnotyoung.github.io/overseas-procurement-100/model/colombia-bidding-system/) | 국가조달청이 안내하는 SECOP II 공개 검색의 범위다. | 1 | 2026-12-03 |
+| [콜롬비아 SECOP II 절차 공개](https://amnotyoung.github.io/overseas-procurement-100/model/colombia-procurement-governance/) | 공급자와 시민이 공개된 계약절차의 의견 및 발주기관 답변을 확인하는 기능이다. | 1 | 2026-12-03 |
+| [콜롬비아 KOICA 사업형성](https://amnotyoung.github.io/overseas-procurement-100/model/colombia-oda-project-pipeline/) | KOICA 2026년 참여전략 자료집의 콜롬비아 편에서 확인한 사업형성 안내. 해당 판본에 기재된 기관·행위에 한정한다. | 2 | 2026-12-03 |
+| [코트디부아르 KOICA 사업형성](https://amnotyoung.github.io/overseas-procurement-100/model/cote-divoire-oda-project-pipeline/) | KOICA 2026년 참여전략 자료집의 코트디부아르 편에서 확인한 사업형성 안내. 해당 판본에 기재된 기관·행위에 한정한다. | 2 | 2026-12-03 |
+| [도미니카공화국 KOICA 사업형성](https://amnotyoung.github.io/overseas-procurement-100/model/dominican-republic-oda-project-pipeline/) | KOICA 2026년 참여전략 자료집의 도미니카공화국 편에서 확인한 사업형성 안내. 해당 판본에 기재된 기관·행위에 한정한다. | 2 | 2026-12-03 |
+| [DR콩고 KOICA 사업형성](https://amnotyoung.github.io/overseas-procurement-100/model/dr-congo-oda-project-pipeline/) | KOICA 2026년 참여전략 자료집의 DR콩고 편에서 확인한 사업형성 안내. 해당 판본에 기재된 기관·행위에 한정한다. | 2 | 2026-12-03 |
+| [에콰도르 KOICA 사업형성](https://amnotyoung.github.io/overseas-procurement-100/model/ecuador-oda-project-pipeline/) | KOICA 2026년 참여전략 자료집의 에콰도르 편에서 확인한 사업형성 안내. 해당 판본에 기재된 기관·행위에 한정한다. | 2 | 2026-12-03 |
+| [이집트 KOICA 사업형성](https://amnotyoung.github.io/overseas-procurement-100/model/egypt-oda-project-pipeline/) | KOICA 2026년 참여전략 자료집의 이집트 편에서 확인한 사업형성 안내. 해당 판본에 기재된 기관·행위에 한정한다. | 2 | 2026-12-03 |
+| [엘살바도르 KOICA 사업형성](https://amnotyoung.github.io/overseas-procurement-100/model/el-salvador-oda-project-pipeline/) | KOICA 2026년 참여전략 자료집의 엘살바도르 편에서 확인한 사업형성 안내. 해당 판본에 기재된 기관·행위에 한정한다. | 2 | 2026-12-03 |
+| [에티오피아 KOICA 사업형성](https://amnotyoung.github.io/overseas-procurement-100/model/ethiopia-oda-project-pipeline/) | KOICA 2026년 참여전략 자료집의 에티오피아 편에서 확인한 사업형성 안내. 해당 판본에 기재된 기관·행위에 한정한다. | 2 | 2026-12-03 |
+| [피지 KOICA 사업형성](https://amnotyoung.github.io/overseas-procurement-100/model/fiji-oda-project-pipeline/) | KOICA 2026년 참여전략 자료집의 피지 편에서 확인한 사업형성 안내. 해당 판본에 기재된 기관·행위에 한정한다. | 2 | 2026-12-03 |
+| [가나 공공기관의 전자조달 시스템 이용](https://amnotyoung.github.io/overseas-procurement-100/model/ghana-bidding-system/) | 가나 공공조달청이 공공기관에 발송한 GHANEPS 사용 회람의 적용 범위다. | 1 | 2026-12-03 |
+| [가나 KOICA 사업형성](https://amnotyoung.github.io/overseas-procurement-100/model/ghana-oda-project-pipeline/) | KOICA 2026년 자료집이 가나 국별협력프로젝트의 발굴부터 착수까지 제시한 대표 절차다. N은 사업 착수 연도다. 사업 유형에 따라 절차가 달라질 수 있다. | 6 | 2026-12-03 |
+| [과테말라 KOICA 사업형성](https://amnotyoung.github.io/overseas-procurement-100/model/guatemala-oda-project-pipeline/) | KOICA 2026년 참여전략 자료집의 과테말라 편에서 확인한 사업형성 안내. 해당 판본에 기재된 기관·행위에 한정한다. | 2 | 2026-12-03 |
+| [인도네시아 전자카탈로그 구매](https://amnotyoung.github.io/overseas-procurement-100/model/indonesia-bidding-system/) | 정부 전자카탈로그에서 규정 제2/2026호 제14조에 따라 전자구매하는 경우의 방식과 주문 확인에 한정한다. | 2 | 2026-12-03 |
+| [인도네시아 KOICA 사업형성](https://amnotyoung.github.io/overseas-procurement-100/model/indonesia-oda-project-pipeline/) | KOICA 2026년 참여전략 자료집의 인도네시아 편에서 확인한 사업형성 안내. 해당 판본에 기재된 기관·행위에 한정한다. | 2 | 2026-12-03 |
+| [요르단 KOICA 사업형성](https://amnotyoung.github.io/overseas-procurement-100/model/jordan-oda-project-pipeline/) | KOICA 2026년 참여전략 자료집의 요르단 편에서 확인한 사업형성 안내. 해당 판본에 기재된 기관·행위에 한정한다. | 2 | 2026-12-03 |
+| [케냐 공공조달 불복 심사](https://amnotyoung.github.io/overseas-procurement-100/model/kenya-procurement-governance/) | 케냐 공공조달규제청의 서비스 헌장에서 확인한 심사 신청 양식과 결정문 조회에 한정한다. | 2 | 2026-12-03 |
+| [케냐 KOICA 사업형성](https://amnotyoung.github.io/overseas-procurement-100/model/kenya-oda-project-pipeline/) | KOICA 2026년 참여전략 자료집의 케냐 편에서 확인한 사업형성 안내. 해당 판본에 기재된 기관·행위에 한정한다. | 2 | 2026-12-03 |
+| [KOICA 현지입찰 시공자 적격심사](https://amnotyoung.github.io/overseas-procurement-100/model/koica-bidding-system/) | KOICA가 현지입찰로 발주하는 시설공사의 적격심사에 적용한다. 공고에서 달리 정할 수 있는 사항은 해당 입찰공고를 함께 확인한다. 통상 심사 경로를 표시하며, 제7조 제7항의 동시 심사 조건도 함께 확인한다. | 12 | 2026-12-03 |
+| [KOICA 국제조달 경로와 승인](https://amnotyoung.github.io/overseas-procurement-100/model/koica-procurement-governance/) | KOICA가 국제·현지입찰 여부를 정하거나 수원국 조달시스템을 이용하는 경우의 경로 및 승인에 한정한다. | 7 | 2026-12-03 |
+| [KOICA 조달·계약 집행](https://amnotyoung.github.io/overseas-procurement-100/model/koica-oda-project-pipeline/) | KOICA 대외무상협력사업 조달·계약 집행에 관한 규정 제575호에서 확인한 항목이다. | 5 | 2026-12-03 |
+| [키르기스스탄 KOICA 사업형성](https://amnotyoung.github.io/overseas-procurement-100/model/kyrgyzstan-oda-project-pipeline/) | KOICA 2026년 참여전략 자료집의 키르기스스탄 편에서 확인한 사업형성 안내. 해당 판본에 기재된 기관·행위에 한정한다. | 2 | 2026-12-03 |
+| [라오스 KOICA 사업형성](https://amnotyoung.github.io/overseas-procurement-100/model/laos-oda-project-pipeline/) | KOICA 2026년 참여전략 자료집의 라오스 편에서 확인한 사업형성 안내. 해당 판본에 기재된 기관·행위에 한정한다. | 2 | 2026-12-03 |
+| [몽골 KOICA 사업형성](https://amnotyoung.github.io/overseas-procurement-100/model/mongolia-oda-project-pipeline/) | KOICA 2026년 참여전략 자료집의 몽골 편에서 확인한 사업형성 안내. 해당 판본에 기재된 기관·행위에 한정한다. | 2 | 2026-12-03 |
+| [모로코 KOICA 사업형성](https://amnotyoung.github.io/overseas-procurement-100/model/morocco-oda-project-pipeline/) | KOICA 2026년 참여전략 자료집의 모로코 편에서 확인한 사업형성 안내. 해당 판본에 기재된 기관·행위에 한정한다. | 2 | 2026-12-03 |
+| [모잠비크 KOICA 사업형성](https://amnotyoung.github.io/overseas-procurement-100/model/mozambique-oda-project-pipeline/) | KOICA 2026년 참여전략 자료집의 모잠비크 편에서 확인한 사업형성 안내. 해당 판본에 기재된 기관·행위에 한정한다. | 2 | 2026-12-03 |
+| [네팔 KOICA 사업형성](https://amnotyoung.github.io/overseas-procurement-100/model/nepal-oda-project-pipeline/) | KOICA 2026년 참여전략 자료집의 네팔 편에서 확인한 사업형성 안내. 해당 판본에 기재된 기관·행위에 한정한다. | 2 | 2026-12-03 |
+| [나이지리아 KOICA 사업형성](https://amnotyoung.github.io/overseas-procurement-100/model/nigeria-oda-project-pipeline/) | KOICA 2026년 참여전략 자료집의 나이지리아 편에서 확인한 사업형성 안내. 해당 판본에 기재된 기관·행위에 한정한다. | 2 | 2026-12-03 |
+| [파키스탄 KOICA 사업형성](https://amnotyoung.github.io/overseas-procurement-100/model/pakistan-oda-project-pipeline/) | KOICA 2026년 참여전략 자료집의 파키스탄 편에서 확인한 사업형성 안내. 해당 판본에 기재된 기관·행위에 한정한다. | 2 | 2026-12-03 |
+| [팔레스타인 KOICA 사업형성](https://amnotyoung.github.io/overseas-procurement-100/model/palestine-oda-project-pipeline/) | KOICA 2026년 참여전략 자료집의 팔레스타인 편에서 확인한 사업형성 안내. 해당 판본에 기재된 기관·행위에 한정한다. | 2 | 2026-12-03 |
+| [파라과이 조달공고 검색](https://amnotyoung.github.io/overseas-procurement-100/model/paraguay-bidding-system/) | DNCP가 안내하는 공공조달 포털의 입찰 검색에 한정한다. | 1 | 2026-12-03 |
+| [파라과이 발주기관의 조달정보 전송](https://amnotyoung.github.io/overseas-procurement-100/model/paraguay-procurement-governance/) | DNCP가 설명하는 SICP 발주기관 계정의 사용 범위다. | 1 | 2026-12-03 |
+| [파라과이 KOICA 사업형성](https://amnotyoung.github.io/overseas-procurement-100/model/paraguay-oda-project-pipeline/) | KOICA 2026년 참여전략 자료집의 파라과이 편에서 확인한 사업형성 안내. 해당 판본에 기재된 기관·행위에 한정한다. | 2 | 2026-12-03 |
+| [페루 공공입찰 공고 검색](https://amnotyoung.github.io/overseas-procurement-100/model/peru-bidding-system/) | 페루 정부의 SEACE 공개 검색 서비스에서 확인한 공고 조회 방법이다. | 1 | 2026-12-03 |
+| [페루 공공계약 결과 조회](https://amnotyoung.github.io/overseas-procurement-100/model/peru-procurement-governance/) | 페루 정부가 안내하는 공개 계약결과 확인 경로다. | 1 | 2026-12-03 |
+| [페루 KOICA 사업형성](https://amnotyoung.github.io/overseas-procurement-100/model/peru-oda-project-pipeline/) | KOICA 2026년 참여전략 자료집의 페루 편에서 확인한 사업형성 안내. 해당 판본에 기재된 기관·행위에 한정한다. | 2 | 2026-12-03 |
+| [필리핀 경쟁입찰 공고](https://amnotyoung.github.io/overseas-procurement-100/model/philippines-bidding-system/) | RA 12009 승인 시행규칙이 적용되는 경쟁입찰·경쟁적 대화·매칭입찰을 수반한 비요청 제안의 공고에 한정한다. | 1 | 2026-12-03 |
+| [필리핀 입찰위원회 결정에 대한 이의](https://amnotyoung.github.io/overseas-procurement-100/model/philippines-procurement-governance/) | RA 12009 승인 시행규칙에 따른 입찰위원회(BAC) 결정의 재고 요청과 발주기관장에 대한 불복 경로를 다룬다. | 2 | 2026-12-03 |
+| [필리핀 KOICA 사업형성](https://amnotyoung.github.io/overseas-procurement-100/model/philippines-oda-project-pipeline/) | KOICA 2026년 참여전략 자료집의 필리핀 편에서 확인한 사업형성 안내. 해당 판본에 기재된 기관·행위에 한정한다. | 2 | 2026-12-03 |
+| [르완다 전자조달 공급자 등록](https://amnotyoung.github.io/overseas-procurement-100/model/rwanda-bidding-system/) | 르완다 공공조달청이 안내하는 Umucyo 공급자 등록에 한정한다. | 1 | 2026-12-03 |
+| [르완다 KOICA 사업형성](https://amnotyoung.github.io/overseas-procurement-100/model/rwanda-oda-project-pipeline/) | KOICA 2026년 참여전략 자료집의 르완다 편에서 확인한 사업형성 안내. 해당 판본에 기재된 기관·행위에 한정한다. | 2 | 2026-12-03 |
+| [세네갈 KOICA 사업형성](https://amnotyoung.github.io/overseas-procurement-100/model/senegal-oda-project-pipeline/) | KOICA 2026년 참여전략 자료집의 세네갈 편에서 확인한 사업형성 안내. 해당 판본에 기재된 기관·행위에 한정한다. | 2 | 2026-12-03 |
+| [세네갈 도시계획확인서](https://amnotyoung.github.io/overseas-procurement-100/model/senegal-site-urban-construction-regulations/) | 도시계획법 2023-20이 정한 필지의 건축 가능성 및 도시계획확인서 발급 주체를 다룬다. | 2 | 2026-12-03 |
+| [세네갈 건축허가 관할](https://amnotyoung.github.io/overseas-procurement-100/model/senegal-permit-environment-construction-regulations/) | 도시계획법 L.281조에 정한 특정 유형 사업의 건축허가권자에 한정한다. | 1 | 2026-12-03 |
+| [세네갈 택지분할 조성공사 완료 확인](https://amnotyoung.github.io/overseas-procurement-100/model/senegal-control-completion-construction-regulations/) | 허가받은 택지분할(lotissement) 조성공사의 완료 절차에 한정한다. | 2 | 2026-12-03 |
+| [스리랑카 KOICA 사업형성](https://amnotyoung.github.io/overseas-procurement-100/model/sri-lanka-oda-project-pipeline/) | KOICA 2026년 참여전략 자료집의 스리랑카 편에서 확인한 사업형성 안내. 해당 판본에 기재된 기관·행위에 한정한다. | 2 | 2026-12-03 |
+| [타지키스탄 KOICA 사업형성](https://amnotyoung.github.io/overseas-procurement-100/model/tajikistan-oda-project-pipeline/) | KOICA 2026년 참여전략 자료집의 타지키스탄 편에서 확인한 사업형성 안내. 해당 판본에 기재된 기관·행위에 한정한다. | 2 | 2026-12-03 |
+| [탄자니아 공공입찰서 제출](https://amnotyoung.github.io/overseas-procurement-100/model/tanzania-bidding-system/) | 탄자니아 본토 발주기관의 2024년 공공조달규정에 따른 입찰서 제출에 한정한다. | 2 | 2026-12-03 |
+| [탄자니아 조달 불복 접수](https://amnotyoung.github.io/overseas-procurement-100/model/tanzania-procurement-governance/) | 탄자니아 본토 공공조달규정 제108조가 적용되는 회계책임자 대상 심사신청 경로다. | 1 | 2026-12-03 |
+| [탄자니아 KOICA 사업형성](https://amnotyoung.github.io/overseas-procurement-100/model/tanzania-oda-project-pipeline/) | KOICA 2026년 참여전략 자료집의 탄자니아 편에서 확인한 사업형성 안내. 해당 판본에 기재된 기관·행위에 한정한다. | 2 | 2026-12-03 |
+| [태국 KOICA 사업형성](https://amnotyoung.github.io/overseas-procurement-100/model/thailand-oda-project-pipeline/) | KOICA 2026년 참여전략 자료집의 태국 편에서 확인한 사업형성 안내. 해당 판본에 기재된 기관·행위에 한정한다. | 2 | 2026-12-03 |
+| [동티모르 KOICA 사업형성](https://amnotyoung.github.io/overseas-procurement-100/model/timor-leste-oda-project-pipeline/) | KOICA 2026년 참여전략 자료집의 동티모르 편에서 확인한 사업형성 안내. 해당 판본에 기재된 기관·행위에 한정한다. | 2 | 2026-12-03 |
+| [튀니지 KOICA 사업형성](https://amnotyoung.github.io/overseas-procurement-100/model/tunisia-oda-project-pipeline/) | KOICA 2026년 참여전략 자료집의 튀니지 편에서 확인한 사업형성 안내. 해당 판본에 기재된 기관·행위에 한정한다. | 2 | 2026-12-03 |
+| [우간다 전자조달 공급자 등록](https://amnotyoung.github.io/overseas-procurement-100/model/uganda-bidding-system/) | PPDA 2026년 제2호 지침의 전자조달시스템 공급자 등록에 한정한다. | 1 | 2026-12-03 |
+| [우간다 전자조달 발주기관 등록](https://amnotyoung.github.io/overseas-procurement-100/model/uganda-procurement-governance/) | 전자정부조달 지침이 정한 기관 등록과 이용자 권한 기록에 한정한다. | 1 | 2026-12-03 |
+| [우간다 KOICA 사업형성](https://amnotyoung.github.io/overseas-procurement-100/model/uganda-oda-project-pipeline/) | KOICA 2026년 참여전략 자료집의 우간다 편에서 확인한 사업형성 안내. 해당 판본에 기재된 기관·행위에 한정한다. | 2 | 2026-12-03 |
+| [우간다 건축 신청 시 토지권원 확인](https://amnotyoung.github.io/overseas-procurement-100/model/uganda-site-urban-construction-regulations/) | 국가건축심의위원회가 허가 신청인에게 안내하는 토지권원 증빙에 한정한다. | 1 | 2026-12-03 |
+| [우간다 건축허가 신청](https://amnotyoung.github.io/overseas-procurement-100/model/uganda-permit-environment-construction-regulations/) | 국가건축심의위원회가 안내하는 관할 건축위원회 신청과 서류 보완 절차다. | 2 | 2026-12-03 |
+| [우간다 공사검사와 사용허가](https://amnotyoung.github.io/overseas-procurement-100/model/uganda-control-completion-construction-regulations/) | 2026년 개정법에 관한 국가건축심의위원회의 공사검사 및 완공 후 사용허가 안내에 한정한다. | 2 | 2026-12-03 |
+| [우크라이나 KOICA 사업형성](https://amnotyoung.github.io/overseas-procurement-100/model/ukraine-oda-project-pipeline/) | KOICA 2026년 참여전략 자료집의 우크라이나 편에서 확인한 사업형성 안내. 해당 판본에 기재된 기관·행위에 한정한다. | 2 | 2026-12-03 |
+| [우즈베키스탄 KOICA 사업형성](https://amnotyoung.github.io/overseas-procurement-100/model/uzbekistan-oda-project-pipeline/) | KOICA 2026년 참여전략 자료집의 우즈베키스탄 편에서 확인한 사업형성 안내. 해당 판본에 기재된 기관·행위에 한정한다. | 2 | 2026-12-03 |
+| [베트남 KOICA 사업형성](https://amnotyoung.github.io/overseas-procurement-100/model/vietnam-oda-project-pipeline/) | KOICA 2026년 참여전략 자료집의 베트남 편에서 확인한 사업형성 안내. 해당 판본에 기재된 기관·행위에 한정한다. | 2 | 2026-12-03 |
+| [베트남 건축허가의 토지·계획 확인](https://amnotyoung.github.io/overseas-procurement-100/model/vietnam-site-urban-construction-regulations/) | 시행령 217/2026/NĐ-CP가 적용되는 건축허가의 토지이용 적합성과 허가서 기재사항을 다룬다. 조문상 경과조치는 제76조를 따른다. | 2 | 2026-12-03 |
+| [베트남 건축허가 신청·접수](https://amnotyoung.github.io/overseas-procurement-100/model/vietnam-permit-environment-construction-regulations/) | 건축허가의 신청·접수·보완에 한정한다. 2026년 7월 1일 시행된 개정 절차이며, 전환 중인 사업은 제76조의 요건을 별도로 확인한다. | 4 | 2026-12-03 |
+| [베트남 준공검사와 준공기록](https://amnotyoung.github.io/overseas-procurement-100/model/vietnam-control-completion-construction-regulations/) | 시행령 207/2026/NĐ-CP에 따른 사업주의 준공 인수검사 및 준공기록 작성에 한정한다. 전환 사업은 이 시행령의 경과조치를 확인한다. | 2 | 2026-12-03 |

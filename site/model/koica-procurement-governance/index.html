@@ -2,8 +2,9 @@
 <html lang="ko"><head>
 <meta charset="utf-8">
 
+<link rel="icon" href="data:,">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>KOICA 국제조달 경로 선택·감독 | 그 나라, 조달하고 건축하려면?</title>
+<title>KOICA 국제조달 경로와 승인 | 그 나라, 조달하고 건축하려면?</title>
 <style>
 *,*::before,*::after{box-sizing:border-box}
 html,body{overflow-x:hidden}
@@ -139,6 +140,16 @@ select,.btn{font:inherit;font-size:13.5px;color:inherit;background:var(--bg);
 [id="summary"],[id="practice"],[id="sources"],[id="results"]{scroll-margin-top:6rem}
 .section-nav{display:flex;flex-wrap:wrap;gap:16px;margin:18px 0;font-size:14px}
 .scope-note{border-left:3px solid var(--key);padding:8px 14px;max-width:85ch;font-size:14px;line-height:1.8;background:var(--soft)}
+#workflow{scroll-margin-top:7rem}
+.map-toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px;margin:12px 0}.map-toolbar a{text-decoration:none}
+.map-picker{display:flex;align-items:center;gap:6px;max-width:100%;font-size:14px}.map-picker select{min-width:0;max-width:72vw;font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px}
+.map-purpose{margin:2px 0 12px;max-width:80ch;font-size:16px;line-height:1.6}
+.map-views{display:inline-flex;border:1px solid var(--line);border-radius:7px;overflow:hidden}
+.map-views button{padding:6px 11px;background:var(--bg);color:var(--muted);border:0;font:inherit;font-size:13px;cursor:pointer}
+.map-views button[aria-pressed="true"]{background:var(--fg);color:var(--bg);font-weight:700}
+.map-evidence{margin:12px 0 0;max-width:82ch}.map-evidence summary{cursor:pointer;font-weight:650}
+.map-evidence li{margin-block:14px}.map-evidence h3,.map-evidence p{margin:4px 0}
+li[data-reviewed-step]{scroll-margin-top:6rem}
 .edition-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,265px),1fr));gap:1.2rem}.edition-pair>div{padding:12px;background:var(--soft);border-radius:8px}[id^="edition-"]{scroll-margin-top:6rem}
 .source-fold{border-bottom:1px solid var(--line);padding:12px 0}.source-fold>summary{font-weight:700;cursor:pointer;padding:6px 0}
 .source-fold[open]>summary{margin-bottom:12px}
@@ -227,6 +238,56 @@ section.blk > .desc{color:var(--muted);font-size:13.5px;margin:0 0 20px}
   max-width:100vw;max-height:100vh;margin:0;padding:0;border:0;background:transparent;overflow:hidden}
 .drawer[open]{display:block}
 .drawer::backdrop{background:rgba(0,0,0,.34)}
+.feature-map[data-view="features"] .board-scroll-hint{display:none}
+.feature-map[data-view="features"] .boardwrap{max-width:var(--flow-max)}
+.board[data-view="features"]{min-width:0!important;display:grid;grid-template-columns:repeat(var(--stage-count),minmax(0,1fr));
+  gap:36px 26px;padding:0 15px 24px;align-items:center;background:var(--bg)}
+.board[data-view="features"] .brow,.board[data-view="features"] .bcell[data-stage]{display:contents}
+.board[data-view="features"] .brow>.bcell:first-child{display:none}
+.board[data-view="features"] .brow.head .bcell[data-feature]{display:block;position:static;grid-row:1;grid-column:var(--col);
+  align-self:stretch;padding:8px 5px;border:0;border-bottom:2px solid var(--line);background:var(--soft)}
+.board[data-view="features"] .node{grid-row:var(--rank);grid-column:var(--col);align-self:center}
+.board[data-view="features"] .brow.head [data-context]{border-bottom-style:dashed}.feature-map [data-context] .stage-k{color:var(--muted)}
+.feature-map .node .nm,.node-purpose,.node-owner,.node-signal{display:block}
+.feature-map .stage-k:not(:empty){margin-right:.45em}.feature-map .node-case{border-left:2px solid var(--line);padding-left:6px}
+.node-purpose{margin-top:4px;font-size:12px;line-height:1.45;font-weight:450;color:var(--fg);word-break:keep-all;overflow-wrap:anywhere}
+.node-owner{margin-top:7px;font-size:11px;line-height:1.4;color:var(--muted)}
+.node-signal{margin-top:4px;font-size:11.5px;line-height:1.45;overflow-wrap:anywhere}.node-signal b{color:var(--key)}
+.board[data-view="actors"] .node-owner{display:none}
+.feature-map .node[aria-pressed="true"]{outline:2px solid var(--key);outline-offset:2px}
+.feature-map .edge-path{stroke-width:2.1;opacity:.9}
+.feature-map .edge-path.map-related{stroke-width:3;opacity:1}.feature-map .edge-path.map-muted{opacity:.16}
+.feature-map .edge-label-group.map-muted:not([data-edge-kind="sequence"]){opacity:.25}
+.feature-map .edge-hit{pointer-events:stroke;cursor:pointer}
+.feature-map .edge-label-group:not([data-edge-kind="sequence"]),.feature-map .edge-label-group.lit,
+.feature-map .show-all-labels .edge-label-group{pointer-events:all;cursor:pointer}
+.map-inspector{border-left:3px solid var(--key);margin:14px 0;padding:10px 16px;background:var(--soft);scroll-margin-top:6rem}
+.map-inspector h3,.map-inspector p{margin:4px 0}.map-inspector .map-path{font-size:12px;color:var(--muted)}
+.map-inspector .inspector-head{display:flex;gap:12px;justify-content:space-between;align-items:baseline}
+.map-inspector .map-connections{display:flex;flex-wrap:wrap;gap:8px 24px;font-size:13px}
+.map-connections p{display:flex;gap:6px;flex-wrap:wrap;align-items:baseline}.map-connections a{font-weight:650}
+.map-inspector .btn{font-size:12px;margin-top:6px}.map-portrait{margin:12px 0}.map-portrait summary{cursor:pointer;font-size:14px}
+.feature-map .compact-detail{display:none}.edge-captions:not(:empty){display:flex;gap:5px 8px;flex-wrap:wrap;margin:8px 0;font-size:12px}
+.edge-captions button{text-align:left;white-space:normal}
+.feature-map:not(.all-conditions) .edge-captions [data-kind="sequence"]:not(.lit){display:none}
+.feature-map[data-dense]:not(.all-conditions) .edge-label-group[data-edge-kind="sequence-branch"]:not(.lit){opacity:0;pointer-events:none}
+.feature-map[data-dense]:not(.all-conditions) .edge-captions [data-kind="sequence-branch"]:not(.lit){display:none}
+.map-portrait img{display:block;max-width:100%;height:auto}.feature-map .legend{margin:8px 0}
+@media(max-width:760px){
+  .board[data-view="features"]{grid-template-columns:minmax(56px,21%) minmax(0,1fr);gap:32px 17px;padding:14px 18px 24px 6px}
+  .board[data-view="features"] .brow.head .bcell[data-feature]{grid-column:1;grid-row:var(--mobile-row) / span var(--span);
+    border:0;border-left:2px solid var(--line);padding:6px;overflow-wrap:anywhere}
+  .board[data-view="features"] .node{grid-column:2;grid-row:var(--mobile-row)}
+  .board[data-view="features"] .stage-k:not(:empty){display:block;margin:0 0 3px}
+  .feature-map .node-purpose{font-size:13px}.feature-map .node-signal,.feature-map .node-owner{font-size:12px}
+  .feature-map[data-view="features"] .compact-detail{display:inline-flex}
+  .board[data-view="features"][data-compact]{grid-template-columns:52px repeat(2,minmax(0,1fr));gap:28px 12px;padding:10px 14px 22px 4px}
+  .board[data-view="features"][data-compact] .brow.head .bcell[data-feature]{grid-row:var(--small-row) / span var(--small-span);padding-inline:4px}
+  .board[data-view="features"][data-compact] .node{grid-column:var(--small-col) / span var(--small-span);grid-row:var(--small-row);min-height:46px;padding:7px}
+  .board[data-view="features"][data-compact]:not(.show-node-roles) .node-purpose,
+  .board[data-view="features"][data-compact]:not(.show-node-roles) .node-owner,
+  .board[data-view="features"][data-compact]:not(.show-node-roles) .node-signal{display:none}
+}
 .drawer .pane{position:absolute;right:0;top:0;bottom:0;width:min(440px,92vw);background:var(--bg);
   border-left:1px solid var(--line);padding:24px;overflow:auto}
 .guide-entry{margin:12px 0;display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px}
@@ -458,14 +519,15 @@ footer.site a{color:var(--muted)}
 </style>
 <script>
 (function(){
-  var t=localStorage.getItem('theme');
+  var t;
+  try { t=localStorage.getItem('theme'); } catch {}
   if(t) document.documentElement.setAttribute('data-theme',t);
   window.__toggleTheme=function(){
     var cur=document.documentElement.getAttribute('data-theme');
     if(!cur) cur=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';
     var nx=cur==='dark'?'light':'dark';
     document.documentElement.setAttribute('data-theme',nx);
-    localStorage.setItem('theme',nx);
+    try { localStorage.setItem('theme',nx); } catch {}
   };
 })();
 </script>
@@ -476,163 +538,57 @@ footer.site a{color:var(--muted)}
   <nav>
     <a href="../../index.html?country=koica#results">제도 대장</a>
     <a href="../../verification/index.html">검증 대장</a>
-    <a href="../../errata/index.html">반영 출처</a>
+    <a href="../../errata/index.html">확인 원문</a>
     <button class="btn" style="padding:4px 10px;font-size:12px" onclick="__toggleTheme()">테마</button>
   </nav>
 </div></header>
-
-
 <div class="subnav"><div class="wrap">
-  <a id="catalog-return" href="../../index.html?country=koica#results">대한민국(KOICA·발주자) 목록으로 돌아가기</a>
-  <label for="sel">제도 선택</label>
-  <select id="sel" style="min-width:280px"><option value="koica-bidding-system">01 · 대한민국(KOICA·발주자) 입찰제도</option><option value="koica-procurement-governance" selected>02 · 대한민국(KOICA·발주자) 조달 거버넌스</option><option value="koica-oda-project-pipeline">03 · 대한민국(KOICA·발주자) ODA 사업형성</option></select>
-  <a class="btn" href="../koica-bidding-system/index.html" style="text-decoration:none">← 이전</a>
-  <a class="btn" href="../koica-oda-project-pipeline/index.html" style="text-decoration:none">다음 →</a>
-  <span class="pos">전체 제도 26/267 · 이 국가 2/3</span>
-</div></div>
-
-<div class="wrap dtl-hd" id="summary">
-  <div class="row">
-    <span class="badge plain muted">NO 02</span>
-    <span class="badge plain muted">대한민국(KOICA·발주자) · Republic of Korea (KOICA)</span>
-    <span class="badge plain muted">조달 거버넌스</span>
-    <span class="badge ok">조문 대조 완료</span>
-
-
-  </div>
-  <h1>KOICA 국제조달 경로 선택·감독</h1>
-  <p class="one">국외조달을 현지입찰·국제입찰·수원국 조달시스템(UCS) 세 경로로 나누고, 계약심의위원회·입찰참가자격 제한·수원국 시스템 이용 시의 사무소 사전 서면 승인으로 감독하는 발주자 거버넌스</p>
-
-  <div class="scope-note"><b>대조 범위</b> 국제조달규정 4장 구조(제1장 총칙, 제2장 현지입찰, 제3장 국제입찰, 제4장 수원국 조달시스템 이용 §46~§48)와, 조달·계약규정 §4(위임)·§17(국제/현지입찰)·§21(계약방법)·§23-2(수의계약)·§37(자격제한)·§38(계약심의위원회)·§39(준용·예외), 시행세칙 §42(국제입찰)·§72(입찰참가자격 제한)를 확인했다.<br><b>확인일</b> 2026-07-24 · 실무 필수 확인 0건 · 근거 미연결 0단계<br>
-    <a href="#sources">검증·출처 보기</a></div>
-  <nav class="section-nav" aria-label="상세 페이지 목차"><a href="#summary">핵심 요약</a><a href="#practice">실무 절차</a><a href="#sources">검증·출처</a></nav>
-  <div class="tiles">
-    <div class="tile"><b>13</b><span>절차 노드</span></div>
-
-    <div class="tile"><b>4</b><span>행위 레인</span></div>
-    <div class="tile"><b>5</b><span>게이트</span></div>
-    <div class="tile ok"><b>3</b><span>검토 자료</span></div>
-    <div class="tile"><b>0</b><span>현행 확인사항</span></div>
-
-    <div class="tile warn"><b>4</b><span>등록된 사업별 확인 항목</span></div>
-  </div>
-</div>
-
-<div class="wrap">
-<section class="blk" id="practice">
-  <div class="hd-row">
-    <div>
-      <h2>업무구조도</h2>
-      <p class="desc">제도의 결정적 단계와 유의사항·회귀 구간을 강조해 표시합니다. 노드를 누르면 단계별 근거, 관련 요건과 추가 확인사항이 열립니다.</p>
-    </div>
-    <div class="legend">
-      <span><i style="background:var(--key)"></i>핵심 단계</span>
-      <span><i style="background:var(--warn)"></i>유의</span>
-      <span><i style="background:var(--muted)"></i>절차 순서 · 갈림길 외 라벨은 카드 선택 시</span>
-      <span><i style="background:var(--info)"></i>기관 간 입력</span>
-      <span><i style="background:var(--back)"></i>앞 단계로 되돌아가는 경로</span>
-      <label class="legend-toggle"><input type="checkbox" id="labelall">순차 라벨 모두 보기</label>
-    </div>
-  </div>
-  <div class="board-scroll-hint" aria-hidden="true">← 좌우로 넘겨 전체 절차 보기 →</div>
-  <div class="boardwrap"><div class="board" id="board" style="min-width:1130px;--mobile-board-width:1080px;--stage-count:5">
-    <svg class="edges" id="edges" aria-hidden="true"></svg>
-    <div class="brow head" style="grid-template-columns:180px repeat(5,minmax(190px,1fr))"><div class="bcell"><span class="lane-t">레인 \ 게이트</span></div><div class="bcell"><span class="stage-k">G0</span><span class="stage-t">방식결정</span></div><div class="bcell"><span class="stage-k">G1</span><span class="stage-t">경로집행</span></div><div class="bcell"><span class="stage-k">G2</span><span class="stage-t">심의</span></div><div class="bcell"><span class="stage-k">G3</span><span class="stage-t">승인·언어</span></div><div class="bcell"><span class="stage-k">G4</span><span class="stage-t">감독·제재</span></div></div><div class="brow" style="grid-template-columns:180px repeat(5,minmax(190px,1fr))"><div class="bcell"><span class="lane-t">KOICA 본부·조달부서</span></div><div class="bcell" data-lane="KOICA 본부·조달부서" data-stage="G0 방식결정"><button class="node" data-id="P01" data-tone="key">
-  <span class="id"><span>P01</span><span class="tags"><span class="tag">핵심</span></span></span>
-  <span class="nm">조달방식 결정</span></button></div><div class="bcell" data-lane="KOICA 본부·조달부서" data-stage="G1 경로집행"><button class="node" data-id="P02">
-  <span class="id"><span>P02</span><span class="tags"></span></span>
-  <span class="nm">현지입찰 경로</span></button><button class="node" data-id="P03">
-  <span class="id"><span>P03</span><span class="tags"></span></span>
-  <span class="nm">국제입찰 경로</span></button><button class="node" data-id="P05">
-  <span class="id"><span>P05</span><span class="tags"></span></span>
-  <span class="nm">입찰참가자격·업체 심사</span></button><button class="node" data-id="P11">
-  <span class="id"><span>P11</span><span class="tags"></span></span>
-  <span class="nm">준거·예외 적용</span></button></div><div class="bcell" data-lane="KOICA 본부·조달부서" data-stage="G2 심의"><button class="node" data-id="P06">
-  <span class="id"><span>P06</span><span class="tags"></span></span>
-  <span class="nm">계약방법·수의계약 결정</span></button></div><div class="bcell" data-lane="KOICA 본부·조달부서" data-stage="G3 승인·언어"></div><div class="bcell" data-lane="KOICA 본부·조달부서" data-stage="G4 감독·제재"></div></div><div class="brow" style="grid-template-columns:180px repeat(5,minmax(190px,1fr))"><div class="bcell"><span class="lane-t">해외사무소</span></div><div class="bcell" data-lane="해외사무소" data-stage="G0 방식결정"></div><div class="bcell" data-lane="해외사무소" data-stage="G1 경로집행"><button class="node" data-id="P04" data-tone="warn">
-  <span class="id"><span>P04</span><span class="tags"><span class="tag">유의</span></span></span>
-  <span class="nm">수원국 조달시스템(UCS) 경로</span></button></div><div class="bcell" data-lane="해외사무소" data-stage="G2 심의"></div><div class="bcell" data-lane="해외사무소" data-stage="G3 승인·언어"><button class="node" data-id="P09" data-tone="warn">
-  <span class="id"><span>P09</span><span class="tags"><span class="tag">유의</span></span></span>
-  <span class="nm">사무소 사전 서면 승인</span></button><button class="node" data-id="P10">
-  <span class="id"><span>P10</span><span class="tags"></span></span>
-  <span class="nm">UCS 언어 관리</span></button></div><div class="bcell" data-lane="해외사무소" data-stage="G4 감독·제재"><button class="node" data-id="P12">
-  <span class="id"><span>P12</span><span class="tags"></span></span>
-  <span class="nm">경고·입찰참가자격 제한</span></button><button class="node" data-id="P13" data-tone="warn">
-  <span class="id"><span>P13</span><span class="tags"><span class="tag">유의</span></span></span>
-  <span class="nm">자금 지원 중단·취소</span></button></div></div><div class="brow" style="grid-template-columns:180px repeat(5,minmax(190px,1fr))"><div class="bcell"><span class="lane-t">계약심의위원회</span></div><div class="bcell" data-lane="계약심의위원회" data-stage="G0 방식결정"></div><div class="bcell" data-lane="계약심의위원회" data-stage="G1 경로집행"></div><div class="bcell" data-lane="계약심의위원회" data-stage="G2 심의"><button class="node" data-id="P07">
-  <span class="id"><span>P07</span><span class="tags"></span></span>
-  <span class="nm">계약심의위원회 심의</span></button></div><div class="bcell" data-lane="계약심의위원회" data-stage="G3 승인·언어"></div><div class="bcell" data-lane="계약심의위원회" data-stage="G4 감독·제재"></div></div><div class="brow" style="grid-template-columns:180px repeat(5,minmax(190px,1fr))"><div class="bcell"><span class="lane-t">수원국 조달기관</span></div><div class="bcell" data-lane="수원국 조달기관" data-stage="G0 방식결정"></div><div class="bcell" data-lane="수원국 조달기관" data-stage="G1 경로집행"></div><div class="bcell" data-lane="수원국 조달기관" data-stage="G2 심의"></div><div class="bcell" data-lane="수원국 조달기관" data-stage="G3 승인·언어"><button class="node" data-id="P08">
-  <span class="id"><span>P08</span><span class="tags"></span></span>
-  <span class="nm">UCS 입찰정보 제공</span></button></div><div class="bcell" data-lane="수원국 조달기관" data-stage="G4 감독·제재"></div></div>
-  </div></div>
-
-</section>
-
-<section class="blk">
-  <h2>한 장 캔버스</h2>
-  <p class="desc">사업 규모·성질·수원국 현지사정·비구속화 우선원칙에 따라 조달 경로(현지입찰·국제입찰·수원국 조달시스템)를 선택하고, 수원국 시스템을 이용할 때는 사무소의 사전 서면 승인과 영어 요구로 투명성을 확보하며, 계약심의위원회와 입찰참가자격 제한으로 조달의 공정성을 감독한다.</p>
-  <div class="cards">
-    <div class="card span2"><h3>절차</h3><p><button class="btn" id="copy-steps" type="button">단계 목록 복사</button> <small role="status" id="copy-status"></small></p><ol class="steps" id="readable-steps"><li>사업 규모·성질·수원국 현지사정·비구속화 우선원칙의 원조효과성을 고려해 국제입찰·현지입찰 여부 결정 (규정 §17①)</li><li>경로별 세부 적용 — 현지입찰(국제조달규정 제2장)·국제입찰(제3장)·수원국 조달시스템 이용(제4장) (국제조달규정)</li><li>입찰참가자격 심사 및 조달협력업체 등록 확인 (규정 §13, §5 / 국제조달규정 §5·§6)</li><li>계약방법 결정 — 일반경쟁 원칙, 지명경쟁·수의계약은 법정 예외 (규정 §21, §23-2)</li><li>계약심의위원회 심의 — 1억원 이상 구매·용역/2억원 이상 공사 수의계약, 낙찰방식, 제재 등 (규정 §38①)</li><li>수원국 시스템 이용 시 수원국 조달기관이 입찰정보를 사무소에 제공 (국제조달규정 §47①)</li><li>사무소의 사전 서면 승인을 얻어 낙찰자 선정·계약 체결·변경 (국제조달규정 §47②)</li><li>UCS 언어 — 공인 영어 번역 제공을 조건으로 수원국 언어 사용, 충돌 시 영어 우선 (국제조달규정 §48)</li><li>준거·예외 — 현지계약·국제/현지입찰은 수원국 법령·현지관례·국제관행에 따라 달리 체결 가능 (규정 §39②)</li><li>경고·입찰참가자격 제한 감독, UCS 미준수 시 자금 지원 중단·취소 (규정 §37, 세칙 §72 / 국제조달규정 §47③)</li></ol></div>
-
-    <div class="card"><h3>적용 대상</h3><p style="margin:0;font-size:13.5px;line-height:1.7">KOICA 대외무상협력사업의 조달·계약 전반에 적용된다. 국외조달은 ① 현지입찰(사무소가 현지에서 직접 집행), ② 국제입찰(국제경쟁), ③ 수원국 조달시스템 이용(UCS)의 세 경로로 나뉜다. UCS는 KOICA가 필요하다고 판단할 때 이용하며, 수원국 정부기관이나 산하 단체가 계약당사자가 되고 주요 계약조건은 KOICA와 수원국 간 별도 협약으로 정한다. 경로 선택이 후속 절차의 적용 규범을 좌우한다 — 현지입찰은 적격심사지침, 국제입찰은 국제조달규정 제3장, UCS는 수원국 조달법이 주(主) 규범이 된다.</p></div>
-    <div class="card"><h3>법적 근거</h3><div class="law"><div class="law-copy"><span class="nm"><a class="ref" href="https://www.law.go.kr/법령/한국국제협력단법" target="_blank" rel="noopener">한국국제협력단법</a></span><span class="ar">제22조의2</span></div><div class="law-meta"><span class="badge plain muted">법률</span></div></div><div class="law"><div class="law-copy"><span class="nm"><a class="ref" href="https://www.alio.go.kr/item/itemBoard21110.do?apbaId=C0146&amp;reportFormNo=21110&amp;table_name=COMM_RULE&amp;idx_name=RULE_NO&amp;idx=7162&amp;reportGbn=Y&amp;bid_type=K1400" target="_blank" rel="noopener">대외무상협력사업에 관한 조달 및 계약규정</a></span><span class="ar">제4조, 제17조, 제21조, 제23조의2, 제37조, 제38조, 제39조</span></div><div class="law-meta"><span class="badge plain muted">공여기관 규정</span></div></div><div class="law"><div class="law-copy"><span class="nm"><a class="ref" href="https://www.alio.go.kr/item/itemBoard21110.do?apbaId=C0146&amp;reportFormNo=21110&amp;table_name=COMM_RULE&amp;idx_name=RULE_NO&amp;idx=7167&amp;reportGbn=Y&amp;bid_type=K1400" target="_blank" rel="noopener">국제조달규정</a></span><span class="ar">제1장~제4장(제1조~제48조)</span></div><div class="law-meta"><span class="badge plain muted">공여기관 규정</span></div></div><div class="law"><div class="law-copy"><span class="nm"><a class="ref" href="https://www.alio.go.kr/item/itemBoard21110.do?apbaId=C0146&amp;reportFormNo=21110&amp;table_name=COMM_RULE&amp;idx_name=RULE_NO&amp;idx=7165&amp;reportGbn=Y&amp;bid_type=K1400" target="_blank" rel="noopener">대외무상협력사업에 관한 조달 및 계약규정 시행세칙</a></span><span class="ar">제42조, 제72조</span></div><div class="law-meta"><span class="badge plain muted">공여기관 규정</span></div></div></div>
-
-
-    <div class="card"><h3>권한 기관</h3><div class="auth"><b><a class="ref" href="https://www.koica.go.kr/sites/koica_kr/index.do" target="_blank" rel="noopener">KOICA 본부 조달부서장</a></b><span>조달 총괄, 계약심의위원회 설치·운영, 수의계약 적정성·법적요건 검토(규정 §38, §23-2)</span></div><div class="auth"><b><a class="ref" href="https://www.koica.go.kr/sites/koica_kr/index.do" target="_blank" rel="noopener">해외사무소장</a></b><span>현지계약 위임전결, 수원국 조달시스템 이용 시 낙찰자 선정 사전 서면 승인, 입찰참가자격 제한(국제조달규정 §47, 규정 §37)</span></div><div class="auth"><b>소관 사업부서장</b><span>현지계약 시 조달 및 계약업무 총괄(규정 §4①)</span></div><div class="auth"><b>계약심의위원회</b><span>수의계약 적정성, 입찰참가자격·낙찰자 선정방식, 수정계약, 지체상금·해지·제재조치 등 심의(규정 §38①)</span></div><div class="auth"><b>수원국 조달기관</b><span>UCS 이용 시 계약당사자. 낙찰자를 투명·공정하게 선정하고 입찰정보를 차별 없이 제공(국제조달규정 §46②)</span></div></div>
-    <div class="card"><h3>이해관계자</h3><p style="margin:0;font-size:13.5px;line-height:1.7">KOICA 본부 조달부서장, 해외사무소장, 소관 사업부서장, 계약심의위원회, 수원국 조달기관(UCS 계약당사자), 재외공관장, 조달협력업체</p></div>
-    <div class="card"><h3>제출서류</h3><div class="docset"><b>수원국 조달기관(UCS)</b><div class="chips"><span class="chip">입찰 관련 정보 — 사무소에 수시 제공 (국제조달규정 §47①)</span><span class="chip">입찰참가자격 심사 또는 입찰서 평가 결과 — 사무소 요청 기한 내 (국제조달규정 §47①)</span><span class="chip">사무소 사전 승인을 요하는 사항의 영어 정보 일체 (국제조달규정 §48②)</span></div></div><div class="docset"><b>사업부서·계약담당자</b><div class="chips"><span class="chip">계약심의위원회 심의 안건</span><span class="chip">수의계약 사유서 및 임원 명단(법인 수의계약, 규정 §23-2③)</span></div></div><div class="docset"><b>계약심의위원회</b><div class="chips"><span class="chip">심의 결과</span><span class="chip">수의계약 적정성·법적요건 검토 결과(규정 §23-2①)</span></div></div></div>
-    <div class="card"><h3>유의사항 · 병목</h3><ul class="plain"><li>UCS에서 수원국 조달기관이 사무소의 사전 서면 승인 없이 낙찰자 선정·계약 체결·변경을 하면 KOICA가 대외무상협력자금 지원을 중단·취소할 수 있다 (국제조달규정 §47③)</li><li>계약심의위원회 심의 대상은 추정가격 1억원 이상 구매·용역, 2억원 이상 건설공사 수의계약 등으로 임계값이 정해져 있다 (규정 §38①)</li><li>수의계약 사유가 규정 §23-2 각 호로 엄격히 제한되고, 협력단 퇴직자가 임원인 법인 등과는 퇴직 후 2년간 수의계약이 금지된다 (규정 §23-2②)</li><li>UCS 이용 시 입찰서류에 공인 영어 번역이 제공되지 않으면 진행이 지연되고, 계약언어 충돌 시 영어가 우선한다 (국제조달규정 §48)</li><li>경로 선택(현지입찰/국제입찰/UCS)이 적용 규범을 좌우하는데, 비구속화 우선원칙·원조효과성 판단이 재량적이다 (규정 §17①)</li></ul></div>
-    <div class="card"><h3>진입장벽</h3><ul class="plain"><li>세 경로의 적용 규범이 달라(현지입찰=적격심사지침, 국제입찰=국제조달규정 제3장, UCS=수원국 조달법) 경로 결정이 이후 모든 절차를 규정한다</li><li>UCS는 수원국 조달기관이 계약당사자가 되므로, 수원국 조달제도(이 데이터셋의 협력국 카드)에 대한 이해가 사무소 승인 판단의 전제가 된다</li></ul></div>
-    <div class="card"><h3>관련 제도</h3><div class="chips"><a class="chip" style="text-decoration:none" href="../koica-bidding-system/index.html">KOICA 현지입찰 시공자 선정(적격심사)</a><a class="chip" style="text-decoration:none" href="../koica-oda-project-pipeline/index.html">KOICA 조달·계약 집행 절차</a></div></div>
-    <div class="card"><h3>ODA 사업 적용 확인사항</h3><ul class="plain"><li>UCS 주요 계약조건을 정하는 KOICA-수원국 간 별도 협약(국제조달규정 §46①)의 표준 구조와 실제 체결 사례</li><li>계약심의위원회 구성·운영 세부는 「계약·분쟁심의위원회 운영지침」 소관 — 이 카드에서 미대조</li><li>비구속화 우선원칙·원조효과성에 따른 경로(현지입찰/국제입찰/UCS) 선택의 실무 판단 기준(규정 §17①)</li><li>사무소 사전 서면 승인(§47②)의 실무 서식과 처리 소요기간</li></ul></div>
-  </div>
-</section>
-
-
-
-
-
-<section class="blk" id="sources"><h2>검증·출처</h2>
-
-<details class="source-fold"><summary>법령 원문과 판본 · 4개 발췌</summary>
-  <p class="desc">판본과 개정 상태를 먼저 확인하세요. 조문 번호를 누르면 발췌한 원문을 열 수 있습니다.</p>
-  <div class="quotes"><article class="qc"><div><strong>대외무상협력사업에 관한 조달 및 계약규정 (규정 제533호, 2025.02.25. 개정)</strong><p><a class="ref" href="https://www.alio.go.kr/item/itemBoard21110.do?apbaId=C0146&amp;reportFormNo=21110&amp;table_name=COMM_RULE&amp;idx_name=RULE_NO&amp;idx=7162&amp;reportGbn=Y&amp;bid_type=K1400" target="_blank" rel="noopener">제39조(준용 및 예외) ②</a> · 대외무상협력사업에 관한 조달 및 계약규정</p><div class="qtext">제4조제2항 및 제17조의 경우에는 이 규정에도 불구하고 수원국의 법령, 현지관례 및 국제관행 등에 따라 달리 계약을 체결할 수 있다.</div><p class="qgist">KOICA 최상위 조달규정이, 현지계약(§4②)·국제/현지입찰(§17)에서는 수원국 법령·현지관례·국제관행에 따라 달리 계약할 수 있음을 명시한다 — 이 데이터셋이 수원국 조달법을 정리하는 근본 권한 부여 조항이다.</p></div><small>원문 확인 2026-07-24</small></article><article class="qc"><div><strong>국제조달규정 (2025.02.25. 개정)</strong><p><a class="ref" href="https://www.alio.go.kr/item/itemBoard21110.do?apbaId=C0146&amp;reportFormNo=21110&amp;table_name=COMM_RULE&amp;idx_name=RULE_NO&amp;idx=7167&amp;reportGbn=Y&amp;bid_type=K1400" target="_blank" rel="noopener">제46조(수원국 조달시스템 이용 요건과 적용범위) ①</a> · 국제조달규정</p><div class="qtext">KOICA가 필요하다고 판단하는 경우 KOICA는 수원국 조달시스템을 이용하여 국제조달에 관한 계약을 체결할 수 있다. 수원국 조달시스템을 이용하여 국제조달에 관한 계약을 체결할 경우 수원국 정부기관이나 산하 단체(이하 “수원국 조달기관”)가 계약당사자가 되며, 계약당사자로서 수원국 조달기관과 계약상대자가 준수할 주요 계약조건에 관한 사항은 KOICA와 수원국 간의 별도 협약에 의하여 정한다.</div><p class="qgist">KOICA 판단에 따라 수원국 조달시스템(UCS)을 이용할 수 있고, 이때 수원국 조달기관이 계약당사자가 되며 주요 계약조건은 KOICA-수원국 간 별도 협약으로 정한다.</p></div><small>원문 확인 2026-07-24</small></article><article class="qc"><div><strong>국제조달규정 (2025.02.25. 개정)</strong><p><a class="ref" href="https://www.alio.go.kr/item/itemBoard21110.do?apbaId=C0146&amp;reportFormNo=21110&amp;table_name=COMM_RULE&amp;idx_name=RULE_NO&amp;idx=7167&amp;reportGbn=Y&amp;bid_type=K1400" target="_blank" rel="noopener">제47조(보고와 승인) ②③</a> · 국제조달규정</p><div class="qtext">② 수원국 조달기관은 KOICA 사무소의 사전 서면 승인을 얻어 낙찰자를 선정하여야 한다. 협상에 의하여 계약을 체결할 경우에는 KOICA 사무소의 승인을 얻어 계약을 체결하여야 한다. 계약 내용을 변경할 때에도 동일하다. ③ 수원국 조달기관이 본 장의 내용을 준수하지 않거나, 적시에 입찰 관련 정보를 제공하지 않거나 또는 KOICA 사무소의 승인 없이 낙찰자 선정, 계약 체결 또는 계약 변경을 한 때에는 KOICA 사무소는 수원국에 대한 대외무상협력자금의 지원을 중단 하거나 취소할 수 있다.</div><p class="qgist">UCS에서 수원국 조달기관은 사무소의 사전 서면 승인을 얻어 낙찰자를 선정·계약해야 하고, 승인 없이 진행하면 KOICA가 자금 지원을 중단·취소할 수 있다.</p></div><small>원문 확인 2026-07-24</small></article><article class="qc"><div><strong>국제조달규정 (2025.02.25. 개정)</strong><p><a class="ref" href="https://www.alio.go.kr/item/itemBoard21110.do?apbaId=C0146&amp;reportFormNo=21110&amp;table_name=COMM_RULE&amp;idx_name=RULE_NO&amp;idx=7167&amp;reportGbn=Y&amp;bid_type=K1400" target="_blank" rel="noopener">제48조(사용언어) ①</a> · 국제조달규정</p><div class="qtext">수원국 조달시스템(UCS)을 이용하는 경우 입찰서류 또는 그와 유사한 서류에 대한 공인된 영어 번역문이 제공되는 것을 조건으로, 수원국의 언어 또는 공용어를 사용할 수 있다. 이 경우 계약언어는 영어와 수원국 언어 또는 공용어를 병용할 수 있으며, 두 언어간에 충돌이 있는 경우에는 영어가 우선한다.</div><p class="qgist">UCS 이용 시 공인 영어 번역 제공을 조건으로 수원국 언어를 쓸 수 있고, 계약언어는 병용하되 충돌 시 영어가 우선한다.</p></div><small>원문 확인 2026-07-24</small></article></div>
-</details>
-
-
-
-<details class="source-fold"><summary>검증 방법과 전체 출처</summary>
-  <p class="desc">KOICA 규정 원문(ALIO 공개본 HWP)을 조문 단위로 읽어 국외조달의 세 경로와 감독·승인 체계를 정리했다. 협력국 카드와 달리 자료집↔원문 대조가 아니라 발주자(KOICA) 규정 자체를 원문에서 정규화한 것이다.</p>
-  <div class="cards">
-    <div class="card span2"><h3>검증 범위</h3>
-      <p style="margin:0;font-size:13.5px;line-height:1.7">국제조달규정 4장 구조(제1장 총칙, 제2장 현지입찰, 제3장 국제입찰, 제4장 수원국 조달시스템 이용 §46~§48)와, 조달·계약규정 §4(위임)·§17(국제/현지입찰)·§21(계약방법)·§23-2(수의계약)·§37(자격제한)·§38(계약심의위원회)·§39(준용·예외), 시행세칙 §42(국제입찰)·§72(입찰참가자격 제한)를 확인했다.</p>
-      <p style="margin:12px 0 0;font-size:12.5px;color:var(--muted)">확인일 2026-07-24 · 자료집 기준일 2025-02-25</p>
-    </div>
-    <div class="card"><h3>대조에 쓴 원문</h3><ul class="srcs" style="padding-left:16px;margin:0"><li><a class="ref" href="https://www.alio.go.kr/item/itemBoard21110.do?apbaId=C0146&amp;reportFormNo=21110&amp;table_name=COMM_RULE&amp;idx_name=RULE_NO&amp;idx=7167&amp;reportGbn=Y&amp;bid_type=K1400" target="_blank" rel="noopener">국제조달규정 (2025.02.25. 개정)</a><span class="badge plain muted" style="margin-left:6px">공여기관 규정</span><span class="ar">대조 조문 §2의2(적용범위), §4(발주기관·장소 구분), §5·§6(자격·심사), §7~§39(현지입찰), §40~§45(국제입찰), §46·§47·§48(수원국 조달시스템 이용)</span><span class="ar">원문 확인 2026-07-24 · 한국국제협력단(KOICA)</span></li><li><a class="ref" href="https://www.alio.go.kr/item/itemBoard21110.do?apbaId=C0146&amp;reportFormNo=21110&amp;table_name=COMM_RULE&amp;idx_name=RULE_NO&amp;idx=7162&amp;reportGbn=Y&amp;bid_type=K1400" target="_blank" rel="noopener">대외무상협력사업에 관한 조달 및 계약규정 (규정 제533호, 2025.02.25. 개정)</a><span class="badge plain muted" style="margin-left:6px">공여기관 규정</span><span class="ar">대조 조문 §4(계약업무의 위임·위탁), §17(국제입찰 및 현지입찰), §21(계약의 방법), §23-2(수의계약), §37(경고조치 및 입찰참가자격 제한), §38(계약심의위원회), §39(준용 및 예외)</span><span class="ar">원문 확인 2026-07-24 · 한국국제협력단(KOICA)</span></li><li><a class="ref" href="https://www.alio.go.kr/item/itemBoard21110.do?apbaId=C0146&amp;reportFormNo=21110&amp;table_name=COMM_RULE&amp;idx_name=RULE_NO&amp;idx=7165&amp;reportGbn=Y&amp;bid_type=K1400" target="_blank" rel="noopener">대외무상협력사업에 관한 조달 및 계약규정 시행세칙 (2025.02.25. 개정)</a><span class="badge plain muted" style="margin-left:6px">공여기관 규정</span><span class="ar">대조 조문 §42(국제입찰), §72(입찰참가 자격제한)</span><span class="ar">원문 확인 2026-07-24 · 한국국제협력단(KOICA)</span></li></ul></div>
-    <div class="card span2"><h3>주의</h3><p class="note">이 카드는 협력국(수원국) 제도가 아니라 발주자(KOICA) 규정이다.</p><p class="note">국제조달규정 제4장(수원국 조달시스템 이용)은 이 데이터셋 전체의 상위 프레임이다 — KOICA가 수원국 시스템을 이용할 때 사무소가 사전 서면 승인(§47②)의 주체가 되고, 그 판단의 근거가 협력국 조달제도 카드다.</p><p class="note">조달·계약규정 §39②(수원국 법령·현지관례 준용 가능)는 이 데이터셋이 수원국 조달법을 정리하는 근본 권한 부여 조항이다. 시행세칙 §42도 국제입찰에서 수원국 조달규정 준용을 허용한다.</p><p class="note">세 경로는 적용 규범이 다르다 — 현지입찰은 koica-bidding-system(적격심사지침), 국제입찰은 국제조달규정 제3장, UCS는 수원국 조달법.</p></div>
-  </div>
-  <h3 style="font-size:14px;margin:26px 0 12px">확인하지 못한 것</h3><div class="card" style="margin-bottom:12px"><h3>KOICA-수원국 간 별도 협약(UCS 주요 계약조건) <span class="badge plain muted">no-public-text</span></h3><p style="margin:0 0 8px;font-size:13.5px">국제조달규정 §46①이 UCS의 주요 계약조건을 KOICA-수원국 간 별도 협약에 위임하는데, 사업별로 체결되는 양자 문서라 표준 서식이 공개돼 있지 않다.</p><p style="margin:0;font-size:13px;color:var(--muted)">다음 조치 — 실제 UCS 적용 사업의 협약 사례를 통해 수원국 조달기관과 계약상대자가 준수할 주요 계약조건을 확인한다.</p></div><div class="card" style="margin-bottom:12px"><h3>계약·분쟁심의위원회 운영지침 (2026.03.16. 개정) <span class="badge plain muted">no-public-text</span></h3><p style="margin:0 0 8px;font-size:13.5px">계약심의위원회의 구성·운영 세부는 별도 지침 소관으로, 이 카드에서 원문을 대조하지 않았다.</p><p style="margin:0;font-size:13px;color:var(--muted)">다음 조치 — ALIO에서 「계약·분쟁심의위원회 운영지침」을 확보해 위원회 구성·의결정족수·심의 절차를 규정 §38②의 위임과 대조한다.</p></div>
-  <p style="margin:22px 0 0;font-size:12.5px;color:var(--muted)">
-    조문 대조 완료 — 조문의 존재와 문언 일치만 뜻합니다. 관할·필지·시설에 따른 사업 적용판정은 별도입니다.
-  </p>
-</details>
-</section>
-</div>
-
-<dialog class="drawer" id="dlg"><div class="pane">
-  <button class="close" aria-label="상세 닫기" onclick="document.getElementById('dlg').close()">×</button>
-  <div id="dbody"></div>
-</div></dialog>
+  <a id="catalog-return" href="../../index.html?country=koica#results">국가 목록으로 돌아가기</a>
+  <label for="sel">제도 선택</label><select id="sel"><option value="koica-bidding-system">KOICA 현지입찰 시공자 적격심사</option><option value="koica-procurement-governance" selected>KOICA 국제조달 경로와 승인</option><option value="koica-oda-project-pipeline">KOICA 조달·계약 집행</option></select></div></div><main class="wrap">
+<section class="hero"><h1>KOICA 국제조달 경로와 승인</h1><p class="lede">KOICA가 국제·현지입찰 여부를 정하거나 수원국 조달시스템을 이용하는 경우의 경로 및 승인에 한정한다.</p>
+<p class="meta">법령·규정 조문 대조 · 대조일 <time>2026-12-03</time></p></section>
+<section class="blk" id="workflow"><h2>KOICA 국제조달 경로와 승인 업무구조도</h2><p class="map-purpose">조달방식과 계약당사자를 정하고, 수원국 조달기관이 KOICA에 정보를 제출하거나 승인을 받아야 할 업무를 확인한다.</p>
+<div class="feature-map" data-view="features" data-model="KOICA 국제조달 경로와 승인" style="--flow-max:1297px">
+<div class="map-toolbar"><div class="map-views" role="group" aria-label="흐름도 보기">
+<button type="button" data-map-view="features" aria-pressed="true">기능별 흐름</button>
+<button type="button" data-map-view="actors" aria-pressed="false">담당 주체별</button></div><label class="map-picker">항목 바로가기 <select id="map-step"><option value="">항목 선택</option><option value="P01">국제·현지입찰 여부 검토</option><option value="P04">수원국 조달시스템 이용</option><option value="P07">계약심의위원회 심의 범위 검토</option><option value="P08">입찰 정보 제공</option><option value="P09">낙찰과 협상계약 승인</option><option value="P10">입찰서류 언어</option><option value="P13">지원 중단·취소 검토</option></select></label><label class="legend-toggle"><input type="checkbox" id="labelall">연결 조건 모두 보기</label><label class="legend-toggle compact-detail"><input type="checkbox" id="map-density">노드 설명 펼치기</label></div>
+<div class="board-scroll-hint" aria-hidden="true">← 좌우로 넘겨 전체 절차 보기 →</div><div class="boardwrap" role="region" aria-label="업무 흐름도" tabindex="0"><div class="board" id="board" data-view="features" data-compact="true" style="min-width:1130px;--mobile-board-width:1080px;--stage-count:5"><svg class="edges" id="edges" aria-hidden="true"></svg><div class="brow head" style="grid-template-columns:180px repeat(5,minmax(190px,1fr))"><div class="bcell"><span class="lane-t">레인 \ 게이트</span></div><div class="bcell" data-feature="G0 방식 선택" style="--col:1;--mobile-row:1;--span:2;--small-row:1;--small-span:1"><span class="stage-k">G0</span><span class="stage-t">방식 선택</span></div><div class="bcell" data-feature="G1 정보 제공" style="--col:2;--mobile-row:3;--span:2;--small-row:2;--small-span:1"><span class="stage-k">G1</span><span class="stage-t">정보 제공</span></div><div class="bcell" data-feature="G2 사무소 승인" style="--col:3;--mobile-row:5;--span:1;--small-row:3;--small-span:1"><span class="stage-k">G2</span><span class="stage-t">사무소 승인</span></div><div class="bcell" data-feature="위원회 심의" style="--col:4;--mobile-row:6;--span:1;--small-row:4;--small-span:1" data-context="true"><span class="stage-k">관련 기능</span><span class="stage-t">위원회 심의</span></div><div class="bcell" data-feature="지원 관리" style="--col:5;--mobile-row:7;--span:1;--small-row:5;--small-span:1" data-context="true"><span class="stage-k">관련 기능</span><span class="stage-t">지원 관리</span></div></div><div class="brow" style="grid-template-columns:180px repeat(5,minmax(190px,1fr))"><div class="bcell"><span class="lane-t">KOICA</span></div><div class="bcell" data-lane="KOICA" data-stage="G0 방식 선택"><button class="node" data-id="P01" type="button" style="--col:1;--rank:2;--mobile-row:1;--small-col:2;--small-row:1;--small-span:1" data-feature="G0 방식 선택" aria-pressed="false" aria-description="규모와 현지 사정 등을 고려해 입찰방식을 정한다."><span class="id"><span>P01</span><span class="tags"></span></span><span class="nm">국제·현지입찰 여부 검토</span><span class="node-purpose">규모와 현지 사정 등을 고려해 입찰방식을 정한다.</span><span class="node-owner">KOICA</span></button></div><div class="bcell" data-lane="KOICA" data-stage="G1 정보 제공"></div><div class="bcell" data-lane="KOICA" data-stage="G2 사무소 승인"></div><div class="bcell" data-lane="KOICA" data-stage="위원회 심의"></div><div class="bcell" data-lane="KOICA" data-stage="지원 관리"></div></div><div class="brow" style="grid-template-columns:180px repeat(5,minmax(190px,1fr))"><div class="bcell"><span class="lane-t">KOICA·수원국 조달기관</span></div><div class="bcell" data-lane="KOICA·수원국 조달기관" data-stage="G0 방식 선택"><button class="node" data-id="P04" type="button" data-tone="key" style="--col:1;--rank:3;--mobile-row:2;--small-col:3;--small-row:1;--small-span:1" data-feature="G0 방식 선택" aria-pressed="false" aria-description="수원국 시스템 이용 시 계약당사자와 별도 협약을 정한다."><span class="id"><span>P04</span><span class="tags"><span class="tag">핵심</span></span></span><span class="nm">수원국 조달시스템 이용</span><span class="node-purpose">수원국 시스템 이용 시 계약당사자와 별도 협약을 정한다.</span><span class="node-owner">KOICA·수원국 조달기관</span></button></div><div class="bcell" data-lane="KOICA·수원국 조달기관" data-stage="G1 정보 제공"></div><div class="bcell" data-lane="KOICA·수원국 조달기관" data-stage="G2 사무소 승인"></div><div class="bcell" data-lane="KOICA·수원국 조달기관" data-stage="위원회 심의"></div><div class="bcell" data-lane="KOICA·수원국 조달기관" data-stage="지원 관리"></div></div><div class="brow" style="grid-template-columns:180px repeat(5,minmax(190px,1fr))"><div class="bcell"><span class="lane-t">조달부서장</span></div><div class="bcell" data-lane="조달부서장" data-stage="G0 방식 선택"></div><div class="bcell" data-lane="조달부서장" data-stage="G1 정보 제공"></div><div class="bcell" data-lane="조달부서장" data-stage="G2 사무소 승인"></div><div class="bcell" data-lane="조달부서장" data-stage="위원회 심의"><button class="node" data-id="P07" type="button" style="--col:4;--rank:2;--mobile-row:6;--small-col:2;--small-row:4;--small-span:2" data-feature="위원회 심의" aria-pressed="false" aria-description="수의계약 필요성과 업체 적격 여부의 심의 범위를 확인한다."><span class="id"><span>P07</span><span class="tags"></span></span><span class="nm">계약심의위원회 심의 범위 검토</span><span class="node-purpose">수의계약 필요성과 업체 적격 여부의 심의 범위를 확인한다.</span><span class="node-owner">조달부서장</span></button></div><div class="bcell" data-lane="조달부서장" data-stage="지원 관리"></div></div><div class="brow" style="grid-template-columns:180px repeat(5,minmax(190px,1fr))"><div class="bcell"><span class="lane-t">수원국 조달기관</span></div><div class="bcell" data-lane="수원국 조달기관" data-stage="G0 방식 선택"></div><div class="bcell" data-lane="수원국 조달기관" data-stage="G1 정보 제공"><button class="node" data-id="P08" type="button" style="--col:2;--rank:2;--mobile-row:3;--small-col:2;--small-row:2;--small-span:1" data-feature="G1 정보 제공" aria-pressed="false" aria-description="입찰 정보와 평가 결과를 관할 사무소에 제공한다."><span class="id"><span>P08</span><span class="tags"></span></span><span class="nm">입찰 정보 제공</span><span class="node-purpose">입찰 정보와 평가 결과를 관할 사무소에 제공한다.</span><span class="node-owner">수원국 조달기관</span></button><button class="node" data-id="P10" type="button" style="--col:2;--rank:3;--mobile-row:4;--small-col:3;--small-row:2;--small-span:1" data-feature="G1 정보 제공" aria-pressed="false" aria-description="입찰서류 번역과 사전승인용 정보의 언어를 정한다."><span class="id"><span>P10</span><span class="tags"></span></span><span class="nm">입찰서류 언어</span><span class="node-purpose">입찰서류 번역과 사전승인용 정보의 언어를 정한다.</span><span class="node-owner">수원국 조달기관</span></button></div><div class="bcell" data-lane="수원국 조달기관" data-stage="G2 사무소 승인"><button class="node" data-id="P09" type="button" data-tone="key" style="--col:3;--rank:2;--mobile-row:5;--small-col:2;--small-row:3;--small-span:2" data-feature="G2 사무소 승인" aria-pressed="false" aria-description="낙찰자 선정과 협상계약에 필요한 사무소 승인을 받는다."><span class="id"><span>P09</span><span class="tags"><span class="tag">핵심</span></span></span><span class="nm">낙찰과 협상계약 승인</span><span class="node-purpose">낙찰자 선정과 협상계약에 필요한 사무소 승인을 받는다.</span><span class="node-owner">수원국 조달기관</span></button></div><div class="bcell" data-lane="수원국 조달기관" data-stage="위원회 심의"></div><div class="bcell" data-lane="수원국 조달기관" data-stage="지원 관리"></div></div><div class="brow" style="grid-template-columns:180px repeat(5,minmax(190px,1fr))"><div class="bcell"><span class="lane-t">KOICA 사무소</span></div><div class="bcell" data-lane="KOICA 사무소" data-stage="G0 방식 선택"></div><div class="bcell" data-lane="KOICA 사무소" data-stage="G1 정보 제공"></div><div class="bcell" data-lane="KOICA 사무소" data-stage="G2 사무소 승인"></div><div class="bcell" data-lane="KOICA 사무소" data-stage="위원회 심의"></div><div class="bcell" data-lane="KOICA 사무소" data-stage="지원 관리"><button class="node" data-id="P13" type="button" data-tone="warn" style="--col:5;--rank:2;--mobile-row:7;--small-col:2;--small-row:5;--small-span:2" data-feature="지원 관리" aria-pressed="false" aria-description="의무 위반이나 무승인 계약 시 자금 지원 중단·취소를 검토한다."><span class="id"><span>P13</span><span class="tags"><span class="tag">유의</span></span></span><span class="nm">지원 중단·취소 검토</span><span class="node-purpose">의무 위반이나 무승인 계약 시 자금 지원 중단·취소를 검토한다.</span><span class="node-owner">KOICA 사무소</span></button></div></div></div></div>
+<div class="edge-captions" aria-label="연결 조건"></div>
+<p class="desc">화살표는 원문에서 확인한 연결입니다. 노드를 선택하면 앞뒤 업무와 전달 조건을 볼 수 있습니다.</p>
+<section class="map-inspector" id="map-inspector" aria-labelledby="map-selection-name" hidden>
+<p class="map-path"></p><div class="inspector-head"><h3 id="map-selection-name" tabindex="-1"></h3>
+<button type="button" class="btn" data-map-reset>전체 흐름으로</button></div><p class="selected-purpose"></p>
+<div class="map-connections"></div><div class="selected-facts"></div><button type="button" class="btn" data-map-proof>원문 근거 보기</button></section></div>
+<details class="map-evidence"><summary>연결 근거 2건</summary><ul><li id="relation-P04-P08" data-reviewed-transition="P04-P08"><h3>수원국 조달시스템 이용 → 입찰 정보 제공</h3><p>수원국 시스템 이용 시 정보 제공</p><p class="cite"><a class="ref" href="https://www.alio.go.kr/download/rulefiledown.json?fileNo=212980" target="_blank" rel="noopener">한국국제협력단 · 국제조달규정 · 2025-02-25 개정 · 제47조 제1항</a> · 연결 대조 2026-12-03</p></li><li id="relation-P04-P09" data-reviewed-transition="P04-P09"><h3>수원국 조달시스템 이용 → 낙찰과 협상계약 승인</h3><p>수원국 시스템에서 낙찰자 선정 전</p><p class="cite"><a class="ref" href="https://www.alio.go.kr/download/rulefiledown.json?fileNo=212980" target="_blank" rel="noopener">한국국제협력단 · 국제조달규정 · 2025-02-25 개정 · 제47조 제2항</a> · 연결 대조 2026-12-03</p></li></ul></details>
+<details class="map-portrait"><summary>세로판 보기 · Korea 100 Studio</summary>
+<img alt="KOICA 국제조달 경로와 승인 행위주체별 세로판" src="../../boards/koica-procurement-governance.svg" loading="lazy"></details>
+<a class="btn" href="../../boards/koica-procurement-governance.svg" download="koica-procurement-governance.svg">SVG 저장</a></section>
+<section class="blk"><h2>원문을 확인한 항목</h2>
+<p class="desc">각 항목에 적용 주체와 근거 위치를 표시합니다. 항목의 배열은 법정 선후관계를 뜻하지 않습니다.</p>
+<button id="copy-steps" class="btn" type="button">항목과 출처 복사</button> <small id="copy-status" role="status"></small>
+<ul class="plain" id="readable-steps"><li id="step-P01" data-reviewed-step="P01">
+  <h3>국제·현지입찰 여부 검토</h3><p><b>KOICA</b> · 사업 규모·성질, 수원국 현지 사정과 비구속화 우선원칙의 원조효과성을 고려해 필요한 경우 국제입찰 또는 현지입찰에 부칠 수 있다.</p><dl class="kv"><dt>판단 요소</dt><dd>사업 규모·성질, 수원국 현지 사정과 비구속화 우선원칙의 원조효과성</dd><dt>선택 가능한 방식</dt><dd>필요한 경우 국제입찰 또는 현지입찰에 부칠 수 있다</dd></dl>
+  <p class="cite">근거 원문 · <a class="ref" href="https://www.alio.go.kr/download/rulefiledown.json?fileNo=238323" target="_blank" rel="noopener">한국국제협력단 · 대외무상협력사업에 관한 조달 및 계약규정 · 규정 제575호, 2026-07-02 개정 · 제17조 제1항</a></p></li><li id="step-P04" data-reviewed-step="P04">
+  <h3>수원국 조달시스템 이용</h3><p><b>KOICA·수원국 조달기관</b> · KOICA가 필요하다고 판단해 수원국 조달시스템을 이용하면 수원국 정부기관 또는 산하단체가 계약당사자가 된다. 주요 계약조건은 KOICA와 수원국 간 별도 협약에서 정한다.</p><dl class="kv"><dt>적용 조건</dt><dd>KOICA가 필요하다고 판단해 수원국 조달시스템을 이용하면</dd><dt>계약당사자</dt><dd>수원국 정부기관 또는 산하단체</dd><dt>주요 계약조건</dt><dd>KOICA와 수원국 간 별도 협약에서 정한다</dd></dl>
+  <p class="cite">근거 원문 · <a class="ref" href="https://www.alio.go.kr/download/rulefiledown.json?fileNo=212980" target="_blank" rel="noopener">한국국제협력단 · 국제조달규정 · 2025-02-25 개정 · 제46조 제1항</a></p></li><li id="step-P07" data-reviewed-step="P07">
+  <h3>계약심의위원회 심의 범위 검토</h3><p><b>조달부서장</b> · 다수 의견을 수렴하는 것이 공정하고 효율적이라고 판단되는 경우 위원회를 설치·운영할 수 있다. 제38조 제1항 제1호는 제23조의2 제1항에 따른 물품·용역 추정가격 1억 원 이상, 공사 2억 원 이상 수의계약의 필요성과 업체 적격 여부를 포함한다.</p><dl class="kv"><dt>위원회 설치</dt><dd>다수 의견을 수렴하는 것이 공정하고 효율적이라고 판단되는 경우 위원회를 설치·운영할 수 있다</dd><dt>제23조의2 제1항 물품·용역</dt><dd>물품·용역 추정가격 1억 원 이상</dd><dt>같은 조항의 공사</dt><dd>공사 2억 원 이상</dd><dt>수의계약 심의 내용</dt><dd>수의계약의 필요성과 업체 적격 여부</dd></dl>
+  <p class="cite">근거 원문 · <a class="ref" href="https://www.alio.go.kr/download/rulefiledown.json?fileNo=238323" target="_blank" rel="noopener">한국국제협력단 · 대외무상협력사업에 관한 조달 및 계약규정 · 규정 제575호, 2026-07-02 개정 · 제38조 제1항 본문 및 제1호</a></p></li><li id="step-P08" data-reviewed-step="P08">
+  <h3>입찰 정보 제공</h3><p><b>수원국 조달기관</b> · 입찰 관련 정보를 KOICA 사무소에 수시로 제공하고, 자격심사 또는 입찰서 평가 결과는 사무소가 요청한 기한 안에 제공한다.</p><dl class="kv"><dt>수시 제공</dt><dd>입찰 관련 정보를 KOICA 사무소에 수시로 제공</dd><dt>평가 결과</dt><dd>자격심사 또는 입찰서 평가 결과는 사무소가 요청한 기한 안에 제공한다</dd></dl>
+  <p class="cite">근거 원문 · <a class="ref" href="https://www.alio.go.kr/download/rulefiledown.json?fileNo=212980" target="_blank" rel="noopener">한국국제협력단 · 국제조달규정 · 2025-02-25 개정 · 제47조 제1항</a></p></li><li id="step-P09" data-reviewed-step="P09">
+  <h3>낙찰과 협상계약 승인</h3><p><b>수원국 조달기관</b> · 낙찰자 선정에는 관할 KOICA 사무소의 사전 서면 승인이 필요하다. 협상에 의한 계약의 체결이나 계약 내용 변경도 사무소의 승인을 받는다.</p><dl class="kv"><dt>낙찰자 선정 전</dt><dd>관할 KOICA 사무소의 사전 서면 승인</dd><dt>협상계약·변경</dt><dd>협상에 의한 계약의 체결이나 계약 내용 변경도 사무소의 승인을 받는다</dd></dl>
+  <p class="cite">근거 원문 · <a class="ref" href="https://www.alio.go.kr/download/rulefiledown.json?fileNo=212980" target="_blank" rel="noopener">한국국제협력단 · 국제조달규정 · 2025-02-25 개정 · 제47조 제2항</a></p></li><li id="step-P10" data-reviewed-step="P10">
+  <h3>입찰서류 언어</h3><p><b>수원국 조달기관</b> · 공인 영어 번역문을 제공하는 조건으로 입찰서류 등에 수원국 언어나 공용어를 사용할 수 있다. 사무소의 사전 승인이 필요한 사항은 필요한 정보를 영어로 제공한다.</p><dl class="kv"><dt>현지어 사용 조건</dt><dd>공인 영어 번역문을 제공하는 조건</dd><dt>허용 언어</dt><dd>수원국 언어나 공용어를 사용할 수 있다</dd><dt>사전 승인 사항</dt><dd>필요한 정보를 영어로 제공한다</dd></dl>
+  <p class="cite">근거 원문 · <a class="ref" href="https://www.alio.go.kr/download/rulefiledown.json?fileNo=212980" target="_blank" rel="noopener">한국국제협력단 · 국제조달규정 · 2025-02-25 개정 · 제48조 제1·2항</a></p></li><li id="step-P13" data-reviewed-step="P13">
+  <h3>지원 중단·취소 검토</h3><p><b>KOICA 사무소</b> · 수원국 조달기관이 제4장 의무를 위반하거나 입찰정보를 제때 제공하지 않거나 승인 없이 낙찰·계약·변경한 경우 자금 지원을 중단하거나 취소할 수 있다.</p><dl class="kv"><dt>조치 사유</dt><dd>제4장 의무를 위반하거나 입찰정보를 제때 제공하지 않거나 승인 없이 낙찰·계약·변경한 경우</dd><dt>가능한 조치</dt><dd>자금 지원을 중단하거나 취소할 수 있다</dd></dl>
+  <p class="cite">근거 원문 · <a class="ref" href="https://www.alio.go.kr/download/rulefiledown.json?fileNo=212980" target="_blank" rel="noopener">한국국제협력단 · 국제조달규정 · 2025-02-25 개정 · 제47조 제3항</a></p></li></ul></section></main>
+<dialog class="drawer" id="map-dialog" aria-labelledby="map-dialog-title"><div class="pane"><form method="dialog"><button class="close" aria-label="상세 닫기">×</button></form><div class="map-dialog-body"></div></div></dialog>
 <footer class="site"><div class="wrap">
   국가별 조달·ODA 건축 법제의 기준일 현재 참고자료입니다. 법률 자문이나 해당국 정부·KOICA의 공식 해석이 아닙니다.<br>
   자료별 현행·운영 상태는 표시된 확인일과 판단근거로 사이트가 관리합니다. 실제 사업에서는 기준일 이후 변경사항과 해당 공고·대상지에 대한 관할기관의 최종 적용판정을 확인해야 합니다.<br>
   1차 출처 KOICA 2026 국가별 개발협력사업 참여전략 자료집 및 각국 정부 공식 법령·관보<br>
   제도 추가·정정 제안 · Threads <a href="https://www.threads.net/@amnotyoung.k" target="_blank" rel="me noopener noreferrer">@amnotyoung.k</a>
 </div></footer>
-<script>
-var NODES={"P01":{"id":"P01","name":"조달방식 결정","lane":"KOICA 본부·조달부서","stage":"G0 방식결정","type":"gateway","status":"current","actor":"KOICA 본부 조달부서장","action":"사업 규모·성질·수원국 현지사정·비구속화 우선원칙의 원조효과성을 고려해 국제입찰·현지입찰 여부와 수원국 시스템 이용 여부를 결정한다.","confidence":0.9,"legal_basis":[{"law":"대외무상협력사업에 관한 조달 및 계약규정","article":"§17①","url":"https://www.alio.go.kr/item/itemBoard21110.do?apbaId=C0146\u0026amp;reportFormNo=21110\u0026amp;table_name=COMM_RULE\u0026amp;idx_name=RULE_NO\u0026amp;idx=7162\u0026amp;reportGbn=Y\u0026amp;bid_type=K1400","kind":"","scope_label":"","verification":"","verification_tone":"muted","note":""}],"confidence_reason":"노드별 원문 조문 또는 공식 근거에 직접 연결된 기존 검증값","procurement_evidence":"","display_id":"P01"},"P02":{"id":"P02","name":"현지입찰 경로","lane":"KOICA 본부·조달부서","stage":"G1 경로집행","type":"task","status":"waiting","actor":"계약담당자(해외사무소장 위임)","action":"사무소가 현지에서 직접 집행한다. 낙찰은 적격심사지침(시설공사)·물품구매 적격심사지침(물품)에 따른다.","confidence":0.9,"legal_basis":[{"law":"국제조달규정","article":"§7~§39(제2장 현지입찰)","url":"https://www.alio.go.kr/item/itemBoard21110.do?apbaId=C0146\u0026amp;reportFormNo=21110\u0026amp;table_name=COMM_RULE\u0026amp;idx_name=RULE_NO\u0026amp;idx=7167\u0026amp;reportGbn=Y\u0026amp;bid_type=K1400","kind":"","scope_label":"","verification":"","verification_tone":"muted","note":""}],"confidence_reason":"노드별 원문 조문 또는 공식 근거에 직접 연결된 기존 검증값","procurement_evidence":"","display_id":"P02"},"P03":{"id":"P03","name":"국제입찰 경로","lane":"KOICA 본부·조달부서","stage":"G1 경로집행","type":"task","status":"waiting","actor":"KOICA 본부 조달부서","action":"국제경쟁입찰로 집행한다. 추정가격·사용언어·공고·낙찰이 제3장에 별도로 규정된다.","confidence":0.9,"legal_basis":[{"law":"국제조달규정","article":"§40~§45(제3장 국제입찰)","url":"https://www.alio.go.kr/item/itemBoard21110.do?apbaId=C0146\u0026amp;reportFormNo=21110\u0026amp;table_name=COMM_RULE\u0026amp;idx_name=RULE_NO\u0026amp;idx=7167\u0026amp;reportGbn=Y\u0026amp;bid_type=K1400","kind":"","scope_label":"","verification":"","verification_tone":"muted","note":""}],"confidence_reason":"노드별 원문 조문 또는 공식 근거에 직접 연결된 기존 검증값","procurement_evidence":"","display_id":"P03"},"P04":{"id":"P04","name":"수원국 조달시스템(UCS) 경로","lane":"해외사무소","stage":"G1 경로집행","type":"task","status":"risk","actor":"해외사무소","action":"KOICA가 필요하다고 판단하면 수원국 조달시스템을 이용한다. 수원국 정부기관·산하단체가 계약당사자가 되고, 주요 계약조건은 KOICA-수원국 간 별도 협약으로 정한다.","blocker":"수원국 조달기관이 계약당사자라 KOICA의 직접 통제가 승인·감독으로 한정된다","confidence":0.95,"legal_basis":[{"law":"국제조달규정","article":"§46①②","url":"https://www.alio.go.kr/item/itemBoard21110.do?apbaId=C0146\u0026amp;reportFormNo=21110\u0026amp;table_name=COMM_RULE\u0026amp;idx_name=RULE_NO\u0026amp;idx=7167\u0026amp;reportGbn=Y\u0026amp;bid_type=K1400","kind":"","scope_label":"","verification":"","verification_tone":"muted","note":""}],"confidence_reason":"노드별 원문 조문 또는 공식 근거에 직접 연결된 기존 검증값","procurement_evidence":"","display_id":"P04"},"P05":{"id":"P05","name":"입찰참가자격·업체 심사","lane":"KOICA 본부·조달부서","stage":"G1 경로집행","type":"task","status":"waiting","actor":"KOICA 본부 조달부서","action":"입찰참가자격을 심사하고 조달협력업체 등록을 확인한다. 등록업체는 자격심사를 생략할 수 있다.","confidence":0.9,"legal_basis":[{"law":"대외무상협력사업에 관한 조달 및 계약규정","article":"§13, §5","url":"https://www.alio.go.kr/item/itemBoard21110.do?apbaId=C0146\u0026amp;reportFormNo=21110\u0026amp;table_name=COMM_RULE\u0026amp;idx_name=RULE_NO\u0026amp;idx=7162\u0026amp;reportGbn=Y\u0026amp;bid_type=K1400","kind":"","scope_label":"","verification":"","verification_tone":"muted","note":""},{"law":"국제조달규정","article":"§5, §6","url":"https://www.alio.go.kr/item/itemBoard21110.do?apbaId=C0146\u0026amp;reportFormNo=21110\u0026amp;table_name=COMM_RULE\u0026amp;idx_name=RULE_NO\u0026amp;idx=7167\u0026amp;reportGbn=Y\u0026amp;bid_type=K1400","kind":"","scope_label":"","verification":"","verification_tone":"muted","note":""}],"confidence_reason":"노드별 원문 조문 또는 공식 근거에 직접 연결된 기존 검증값","procurement_evidence":"","display_id":"P05"},"P06":{"id":"P06","name":"계약방법·수의계약 결정","lane":"KOICA 본부·조달부서","stage":"G2 심의","type":"gateway","status":"waiting","actor":"KOICA 본부 조달부서장","action":"일반경쟁을 원칙으로 하되 목적·성질·규모상 필요하면 지명경쟁·수의계약을 한다. 수의계약 사유는 규정 §23-2 각 호로 제한된다.","confidence":0.9,"legal_basis":[{"law":"대외무상협력사업에 관한 조달 및 계약규정","article":"§21","url":"https://www.alio.go.kr/item/itemBoard21110.do?apbaId=C0146\u0026amp;reportFormNo=21110\u0026amp;table_name=COMM_RULE\u0026amp;idx_name=RULE_NO\u0026amp;idx=7162\u0026amp;reportGbn=Y\u0026amp;bid_type=K1400","kind":"","scope_label":"","verification":"","verification_tone":"muted","note":""},{"law":"대외무상협력사업에 관한 조달 및 계약규정","article":"§23-2","url":"https://www.alio.go.kr/item/itemBoard21110.do?apbaId=C0146\u0026amp;reportFormNo=21110\u0026amp;table_name=COMM_RULE\u0026amp;idx_name=RULE_NO\u0026amp;idx=7162\u0026amp;reportGbn=Y\u0026amp;bid_type=K1400","kind":"","scope_label":"","verification":"","verification_tone":"muted","note":""}],"confidence_reason":"노드별 원문 조문 또는 공식 근거에 직접 연결된 기존 검증값","procurement_evidence":"","display_id":"P06"},"P07":{"id":"P07","name":"계약심의위원회 심의","lane":"계약심의위원회","stage":"G2 심의","type":"gateway","status":"waiting","actor":"계약심의위원회","action":"추정가격 1억원 이상 구매·용역, 2억원 이상 건설공사 수의계약과 낙찰방식·제재조치 등의 적절성·적법성을 심의한다.","output_documents":["심의 결과"],"confidence":0.9,"legal_basis":[{"law":"대외무상협력사업에 관한 조달 및 계약규정","article":"§38①","url":"https://www.alio.go.kr/item/itemBoard21110.do?apbaId=C0146\u0026amp;reportFormNo=21110\u0026amp;table_name=COMM_RULE\u0026amp;idx_name=RULE_NO\u0026amp;idx=7162\u0026amp;reportGbn=Y\u0026amp;bid_type=K1400","kind":"","scope_label":"","verification":"","verification_tone":"muted","note":""}],"confidence_reason":"노드별 원문 조문 또는 공식 근거에 직접 연결된 기존 검증값","procurement_evidence":"","display_id":"P07"},"P08":{"id":"P08","name":"UCS 입찰정보 제공","lane":"수원국 조달기관","stage":"G3 승인·언어","type":"task","status":"waiting","actor":"수원국 조달기관","action":"입찰 관련 정보를 사무소에 수시로 제공하고, 입찰참가자격 심사·입찰서 평가 결과를 사무소 요청 기한 내에 제공한다. 낙찰자를 투명·공정하게 선정하고 정보를 차별 없이 제공한다.","output_documents":["입찰정보","평가결과"],"confidence":0.9,"legal_basis":[{"law":"국제조달규정","article":"§47①","url":"https://www.alio.go.kr/item/itemBoard21110.do?apbaId=C0146\u0026amp;reportFormNo=21110\u0026amp;table_name=COMM_RULE\u0026amp;idx_name=RULE_NO\u0026amp;idx=7167\u0026amp;reportGbn=Y\u0026amp;bid_type=K1400","kind":"","scope_label":"","verification":"","verification_tone":"muted","note":""},{"law":"국제조달규정","article":"§46②","url":"https://www.alio.go.kr/item/itemBoard21110.do?apbaId=C0146\u0026amp;reportFormNo=21110\u0026amp;table_name=COMM_RULE\u0026amp;idx_name=RULE_NO\u0026amp;idx=7167\u0026amp;reportGbn=Y\u0026amp;bid_type=K1400","kind":"","scope_label":"","verification":"","verification_tone":"muted","note":""}],"confidence_reason":"노드별 원문 조문 또는 공식 근거에 직접 연결된 기존 검증값","procurement_evidence":"","display_id":"P08"},"P09":{"id":"P09","name":"사무소 사전 서면 승인","lane":"해외사무소","stage":"G3 승인·언어","type":"gateway","status":"risk","actor":"해외사무소","action":"수원국 조달기관은 사무소의 사전 서면 승인을 얻어 낙찰자를 선정·계약하고, 계약 변경도 승인을 받는다.","output_documents":["사전 서면 승인"],"blocker":"승인 없이 낙찰·계약·변경 시 자금 지원 중단·취소 대상(§47③)","confidence":0.95,"legal_basis":[{"law":"국제조달규정","article":"§47②","url":"https://www.alio.go.kr/item/itemBoard21110.do?apbaId=C0146\u0026amp;reportFormNo=21110\u0026amp;table_name=COMM_RULE\u0026amp;idx_name=RULE_NO\u0026amp;idx=7167\u0026amp;reportGbn=Y\u0026amp;bid_type=K1400","kind":"","scope_label":"","verification":"","verification_tone":"muted","note":""}],"confidence_reason":"노드별 원문 조문 또는 공식 근거에 직접 연결된 기존 검증값","procurement_evidence":"","display_id":"P09"},"P10":{"id":"P10","name":"UCS 언어 관리","lane":"해외사무소","stage":"G3 승인·언어","type":"task","status":"waiting","actor":"해외사무소","action":"공인 영어 번역 제공을 조건으로 수원국 언어를 쓸 수 있고, 사무소 사전승인 사항은 영어로 제공받는다. 계약언어 충돌 시 영어가 우선한다.","confidence":0.9,"legal_basis":[{"law":"국제조달규정","article":"§48①②","url":"https://www.alio.go.kr/item/itemBoard21110.do?apbaId=C0146\u0026amp;reportFormNo=21110\u0026amp;table_name=COMM_RULE\u0026amp;idx_name=RULE_NO\u0026amp;idx=7167\u0026amp;reportGbn=Y\u0026amp;bid_type=K1400","kind":"","scope_label":"","verification":"","verification_tone":"muted","note":""}],"confidence_reason":"노드별 원문 조문 또는 공식 근거에 직접 연결된 기존 검증값","procurement_evidence":"","display_id":"P10"},"P11":{"id":"P11","name":"준거·예외 적용","lane":"KOICA 본부·조달부서","stage":"G1 경로집행","type":"gateway","status":"waiting","actor":"KOICA 본부 조달부서","action":"현지계약(§4②)·국제/현지입찰(§17)에서는 이 규정에도 불구하고 수원국의 법령·현지관례·국제관행에 따라 달리 계약을 체결할 수 있다. 이 조항이 수원국 시스템(UCS) 이용의 상위 근거다.","confidence":0.95,"legal_basis":[{"law":"대외무상협력사업에 관한 조달 및 계약규정","article":"§39②","url":"https://www.alio.go.kr/item/itemBoard21110.do?apbaId=C0146\u0026amp;reportFormNo=21110\u0026amp;table_name=COMM_RULE\u0026amp;idx_name=RULE_NO\u0026amp;idx=7162\u0026amp;reportGbn=Y\u0026amp;bid_type=K1400","kind":"","scope_label":"","verification":"","verification_tone":"muted","note":""}],"confidence_reason":"노드별 원문 조문 또는 공식 근거에 직접 연결된 기존 검증값","procurement_evidence":"","display_id":"P11"},"P12":{"id":"P12","name":"경고·입찰참가자격 제한","lane":"해외사무소","stage":"G4 감독·제재","type":"task","status":"waiting","actor":"해외사무소장","action":"경쟁의 공정한 집행·계약의 적정한 이행을 해칠 우려가 있는 자에게 경고하거나 입찰참가자격을 제한한다.","confidence":0.9,"legal_basis":[{"law":"대외무상협력사업에 관한 조달 및 계약규정","article":"§37","url":"https://www.alio.go.kr/item/itemBoard21110.do?apbaId=C0146\u0026amp;reportFormNo=21110\u0026amp;table_name=COMM_RULE\u0026amp;idx_name=RULE_NO\u0026amp;idx=7162\u0026amp;reportGbn=Y\u0026amp;bid_type=K1400","kind":"","scope_label":"","verification":"","verification_tone":"muted","note":""},{"law":"대외무상협력사업에 관한 조달 및 계약규정 시행세칙","article":"§72","url":"https://www.alio.go.kr/item/itemBoard21110.do?apbaId=C0146\u0026amp;reportFormNo=21110\u0026amp;table_name=COMM_RULE\u0026amp;idx_name=RULE_NO\u0026amp;idx=7165\u0026amp;reportGbn=Y\u0026amp;bid_type=K1400","kind":"","scope_label":"","verification":"","verification_tone":"muted","note":""}],"confidence_reason":"노드별 원문 조문 또는 공식 근거에 직접 연결된 기존 검증값","procurement_evidence":"","display_id":"P12"},"P13":{"id":"P13","name":"자금 지원 중단·취소","lane":"해외사무소","stage":"G4 감독·제재","type":"gateway","status":"risk","actor":"해외사무소","action":"수원국 조달기관이 제4장을 준수하지 않거나, 입찰정보를 적시에 제공하지 않거나, 사무소 승인 없이 낙찰·계약·변경한 때에는 대외무상협력자금 지원을 중단·취소할 수 있다.","blocker":"UCS 감독의 최종 수단 — 자금 중단·취소(§47③)","confidence":0.95,"legal_basis":[{"law":"국제조달규정","article":"§47③","url":"https://www.alio.go.kr/item/itemBoard21110.do?apbaId=C0146\u0026amp;reportFormNo=21110\u0026amp;table_name=COMM_RULE\u0026amp;idx_name=RULE_NO\u0026amp;idx=7167\u0026amp;reportGbn=Y\u0026amp;bid_type=K1400","kind":"","scope_label":"","verification":"","verification_tone":"muted","note":""}],"confidence_reason":"노드별 원문 조문 또는 공식 근거에 직접 연결된 기존 검증값","procurement_evidence":"","display_id":"P13"}};
-var EDGES=[{"id":"E01","source":"P01","target":"P02","type":"sequence","label":"현지입찰"},{"id":"E02","source":"P01","target":"P03","type":"sequence","label":"국제입찰"},{"id":"E03","source":"P01","target":"P11","type":"sequence","label":"수원국 법령 준용 판단"},{"id":"E04","source":"P11","target":"P04","type":"sequence","label":"UCS 선택"},{"id":"E05","source":"P02","target":"P05","type":"sequence"},{"id":"E06","source":"P03","target":"P05","type":"sequence"},{"id":"E07","source":"P05","target":"P06","type":"sequence"},{"id":"E08","source":"P06","target":"P07","type":"message","label":"수의계약·낙찰방식 심의"},{"id":"E09","source":"P04","target":"P08","type":"message","label":"수원국 기관이 집행"},{"id":"E10","source":"P08","target":"P09","type":"message","label":"입찰정보·평가결과 제공"},{"id":"E11","source":"P09","target":"P10","type":"sequence"},{"id":"E12","source":"P07","target":"P12","type":"message","label":"제재 심의 회부"},{"id":"E13","source":"P09","target":"P13","type":"message","label":"승인 없이 진행 시"}];
-
+<script>var EDGES=[{"id":"P04-P08","source":"P04","target":"P08","type":"message","label":"수원국 시스템 이용 시 정보 제공"},{"id":"P04-P09","source":"P04","target":"P09","type":"sequence","label":"수원국 시스템에서 낙찰자 선정 전"}];
 const listState = new URLSearchParams(location.search).get('list');
 if (listState !== null) {
   const input = new URLSearchParams(listState);
@@ -662,7 +618,10 @@ if (selector) selector.addEventListener('change', () => {
 document.querySelector('#copy-steps').addEventListener('click', async () => {
   const list = document.querySelector('#readable-steps');
   const status = document.querySelector('#copy-status');
-  const text = [...list.children].map((item, i) => (i + 1) + '. ' + item.textContent.trim()).join('\n');
+  const text = [...list.children].map(item => {
+    const refs = [...item.querySelectorAll('a[href]')].map(link => link.href);
+    return [item.textContent.trim(), ...refs].join('\n');
+  }).join('\n\n');
   try {
     await navigator.clipboard.writeText(text);
     status.textContent = '단계 목록을 복사했습니다.';
@@ -676,7 +635,7 @@ document.querySelector('#copy-steps').addEventListener('click', async () => {
   }
 });
 
-document.querySelector('#dbody').addEventListener('click', async event => {
+document.querySelector('#dbody')?.addEventListener('click', async event => {
   const button = event.target.closest('[data-copy-citation]');
   if (!button) return;
   const section = button.closest('details');
@@ -693,12 +652,152 @@ document.querySelector('#dbody').addEventListener('click', async event => {
   }
 });
 
+const map = document.querySelector('.feature-map');
+if (map) {
+  const board = map.querySelector('#board');
+  const cards = new Map([...board.querySelectorAll('.node')].map(card => [card.dataset.id, card]));
+  const inspector = map.querySelector('#map-inspector');
+  const picker = map.querySelector('#map-step');
+  const frame = window.frameElement;
+  const dialog = frame?.ownerDocument.querySelector('#bundle-evidence') || document.querySelector('#map-dialog');
+  let returnFocus;
+
+  function fitBundle() {
+    if (frame && frame.classList.contains('fr')) requestAnimationFrame(() => frame.ownerDocument.defaultView.fit?.(frame));
+  }
+
+  function showEvidence(original, opener) {
+    if (!original || !dialog) return;
+    const body = dialog.querySelector('.map-dialog-body');
+    body.replaceChildren(...Array.from(original.children, child => child.cloneNode(true)));
+    body.querySelector('h3').id = 'map-dialog-title';
+    dialog.onclick = event => { if (event.target === dialog) dialog.close(); };
+    dialog.addEventListener('close', () => opener?.focus({preventScroll: true}), {once: true});
+    dialog.showModal();
+  }
+
+  function setFragment(id) {
+    if (location.protocol === 'https:' || location.protocol === 'http:') {
+      history.replaceState(null, '', id ? '#workflow-' + id : '#workflow');
+    }
+  }
+
+  function connectionLine(edge, incoming) {
+    const other = incoming ? edge.source : edge.target;
+    const line = document.createElement('p');
+    const direction = document.createElement('b');
+    direction.textContent = incoming ? '이전 업무' : '다음 업무';
+    const jump = document.createElement('a');
+    jump.href = '#workflow-' + other;
+    jump.dataset.mapJump = other;
+    jump.textContent = cards.get(other).querySelector('.nm').textContent;
+    const condition = document.createElement('button');
+    condition.type = 'button';
+    condition.className = 'btn';
+    condition.dataset.mapEdge = edge.id;
+    condition.textContent = edge.label;
+    condition.setAttribute('aria-label', edge.label + ' · 연결 근거 보기');
+    line.append(direction, jump, condition);
+    return line;
+  }
+
+  function selectNode(id, changeLocation, revealPanel) {
+    const card = cards.get(id);
+    if (!card) return;
+    board.dataset.selected = id;
+    for (const item of cards.values()) item.setAttribute('aria-pressed', String(item === card));
+    peek(id, true);
+    if (picker) picker.value = id;
+    inspector.querySelector('.map-path').textContent = [map.dataset.model, card.dataset.feature, card.querySelector('.node-owner').textContent].join(' › ');
+    inspector.querySelector('#map-selection-name').textContent = card.querySelector('.nm').textContent;
+    inspector.querySelector('.selected-purpose').textContent = card.querySelector('.node-purpose').textContent;
+    const links = inspector.querySelector('.map-connections');
+    links.replaceChildren(...EDGES.filter(e => e.target === id).map(e => connectionLine(e, true)),
+                          ...EDGES.filter(e => e.source === id).map(e => connectionLine(e, false)));
+    if (!links.childElementCount) {
+      const scope = document.createElement('p');
+      scope.textContent = '원문 대조 범위는 이 기능의 요건과 결과까지입니다.';
+      links.append(scope);
+    }
+    inspector.querySelector('.selected-facts').replaceChildren(document.getElementById('step-' + id).querySelector('dl').cloneNode(true));
+    inspector.hidden = false;
+    returnFocus = card;
+    if (changeLocation) setFragment(id);
+    card.scrollIntoView({block: 'nearest', inline: 'nearest'});
+    if (revealPanel) {
+      inspector.scrollIntoView({block: 'nearest'});
+      inspector.querySelector('#map-selection-name').focus({preventScroll: true});
+    } else {
+      card.focus({preventScroll: true});
+    }
+    fitBundle();
+  }
+
+  function reset(changeLocation) {
+    delete board.dataset.selected;
+    for (const item of cards.values()) item.setAttribute('aria-pressed', 'false');
+    peek('', false);
+    if (picker) picker.value = '';
+    inspector.hidden = true;
+    if (changeLocation) {
+      setFragment('');
+      map.querySelector('.boardwrap').focus({preventScroll: true});
+      map.scrollIntoView({block: 'nearest'});
+    }
+    fitBundle();
+  }
+
+  function openFragment() {
+    if (location.hash.startsWith('#workflow-')) selectNode(location.hash.slice(10), false, false);
+    else if (board.dataset.selected) reset(false);
+  }
+
+  map.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const view = event.target.closest('[data-map-view]');
+    if (view) {
+      board.dataset.view = map.dataset.view = view.dataset.mapView;
+      for (const button of map.querySelectorAll('[data-map-view]')) button.setAttribute('aria-pressed', String(button === view));
+      redraw();
+      fitBundle();
+      return;
+    }
+    const card = event.target.closest('button.node');
+    const jump = event.target.closest('[data-map-jump]');
+    if (card || jump) {
+      event.preventDefault();
+      selectNode(card ? card.dataset.id : jump.dataset.mapJump, true, true);
+      return;
+    }
+    const edge = event.target.closest('[data-map-edge], .edge-hit, .edge-label-group');
+    if (edge) {
+      showEvidence(document.getElementById('relation-' + (edge.dataset.mapEdge || edge.dataset.edgeId)),
+                   edge.tagName === 'BUTTON' ? edge : returnFocus || map.querySelector('.boardwrap'));
+    } else if (event.target.closest('[data-map-proof]')) {
+      showEvidence(document.getElementById('step-' + board.dataset.selected), event.target.closest('button'));
+    } else if (event.target.closest('[data-map-reset]')) {
+      reset(true);
+    }
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !dialog?.open && !inspector.hidden) reset(true);
+  });
+  picker?.addEventListener('change', () => picker.value ? selectNode(picker.value, true, false) : reset(true));
+  map.querySelector('#map-density')?.addEventListener('change', event => {
+    board.classList.toggle('show-node-roles', event.target.checked);
+    redraw();
+    fitBundle();
+  });
+  window.addEventListener('load', openFragment);
+  window.addEventListener('hashchange', openFragment);
+}
 
 /* 엣지 그리기 — 노드 DOM 위치를 재서 SVG로 연결 */
 function draw(){
   var board=document.getElementById('board'),svg=document.getElementById('edges');
   if(!board||!svg)return;
   var bb=board.getBoundingClientRect();
+  if(!bb.width || !bb.height)return;
   svg.setAttribute('viewBox','0 0 '+board.scrollWidth+' '+board.scrollHeight);
   svg.setAttribute('width',board.scrollWidth); svg.setAttribute('height',board.scrollHeight);
   var cs=getComputedStyle(document.documentElement);
@@ -735,34 +834,69 @@ function draw(){
   // 긴 회귀 라벨이 머리글 뒤로 올라가거나 행위주체명을 가릴 수 있다.
   var TB=[];
   board.querySelectorAll('.brow.head .bcell,.brow:not(.head) .bcell:first-child').forEach(function(el){
-    TB.push(rel(el.getBoundingClientRect()));
+    var r=rel(el.getBoundingClientRect());
+    if(r.w && r.h) TB.push(r);
   });
   var rowGut=[], colGut=[];
   board.querySelectorAll('.brow:not(.head)').forEach(function(el){ var r=rel(el.getBoundingClientRect());
     rowGut.push(r.y+9); rowGut.push(r.b-9); });
   var hc=board.querySelectorAll('.brow.head .bcell');
   for(var i=1;i<hc.length;i++){ var r=rel(hc[i].getBoundingClientRect()); colGut.push(r.x+11); colGut.push(r.r-11); }
+  if(board.dataset.view==='features'){
+    rowGut=[board.scrollHeight-10];
+    colGut=[4,9,board.scrollWidth-4,board.scrollWidth-10];
+    OB.forEach(function(o){
+      rowGut.push(o.y-7,o.y-17,o.b+7,o.b+17);
+      colGut.push(o.x-10,o.r+10);
+    });
+  }
 
+  var obstacles=board.dataset.view?OB.concat(TB):OB;
   function segHit(ax,ay,bx,by,e1,e2){
     var n=0, M=3;
-    for(var i=0;i<OB.length;i++){ var o=OB[i]; if(o.id===e1||o.id===e2) continue;
+    for(var i=0;i<obstacles.length;i++){ var o=obstacles[i]; if(!board.dataset.view && (o.id===e1||o.id===e2)) continue;
       var L=o.x+M,R=o.r-M,T=o.y+M,B=o.b-M;
       if(Math.abs(ay-by)<0.5){ if(ay>T&&ay<B && Math.max(ax,bx)>L && Math.min(ax,bx)<R) n++; }
       else { if(ax>L&&ax<R && Math.max(ay,by)>T && Math.min(ay,by)<B) n++; }
     } return n;
   }
+  // Separate routes sharing a corridor so distinct conditional destinations stay traceable.
+  function sharedRun(a,b){
+    var length=0, vertical=Math.abs(a.x-b.x)<.5;
+    for(var seg of pathSegs){
+      if(vertical && Math.abs(seg.x1-seg.x2)<.5 && Math.abs(seg.x1-a.x)<3)
+        length+=Math.max(0,Math.min(Math.max(a.y,b.y),Math.max(seg.y1,seg.y2))-Math.max(Math.min(a.y,b.y),Math.min(seg.y1,seg.y2)));
+      if(!vertical && Math.abs(seg.y1-seg.y2)<.5 && Math.abs(seg.y1-a.y)<3)
+        length+=Math.max(0,Math.min(Math.max(a.x,b.x),Math.max(seg.x1,seg.x2))-Math.max(Math.min(a.x,b.x),Math.min(seg.x1,seg.x2)));
+    }
+    return length;
+  }
   function uniq(pts){ return pts.filter(function(p,i){ return i===0 || Math.abs(p.x-pts[i-1].x)>0.5 || Math.abs(p.y-pts[i-1].y)>0.5; }); }
   function score(pts,e1,e2){ pts=uniq(pts); var p=0,l=0;
     for(var i=0;i<pts.length-1;i++){ p+=segHit(pts[i].x,pts[i].y,pts[i+1].x,pts[i+1].y,e1,e2);
-      l+=Math.abs(pts[i].x-pts[i+1].x)+Math.abs(pts[i].y-pts[i+1].y); }
+      l+=Math.abs(pts[i].x-pts[i+1].x)+Math.abs(pts[i].y-pts[i+1].y);
+      if(board.dataset.view) l+=5*sharedRun(pts[i],pts[i+1]); }
     return {pts:pts,p:p,l:l}; }
 
   function route(a,b,ed){
     var acx=a.x+a.w/2,acy=a.y+a.h/2,bcx=b.x+b.w/2,bcy=b.y+b.h/2, e1=ed.source,e2=ed.target, cs=[];
+    if(board.dataset.view){
+      function port(id,size){
+        var attached=EDGES.filter(edge=>edge.source===id || edge.target===id);
+        var slot=attached.indexOf(ed)-(attached.length-1)/2;
+        return slot*Math.min(14,(size-14)/Math.max(1,attached.length-1));
+      }
+      acx+=port(e1,a.w); acy+=port(e1,a.h); bcx+=port(e2,b.w); bcy+=port(e2,b.h);
+    }
     // 보완 회귀는 source 오른쪽 거터로 빠진 뒤 target 행의 위·아래 여백을
     // 거쳐 진입한다. target 중심 높이로 곧장 되돌리면 같은 행의 중간 카드를
     // 관통할 수 있으므로, 실측한 행 거터 후보를 장애물 수·길이로 비교한다.
     if(ed.type==='loop'&&ed.label){
+      if(board.dataset.view==='features' && Math.abs(a.x-b.x)<1 && a.x>=10){
+        var rail=a.x-8;
+        var back=score([{x:a.x,y:acy},{x:rail,y:acy},{x:rail,y:bcy},{x:b.x,y:bcy}],e1,e2);
+        if(back.p===0) return back;
+      }
       var maxRight=Math.max(a.r,b.r), gx0=Math.min(board.scrollWidth-4,maxRight+28);
       var gxVals=[gx0,board.scrollWidth-4], loopCandidates=[];
       colGut.forEach(function(gx){if(gx>maxRight+10)gxVals.push(gx);});
@@ -782,6 +916,11 @@ function draw(){
       loopCandidates.push(score([
         {x:a.r,y:acy},{x:gx0,y:acy},{x:gx0,y:bcy},{x:b.r+GAP,y:bcy},{x:b.r,y:bcy}
       ],e1,e2));
+      if(board.dataset.view) colGut.forEach(function(gx){
+        if(gx>=Math.min(a.x,b.x)-3 && gx<=Math.max(a.r,b.r)+3)return;
+        loopCandidates.push(score([{x:gx<a.x?a.x:a.r,y:acy},{x:gx,y:acy},{x:gx,y:bcy},
+                                   {x:gx<b.x?b.x:b.r,y:bcy}],e1,e2));
+      });
       loopCandidates.sort(function(x,y){return x.p-y.p||x.l-y.l;});
       return loopCandidates[0];
     }
@@ -798,9 +937,14 @@ function draw(){
     cs.push(score([sp2,{x:tg2.x,y:sp2.y},tg2,tp2],e1,e2));
     colGut.forEach(function(mx){ if(mx>Math.min(sp2.x,tp2.x)+6&&mx<Math.max(sp2.x,tp2.x)-6)
       cs.push(score([sp2,{x:mx,y:sp2.y},{x:mx,y:tp2.y},tg2,tp2],e1,e2)); });
+    if(board.dataset.view) colGut.forEach(function(gx){
+      if(gx>=Math.min(a.x,b.x)-3 && gx<=Math.max(a.r,b.r)+3) return;
+      var sx=gx<a.x?a.x:a.r, tx=gx<b.x?b.x:b.r;
+      cs.push(score([{x:sx,y:acy},{x:gx,y:acy},{x:gx,y:bcy},{x:tx,y:bcy}],e1,e2));
+    });
     rowGut.forEach(function(gy){                                                          // 행 거터 우회
       var as={x:acx,y:gy>acy?a.b:a.y};
-      cs.push(score([as,{x:acx,y:gy},{x:tp2.x,y:gy},tg2,tp2],e1,e2)); });
+      cs.push(score([as,{x:acx,y:gy},{x:tg2.x,y:gy},tg2,tp2],e1,e2)); });
     cs=cs.filter(function(c){return c.pts.length>=2;});
     cs.sort(function(x,y){ return x.p-y.p || x.l-y.l; });
     return cs[0];
@@ -820,7 +964,8 @@ function draw(){
   }
 
   var labelJobs=[],pathSegs=[],allArrows=[];
-  EDGES.forEach(function(ed){
+  var drawOrder=board.dataset.view ? EDGES.slice().sort((a,b)=>Number(b.type==='loop')-Number(a.type==='loop')) : EDGES;
+  drawOrder.forEach(function(ed){
     var a=box(ed.source),b=box(ed.target); if(!a||!b)return;
     var t=ed.type||'sequence', rt=route(a,b,ed), pts=uniq(rt.pts);
     /* 라벨 배경이 남의 연결선을 덮어 선이 끊겨 보이는 것을 막으려면 모든
@@ -835,6 +980,7 @@ function draw(){
       +'" fill="none" stroke="'+C[t]+'" stroke-width="1.5" opacity="'
       +(t==='sequence'?'.55':'.8')+'"'+(t!=='sequence'?' stroke-dasharray="4 3"':'')
       +' marker-end="url(#m-'+t+')"/>';
+    if(board.dataset.view) d+='<path class="edge-hit" data-edge-id="'+ed.id+'" d="'+orthPath(rt.pts)+'" fill="none" stroke="transparent" stroke-width="12"/>';
     if(ed.label) labelJobs.push({ed:ed,rt:rt,color:C[t],sourceBox:a,targetBox:b});
   });
   svg.innerHTML=d;
@@ -1022,6 +1168,8 @@ function draw(){
     leaderSegments.forEach(function(seg){if(segmentHitsBox(seg,box))score+=500000;});
     return score;
   }
+  var captions=board.closest('.feature-map')?.querySelector('.edge-captions');
+  captions?.replaceChildren();
   labelJobs.forEach(function(job){
     var group=document.createElementNS(NS,'g'); group.setAttribute('class','edge-label-group');
     group.setAttribute('data-edge-id',job.ed.id);
@@ -1054,6 +1202,15 @@ function draw(){
     if(!best){
       var first=uniq(job.rt.pts)[0]; best={p:{x:first.x,y:first.y,anchor:first},box:candidateBox(first,w,h)};
     }
+    if(captions && [...OB,...TB,...labelBoxes].some(o=>overlapArea(best.box,o)>3)){
+      var note=document.createElement('button');
+      note.type='button'; note.className='btn'; note.dataset.mapEdge=job.ed.id;
+      note.dataset.kind=group.dataset.edgeKind; note.dataset.source=job.ed.source; note.dataset.target=job.ed.target;
+      var first=board.querySelector('[data-id="'+job.ed.source+'"] .nm').textContent;
+      var last=board.querySelector('[data-id="'+job.ed.target+'"] .nm').textContent;
+      note.textContent=first+' → '+last+' · '+job.ed.label;
+      captions.append(note); group.remove(); return;
+    }
     var lead=leaderSegment(best.box,best.p);
     if(lead){
       var leader=document.createElementNS(NS,'line');
@@ -1085,91 +1242,50 @@ function draw(){
     }
     txt.style.visibility='visible';
   });
-}
-
-function openNode(id){
-  var n=NODES[id]; if(!n)return;
-  var h='<span class="badge plain muted">'+(n.display_id||n.id)+'</span> '
-       +'<span class="badge plain muted">'+n.lane+'</span> '
-       +'<span class="badge plain muted">'+n.stage+'</span>'
-       +(n.workflow_kind_label?' <span class="badge info">'+n.workflow_kind_label+'</span>':'');
-  h+='<h3>'+n.name+'</h3>';
-  h+='<dl class="kv">';
-  h+='<dt>담당</dt><dd>'+n.actor+'</dd>';
-  if(n.consulted_authorities) h+='<dt>협의·관할기관</dt><dd>'+n.consulted_authorities+'</dd>';
-  if(n.action) h+='<dt>내용</dt><dd>'+n.action+'</dd>';
-  if(n.applicability) h+='<dt>적용 조건</dt><dd>'+n.applicability+'</dd>';
-  if(n.deadline) h+='<dt>기한</dt><dd>'+n.deadline+'</dd>';
-  if(n.output_documents&&n.output_documents.length)
-    h+='<dt>산출 문서</dt><dd>'+n.output_documents.join(' · ')+'</dd>';
-  if(n.blocker) h+='<dt>병목</dt><dd style="color:var(--warn)">'+n.blocker+'</dd>';
-  if(n.legal_basis&&n.legal_basis.length){
-    var basisLabel=n.basis_scope==='axis'?'축 전체 관련 제도 근거'
-      :(n.workflow_kind==='statutory'?'근거 조문':'관련 제도 근거');
-    h+='<dt>'+basisLabel+'</dt><dd>'+n.legal_basis.map(function(l){
-      var nm=l.url?'<a class="ref" href="'+l.url+'" target="_blank" rel="noopener">'+l.law+'</a>':l.law;
-      var meta=(l.kind?' <span class="badge plain muted">'+l.kind+'</span>':'')
-        +(l.scope_label?' <span class="badge info">'+l.scope_label+'</span>':'')
-        +(l.verification?' <span class="badge '+l.verification_tone+'">'+l.verification+'</span>':'');
-      return '<div style="margin-bottom:9px">'+nm+' <code>'+l.article+'</code>'+meta
-        +(l.note?'<div style="margin-top:3px;color:var(--muted)">'+l.note+'</div>':'')+'</div>';}).join('')+'</dd>';
-  }
-  if(n.guide_comparison) h+=n.guide_comparison;
-  if(typeof n.confidence==='number'){
-    h+='<dt>법령 근거 확신도</dt><dd>'+n.confidence.toFixed(2)
-      +(n.confidence<0.8?' <span class="badge warn">현장 검증 필요</span>':'')+'</dd>';
-  }
-  if(n.procurement_evidence) h+=n.procurement_evidence;
-  if(n.confidence_reason) h+='<dt>확신도 산정 근거</dt><dd>'+n.confidence_reason+'</dd>';
-  if(n.evidence_status) h+='<dt>근거 상태</dt><dd>'+n.evidence_status+'</dd>';
-  if(n.report_use) h+='<dt>보고서 반영</dt><dd>'+n.report_use+'</dd>';
-  if(n.permit_gates&&n.permit_gates.length){
-    h+='<dt>연결 Gate</dt><dd>'+n.permit_gates.map(function(g){
-      var dep=g.depends_on&&g.depends_on.length?' · 선행 Gate '+g.depends_on.map(function(x){return 'G'+x;}).join(', '):'';
-      return '<div style="margin-bottom:8px"><b>G'+g.order+' '+g.gate+'</b>'+dep
-        +'<div>'+g.decision+'</div><div style="color:var(--muted)">산출물 · '+g.output+'</div></div>';}).join('')+'</dd>';
-  }
-  if(n.open_questions&&n.open_questions.length){
-    h+='<dt>현장 확인질문</dt><dd>'+n.open_questions.map(function(q){
-      return '<div style="margin-bottom:10px"><span class="badge '+(q.blocking?'bad':'muted')+'">'
-        +(q.blocking?'Gate 차단':'추가 확인')+'</span> <code>'+q.id+'</code><div>'+q.question+'</div>'
-        +'<div style="color:var(--muted)">영향 · '+q.why+'</div>'
-        +'<div style="color:var(--muted)">확인기관 · '+q.confirm_with.join(' · ')+'</div>'
-        +'<div style="color:var(--muted)">증빙 · '+q.evidence.join(' · ')+'</div></div>';}).join('')+'</dd>';
-  }
-  var ins=EDGES.filter(function(x){return x.target===id}),
-      outs=EDGES.filter(function(x){return x.source===id});
-  /* 보드에서 순차 라벨을 접어 두므로 여기가 전이 문구를 빠짐없이 보는 자리다.
-     한 줄로 이어붙이면 묻히므로 연결 종류별 배지로 세워 준다. */
-  function edgeLine(otherId,x){
-    var tone=x.type==='loop'?'back':(x.type==='message'?'info':'muted');
-    return '<div style="margin-bottom:5px">'+(NODES[otherId]?NODES[otherId].name:otherId)
-      +(x.label?' <span class="badge '+tone+'">'+x.label+'</span>':'')+'</div>';
-  }
-  if(ins.length) h+='<dt>선행</dt><dd>'+ins.map(function(x){
-    return edgeLine(x.source,x);}).join('')+'</dd>';
-  if(outs.length) h+='<dt>후속</dt><dd>'+outs.map(function(x){
-    return edgeLine(x.target,x);}).join('')+'</dd>';
-  h+='</dl>';
-  document.getElementById('dbody').innerHTML=h;
-  document.getElementById('dlg').showModal();
+  if(board.dataset.selected) peek(board.dataset.selected,true);
 }
 
 /* 인접 카드 강조와 숨긴 순차 라벨 노출을 한 곳에서 처리한다. focus·blur를 함께
    걸어 마우스 없이 Tab만으로도 같은 정보에 닿게 한다 — 카드는 button이라 원래
    포커스를 받는데 지금까지 hover에만 반응해 키보드에서는 강조가 동작하지 않았다. */
 function peek(id,on){
+  var board=document.getElementById('board');
+  if(!on && board?.dataset.selected){id=board.dataset.selected;on=true;}
   var rel={};rel[id]=1;
   EDGES.forEach(function(x){if(x.source===id)rel[x.target]=1;if(x.target===id)rel[x.source]=1;});
+  var traced=new Set();
+  if(on && board?.dataset.selected===id){
+    // Walk each direction independently; a sibling branch is not a predecessor.
+    for(var from of ['source','target']){
+      var to=from==='source'?'target':'source', pending=[id], seen=new Set(pending);
+      while(pending.length){
+        var node=pending.pop();
+        for(var edge of EDGES){
+          if(edge[from]!==node)continue;
+          traced.add(edge.id);rel[edge[to]]=1;
+          if(!seen.has(edge[to])){seen.add(edge[to]);pending.push(edge[to]);}
+        }
+      }
+    }
+  }
   document.querySelectorAll('.node').forEach(function(o){o.classList.toggle('dim',on&&!rel[o.dataset.id])});
   var sv=document.getElementById('edges'); if(!sv)return;
+  board?.closest('.feature-map')?.querySelectorAll('.edge-captions button').forEach(function(button){
+    button.classList.toggle('lit',Boolean(on && (button.dataset.source===id || button.dataset.target===id)));
+  });
+  if(board?.dataset.view) sv.querySelectorAll('.edge-path').forEach(function(path){
+    var edge=EDGES.find(function(e){return e.id===path.dataset.edgeId;});
+    var related=edge && (edge.source===id || edge.target===id);
+    path.classList.toggle('map-related',Boolean(on && related));
+    path.classList.toggle('map-muted',Boolean(on && !related && !traced.has(path.dataset.edgeId)));
+  });
   sv.querySelectorAll('.edge-label-group').forEach(function(g){
-    g.classList.toggle('lit', on && (g.getAttribute('data-edge-source')===id
-                                   ||g.getAttribute('data-edge-target')===id));
+    var adjacent=g.getAttribute('data-edge-source')===id || g.getAttribute('data-edge-target')===id;
+    g.classList.toggle('lit', on && adjacent);
+    if(board?.dataset.view) g.classList.toggle('map-muted',Boolean(on && !adjacent && !traced.has(g.dataset.edgeId)));
   });
 }
 document.querySelectorAll('.node').forEach(function(b){
-  b.addEventListener('click',function(){openNode(b.dataset.id)});
   b.addEventListener('mouseenter',function(){peek(b.dataset.id,true)});
   b.addEventListener('focus',function(){peek(b.dataset.id,true)});
   b.addEventListener('mouseleave',function(){peek(b.dataset.id,false)});
@@ -1179,11 +1295,8 @@ var _all=document.getElementById('labelall');
 if(_all) _all.addEventListener('change',function(){
   var bd=document.getElementById('board');
   if(bd) bd.classList.toggle('show-all-labels',this.checked);
+  bd?.closest('.feature-map')?.classList.toggle('all-conditions',this.checked);
 });
-document.getElementById('dlg').addEventListener('click',function(ev){
-  if(ev.target===this) this.close();
-});
-
 // 리사이즈는 연속으로 쏟아지므로 프레임당 한 번으로 모은다.
 var _raf=0;
 function redraw(){ if(_raf)return; _raf=requestAnimationFrame(function(){_raf=0;draw();}); }

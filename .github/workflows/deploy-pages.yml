@@ -31,6 +31,13 @@ jobs:
           node-version: "20"
           cache: npm
 
+      - name: Ensure PDF page verification is available
+        run: |
+          if ! command -v pdftotext >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y poppler-utils
+          fi
+
       - name: Install board renderer
         run: npm ci
 
@@ -51,13 +58,10 @@ jobs:
 
       - name: Build static site
         run: |
-          python3 tools/build_docs.py
-          git ls-files --error-unmatch docs/country-review-register.md
-          git diff --exit-code -- docs/country-review-register.md
+          bash tools/check_generated_docs.sh
           python3 tools/build_site.py
           npm run build:construction-boards
-          python3 tools/check_construction_site.py
-          python3 tools/check_procurement_site.py
+          python3 tools/check_public_site.py
 
       - name: Configure Pages
         uses: actions/configure-pages@v5

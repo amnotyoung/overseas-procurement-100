@@ -30,6 +30,13 @@ jobs:
           node-version: "20"
           cache: npm
 
+      - name: Ensure PDF page verification is available
+        run: |
+          if ! command -v pdftotext >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y poppler-utils
+          fi
+
       - name: Install Node dependencies
         run: npm ci
 
@@ -51,14 +58,10 @@ jobs:
 
       - name: Build preview site
         run: |
-          python tools/build_docs.py
-          git ls-files --error-unmatch docs/country-review-register.md
-          git diff --exit-code -- docs/country-review-register.md
-          python tools/build_construction_regulations.py
+          bash tools/check_generated_docs.sh
           python tools/build_site.py
           npm run build:construction-boards
-          python tools/check_construction_site.py
-          python tools/check_procurement_site.py
+          python tools/check_public_site.py
 
       - name: Stage untrusted static artifact
         run: |

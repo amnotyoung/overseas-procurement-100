@@ -13,17 +13,13 @@
 """
 from __future__ import annotations
 
-import json
 import shutil
 import ssl
 import subprocess
 import sys
 import urllib.error
 import urllib.request
-from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-INST_DIR = ROOT / "data" / "institutions"
 
 TIMEOUT = 30 if "--slow" in sys.argv else 12
 # 정부 사이트는 기본 UA를 막는 경우가 많다
@@ -47,27 +43,16 @@ def collect() -> dict[str, list[str]]:
         if u:
             urls.setdefault(u, []).append(where)
 
-    for f in sorted(INST_DIR.glob("*.json")):
-        d = json.loads(f.read_text(encoding="utf-8"))
-        slug = d["slug"]
-        for a in d["canvas"].get("authorities", []):
-            add(a.get("url"), f"{slug} · 권한기관 {a['name']}")
-        for lb in d["canvas"].get("legalBasis", []):
-            add(lb.get("url"), f"{slug} · 법적근거 {lb['law']}")
-        v = d.get("verification", {})
-        for x in v.get("discrepancies", []):
-            for ref in x.get("citationSources", []):
-                add(ref["url"], f"{slug} · 정정 근거 {x['id']}")
-        for node in d.get("process", {}).get("nodes", []):
-            for basis in node.get("legal_basis", []):
-                add(basis.get("url"), f"{slug} · 단계 {node['id']}")
-            for key in node.get("requirementRefs", []):
-                ref = v["articleAudit"]["requirements"][key]
-                add(ref["evidenceUrl"], f"{slug} · 단계 {node['id']} · {key}")
-        for s in v.get("sources", []):
-            add(s.get("officialUrl"), f"{slug} · 원문 {s['law']}")
-        for u in v.get("unresolved", []):
-            add(u.get("url"), f"{slug} · 미확인 {u['law']}")
+    from publication import reviewed_catalog
+
+    for model in reviewed_catalog():
+        slug = model["slug"]
+        for source in model["verification"]["sources"]:
+            add(source["officialUrl"], f"{slug} · 원문")
+            add(source["statusUrl"], f"{slug} · 발행·판본 확인")
+        for node in model["process"]["nodes"]:
+            for basis in node["legal_basis"]:
+                add(basis["url"], f"{slug} · {node['id']} · {basis['article']}")
     return urls
 
 

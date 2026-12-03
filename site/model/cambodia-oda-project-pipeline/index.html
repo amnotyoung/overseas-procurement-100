@@ -2,8 +2,9 @@
 <html lang="ko"><head>
 <meta charset="utf-8">
 
+<link rel="icon" href="data:,">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>캄보디아 ODA 사업 발굴·형성 절차 | 그 나라, 조달하고 건축하려면?</title>
+<title>캄보디아 KOICA 사업형성 | 그 나라, 조달하고 건축하려면?</title>
 <style>
 *,*::before,*::after{box-sizing:border-box}
 html,body{overflow-x:hidden}
@@ -139,6 +140,16 @@ select,.btn{font:inherit;font-size:13.5px;color:inherit;background:var(--bg);
 [id="summary"],[id="practice"],[id="sources"],[id="results"]{scroll-margin-top:6rem}
 .section-nav{display:flex;flex-wrap:wrap;gap:16px;margin:18px 0;font-size:14px}
 .scope-note{border-left:3px solid var(--key);padding:8px 14px;max-width:85ch;font-size:14px;line-height:1.8;background:var(--soft)}
+#workflow{scroll-margin-top:7rem}
+.map-toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px;margin:12px 0}.map-toolbar a{text-decoration:none}
+.map-picker{display:flex;align-items:center;gap:6px;max-width:100%;font-size:14px}.map-picker select{min-width:0;max-width:72vw;font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px}
+.map-purpose{margin:2px 0 12px;max-width:80ch;font-size:16px;line-height:1.6}
+.map-views{display:inline-flex;border:1px solid var(--line);border-radius:7px;overflow:hidden}
+.map-views button{padding:6px 11px;background:var(--bg);color:var(--muted);border:0;font:inherit;font-size:13px;cursor:pointer}
+.map-views button[aria-pressed="true"]{background:var(--fg);color:var(--bg);font-weight:700}
+.map-evidence{margin:12px 0 0;max-width:82ch}.map-evidence summary{cursor:pointer;font-weight:650}
+.map-evidence li{margin-block:14px}.map-evidence h3,.map-evidence p{margin:4px 0}
+li[data-reviewed-step]{scroll-margin-top:6rem}
 .edition-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,265px),1fr));gap:1.2rem}.edition-pair>div{padding:12px;background:var(--soft);border-radius:8px}[id^="edition-"]{scroll-margin-top:6rem}
 .source-fold{border-bottom:1px solid var(--line);padding:12px 0}.source-fold>summary{font-weight:700;cursor:pointer;padding:6px 0}
 .source-fold[open]>summary{margin-bottom:12px}
@@ -227,6 +238,56 @@ section.blk > .desc{color:var(--muted);font-size:13.5px;margin:0 0 20px}
   max-width:100vw;max-height:100vh;margin:0;padding:0;border:0;background:transparent;overflow:hidden}
 .drawer[open]{display:block}
 .drawer::backdrop{background:rgba(0,0,0,.34)}
+.feature-map[data-view="features"] .board-scroll-hint{display:none}
+.feature-map[data-view="features"] .boardwrap{max-width:var(--flow-max)}
+.board[data-view="features"]{min-width:0!important;display:grid;grid-template-columns:repeat(var(--stage-count),minmax(0,1fr));
+  gap:36px 26px;padding:0 15px 24px;align-items:center;background:var(--bg)}
+.board[data-view="features"] .brow,.board[data-view="features"] .bcell[data-stage]{display:contents}
+.board[data-view="features"] .brow>.bcell:first-child{display:none}
+.board[data-view="features"] .brow.head .bcell[data-feature]{display:block;position:static;grid-row:1;grid-column:var(--col);
+  align-self:stretch;padding:8px 5px;border:0;border-bottom:2px solid var(--line);background:var(--soft)}
+.board[data-view="features"] .node{grid-row:var(--rank);grid-column:var(--col);align-self:center}
+.board[data-view="features"] .brow.head [data-context]{border-bottom-style:dashed}.feature-map [data-context] .stage-k{color:var(--muted)}
+.feature-map .node .nm,.node-purpose,.node-owner,.node-signal{display:block}
+.feature-map .stage-k:not(:empty){margin-right:.45em}.feature-map .node-case{border-left:2px solid var(--line);padding-left:6px}
+.node-purpose{margin-top:4px;font-size:12px;line-height:1.45;font-weight:450;color:var(--fg);word-break:keep-all;overflow-wrap:anywhere}
+.node-owner{margin-top:7px;font-size:11px;line-height:1.4;color:var(--muted)}
+.node-signal{margin-top:4px;font-size:11.5px;line-height:1.45;overflow-wrap:anywhere}.node-signal b{color:var(--key)}
+.board[data-view="actors"] .node-owner{display:none}
+.feature-map .node[aria-pressed="true"]{outline:2px solid var(--key);outline-offset:2px}
+.feature-map .edge-path{stroke-width:2.1;opacity:.9}
+.feature-map .edge-path.map-related{stroke-width:3;opacity:1}.feature-map .edge-path.map-muted{opacity:.16}
+.feature-map .edge-label-group.map-muted:not([data-edge-kind="sequence"]){opacity:.25}
+.feature-map .edge-hit{pointer-events:stroke;cursor:pointer}
+.feature-map .edge-label-group:not([data-edge-kind="sequence"]),.feature-map .edge-label-group.lit,
+.feature-map .show-all-labels .edge-label-group{pointer-events:all;cursor:pointer}
+.map-inspector{border-left:3px solid var(--key);margin:14px 0;padding:10px 16px;background:var(--soft);scroll-margin-top:6rem}
+.map-inspector h3,.map-inspector p{margin:4px 0}.map-inspector .map-path{font-size:12px;color:var(--muted)}
+.map-inspector .inspector-head{display:flex;gap:12px;justify-content:space-between;align-items:baseline}
+.map-inspector .map-connections{display:flex;flex-wrap:wrap;gap:8px 24px;font-size:13px}
+.map-connections p{display:flex;gap:6px;flex-wrap:wrap;align-items:baseline}.map-connections a{font-weight:650}
+.map-inspector .btn{font-size:12px;margin-top:6px}.map-portrait{margin:12px 0}.map-portrait summary{cursor:pointer;font-size:14px}
+.feature-map .compact-detail{display:none}.edge-captions:not(:empty){display:flex;gap:5px 8px;flex-wrap:wrap;margin:8px 0;font-size:12px}
+.edge-captions button{text-align:left;white-space:normal}
+.feature-map:not(.all-conditions) .edge-captions [data-kind="sequence"]:not(.lit){display:none}
+.feature-map[data-dense]:not(.all-conditions) .edge-label-group[data-edge-kind="sequence-branch"]:not(.lit){opacity:0;pointer-events:none}
+.feature-map[data-dense]:not(.all-conditions) .edge-captions [data-kind="sequence-branch"]:not(.lit){display:none}
+.map-portrait img{display:block;max-width:100%;height:auto}.feature-map .legend{margin:8px 0}
+@media(max-width:760px){
+  .board[data-view="features"]{grid-template-columns:minmax(56px,21%) minmax(0,1fr);gap:32px 17px;padding:14px 18px 24px 6px}
+  .board[data-view="features"] .brow.head .bcell[data-feature]{grid-column:1;grid-row:var(--mobile-row) / span var(--span);
+    border:0;border-left:2px solid var(--line);padding:6px;overflow-wrap:anywhere}
+  .board[data-view="features"] .node{grid-column:2;grid-row:var(--mobile-row)}
+  .board[data-view="features"] .stage-k:not(:empty){display:block;margin:0 0 3px}
+  .feature-map .node-purpose{font-size:13px}.feature-map .node-signal,.feature-map .node-owner{font-size:12px}
+  .feature-map[data-view="features"] .compact-detail{display:inline-flex}
+  .board[data-view="features"][data-compact]{grid-template-columns:52px repeat(2,minmax(0,1fr));gap:28px 12px;padding:10px 14px 22px 4px}
+  .board[data-view="features"][data-compact] .brow.head .bcell[data-feature]{grid-row:var(--small-row) / span var(--small-span);padding-inline:4px}
+  .board[data-view="features"][data-compact] .node{grid-column:var(--small-col) / span var(--small-span);grid-row:var(--small-row);min-height:46px;padding:7px}
+  .board[data-view="features"][data-compact]:not(.show-node-roles) .node-purpose,
+  .board[data-view="features"][data-compact]:not(.show-node-roles) .node-owner,
+  .board[data-view="features"][data-compact]:not(.show-node-roles) .node-signal{display:none}
+}
 .drawer .pane{position:absolute;right:0;top:0;bottom:0;width:min(440px,92vw);background:var(--bg);
   border-left:1px solid var(--line);padding:24px;overflow:auto}
 .guide-entry{margin:12px 0;display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px}
@@ -458,14 +519,15 @@ footer.site a{color:var(--muted)}
 </style>
 <script>
 (function(){
-  var t=localStorage.getItem('theme');
+  var t;
+  try { t=localStorage.getItem('theme'); } catch {}
   if(t) document.documentElement.setAttribute('data-theme',t);
   window.__toggleTheme=function(){
     var cur=document.documentElement.getAttribute('data-theme');
     if(!cur) cur=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';
     var nx=cur==='dark'?'light':'dark';
     document.documentElement.setAttribute('data-theme',nx);
-    localStorage.setItem('theme',nx);
+    try { localStorage.setItem('theme',nx); } catch {}
   };
 })();
 </script>
@@ -476,175 +538,49 @@ footer.site a{color:var(--muted)}
   <nav>
     <a href="../../index.html?country=cambodia#results">제도 대장</a>
     <a href="../../verification/index.html">검증 대장</a>
-    <a href="../../errata/index.html">반영 출처</a>
+    <a href="../../errata/index.html">확인 원문</a>
     <button class="btn" style="padding:4px 10px;font-size:12px" onclick="__toggleTheme()">테마</button>
   </nav>
 </div></header>
-
-
 <div class="subnav"><div class="wrap">
-  <a id="catalog-return" href="../../index.html?country=cambodia#results">캄보디아 목록으로 돌아가기</a>
-  <label for="sel">제도 선택</label>
-  <select id="sel" style="min-width:280px"><option value="cambodia-bidding-system">01 · 캄보디아 입찰제도</option><option value="cambodia-procurement-governance">02 · 캄보디아 조달 거버넌스</option><option value="cambodia-oda-project-pipeline" selected>03 · 캄보디아 ODA 사업형성</option><option value="cambodia-site-urban-construction-regulations">04 · 캄보디아 도시계획·부지규제</option><option value="cambodia-permit-environment-construction-regulations">05 · 캄보디아 건축허가·환경심사</option><option value="cambodia-control-completion-construction-regulations">06 · 캄보디아 기술검사·보험·준공제도</option></select>
-  <a class="btn" href="../cambodia-procurement-governance/index.html" style="text-decoration:none">← 이전</a>
-  <a class="btn" href="../cambodia-site-urban-construction-regulations/index.html" style="text-decoration:none">다음 →</a>
-  <span class="pos">전체 제도 174/267 · 이 국가 3/6</span>
-</div></div>
-
-<div class="wrap dtl-hd" id="summary">
-  <div class="row">
-    <span class="badge plain muted">NO 03</span>
-    <span class="badge plain muted">캄보디아 · Cambodia</span>
-    <span class="badge plain muted">ODA 사업형성</span>
-    <span class="badge ok">조문 대조 완료</span>
-
-
-  </div>
-  <h1>캄보디아 ODA 사업 발굴·형성 절차</h1>
-  <p class="one">무상은 CDC/CRDB, 유상은 경제재무부(MEF)로 수원총괄이 분리된 구조에서, 부처 수요를 총괄기관이 국가전략과 대조해 개발파트너에 전달하고 KOICA 예비조사·PD 심사로 형성되는 절차</p>
-
-  <div class="scope-note"><b>대조 범위</b> CDC/CDCB·MEF의 사업 형성·외부재원 관리 경로와, 형성 후 집행되는 외부재원 조달의 적용규정·금액기준·기한·보증·이의·예외 및 현행성을 확인했다.<br><b>확인일</b> 2026-07-29 · 실무 필수 확인 0건 · 근거 미연결 0단계<br>
-    <a href="#sources">검증·출처 보기</a></div>
-  <nav class="section-nav" aria-label="상세 페이지 목차"><a href="#summary">핵심 요약</a><a href="#practice">실무 절차</a><a href="#sources">검증·출처</a></nav>
-  <div class="tiles">
-    <div class="tile"><b>9</b><span>절차 노드</span></div>
-
-    <div class="tile"><b>4</b><span>행위 레인</span></div>
-    <div class="tile"><b>4</b><span>게이트</span></div>
-    <div class="tile ok"><b>7</b><span>검토 자료</span></div>
-    <div class="tile bad"><b>1</b><span>현행 확인사항</span></div>
-
-    <div class="tile warn"><b>2</b><span>등록된 사업별 확인 항목</span></div>
-  </div>
-</div>
-
-<div class="wrap">
-<section class="blk" id="practice">
-  <div class="hd-row">
-    <div>
-      <h2>업무구조도</h2>
-      <p class="desc">제도의 결정적 단계와 유의사항·회귀 구간을 강조해 표시합니다. 노드를 누르면 단계별 근거, 관련 요건과 추가 확인사항이 열립니다.</p>
-    </div>
-    <div class="legend">
-      <span><i style="background:var(--key)"></i>핵심 단계</span>
-      <span><i style="background:var(--warn)"></i>유의</span>
-      <span><i style="background:var(--muted)"></i>절차 순서 · 갈림길 외 라벨은 카드 선택 시</span>
-      <span><i style="background:var(--info)"></i>기관 간 입력</span>
-      <span><i style="background:var(--back)"></i>앞 단계로 되돌아가는 경로</span>
-      <label class="legend-toggle"><input type="checkbox" id="labelall">순차 라벨 모두 보기</label>
-    </div>
-  </div>
-  <div class="board-scroll-hint" aria-hidden="true">← 좌우로 넘겨 전체 절차 보기 →</div>
-  <div class="boardwrap"><div class="board" id="board" style="min-width:940px;--mobile-board-width:890px;--stage-count:4">
-    <svg class="edges" id="edges" aria-hidden="true"></svg>
-    <div class="brow head" style="grid-template-columns:180px repeat(4,minmax(190px,1fr))"><div class="bcell"><span class="lane-t">레인 \ 게이트</span></div><div class="bcell"><span class="stage-k">G1</span><span class="stage-t">수요</span></div><div class="bcell"><span class="stage-k">G2</span><span class="stage-t">검토·전달</span></div><div class="bcell"><span class="stage-k">G3</span><span class="stage-t">예비·심사</span></div><div class="bcell"><span class="stage-k">G4</span><span class="stage-t">공식화</span></div></div><div class="brow" style="grid-template-columns:180px repeat(4,minmax(190px,1fr))"><div class="bcell"><span class="lane-t">수원부처</span></div><div class="bcell" data-lane="수원부처" data-stage="G1 수요"><button class="node" data-id="P01" data-tone="key">
-  <span class="id"><span>P01</span><span class="tags"><span class="tag">핵심</span></span></span>
-  <span class="nm">수요 발굴·협의</span></button><button class="node" data-id="P02" data-tone="key">
-  <span class="id"><span>P02</span><span class="tags"><span class="tag">핵심</span></span></span>
-  <span class="nm">수요 구체화·제출</span></button></div><div class="bcell" data-lane="수원부처" data-stage="G2 검토·전달"></div><div class="bcell" data-lane="수원부처" data-stage="G3 예비·심사"></div><div class="bcell" data-lane="수원부처" data-stage="G4 공식화"></div></div><div class="brow" style="grid-template-columns:180px repeat(4,minmax(190px,1fr))"><div class="bcell"><span class="lane-t">CDC/CRDB·MEF</span></div><div class="bcell" data-lane="CDC/CRDB·MEF" data-stage="G1 수요"></div><div class="bcell" data-lane="CDC/CRDB·MEF" data-stage="G2 검토·전달"><button class="node" data-id="P03">
-  <span class="id"><span>P03</span><span class="tags"></span></span>
-  <span class="nm">국가전략 대조·DP 전달</span></button><button class="node" data-id="P07">
-  <span class="id"><span>P07</span><span class="tags"></span></span>
-  <span class="nm">유상 정책협의</span></button></div><div class="bcell" data-lane="CDC/CRDB·MEF" data-stage="G3 예비·심사"></div><div class="bcell" data-lane="CDC/CRDB·MEF" data-stage="G4 공식화"><button class="node" data-id="P09">
-  <span class="id"><span>P09</span><span class="tags"></span></span>
-  <span class="nm">공식화</span></button></div></div><div class="brow" style="grid-template-columns:180px repeat(4,minmax(190px,1fr))"><div class="bcell"><span class="lane-t">KOICA</span></div><div class="bcell" data-lane="KOICA" data-stage="G1 수요"></div><div class="bcell" data-lane="KOICA" data-stage="G2 검토·전달"></div><div class="bcell" data-lane="KOICA" data-stage="G3 예비·심사"><button class="node" data-id="P04">
-  <span class="id"><span>P04</span><span class="tags"></span></span>
-  <span class="nm">PCP 작성·검토위원회</span></button><button class="node" data-id="P05">
-  <span class="id"><span>P05</span><span class="tags"></span></span>
-  <span class="nm">예비조사</span></button><button class="node" data-id="P06">
-  <span class="id"><span>P06</span><span class="tags"></span></span>
-  <span class="nm">PD 심사위원회</span></button></div><div class="bcell" data-lane="KOICA" data-stage="G4 공식화"></div></div><div class="brow" style="grid-template-columns:180px repeat(4,minmax(190px,1fr))"><div class="bcell"><span class="lane-t">대한민국 정부</span></div><div class="bcell" data-lane="대한민국 정부" data-stage="G1 수요"></div><div class="bcell" data-lane="대한민국 정부" data-stage="G2 검토·전달"></div><div class="bcell" data-lane="대한민국 정부" data-stage="G3 예비·심사"></div><div class="bcell" data-lane="대한민국 정부" data-stage="G4 공식화"><button class="node" data-id="P08">
-  <span class="id"><span>P08</span><span class="tags"></span></span>
-  <span class="nm">한국 예산·확정</span></button></div></div>
-  </div></div>
-
-</section>
-
-<section class="blk">
-  <h2>한 장 캔버스</h2>
-  <p class="desc">무상·유상 수원총괄기관을 분리해(무상 CDC/CRDB·유상 MEF), 각 부처의 사업 수요를 국가발전전략·정책 우선순위와 대조한 뒤 개발파트너에 전달하고, 공여기관 내부 선정을 거쳐 사업을 형성한다.</p>
-  <div class="cards">
-    <div class="card span2"><h3>절차</h3><p><button class="btn" id="copy-steps" type="button">단계 목록 복사</button> <small role="status" id="copy-status"></small></p><ol class="steps" id="readable-steps"><li>(무상) 각 부처가 개발협력파트너와 협력사업 수요를 협의</li><li>부처가 구체화된 수요를 CDC/CRDB에 제출</li><li>CDC/CRDB가 국가발전전략·정책 우선순위를 검토하고 각 DP에 수요 전달(필요 시 DP와 사전협의)</li><li>DP별 내부 사업선정 절차 개시</li><li>(KOICA) CDC/CRDB 수요의 타당성을 검토해 PCP를 본부 검토위원회에 상정 — 수요제출 공식 서한 확인</li><li>PCP 검토위원회 통과 사업에 예비조사(문헌·현지답사·이해관계자 면담) 실시, 수원부처 참여</li><li>예비조사에서 타당한 사업의 PD 초안을 본부 심사위원회에 상정</li><li>PD 심사위원회 심사로 한국 예산당국 심사 대상 선정 — 공식 서한 재확인</li><li>(유상) MEF가 부처 사업요청서를 취합해 유상 DP별 정책협의로 후보사업 결정</li><li>신규사업 공식화 — 캄보디아 정부는 PCP·PD 제출과 사업수요 공식 서한으로, 한국은 시행기관 선정 후 주무부처·국무조정실·국회 심의로 확정</li></ol></div>
-
-    <div class="card"><h3>적용 대상</h3><p style="margin:0;font-size:13.5px;line-height:1.7">캄보디아 정부가 수원하는 개발협력사업에 적용되며, 무상은 CDC/CRDB, 유상은 MEF가 총괄한다. 2023년 수원규모는 15.45억불(무상 35%·유상 65%). 일부 캄보디아 재원도 동원되는 사업은 수원부처가 MEF에 별도 절차를 밟는다. 외부재원 조달은 GDICDM·SOP 2019 관할이므로, 사업 형성(CDC/CRDB·MEF)과 조달 집행(GDICDM)의 주체가 다르다.</p></div>
-    <div class="card"><h3>법적 근거</h3><div class="law"><div class="law-copy"><span class="nm">국가발전전략 및 개발협력 정책 우선순위(CDC/CRDB 검토 기준)</span><span class="ar"></span></div><div class="law-meta"><span class="badge plain muted">지침·정책</span></div></div><div class="law"><div class="law-copy"><span class="nm">사업수요 공식 제출 서한 및 PCP·PD (양자 절차 문서)</span><span class="ar"></span></div><div class="law-meta"><span class="badge plain muted">양자합의</span></div></div><div class="law"><div class="law-copy"><span class="nm">KOICA 사업심사 가이드라인 및 PCP·예비조사·PD 심사 절차</span><span class="ar"></span></div><div class="law-meta"><span class="badge plain muted">공여기관 규정</span></div></div><div class="law"><div class="law-copy"><span class="nm"><a class="ref" href="https://oda.cdc.gov.kh/" target="_blank" rel="noopener">Cambodia ODA Database and CDCB development-cooperation mandate</a></span><span class="ar"></span></div><div class="law-meta"><span class="badge plain muted">지침·정책</span></div></div><div class="law"><div class="law-copy"><span class="nm"><a class="ref" href="https://gdde.mef.gov.kh/private/83c8a60785c28e" target="_blank" rel="noopener">Public Investment Management System and externally financed project framework</a></span><span class="ar"></span></div><div class="law-meta"><span class="badge plain muted">지침·정책</span></div></div><div class="law"><div class="law-copy"><span class="nm"><a class="ref" href="https://ppp.mef.gov.kh/project-development-facility" target="_blank" rel="noopener">Project Development Facility for externally financed public investments</a></span><span class="ar"></span></div><div class="law-meta"><span class="badge plain muted">지침·정책</span></div></div><div class="law"><div class="law-copy"><span class="nm">Law on Public Procurement 2023, art.2 (external-finance exception)</span><span class="ar"></span></div><div class="law-meta"><span class="badge plain muted">법률</span></div></div><div class="law"><div class="law-copy"><span class="nm">SOP on Procurement for All Externally Financed Projects/Programs, 3rd ed. (2019)</span><span class="ar"></span></div><div class="law-meta"><span class="badge plain muted">표준문서</span></div></div></div>
-
-
-    <div class="card"><h3>권한 기관</h3><div class="auth"><b>캄보디아개발위원회(CDC) 캄보디아개발협력이사회(CDCB/구 CRDB)</b><span>개발협력 정책·파트너 조정과 정부 전체 ODA 데이터베이스를 관리한다.</span></div><div class="auth"><b>경제재무부(MEF)</b><span>외부재원 포함 공공투자 관리·재정심사·차관과 국가예산 연계를 담당한다.</span></div><div class="auth"><b>부문부처·실행기관</b><span>국가계획에 맞춰 사업을 발굴·준비·제출하고 승인 후 조달·실행한다.</span></div></div>
-    <div class="card"><h3>이해관계자</h3><p style="margin:0;font-size:13.5px;line-height:1.7">캄보디아개발위원회(CDC) 재건개발이사회(CRDB, 무상 총괄), 경제재무부(MEF, 유상 총괄), 각 수원부처·기관, 개발협력파트너(DP), KOICA 캄보디아사무소·본부, 대한민국 외교부·기획재정부·국무조정실</p></div>
-    <div class="card"><h3>제출서류</h3><div class="docset"><b>각 수원부처·기관</b><div class="chips"><span class="chip">협력사업 수요서</span><span class="chip">사업수요 공식 제출 서한</span><span class="chip">(유상) 사업요청서</span></div></div><div class="docset"><b>CDC/CRDB · MEF</b><div class="chips"><span class="chip">국가발전전략·우선순위 검토 결과</span><span class="chip">DP 앞 수요 전달</span></div></div><div class="docset"><b>KOICA</b><div class="chips"><span class="chip">사업제안서(Project Concept Paper, PCP)</span><span class="chip">예비조사 보고서</span><span class="chip">사업계획서(Project Document, PD)</span></div></div></div>
-    <div class="card"><h3>유의사항 · 병목</h3><ul class="plain"><li>무상·유상 수원총괄기관이 분리돼 있어(무상 CDC/CRDB·유상 MEF) 사업 성격에 따라 총괄 창구가 다르다</li><li>사업 형성(CDC/CRDB·MEF)과 조달 집행(외부재원 GDICDM·SOP 2019)의 주체가 달라, 형성 단계와 집행 단계에서 상대하는 기관이 바뀐다</li><li>부처별 사업 추진 선호방식이 상이해 태세가 다르다</li><li>일부 캄보디아 재원이 동원되면 수원부처가 MEF 절차를 추가로 밟아야 한다</li></ul></div>
-    <div class="card"><h3>진입장벽</h3><ul class="plain"><li>부처별·재원별로 절차가 갈려 사업 초기에 총괄기관(무상 CDC/CRDB·유상 MEF)을 정확히 특정해야 함</li><li>수요제출 공식 서한이 형성 단계마다 확인되므로 문서 절차 관리가 중요</li></ul></div>
-    <div class="card"><h3>관련 제도</h3><div class="chips"><a class="chip" style="text-decoration:none" href="../cambodia-bidding-system/index.html">캄보디아 공공조달 입찰제도</a><a class="chip" style="text-decoration:none" href="../cambodia-procurement-governance/index.html">캄보디아 조달 거버넌스·감독체계</a><a class="chip" style="text-decoration:none" href="../cambodia-site-urban-construction-regulations/index.html">캄보디아 도시계획·부지규제</a><a class="chip" style="text-decoration:none" href="../cambodia-permit-environment-construction-regulations/index.html">캄보디아 건축허가·환경심사</a><a class="chip" style="text-decoration:none" href="../cambodia-control-completion-construction-regulations/index.html">캄보디아 기술검사·보험·준공제도</a></div></div>
-    <div class="card"><h3>ODA 사업 적용 확인사항</h3><ul class="plain"><li><b>현행 기관·기본규정·핵심 적용경로</b> · 공식 원문이 모델의 핵심 경로와 일치하는가? <span class="badge plain">확인됨</span></li><li><b>하위규정·정량요건·개별 협정·공고</b> · 실제 사업 시점의 세부요건과 예외가 동일하게 적용되는가? <span class="badge plain">확인 대기</span></li></ul></div>
-  </div>
-</section>
-
-
-
-
-
-<section class="blk" id="sources"><h2>검증·출처</h2>
-
-
-
-<details class="source-fold"><summary>현행 기준 반영 1건 · 필수 확인 0건</summary>
-  <p class="desc">공식 법령·기관 원문으로 확인한 현행 기준과 실무 확인사항입니다.
-    출처는 각 항목에 연결했으며 <a href="../../errata/index.html">반영 출처</a>에서 한 번에 볼 수 있습니다.</p>
-  <div class="disc" data-sev="medium">
-  <div class="top">
-    <span class="badge warn">추가 확인</span>
-    <span class="badge plain muted">캄보디아</span>
-    <span class="badge plain muted">D01</span>
-  </div>
-  <h3>현행 기관·법령</h3>
-  <div class="quote act"><b>현행 기준</b>CDC 산하 CDCB가 정부 전체 ODA 정보·파트너 조정을 담당하고 MEF가 외부재원 공공투자의 준비·재정·관리체계를 운영한다.</div>
-  <p class="cite">확인 출처 · CDC ODA Database; MEF public-investment framework · <a class="ref" href="https://oda.cdc.gov.kh/" target="_blank" rel="noopener">Cambodia ODA Database and CDCB development-cooperation mandate</a> · <a class="ref" href="https://gdde.mef.gov.kh/private/83c8a60785c28e" target="_blank" rel="noopener">Public Investment Management System and externally financed project framework</a></p>
-  <div class="todo"><b>실무 확인</b>Confirm CDCB registration, MEF public-investment screening, financing agreement and executing-agency approval.</div>
-  <details class="review">
-  <summary>Field verification (English)</summary>
-  <div class="rv">
-    <p><b>Current legal basis</b> — CDC 산하 CDCB가 정부 전체 ODA 정보·파트너 조정을 담당하고 MEF가 외부재원 공공투자의 준비·재정·관리체계를 운영한다.</p>
-    <p class="rv-verify"><b>✔ Verify</b> — Confirm CDCB registration, MEF public-investment screening, financing agreement and executing-agency approval.</p>
-  </div>
-</details>
-
-  <p class="act-row">산출물 반영 — 현행 CDCB 명칭과 CDC·MEF·실행기관 역할 및 외부재원 공공투자 체계를 반영했다.</p>
-</div>
-</details>
-
-<details class="source-fold"><summary>검증 방법과 전체 출처</summary>
-  <p class="desc">CDC ODA Database·MEF 공공투자 시스템으로 사업 형성기관과 경로를 확인하고, 2023 공공조달법 크메르어 원문 제2조·제85~87조 및 MEF 2019 외부재원 조달 SOP 원문을 조항별로 대조했다.</p>
-  <div class="cards">
-    <div class="card span2"><h3>검증 범위</h3>
-      <p style="margin:0;font-size:13.5px;line-height:1.7">CDC/CDCB·MEF의 사업 형성·외부재원 관리 경로와, 형성 후 집행되는 외부재원 조달의 적용규정·금액기준·기한·보증·이의·예외 및 현행성을 확인했다.</p>
-      <p style="margin:12px 0 0;font-size:12.5px;color:var(--muted)">확인일 2026-07-29 · 자료집 기준일 2026-02-23</p>
-    </div>
-    <div class="card"><h3>대조에 쓴 원문</h3><ul class="srcs" style="padding-left:16px;margin:0"><li><a class="ref" href="https://cdc.gov.kh/" target="_blank" rel="noopener">캄보디아개발위원회(CDC)</a><span class="badge plain muted" style="margin-left:6px">지침·정책</span><span class="ar">원문 확인 2026-07-23 · Council for the Development of Cambodia</span></li><li><a class="ref" href="https://mef.gov.kh/" target="_blank" rel="noopener">경제재무부(MEF)</a><span class="badge plain muted" style="margin-left:6px">지침·정책</span><span class="ar">원문 확인 2026-07-23 · Ministry of Economy and Finance, Cambodia</span></li><li><a class="ref" href="https://oda.cdc.gov.kh/" target="_blank" rel="noopener">Cambodia ODA Database and CDCB development-cooperation mandate</a><span class="badge plain muted" style="margin-left:6px">지침·정책</span><span class="ar">원문 확인 2026-07-28 · Council for the Development of Cambodia</span></li><li><a class="ref" href="https://gdde.mef.gov.kh/private/83c8a60785c28e" target="_blank" rel="noopener">Public Investment Management System and externally financed project framework</a><span class="badge plain muted" style="margin-left:6px">지침·정책</span><span class="ar">원문 확인 2026-07-28 · Ministry of Economy and Finance</span></li><li><a class="ref" href="https://ppp.mef.gov.kh/project-development-facility" target="_blank" rel="noopener">Project Development Facility for externally financed public investments</a><span class="badge plain muted" style="margin-left:6px">지침·정책</span><span class="ar">원문 확인 2026-07-28 · Ministry of Economy and Finance</span></li><li><a class="ref" href="https://data.opendevelopmentcambodia.net/km/dataset/c3e26003-dd4e-4123-b81e-ba00b92fdb99/resource/52db9db2-0f84-4b2e-b50a-50acefc6b44d/download/law_on_public_procurement__16.05.2023.pdf" target="_blank" rel="noopener">Law on Public Procurement 2023, Royal Kram NS/RKM/0523/005</a><span class="badge plain muted" style="margin-left:6px">법률</span><span class="ar">대조 조문 arts.2, 33~38, 41~43, 51~52, 63, 72~74, 85~87</span><span class="ar">원문 확인 2026-07-29 · General Department of Public Procurement; official-text mirror by Open Development Cambodia</span></li><li><a class="ref" href="https://oldwebsite.pfm.gov.kh/document/publication/2021-03-17/SOP%20on%20Procurement%20For%20all%20Externally%20Financed%20Projects%20Programs%20in%20Cambodia%20Volume%20I.pdf" target="_blank" rel="noopener">SOP on Procurement for All Externally Financed Projects/Programs, Volume I, 3rd ed. (2019)</a><span class="badge plain muted" style="margin-left:6px">표준문서</span><span class="ar">대조 조문 secs.1.1~1.2, 3.5, 5.5, 8.2~8.5, 15.4, 16.1~16.8, 17.3~17.5; Annex IV indicative thresholds</span><span class="ar">원문 확인 2026-07-29 · Ministry of Economy and Finance</span></li></ul></div>
-    <div class="card span2"><h3>주의</h3><p class="note">2023법 제2조는 개발파트너 금융협정이 별도 절차를 정하면 그 절차를 따르고, 정하지 않은 부분은 국내법으로 복귀하도록 한다.</p><p class="note">2019 SOP 제1.1.2~1.2.1은 대외차관·신용·무상원조 사업에 의무 적용되며 금융협정의 개발파트너 의무규정이 충돌 범위에서 우선한다고 정한다.</p><p class="note">SOP Annex IV의 수치는 기본 지표이고, 실제 사업에서는 승인된 조달계획과 금융협정의 기준이 최종 적용된다.</p></div>
-  </div>
-
-  <p style="margin:22px 0 0;font-size:12.5px;color:var(--muted)">
-    조문 대조 완료 — 조문의 존재와 문언 일치만 뜻합니다. 관할·필지·시설에 따른 사업 적용판정은 별도입니다.
-  </p>
-</details>
-</section>
-</div>
-
-<dialog class="drawer" id="dlg"><div class="pane">
-  <button class="close" aria-label="상세 닫기" onclick="document.getElementById('dlg').close()">×</button>
-  <div id="dbody"></div>
-</div></dialog>
+  <a id="catalog-return" href="../../index.html?country=cambodia#results">국가 목록으로 돌아가기</a>
+  <label for="sel">제도 선택</label><select id="sel"><option value="cambodia-oda-project-pipeline" selected>캄보디아 KOICA 사업형성</option></select></div></div><main class="wrap">
+<section class="hero"><h1>캄보디아 KOICA 사업형성</h1><p class="lede">KOICA 2026년 참여전략 자료집의 캄보디아 편에서 확인한 사업형성 안내. 해당 판본에 기재된 기관·행위에 한정한다.</p>
+<p class="meta">자료집 판본 대조 · 대조일 <time>2026-12-03</time></p></section>
+<section class="blk" id="workflow"><h2>캄보디아 KOICA 사업형성 업무구조도</h2><p class="map-purpose">CDC/CRDB가 국가 우선순위에 맞는 수요를 개발협력 파트너에 전달하고, KOICA가 선정 결과를 부처와 총괄기관에 공유한다.</p>
+<div class="feature-map" data-view="features" data-model="캄보디아 KOICA 사업형성" style="--flow-max:787px">
+<div class="map-toolbar"><div class="map-views" role="group" aria-label="흐름도 보기">
+<button type="button" data-map-view="features" aria-pressed="true">기능별 흐름</button>
+<button type="button" data-map-view="actors" aria-pressed="false">담당 주체별</button></div><label class="map-picker">항목 바로가기 <select id="map-step"><option value="">항목 선택</option><option value="P02">개발 수요 제출·검토</option><option value="P04">개발협력 파트너에 수요 제출</option><option value="P05">선정 결과 통지</option></select></label><label class="legend-toggle"><input type="checkbox" id="labelall">연결 조건 모두 보기</label></div>
+<div class="board-scroll-hint" aria-hidden="true">← 좌우로 넘겨 전체 절차 보기 →</div><div class="boardwrap" role="region" aria-label="업무 흐름도" tabindex="0"><div class="board" id="board" data-view="features" style="min-width:750px;--mobile-board-width:700px;--stage-count:3"><svg class="edges" id="edges" aria-hidden="true"></svg><div class="brow head" style="grid-template-columns:180px repeat(3,minmax(190px,1fr))"><div class="bcell"><span class="lane-t">레인 \ 게이트</span></div><div class="bcell" data-feature="G1 수요 검토" style="--col:1;--mobile-row:1;--span:1;--small-row:1;--small-span:1"><span class="stage-k">G1</span><span class="stage-t">수요 검토</span></div><div class="bcell" data-feature="G2 수요 전달" style="--col:2;--mobile-row:2;--span:1;--small-row:2;--small-span:1"><span class="stage-k">G2</span><span class="stage-t">수요 전달</span></div><div class="bcell" data-feature="G3 결과 통지" style="--col:3;--mobile-row:3;--span:1;--small-row:3;--small-span:1"><span class="stage-k">G3</span><span class="stage-t">결과 통지</span></div></div><div class="brow" style="grid-template-columns:180px repeat(3,minmax(190px,1fr))"><div class="bcell"><span class="lane-t">수원부처·CDC/CRDB</span></div><div class="bcell" data-lane="수원부처·CDC/CRDB" data-stage="G1 수요 검토"><button class="node" data-id="P02" type="button" data-tone="key" style="--col:1;--rank:2;--mobile-row:1" data-feature="G1 수요 검토" aria-pressed="false" aria-description="부처 수요가 국가전략과 정책 우선순위에 맞는지 본다."><span class="id"><span>P02</span><span class="tags"><span class="tag">핵심</span></span></span><span class="nm">개발 수요 제출·검토</span><span class="node-purpose">부처 수요가 국가전략과 정책 우선순위에 맞는지 본다.</span><span class="node-owner">수원부처·CDC/CRDB</span></button></div><div class="bcell" data-lane="수원부처·CDC/CRDB" data-stage="G2 수요 전달"></div><div class="bcell" data-lane="수원부처·CDC/CRDB" data-stage="G3 결과 통지"></div></div><div class="brow" style="grid-template-columns:180px repeat(3,minmax(190px,1fr))"><div class="bcell"><span class="lane-t">CDC/CRDB</span></div><div class="bcell" data-lane="CDC/CRDB" data-stage="G1 수요 검토"></div><div class="bcell" data-lane="CDC/CRDB" data-stage="G2 수요 전달"><button class="node" data-id="P04" type="button" style="--col:2;--rank:2;--mobile-row:2" data-feature="G2 수요 전달" aria-pressed="false" aria-description="검토한 수요를 해당 개발협력 파트너에 보낸다."><span class="id"><span>P04</span><span class="tags"></span></span><span class="nm">개발협력 파트너에 수요 제출</span><span class="node-purpose">검토한 수요를 해당 개발협력 파트너에 보낸다.</span><span class="node-owner">CDC/CRDB</span></button></div><div class="bcell" data-lane="CDC/CRDB" data-stage="G3 결과 통지"></div></div><div class="brow" style="grid-template-columns:180px repeat(3,minmax(190px,1fr))"><div class="bcell"><span class="lane-t">개발협력 파트너·KOICA</span></div><div class="bcell" data-lane="개발협력 파트너·KOICA" data-stage="G1 수요 검토"></div><div class="bcell" data-lane="개발협력 파트너·KOICA" data-stage="G2 수요 전달"></div><div class="bcell" data-lane="개발협력 파트너·KOICA" data-stage="G3 결과 통지"><button class="node" data-id="P05" type="button" style="--col:3;--rank:2;--mobile-row:3" data-feature="G3 결과 통지" aria-pressed="false" aria-description="부처에는 단계별 결과, 총괄기관에는 취합 결과를 알린다."><span class="id"><span>P05</span><span class="tags"></span></span><span class="nm">선정 결과 통지</span><span class="node-purpose">부처에는 단계별 결과, 총괄기관에는 취합 결과를 알린다.</span><span class="node-owner">개발협력 파트너·KOICA</span></button></div></div></div></div>
+<div class="edge-captions" aria-label="연결 조건"></div>
+<p class="desc">화살표는 원문에서 확인한 연결입니다. 노드를 선택하면 앞뒤 업무와 전달 조건을 볼 수 있습니다.</p>
+<section class="map-inspector" id="map-inspector" aria-labelledby="map-selection-name" hidden>
+<p class="map-path"></p><div class="inspector-head"><h3 id="map-selection-name" tabindex="-1"></h3>
+<button type="button" class="btn" data-map-reset>전체 흐름으로</button></div><p class="selected-purpose"></p>
+<div class="map-connections"></div><div class="selected-facts"></div><button type="button" class="btn" data-map-proof>원문 근거 보기</button></section></div>
+<details class="map-evidence"><summary>연결 근거 2건</summary><ul><li id="relation-P02-P04" data-reviewed-transition="P02-P04"><h3>개발 수요 제출·검토 → 개발협력 파트너에 수요 제출</h3><p>검토한 수요 전달</p><p class="cite"><a class="ref" href="https://raw.githubusercontent.com/amnotyoung/overseas-procurement-100/e1903a86ffd90159e4b41c1d391ca2f399211e5b/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91%28%EC%95%84%EC%8B%9C%EC%95%84%20%EB%B0%8F%20%ED%83%9C%ED%8F%89%EC%96%91%EC%A7%80%EC%97%AD%29.pdf#page=112" target="_blank" rel="noopener">한국국제협력단(KOICA) · 2026 국가별 개발협력사업 참여전략 자료집 — 아시아 및 태평양 지역 · 2026년판 · PDF 112면</a> · 연결 대조 2026-12-03</p></li><li id="relation-P04-P05" data-reviewed-transition="P04-P05"><h3>개발협력 파트너에 수요 제출 → 선정 결과 통지</h3><p>개발협력 파트너가 수요를 받으면</p><p class="cite"><a class="ref" href="https://raw.githubusercontent.com/amnotyoung/overseas-procurement-100/e1903a86ffd90159e4b41c1d391ca2f399211e5b/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91%28%EC%95%84%EC%8B%9C%EC%95%84%20%EB%B0%8F%20%ED%83%9C%ED%8F%89%EC%96%91%EC%A7%80%EC%97%AD%29.pdf#page=112" target="_blank" rel="noopener">한국국제협력단(KOICA) · 2026 국가별 개발협력사업 참여전략 자료집 — 아시아 및 태평양 지역 · 2026년판 · PDF 112면</a> · 연결 대조 2026-12-03</p></li></ul></details>
+<details class="map-portrait"><summary>세로판 보기 · Korea 100 Studio</summary>
+<img alt="캄보디아 KOICA 사업형성 행위주체별 세로판" src="../../boards/cambodia-oda-project-pipeline.svg" loading="lazy"></details>
+<a class="btn" href="../../boards/cambodia-oda-project-pipeline.svg" download="cambodia-oda-project-pipeline.svg">SVG 저장</a></section>
+<section class="blk"><h2>원문을 확인한 항목</h2>
+<p class="desc">각 항목에 적용 주체와 근거 위치를 표시합니다. 항목의 배열은 법정 선후관계를 뜻하지 않습니다.</p>
+<button id="copy-steps" class="btn" type="button">항목과 출처 복사</button> <small id="copy-status" role="status"></small>
+<ul class="plain" id="readable-steps"><li id="step-P02" data-reviewed-step="P02">
+  <h3>개발 수요 제출·검토</h3><p><b>수원부처·CDC/CRDB</b> · 부처·기관이 구체화한 수요를 CDC/CRDB에 내면 국가발전전략과 정책 우선순위에 따라 검토한다.</p><dl class="kv"><dt>제출처</dt><dd>CDC/CRDB</dd><dt>검토 기준</dt><dd>국가발전전략과 정책 우선순위</dd></dl>
+  <p class="cite">근거 원문 · <a class="ref" href="https://raw.githubusercontent.com/amnotyoung/overseas-procurement-100/e1903a86ffd90159e4b41c1d391ca2f399211e5b/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91%28%EC%95%84%EC%8B%9C%EC%95%84%20%EB%B0%8F%20%ED%83%9C%ED%8F%89%EC%96%91%EC%A7%80%EC%97%AD%29.pdf#page=112" target="_blank" rel="noopener">한국국제협력단(KOICA) · 2026 국가별 개발협력사업 참여전략 자료집 — 아시아 및 태평양 지역 · 2026년판 · PDF 112면</a></p></li><li id="step-P04" data-reviewed-step="P04">
+  <h3>개발협력 파트너에 수요 제출</h3><p><b>CDC/CRDB</b> · 검토한 수요를 해당 개발협력 파트너에 전달하며 필요하면 제출 전에 협의한다.</p><dl class="kv"><dt>전달 대상</dt><dd>해당 개발협력 파트너</dd><dt>사전 협의</dt><dd>필요하면 제출 전에 협의한다</dd></dl>
+  <p class="cite">근거 원문 · <a class="ref" href="https://raw.githubusercontent.com/amnotyoung/overseas-procurement-100/e1903a86ffd90159e4b41c1d391ca2f399211e5b/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91%28%EC%95%84%EC%8B%9C%EC%95%84%20%EB%B0%8F%20%ED%83%9C%ED%8F%89%EC%96%91%EC%A7%80%EC%97%AD%29.pdf#page=112" target="_blank" rel="noopener">한국국제협력단(KOICA) · 2026 국가별 개발협력사업 참여전략 자료집 — 아시아 및 태평양 지역 · 2026년판 · PDF 112면</a></p></li><li id="step-P05" data-reviewed-step="P05">
+  <h3>선정 결과 통지</h3><p><b>개발협력 파트너·KOICA</b> · 수요를 받은 개발협력 파트너가 내부 선정 절차를 시작한다. KOICA는 단계별 결과를 해당 수원부처·기관에, 취합한 결과를 수원총괄기관에 공유한다.</p><dl class="kv"><dt>파트너의 후속 업무</dt><dd>내부 선정 절차를 시작한다</dd><dt>수원부처·기관</dt><dd>단계별 결과</dd><dt>수원총괄기관</dt><dd>취합한 결과</dd></dl>
+  <p class="cite">근거 원문 · <a class="ref" href="https://raw.githubusercontent.com/amnotyoung/overseas-procurement-100/e1903a86ffd90159e4b41c1d391ca2f399211e5b/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91%28%EC%95%84%EC%8B%9C%EC%95%84%20%EB%B0%8F%20%ED%83%9C%ED%8F%89%EC%96%91%EC%A7%80%EC%97%AD%29.pdf#page=112" target="_blank" rel="noopener">한국국제협력단(KOICA) · 2026 국가별 개발협력사업 참여전략 자료집 — 아시아 및 태평양 지역 · 2026년판 · PDF 112면</a></p></li></ul></section></main>
+<dialog class="drawer" id="map-dialog" aria-labelledby="map-dialog-title"><div class="pane"><form method="dialog"><button class="close" aria-label="상세 닫기">×</button></form><div class="map-dialog-body"></div></div></dialog>
 <footer class="site"><div class="wrap">
   국가별 조달·ODA 건축 법제의 기준일 현재 참고자료입니다. 법률 자문이나 해당국 정부·KOICA의 공식 해석이 아닙니다.<br>
   자료별 현행·운영 상태는 표시된 확인일과 판단근거로 사이트가 관리합니다. 실제 사업에서는 기준일 이후 변경사항과 해당 공고·대상지에 대한 관할기관의 최종 적용판정을 확인해야 합니다.<br>
   1차 출처 KOICA 2026 국가별 개발협력사업 참여전략 자료집 및 각국 정부 공식 법령·관보<br>
   제도 추가·정정 제안 · Threads <a href="https://www.threads.net/@amnotyoung.k" target="_blank" rel="me noopener noreferrer">@amnotyoung.k</a>
 </div></footer>
-<script>
-var NODES={"P01":{"id":"P01","name":"수요 발굴·협의","lane":"수원부처","stage":"G1 수요","type":"task","status":"current","actor":"수원부처 · DP","action":"각 부처가 개발협력파트너와 협력사업 수요를 협의한다.","procurement_evidence":"\u003cdt\u003e2026 자료집 발췌 · 당시 절차\u003c/dt\u003e\u003cdd\u003e캄보디아 각 부처/기관에서 협력사업 수요를 개발협력파트너(Development Partner, DP)*들과 협의 * 공여기관 및 국제기구 등 포함 캄보디아 각 부처/기관에서 구체화된 수요를 CDC/CRDB에 제출 · \u003ca class=\"ref\" href=\"https://github.com/amnotyoung/overseas-procurement-100/blob/main/sources/koica-2026/asia-pacific/cambodia.txt#L67-L71\" target=\"_blank\" rel=\"noopener\"\u003e국가별 원문 발췌\u003c/a\u003e\u003c/dd\u003e","display_id":"P01"},"P02":{"id":"P02","name":"수요 구체화·제출","lane":"수원부처","stage":"G1 수요","type":"task","status":"current","actor":"수원부처","action":"구체화된 수요를 총괄기관(무상 CDC/CRDB·유상 MEF)에 제출한다.","output_documents":["협력사업 수요서"],"procurement_evidence":"\u003cdt\u003e2026 자료집 발췌 · 당시 절차\u003c/dt\u003e\u003cdd\u003e캄보디아 각 부처/기관에서 구체화된 수요를 CDC/CRDB에 제출 CDC/CRDB에서 국가발전전략 및 계획, 정책 상 우선순위 검토 · \u003ca class=\"ref\" href=\"https://github.com/amnotyoung/overseas-procurement-100/blob/main/sources/koica-2026/asia-pacific/cambodia.txt#L70-L74\" target=\"_blank\" rel=\"noopener\"\u003e국가별 원문 발췌\u003c/a\u003e\u003c/dd\u003e","display_id":"P02"},"P03":{"id":"P03","name":"국가전략 대조·DP 전달","lane":"CDC/CRDB·MEF","stage":"G2 검토·전달","type":"gateway","status":"waiting","actor":"CDC/CRDB","action":"국가발전전략·정책 우선순위를 검토하고 각 DP에 수요를 전달한다(필요 시 사전협의).","procurement_evidence":"\u003cdt\u003e2026 자료집 발췌 · 당시 절차\u003c/dt\u003e\u003cdd\u003eCDC/CRDB에서 국가발전전략 및 계획, 정책 상 우선순위 검토 CDC/CRDB가 각 DP에 수요 제출 · \u003ca class=\"ref\" href=\"https://github.com/amnotyoung/overseas-procurement-100/blob/main/sources/koica-2026/asia-pacific/cambodia.txt#L72-L75\" target=\"_blank\" rel=\"noopener\"\u003e국가별 원문 발췌\u003c/a\u003e\u003c/dd\u003e","display_id":"P03"},"P04":{"id":"P04","name":"PCP 작성·검토위원회","lane":"KOICA","stage":"G3 예비·심사","type":"gateway","status":"waiting","actor":"KOICA","action":"CDC/CRDB 수요 타당성을 검토해 PCP를 본부 검토위원회에 상정한다. 수요제출 공식 서한 확인.","output_documents":["사업제안서(PCP)"],"procurement_evidence":"\u003cdt\u003e2026 자료집 발췌 · 당시 절차\u003c/dt\u003e\u003cdd\u003eCDC/CRDB가 각 DP에 수요 제출 (필요 시 수요제출 전 해당 DP와 사전협의) DP별 내부 사업선정 절차 개시 · \u003ca class=\"ref\" href=\"https://github.com/amnotyoung/overseas-procurement-100/blob/main/sources/koica-2026/asia-pacific/cambodia.txt#L74-L79\" target=\"_blank\" rel=\"noopener\"\u003e국가별 원문 발췌\u003c/a\u003e\u003c/dd\u003e","display_id":"P04"},"P05":{"id":"P05","name":"예비조사","lane":"KOICA","stage":"G3 예비·심사","type":"task","status":"waiting","actor":"KOICA · 수원부처","action":"검토위 통과 사업에 예비조사(문헌·현지답사·면담)를 실시하고 수원부처가 참여한다.","output_documents":["예비조사 보고서"],"procurement_evidence":"\u003cdt\u003e2026 자료집 발췌 · 당시 절차\u003c/dt\u003e\u003cdd\u003eCDC/CRDB가 각 DP에 수요 제출 (필요 시 수요제출 전 해당 DP와 사전협의) DP별 내부 사업선정 절차 개시 - KOICA는 사업별 선정 절차 단계별 결과를 수원부처/기관에 공유하고, 수원총괄기관에는 취합된 · \u003ca class=\"ref\" href=\"https://github.com/amnotyoung/overseas-procurement-100/blob/main/sources/koica-2026/asia-pacific/cambodia.txt#L75-L80\" target=\"_blank\" rel=\"noopener\"\u003e국가별 원문 발췌\u003c/a\u003e\u003c/dd\u003e","display_id":"P05"},"P06":{"id":"P06","name":"PD 심사위원회","lane":"KOICA","stage":"G3 예비·심사","type":"gateway","status":"waiting","actor":"KOICA","action":"타당한 사업의 PD 초안을 본부 심사위원회에 상정해 예산당국 심사 대상을 선정한다.","output_documents":["사업계획서(PD)"],"procurement_evidence":"\u003cdt\u003e2026 자료집 발췌 · 당시 절차\u003c/dt\u003e\u003cdd\u003e(필요 시 수요제출 전 해당 DP와 사전협의) DP별 내부 사업선정 절차 개시 - KOICA는 사업별 선정 절차 단계별 결과를 수원부처/기관에 공유하고, 수원총괄기관에는 취합된 결과를 공유함. · \u003ca class=\"ref\" href=\"https://github.com/amnotyoung/overseas-procurement-100/blob/main/sources/koica-2026/asia-pacific/cambodia.txt#L76-L81\" target=\"_blank\" rel=\"noopener\"\u003e국가별 원문 발췌\u003c/a\u003e\u003c/dd\u003e","display_id":"P06"},"P07":{"id":"P07","name":"유상 정책협의","lane":"CDC/CRDB·MEF","stage":"G2 검토·전달","type":"task","status":"waiting","actor":"MEF","action":"(유상) MEF가 부처 사업요청서를 취합해 유상 DP별 정책협의로 후보사업을 결정한다.","procurement_evidence":"\u003cdt\u003e2026 자료집 발췌 · 당시 절차\u003c/dt\u003e\u003cdd\u003el 유상 개발협력사업 발굴 절차 캄보디아 MEF가 각 부처/ 캄보디아 각 부처/기관이 각 DP에 사업제안 기관으로부터 사업요청서 취합 혹은 DP에서 각 부처/기관에 사업제안 요청서 목록 바탕으로 MEF와 유상 DP별 정책협의 실시, 후보사업 결정 협력국 개발협력 추진 현황 · \u003ca class=\"ref\" href=\"https://github.com/amnotyoung/overseas-procurement-100/blob/main/sources/koica-2026/asia-pacific/cambodia.txt#L91-L98\" target=\"_blank\" rel=\"noopener\"\u003e국가별 원문 발췌\u003c/a\u003e\u003c/dd\u003e","display_id":"P07"},"P08":{"id":"P08","name":"한국 예산·확정","lane":"대한민국 정부","stage":"G4 공식화","type":"task","status":"waiting","actor":"외교부·기재부·국무조정실·국회","action":"시행기관 선정 후 주무부처·국무조정실·국회 심의로 사업을 확정한다.","procurement_evidence":"\u003cdt\u003e2026 자료집 발췌 · 당시 절차\u003c/dt\u003e\u003cdd\u003e- KOICA는 사업별 선정 절차 단계별 결과를 수원부처/기관에 공유하고, 수원총괄기관에는 취합된 결과를 공유함. - 캄보디아 정부는 KOICA 등의 DP로부터 공여국 내의 절차별 결과를 공유받으며, PCP와 PD 제출 및 사업수요 공식 제출 서한 발송을 통해 공식화함. - 일부 캄보디아 정부의 재원도 동원되는 사업의 경우, 수원부처/기관이 캄보디아 경제개무부(MEF)에 예산신청하여 예산계획을 확정함. - 이후 KOICA는 수원부처/기관과 사업추진에 대한 협의의사록(Record of Discussion, RoD) 혹은 · \u003ca class=\"ref\" href=\"https://github.com/amnotyoung/overseas-procurement-100/blob/main/sources/koica-2026/asia-pacific/cambodia.txt#L80-L86\" target=\"_blank\" rel=\"noopener\"\u003e국가별 원문 발췌\u003c/a\u003e\u003c/dd\u003e","display_id":"P08"},"P09":{"id":"P09","name":"공식화","lane":"CDC/CRDB·MEF","stage":"G4 공식화","type":"notice","status":"waiting","actor":"CDC/CRDB · 수원부처","action":"캄보디아 정부는 PCP·PD 제출과 사업수요 공식 서한 발송으로 공식화한다.","procurement_evidence":"\u003cdt\u003e2026 자료집 발췌 · 당시 절차\u003c/dt\u003e\u003cdd\u003e- 캄보디아 정부는 KOICA 등의 DP로부터 공여국 내의 절차별 결과를 공유받으며, PCP와 PD 제출 및 사업수요 공식 제출 서한 발송을 통해 공식화함. - 일부 캄보디아 정부의 재원도 동원되는 사업의 경우, 수원부처/기관이 캄보디아 경제개무부(MEF)에 예산신청하여 예산계획을 확정함. - 이후 KOICA는 수원부처/기관과 사업추진에 대한 협의의사록(Record of Discussion, RoD) 혹은 사업약정을 체결하여 해당사업 추진을 공식화함. · \u003ca class=\"ref\" href=\"https://github.com/amnotyoung/overseas-procurement-100/blob/main/sources/koica-2026/asia-pacific/cambodia.txt#L82-L88\" target=\"_blank\" rel=\"noopener\"\u003e국가별 원문 발췌\u003c/a\u003e\u003c/dd\u003e","display_id":"P09"}};
-var EDGES=[{"id":"E01","source":"P01","target":"P02","type":"sequence"},{"id":"E02","source":"P02","target":"P03","type":"sequence","label":"무상"},{"id":"E03","source":"P02","target":"P07","type":"sequence","label":"유상"},{"id":"E04","source":"P03","target":"P04","type":"message","label":"수요 전달"},{"id":"E05","source":"P04","target":"P05","type":"sequence","label":"검토위 통과"},{"id":"E06","source":"P05","target":"P06","type":"sequence","label":"타당성 인정"},{"id":"E07","source":"P06","target":"P08","type":"sequence"},{"id":"E08","source":"P07","target":"P08","type":"sequence"},{"id":"E09","source":"P08","target":"P09","type":"sequence"}];
-
+<script>var EDGES=[{"id":"P02-P04","source":"P02","target":"P04","type":"sequence","label":"검토한 수요 전달"},{"id":"P04-P05","source":"P04","target":"P05","type":"message","label":"개발협력 파트너가 수요를 받으면"}];
 const listState = new URLSearchParams(location.search).get('list');
 if (listState !== null) {
   const input = new URLSearchParams(listState);
@@ -674,7 +610,10 @@ if (selector) selector.addEventListener('change', () => {
 document.querySelector('#copy-steps').addEventListener('click', async () => {
   const list = document.querySelector('#readable-steps');
   const status = document.querySelector('#copy-status');
-  const text = [...list.children].map((item, i) => (i + 1) + '. ' + item.textContent.trim()).join('\n');
+  const text = [...list.children].map(item => {
+    const refs = [...item.querySelectorAll('a[href]')].map(link => link.href);
+    return [item.textContent.trim(), ...refs].join('\n');
+  }).join('\n\n');
   try {
     await navigator.clipboard.writeText(text);
     status.textContent = '단계 목록을 복사했습니다.';
@@ -688,7 +627,7 @@ document.querySelector('#copy-steps').addEventListener('click', async () => {
   }
 });
 
-document.querySelector('#dbody').addEventListener('click', async event => {
+document.querySelector('#dbody')?.addEventListener('click', async event => {
   const button = event.target.closest('[data-copy-citation]');
   if (!button) return;
   const section = button.closest('details');
@@ -705,12 +644,152 @@ document.querySelector('#dbody').addEventListener('click', async event => {
   }
 });
 
+const map = document.querySelector('.feature-map');
+if (map) {
+  const board = map.querySelector('#board');
+  const cards = new Map([...board.querySelectorAll('.node')].map(card => [card.dataset.id, card]));
+  const inspector = map.querySelector('#map-inspector');
+  const picker = map.querySelector('#map-step');
+  const frame = window.frameElement;
+  const dialog = frame?.ownerDocument.querySelector('#bundle-evidence') || document.querySelector('#map-dialog');
+  let returnFocus;
+
+  function fitBundle() {
+    if (frame && frame.classList.contains('fr')) requestAnimationFrame(() => frame.ownerDocument.defaultView.fit?.(frame));
+  }
+
+  function showEvidence(original, opener) {
+    if (!original || !dialog) return;
+    const body = dialog.querySelector('.map-dialog-body');
+    body.replaceChildren(...Array.from(original.children, child => child.cloneNode(true)));
+    body.querySelector('h3').id = 'map-dialog-title';
+    dialog.onclick = event => { if (event.target === dialog) dialog.close(); };
+    dialog.addEventListener('close', () => opener?.focus({preventScroll: true}), {once: true});
+    dialog.showModal();
+  }
+
+  function setFragment(id) {
+    if (location.protocol === 'https:' || location.protocol === 'http:') {
+      history.replaceState(null, '', id ? '#workflow-' + id : '#workflow');
+    }
+  }
+
+  function connectionLine(edge, incoming) {
+    const other = incoming ? edge.source : edge.target;
+    const line = document.createElement('p');
+    const direction = document.createElement('b');
+    direction.textContent = incoming ? '이전 업무' : '다음 업무';
+    const jump = document.createElement('a');
+    jump.href = '#workflow-' + other;
+    jump.dataset.mapJump = other;
+    jump.textContent = cards.get(other).querySelector('.nm').textContent;
+    const condition = document.createElement('button');
+    condition.type = 'button';
+    condition.className = 'btn';
+    condition.dataset.mapEdge = edge.id;
+    condition.textContent = edge.label;
+    condition.setAttribute('aria-label', edge.label + ' · 연결 근거 보기');
+    line.append(direction, jump, condition);
+    return line;
+  }
+
+  function selectNode(id, changeLocation, revealPanel) {
+    const card = cards.get(id);
+    if (!card) return;
+    board.dataset.selected = id;
+    for (const item of cards.values()) item.setAttribute('aria-pressed', String(item === card));
+    peek(id, true);
+    if (picker) picker.value = id;
+    inspector.querySelector('.map-path').textContent = [map.dataset.model, card.dataset.feature, card.querySelector('.node-owner').textContent].join(' › ');
+    inspector.querySelector('#map-selection-name').textContent = card.querySelector('.nm').textContent;
+    inspector.querySelector('.selected-purpose').textContent = card.querySelector('.node-purpose').textContent;
+    const links = inspector.querySelector('.map-connections');
+    links.replaceChildren(...EDGES.filter(e => e.target === id).map(e => connectionLine(e, true)),
+                          ...EDGES.filter(e => e.source === id).map(e => connectionLine(e, false)));
+    if (!links.childElementCount) {
+      const scope = document.createElement('p');
+      scope.textContent = '원문 대조 범위는 이 기능의 요건과 결과까지입니다.';
+      links.append(scope);
+    }
+    inspector.querySelector('.selected-facts').replaceChildren(document.getElementById('step-' + id).querySelector('dl').cloneNode(true));
+    inspector.hidden = false;
+    returnFocus = card;
+    if (changeLocation) setFragment(id);
+    card.scrollIntoView({block: 'nearest', inline: 'nearest'});
+    if (revealPanel) {
+      inspector.scrollIntoView({block: 'nearest'});
+      inspector.querySelector('#map-selection-name').focus({preventScroll: true});
+    } else {
+      card.focus({preventScroll: true});
+    }
+    fitBundle();
+  }
+
+  function reset(changeLocation) {
+    delete board.dataset.selected;
+    for (const item of cards.values()) item.setAttribute('aria-pressed', 'false');
+    peek('', false);
+    if (picker) picker.value = '';
+    inspector.hidden = true;
+    if (changeLocation) {
+      setFragment('');
+      map.querySelector('.boardwrap').focus({preventScroll: true});
+      map.scrollIntoView({block: 'nearest'});
+    }
+    fitBundle();
+  }
+
+  function openFragment() {
+    if (location.hash.startsWith('#workflow-')) selectNode(location.hash.slice(10), false, false);
+    else if (board.dataset.selected) reset(false);
+  }
+
+  map.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const view = event.target.closest('[data-map-view]');
+    if (view) {
+      board.dataset.view = map.dataset.view = view.dataset.mapView;
+      for (const button of map.querySelectorAll('[data-map-view]')) button.setAttribute('aria-pressed', String(button === view));
+      redraw();
+      fitBundle();
+      return;
+    }
+    const card = event.target.closest('button.node');
+    const jump = event.target.closest('[data-map-jump]');
+    if (card || jump) {
+      event.preventDefault();
+      selectNode(card ? card.dataset.id : jump.dataset.mapJump, true, true);
+      return;
+    }
+    const edge = event.target.closest('[data-map-edge], .edge-hit, .edge-label-group');
+    if (edge) {
+      showEvidence(document.getElementById('relation-' + (edge.dataset.mapEdge || edge.dataset.edgeId)),
+                   edge.tagName === 'BUTTON' ? edge : returnFocus || map.querySelector('.boardwrap'));
+    } else if (event.target.closest('[data-map-proof]')) {
+      showEvidence(document.getElementById('step-' + board.dataset.selected), event.target.closest('button'));
+    } else if (event.target.closest('[data-map-reset]')) {
+      reset(true);
+    }
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !dialog?.open && !inspector.hidden) reset(true);
+  });
+  picker?.addEventListener('change', () => picker.value ? selectNode(picker.value, true, false) : reset(true));
+  map.querySelector('#map-density')?.addEventListener('change', event => {
+    board.classList.toggle('show-node-roles', event.target.checked);
+    redraw();
+    fitBundle();
+  });
+  window.addEventListener('load', openFragment);
+  window.addEventListener('hashchange', openFragment);
+}
 
 /* 엣지 그리기 — 노드 DOM 위치를 재서 SVG로 연결 */
 function draw(){
   var board=document.getElementById('board'),svg=document.getElementById('edges');
   if(!board||!svg)return;
   var bb=board.getBoundingClientRect();
+  if(!bb.width || !bb.height)return;
   svg.setAttribute('viewBox','0 0 '+board.scrollWidth+' '+board.scrollHeight);
   svg.setAttribute('width',board.scrollWidth); svg.setAttribute('height',board.scrollHeight);
   var cs=getComputedStyle(document.documentElement);
@@ -747,34 +826,69 @@ function draw(){
   // 긴 회귀 라벨이 머리글 뒤로 올라가거나 행위주체명을 가릴 수 있다.
   var TB=[];
   board.querySelectorAll('.brow.head .bcell,.brow:not(.head) .bcell:first-child').forEach(function(el){
-    TB.push(rel(el.getBoundingClientRect()));
+    var r=rel(el.getBoundingClientRect());
+    if(r.w && r.h) TB.push(r);
   });
   var rowGut=[], colGut=[];
   board.querySelectorAll('.brow:not(.head)').forEach(function(el){ var r=rel(el.getBoundingClientRect());
     rowGut.push(r.y+9); rowGut.push(r.b-9); });
   var hc=board.querySelectorAll('.brow.head .bcell');
   for(var i=1;i<hc.length;i++){ var r=rel(hc[i].getBoundingClientRect()); colGut.push(r.x+11); colGut.push(r.r-11); }
+  if(board.dataset.view==='features'){
+    rowGut=[board.scrollHeight-10];
+    colGut=[4,9,board.scrollWidth-4,board.scrollWidth-10];
+    OB.forEach(function(o){
+      rowGut.push(o.y-7,o.y-17,o.b+7,o.b+17);
+      colGut.push(o.x-10,o.r+10);
+    });
+  }
 
+  var obstacles=board.dataset.view?OB.concat(TB):OB;
   function segHit(ax,ay,bx,by,e1,e2){
     var n=0, M=3;
-    for(var i=0;i<OB.length;i++){ var o=OB[i]; if(o.id===e1||o.id===e2) continue;
+    for(var i=0;i<obstacles.length;i++){ var o=obstacles[i]; if(!board.dataset.view && (o.id===e1||o.id===e2)) continue;
       var L=o.x+M,R=o.r-M,T=o.y+M,B=o.b-M;
       if(Math.abs(ay-by)<0.5){ if(ay>T&&ay<B && Math.max(ax,bx)>L && Math.min(ax,bx)<R) n++; }
       else { if(ax>L&&ax<R && Math.max(ay,by)>T && Math.min(ay,by)<B) n++; }
     } return n;
   }
+  // Separate routes sharing a corridor so distinct conditional destinations stay traceable.
+  function sharedRun(a,b){
+    var length=0, vertical=Math.abs(a.x-b.x)<.5;
+    for(var seg of pathSegs){
+      if(vertical && Math.abs(seg.x1-seg.x2)<.5 && Math.abs(seg.x1-a.x)<3)
+        length+=Math.max(0,Math.min(Math.max(a.y,b.y),Math.max(seg.y1,seg.y2))-Math.max(Math.min(a.y,b.y),Math.min(seg.y1,seg.y2)));
+      if(!vertical && Math.abs(seg.y1-seg.y2)<.5 && Math.abs(seg.y1-a.y)<3)
+        length+=Math.max(0,Math.min(Math.max(a.x,b.x),Math.max(seg.x1,seg.x2))-Math.max(Math.min(a.x,b.x),Math.min(seg.x1,seg.x2)));
+    }
+    return length;
+  }
   function uniq(pts){ return pts.filter(function(p,i){ return i===0 || Math.abs(p.x-pts[i-1].x)>0.5 || Math.abs(p.y-pts[i-1].y)>0.5; }); }
   function score(pts,e1,e2){ pts=uniq(pts); var p=0,l=0;
     for(var i=0;i<pts.length-1;i++){ p+=segHit(pts[i].x,pts[i].y,pts[i+1].x,pts[i+1].y,e1,e2);
-      l+=Math.abs(pts[i].x-pts[i+1].x)+Math.abs(pts[i].y-pts[i+1].y); }
+      l+=Math.abs(pts[i].x-pts[i+1].x)+Math.abs(pts[i].y-pts[i+1].y);
+      if(board.dataset.view) l+=5*sharedRun(pts[i],pts[i+1]); }
     return {pts:pts,p:p,l:l}; }
 
   function route(a,b,ed){
     var acx=a.x+a.w/2,acy=a.y+a.h/2,bcx=b.x+b.w/2,bcy=b.y+b.h/2, e1=ed.source,e2=ed.target, cs=[];
+    if(board.dataset.view){
+      function port(id,size){
+        var attached=EDGES.filter(edge=>edge.source===id || edge.target===id);
+        var slot=attached.indexOf(ed)-(attached.length-1)/2;
+        return slot*Math.min(14,(size-14)/Math.max(1,attached.length-1));
+      }
+      acx+=port(e1,a.w); acy+=port(e1,a.h); bcx+=port(e2,b.w); bcy+=port(e2,b.h);
+    }
     // 보완 회귀는 source 오른쪽 거터로 빠진 뒤 target 행의 위·아래 여백을
     // 거쳐 진입한다. target 중심 높이로 곧장 되돌리면 같은 행의 중간 카드를
     // 관통할 수 있으므로, 실측한 행 거터 후보를 장애물 수·길이로 비교한다.
     if(ed.type==='loop'&&ed.label){
+      if(board.dataset.view==='features' && Math.abs(a.x-b.x)<1 && a.x>=10){
+        var rail=a.x-8;
+        var back=score([{x:a.x,y:acy},{x:rail,y:acy},{x:rail,y:bcy},{x:b.x,y:bcy}],e1,e2);
+        if(back.p===0) return back;
+      }
       var maxRight=Math.max(a.r,b.r), gx0=Math.min(board.scrollWidth-4,maxRight+28);
       var gxVals=[gx0,board.scrollWidth-4], loopCandidates=[];
       colGut.forEach(function(gx){if(gx>maxRight+10)gxVals.push(gx);});
@@ -794,6 +908,11 @@ function draw(){
       loopCandidates.push(score([
         {x:a.r,y:acy},{x:gx0,y:acy},{x:gx0,y:bcy},{x:b.r+GAP,y:bcy},{x:b.r,y:bcy}
       ],e1,e2));
+      if(board.dataset.view) colGut.forEach(function(gx){
+        if(gx>=Math.min(a.x,b.x)-3 && gx<=Math.max(a.r,b.r)+3)return;
+        loopCandidates.push(score([{x:gx<a.x?a.x:a.r,y:acy},{x:gx,y:acy},{x:gx,y:bcy},
+                                   {x:gx<b.x?b.x:b.r,y:bcy}],e1,e2));
+      });
       loopCandidates.sort(function(x,y){return x.p-y.p||x.l-y.l;});
       return loopCandidates[0];
     }
@@ -810,9 +929,14 @@ function draw(){
     cs.push(score([sp2,{x:tg2.x,y:sp2.y},tg2,tp2],e1,e2));
     colGut.forEach(function(mx){ if(mx>Math.min(sp2.x,tp2.x)+6&&mx<Math.max(sp2.x,tp2.x)-6)
       cs.push(score([sp2,{x:mx,y:sp2.y},{x:mx,y:tp2.y},tg2,tp2],e1,e2)); });
+    if(board.dataset.view) colGut.forEach(function(gx){
+      if(gx>=Math.min(a.x,b.x)-3 && gx<=Math.max(a.r,b.r)+3) return;
+      var sx=gx<a.x?a.x:a.r, tx=gx<b.x?b.x:b.r;
+      cs.push(score([{x:sx,y:acy},{x:gx,y:acy},{x:gx,y:bcy},{x:tx,y:bcy}],e1,e2));
+    });
     rowGut.forEach(function(gy){                                                          // 행 거터 우회
       var as={x:acx,y:gy>acy?a.b:a.y};
-      cs.push(score([as,{x:acx,y:gy},{x:tp2.x,y:gy},tg2,tp2],e1,e2)); });
+      cs.push(score([as,{x:acx,y:gy},{x:tg2.x,y:gy},tg2,tp2],e1,e2)); });
     cs=cs.filter(function(c){return c.pts.length>=2;});
     cs.sort(function(x,y){ return x.p-y.p || x.l-y.l; });
     return cs[0];
@@ -832,7 +956,8 @@ function draw(){
   }
 
   var labelJobs=[],pathSegs=[],allArrows=[];
-  EDGES.forEach(function(ed){
+  var drawOrder=board.dataset.view ? EDGES.slice().sort((a,b)=>Number(b.type==='loop')-Number(a.type==='loop')) : EDGES;
+  drawOrder.forEach(function(ed){
     var a=box(ed.source),b=box(ed.target); if(!a||!b)return;
     var t=ed.type||'sequence', rt=route(a,b,ed), pts=uniq(rt.pts);
     /* 라벨 배경이 남의 연결선을 덮어 선이 끊겨 보이는 것을 막으려면 모든
@@ -847,6 +972,7 @@ function draw(){
       +'" fill="none" stroke="'+C[t]+'" stroke-width="1.5" opacity="'
       +(t==='sequence'?'.55':'.8')+'"'+(t!=='sequence'?' stroke-dasharray="4 3"':'')
       +' marker-end="url(#m-'+t+')"/>';
+    if(board.dataset.view) d+='<path class="edge-hit" data-edge-id="'+ed.id+'" d="'+orthPath(rt.pts)+'" fill="none" stroke="transparent" stroke-width="12"/>';
     if(ed.label) labelJobs.push({ed:ed,rt:rt,color:C[t],sourceBox:a,targetBox:b});
   });
   svg.innerHTML=d;
@@ -1034,6 +1160,8 @@ function draw(){
     leaderSegments.forEach(function(seg){if(segmentHitsBox(seg,box))score+=500000;});
     return score;
   }
+  var captions=board.closest('.feature-map')?.querySelector('.edge-captions');
+  captions?.replaceChildren();
   labelJobs.forEach(function(job){
     var group=document.createElementNS(NS,'g'); group.setAttribute('class','edge-label-group');
     group.setAttribute('data-edge-id',job.ed.id);
@@ -1066,6 +1194,15 @@ function draw(){
     if(!best){
       var first=uniq(job.rt.pts)[0]; best={p:{x:first.x,y:first.y,anchor:first},box:candidateBox(first,w,h)};
     }
+    if(captions && [...OB,...TB,...labelBoxes].some(o=>overlapArea(best.box,o)>3)){
+      var note=document.createElement('button');
+      note.type='button'; note.className='btn'; note.dataset.mapEdge=job.ed.id;
+      note.dataset.kind=group.dataset.edgeKind; note.dataset.source=job.ed.source; note.dataset.target=job.ed.target;
+      var first=board.querySelector('[data-id="'+job.ed.source+'"] .nm').textContent;
+      var last=board.querySelector('[data-id="'+job.ed.target+'"] .nm').textContent;
+      note.textContent=first+' → '+last+' · '+job.ed.label;
+      captions.append(note); group.remove(); return;
+    }
     var lead=leaderSegment(best.box,best.p);
     if(lead){
       var leader=document.createElementNS(NS,'line');
@@ -1097,91 +1234,50 @@ function draw(){
     }
     txt.style.visibility='visible';
   });
-}
-
-function openNode(id){
-  var n=NODES[id]; if(!n)return;
-  var h='<span class="badge plain muted">'+(n.display_id||n.id)+'</span> '
-       +'<span class="badge plain muted">'+n.lane+'</span> '
-       +'<span class="badge plain muted">'+n.stage+'</span>'
-       +(n.workflow_kind_label?' <span class="badge info">'+n.workflow_kind_label+'</span>':'');
-  h+='<h3>'+n.name+'</h3>';
-  h+='<dl class="kv">';
-  h+='<dt>담당</dt><dd>'+n.actor+'</dd>';
-  if(n.consulted_authorities) h+='<dt>협의·관할기관</dt><dd>'+n.consulted_authorities+'</dd>';
-  if(n.action) h+='<dt>내용</dt><dd>'+n.action+'</dd>';
-  if(n.applicability) h+='<dt>적용 조건</dt><dd>'+n.applicability+'</dd>';
-  if(n.deadline) h+='<dt>기한</dt><dd>'+n.deadline+'</dd>';
-  if(n.output_documents&&n.output_documents.length)
-    h+='<dt>산출 문서</dt><dd>'+n.output_documents.join(' · ')+'</dd>';
-  if(n.blocker) h+='<dt>병목</dt><dd style="color:var(--warn)">'+n.blocker+'</dd>';
-  if(n.legal_basis&&n.legal_basis.length){
-    var basisLabel=n.basis_scope==='axis'?'축 전체 관련 제도 근거'
-      :(n.workflow_kind==='statutory'?'근거 조문':'관련 제도 근거');
-    h+='<dt>'+basisLabel+'</dt><dd>'+n.legal_basis.map(function(l){
-      var nm=l.url?'<a class="ref" href="'+l.url+'" target="_blank" rel="noopener">'+l.law+'</a>':l.law;
-      var meta=(l.kind?' <span class="badge plain muted">'+l.kind+'</span>':'')
-        +(l.scope_label?' <span class="badge info">'+l.scope_label+'</span>':'')
-        +(l.verification?' <span class="badge '+l.verification_tone+'">'+l.verification+'</span>':'');
-      return '<div style="margin-bottom:9px">'+nm+' <code>'+l.article+'</code>'+meta
-        +(l.note?'<div style="margin-top:3px;color:var(--muted)">'+l.note+'</div>':'')+'</div>';}).join('')+'</dd>';
-  }
-  if(n.guide_comparison) h+=n.guide_comparison;
-  if(typeof n.confidence==='number'){
-    h+='<dt>법령 근거 확신도</dt><dd>'+n.confidence.toFixed(2)
-      +(n.confidence<0.8?' <span class="badge warn">현장 검증 필요</span>':'')+'</dd>';
-  }
-  if(n.procurement_evidence) h+=n.procurement_evidence;
-  if(n.confidence_reason) h+='<dt>확신도 산정 근거</dt><dd>'+n.confidence_reason+'</dd>';
-  if(n.evidence_status) h+='<dt>근거 상태</dt><dd>'+n.evidence_status+'</dd>';
-  if(n.report_use) h+='<dt>보고서 반영</dt><dd>'+n.report_use+'</dd>';
-  if(n.permit_gates&&n.permit_gates.length){
-    h+='<dt>연결 Gate</dt><dd>'+n.permit_gates.map(function(g){
-      var dep=g.depends_on&&g.depends_on.length?' · 선행 Gate '+g.depends_on.map(function(x){return 'G'+x;}).join(', '):'';
-      return '<div style="margin-bottom:8px"><b>G'+g.order+' '+g.gate+'</b>'+dep
-        +'<div>'+g.decision+'</div><div style="color:var(--muted)">산출물 · '+g.output+'</div></div>';}).join('')+'</dd>';
-  }
-  if(n.open_questions&&n.open_questions.length){
-    h+='<dt>현장 확인질문</dt><dd>'+n.open_questions.map(function(q){
-      return '<div style="margin-bottom:10px"><span class="badge '+(q.blocking?'bad':'muted')+'">'
-        +(q.blocking?'Gate 차단':'추가 확인')+'</span> <code>'+q.id+'</code><div>'+q.question+'</div>'
-        +'<div style="color:var(--muted)">영향 · '+q.why+'</div>'
-        +'<div style="color:var(--muted)">확인기관 · '+q.confirm_with.join(' · ')+'</div>'
-        +'<div style="color:var(--muted)">증빙 · '+q.evidence.join(' · ')+'</div></div>';}).join('')+'</dd>';
-  }
-  var ins=EDGES.filter(function(x){return x.target===id}),
-      outs=EDGES.filter(function(x){return x.source===id});
-  /* 보드에서 순차 라벨을 접어 두므로 여기가 전이 문구를 빠짐없이 보는 자리다.
-     한 줄로 이어붙이면 묻히므로 연결 종류별 배지로 세워 준다. */
-  function edgeLine(otherId,x){
-    var tone=x.type==='loop'?'back':(x.type==='message'?'info':'muted');
-    return '<div style="margin-bottom:5px">'+(NODES[otherId]?NODES[otherId].name:otherId)
-      +(x.label?' <span class="badge '+tone+'">'+x.label+'</span>':'')+'</div>';
-  }
-  if(ins.length) h+='<dt>선행</dt><dd>'+ins.map(function(x){
-    return edgeLine(x.source,x);}).join('')+'</dd>';
-  if(outs.length) h+='<dt>후속</dt><dd>'+outs.map(function(x){
-    return edgeLine(x.target,x);}).join('')+'</dd>';
-  h+='</dl>';
-  document.getElementById('dbody').innerHTML=h;
-  document.getElementById('dlg').showModal();
+  if(board.dataset.selected) peek(board.dataset.selected,true);
 }
 
 /* 인접 카드 강조와 숨긴 순차 라벨 노출을 한 곳에서 처리한다. focus·blur를 함께
    걸어 마우스 없이 Tab만으로도 같은 정보에 닿게 한다 — 카드는 button이라 원래
    포커스를 받는데 지금까지 hover에만 반응해 키보드에서는 강조가 동작하지 않았다. */
 function peek(id,on){
+  var board=document.getElementById('board');
+  if(!on && board?.dataset.selected){id=board.dataset.selected;on=true;}
   var rel={};rel[id]=1;
   EDGES.forEach(function(x){if(x.source===id)rel[x.target]=1;if(x.target===id)rel[x.source]=1;});
+  var traced=new Set();
+  if(on && board?.dataset.selected===id){
+    // Walk each direction independently; a sibling branch is not a predecessor.
+    for(var from of ['source','target']){
+      var to=from==='source'?'target':'source', pending=[id], seen=new Set(pending);
+      while(pending.length){
+        var node=pending.pop();
+        for(var edge of EDGES){
+          if(edge[from]!==node)continue;
+          traced.add(edge.id);rel[edge[to]]=1;
+          if(!seen.has(edge[to])){seen.add(edge[to]);pending.push(edge[to]);}
+        }
+      }
+    }
+  }
   document.querySelectorAll('.node').forEach(function(o){o.classList.toggle('dim',on&&!rel[o.dataset.id])});
   var sv=document.getElementById('edges'); if(!sv)return;
+  board?.closest('.feature-map')?.querySelectorAll('.edge-captions button').forEach(function(button){
+    button.classList.toggle('lit',Boolean(on && (button.dataset.source===id || button.dataset.target===id)));
+  });
+  if(board?.dataset.view) sv.querySelectorAll('.edge-path').forEach(function(path){
+    var edge=EDGES.find(function(e){return e.id===path.dataset.edgeId;});
+    var related=edge && (edge.source===id || edge.target===id);
+    path.classList.toggle('map-related',Boolean(on && related));
+    path.classList.toggle('map-muted',Boolean(on && !related && !traced.has(path.dataset.edgeId)));
+  });
   sv.querySelectorAll('.edge-label-group').forEach(function(g){
-    g.classList.toggle('lit', on && (g.getAttribute('data-edge-source')===id
-                                   ||g.getAttribute('data-edge-target')===id));
+    var adjacent=g.getAttribute('data-edge-source')===id || g.getAttribute('data-edge-target')===id;
+    g.classList.toggle('lit', on && adjacent);
+    if(board?.dataset.view) g.classList.toggle('map-muted',Boolean(on && !adjacent && !traced.has(g.dataset.edgeId)));
   });
 }
 document.querySelectorAll('.node').forEach(function(b){
-  b.addEventListener('click',function(){openNode(b.dataset.id)});
   b.addEventListener('mouseenter',function(){peek(b.dataset.id,true)});
   b.addEventListener('focus',function(){peek(b.dataset.id,true)});
   b.addEventListener('mouseleave',function(){peek(b.dataset.id,false)});
@@ -1191,11 +1287,8 @@ var _all=document.getElementById('labelall');
 if(_all) _all.addEventListener('change',function(){
   var bd=document.getElementById('board');
   if(bd) bd.classList.toggle('show-all-labels',this.checked);
+  bd?.closest('.feature-map')?.classList.toggle('all-conditions',this.checked);
 });
-document.getElementById('dlg').addEventListener('click',function(ev){
-  if(ev.target===this) this.close();
-});
-
 // 리사이즈는 연속으로 쏟아지므로 프레임당 한 번으로 모은다.
 var _raf=0;
 function redraw(){ if(_raf)return; _raf=requestAnimationFrame(function(){_raf=0;draw();}); }
