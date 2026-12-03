@@ -85,12 +85,14 @@
     "unresolved": []
   },
   "process": {
+    "purpose": "수원부처가 PCP를 경제기획부에 보내면 우선순위 검토 후 외교부를 거쳐 KOICA 사무소로 전달된다.",
     "lanes": [
       "수원부처",
       "경제기획부·외교부"
     ],
     "stages": [
-      "원문 확인 항목"
+      "G1 PCP 작성",
+      "G2 우선순위·송부"
     ],
     "nodes": [
       {
@@ -101,7 +103,6 @@
         "type": "action",
         "status": "done",
         "lane": "수원부처",
-        "stage": "원문 확인 항목",
         "legal_basis": [
           {
             "sourceId": "koica-2026-africa",
@@ -126,7 +127,12 @@
             "label": "통상 준비 시기",
             "value": "착수 2년 전"
           }
-        ]
+        ],
+        "stage": "G1 PCP 작성",
+        "purpose": "수원부처가 PCP를 작성해 경제기획부에 보낸다.",
+        "emphasis": "normal",
+        "signals": [],
+        "outcomes": []
       },
       {
         "id": "P04",
@@ -136,7 +142,6 @@
         "type": "action",
         "status": "done",
         "lane": "경제기획부·외교부",
-        "stage": "원문 확인 항목",
         "legal_basis": [
           {
             "sourceId": "koica-2026-africa",
@@ -161,7 +166,12 @@
             "label": "최종 제출",
             "value": "외교부가 KOICA 사무소에 제출한다"
           }
-        ]
+        ],
+        "stage": "G2 우선순위·송부",
+        "purpose": "경제기획부가 우선순위를 매기고 외교부가 사무소에 제출한다.",
+        "emphasis": "key",
+        "signals": [],
+        "outcomes": []
       }
     ],
     "edges": [
@@ -169,7 +179,7 @@
         "id": "P02-P04",
         "source": "P02",
         "target": "P04",
-        "type": "sequence",
+        "type": "message",
         "label": "경제기획부가 부처의 요청을 취합하면",
         "checkedOn": "2026-12-03",
         "legal_basis": [

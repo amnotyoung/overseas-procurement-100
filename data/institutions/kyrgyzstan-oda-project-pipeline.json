@@ -85,12 +85,14 @@
     "unresolved": []
   },
   "process": {
+    "purpose": "경제상업부 위원회 사무국에 낸 무상원조 제안의 규모에 따라 경제상업부 또는 위원회가 승인한다.",
     "lanes": [
       "수원부처",
       "경제상업부·국제원조 및 기술지원 선정·승인위원회"
     ],
     "stages": [
-      "원문 확인 항목"
+      "G1 제안 제출",
+      "G2 규모별 승인"
     ],
     "nodes": [
       {
@@ -101,7 +103,6 @@
         "type": "action",
         "status": "done",
         "lane": "수원부처",
-        "stage": "원문 확인 항목",
         "legal_basis": [
           {
             "sourceId": "koica-2026-middle-east-cis",
@@ -122,7 +123,12 @@
             "label": "접수처",
             "value": "경제상업부의 국제원조·기술지원 선정·승인위원회 사무국"
           }
-        ]
+        ],
+        "stage": "G1 제안 제출",
+        "purpose": "무상원조 제안서를 경제상업부 위원회 사무국에 낸다.",
+        "emphasis": "normal",
+        "signals": [],
+        "outcomes": []
       },
       {
         "id": "P06",
@@ -132,7 +138,6 @@
         "type": "action",
         "status": "done",
         "lane": "경제상업부·국제원조 및 기술지원 선정·승인위원회",
-        "stage": "원문 확인 항목",
         "legal_basis": [
           {
             "sourceId": "koica-2026-middle-east-cis",
@@ -153,6 +158,14 @@
             "label": "30만 달러 이상",
             "value": "국제원조 및 기술지원 선정·승인위원회가 심의·승인"
           }
+        ],
+        "stage": "G2 규모별 승인",
+        "purpose": "사업 규모로 승인권자를 구분한다.",
+        "emphasis": "key",
+        "signals": [],
+        "outcomes": [
+          "무상원조 30만 달러 미만",
+          "30만 달러 이상"
         ]
       }
     ],

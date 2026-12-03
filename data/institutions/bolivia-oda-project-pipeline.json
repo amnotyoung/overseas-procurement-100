@@ -90,13 +90,16 @@
     "unresolved": []
   },
   "process": {
+    "purpose": "수원총괄기관이 모은 사업요청이 KOICA 심의를 통과하면 예비타당성조사를 하고, 그 결과로 사업 추진을 결정한다.",
     "lanes": [
       "기획개발환경부",
       "KOICA",
       "사업심의위원회·KOICA"
     ],
     "stages": [
-      "원문 확인 항목"
+      "G1 공식요청",
+      "G2 후보 심의",
+      "G3 사업 결정"
     ],
     "nodes": [
       {
@@ -107,7 +110,6 @@
         "type": "action",
         "status": "done",
         "lane": "기획개발환경부",
-        "stage": "원문 확인 항목",
         "legal_basis": [
           {
             "sourceId": "koica-2026-latin-america",
@@ -129,7 +131,12 @@
             "value": "한국 대사관과 KOICA에 사업요청서를 제출한다",
             "overview": true
           }
-        ]
+        ],
+        "stage": "G1 공식요청",
+        "purpose": "부처 수요를 모아 한국 대사관과 KOICA에 낸다.",
+        "emphasis": "normal",
+        "signals": [],
+        "outcomes": []
       },
       {
         "id": "P05",
@@ -139,7 +146,6 @@
         "type": "action",
         "status": "done",
         "lane": "KOICA",
-        "stage": "원문 확인 항목",
         "legal_basis": [
           {
             "sourceId": "koica-2026-latin-america",
@@ -165,7 +171,12 @@
             "value": "예비타당성조사 대상",
             "overview": true
           }
-        ]
+        ],
+        "stage": "G2 후보 심의",
+        "purpose": "PCP 검토위원회에서 조사할 제안을 선별한다.",
+        "emphasis": "key",
+        "signals": [],
+        "outcomes": []
       },
       {
         "id": "P06",
@@ -175,7 +186,6 @@
         "type": "action",
         "status": "done",
         "lane": "사업심의위원회·KOICA",
-        "stage": "원문 확인 항목",
         "legal_basis": [
           {
             "sourceId": "koica-2026-latin-america",
@@ -201,7 +211,12 @@
             "label": "후속 조사",
             "value": "기획조사에서 사업활동을 구체화한다"
           }
-        ]
+        ],
+        "stage": "G3 사업 결정",
+        "purpose": "예비타당성조사 결과로 사업 추진 여부를 결정한다.",
+        "emphasis": "normal",
+        "signals": [],
+        "outcomes": []
       }
     ],
     "edges": [

@@ -90,13 +90,16 @@
     "unresolved": []
   },
   "process": {
+    "purpose": "총리실이 기관 수요를 모아 경제부 의견을 반영해 제안하고, KOICA가 타당성을 조사한 뒤 관계기관과 협의의사록 문안을 검토한다.",
     "lanes": [
       "총리실",
       "KOICA·사업수행부처",
       "KOICA·사업수행부처·관계부처·총리실"
     ],
     "stages": [
-      "원문 확인 항목"
+      "G1 공식요청",
+      "G2 타당성조사",
+      "G3 공식화"
     ],
     "nodes": [
       {
@@ -107,7 +110,6 @@
         "type": "action",
         "status": "done",
         "lane": "총리실",
-        "stage": "원문 확인 항목",
         "legal_basis": [
           {
             "sourceId": "koica-2026-middle-east-cis",
@@ -134,7 +136,12 @@
             "value": "KOICA에 제출한다",
             "overview": true
           }
-        ]
+        ],
+        "stage": "G1 공식요청",
+        "purpose": "경제부 의견을 반영한 요청을 KOICA에 전달한다.",
+        "emphasis": "key",
+        "signals": [],
+        "outcomes": []
       },
       {
         "id": "P05",
@@ -144,7 +151,6 @@
         "type": "action",
         "status": "done",
         "lane": "KOICA·사업수행부처",
-        "stage": "원문 확인 항목",
         "legal_basis": [
           {
             "sourceId": "koica-2026-middle-east-cis",
@@ -170,7 +176,12 @@
             "label": "실시 업무",
             "value": "사전타당성 조사를 실시한다"
           }
-        ]
+        ],
+        "stage": "G2 타당성조사",
+        "purpose": "사업수행부처의 지원을 받아 사전타당성을 조사한다.",
+        "emphasis": "normal",
+        "signals": [],
+        "outcomes": []
       },
       {
         "id": "P07",
@@ -180,7 +191,6 @@
         "type": "action",
         "status": "done",
         "lane": "KOICA·사업수행부처·관계부처·총리실",
-        "stage": "원문 확인 항목",
         "legal_basis": [
           {
             "sourceId": "koica-2026-middle-east-cis",
@@ -206,7 +216,12 @@
             "value": "관계 중앙부처와 총리실 등의 검토 의견",
             "overview": true
           }
-        ]
+        ],
+        "stage": "G3 공식화",
+        "purpose": "관계부처 의견을 반영해 협의의사록을 체결한다.",
+        "emphasis": "normal",
+        "signals": [],
+        "outcomes": []
       }
     ],
     "edges": [

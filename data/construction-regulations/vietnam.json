@@ -28,6 +28,7 @@
       "procedureScope": "시행령 217/2026/NĐ-CP가 적용되는 건축허가의 토지이용 적합성과 허가서 기재사항을 다룬다. 조문상 경과조치는 제76조를 따른다.",
       "verificationScope": "시행령 217/2026/NĐ-CP가 적용되는 건축허가의 토지이용 적합성과 허가서 기재사항을 다룬다. 조문상 경과조치는 제76조를 따른다.",
       "procedureStatus": "article-linked",
+      "workflow": "토지 서류에 표시된 용도가 신축 사업에 맞는지, 허가서에 어떤 계획 조건을 적는지 확인한다.",
       "nodeIds": [
         "B01",
         "B05"
@@ -49,6 +50,7 @@
       "procedureScope": "건축허가의 신청·접수·보완에 한정한다. 2026년 7월 1일 시행된 개정 절차이며, 전환 중인 사업은 제76조의 요건을 별도로 확인한다.",
       "verificationScope": "건축허가의 신청·접수·보완에 한정한다. 2026년 7월 1일 시행된 개정 절차이며, 전환 중인 사업은 제76조의 요건을 별도로 확인한다.",
       "procedureStatus": "article-linked",
+      "workflow": "신청인이 허가 서류를 관할기관에 내면 허가기관이 접수 또는 보완 안내를 결정한다. 도면 요건과 종전 규정 적용 여부도 확인할 수 있다.",
       "nodeIds": [
         "B15",
         "B16",
@@ -60,7 +62,7 @@
           "id": "B15-B16",
           "source": "B15",
           "target": "B16",
-          "type": "sequence",
+          "type": "message",
           "label": "신청서 접수 후",
           "checkedOn": "2026-12-03",
           "legal_basis": [
@@ -92,6 +94,7 @@
       "procedureScope": "시행령 207/2026/NĐ-CP에 따른 사업주의 준공 인수검사 및 준공기록 작성에 한정한다. 전환 사업은 이 시행령의 경과조치를 확인한다.",
       "verificationScope": "시행령 207/2026/NĐ-CP에 따른 사업주의 준공 인수검사 및 준공기록 작성에 한정한다. 전환 사업은 이 시행령의 경과조치를 확인한다.",
       "procedureStatus": "article-linked",
+      "workflow": "사용 전 준공 인수검사를 거친 뒤, 사업주와 시공자가 준공기록을 작성하고 책임 범위를 확인한다.",
       "nodeIds": [
         "B20",
         "B21"
@@ -138,7 +141,14 @@
       "사업주·참여 시공자"
     ],
     "stages": [
-      "원문 확인 항목"
+      "G1 신청",
+      "G1 인수검사",
+      "G2 접수 판단",
+      "G2 준공기록",
+      "토지용도",
+      "허가서 기재",
+      "신청 준비",
+      "경과조치"
     ],
     "nodes": [
       {
@@ -156,8 +166,11 @@
           }
         ],
         "lane": "허가 심사기관",
-        "stage": "원문 확인 항목",
-        "emphasis": "normal",
+        "stage": "토지용도",
+        "purpose": "적법한 토지 서류의 용도와 신축 사업을 대조한다.",
+        "signals": [],
+        "outcomes": [],
+        "emphasis": "key",
         "basisScope": "node",
         "kind": "statutory",
         "authorityIds": [
@@ -187,7 +200,10 @@
           }
         ],
         "lane": "허가기관·허가 신청인",
-        "stage": "원문 확인 항목",
+        "stage": "허가서 기재",
+        "purpose": "해당되는 건축선·밀도·토지이용계수를 허가서에 적는다.",
+        "signals": [],
+        "outcomes": [],
         "emphasis": "normal",
         "basisScope": "node",
         "kind": "statutory",
@@ -224,8 +240,11 @@
           }
         ],
         "lane": "신청인",
-        "stage": "원문 확인 항목",
-        "emphasis": "normal",
+        "stage": "G1 신청",
+        "purpose": "원칙적으로 국가공공서비스포털을 통해 관할기관에 신청한다.",
+        "signals": [],
+        "outcomes": [],
+        "emphasis": "lead",
         "basisScope": "node",
         "kind": "statutory",
         "authorityIds": [
@@ -257,8 +276,14 @@
           }
         ],
         "lane": "허가기관",
-        "stage": "원문 확인 항목",
-        "emphasis": "normal",
+        "stage": "G2 접수 판단",
+        "purpose": "허가기관이 서류 요건 충족 여부를 판단한다.",
+        "signals": [],
+        "outcomes": [
+          "접수 요건 충족",
+          "요건 미충족"
+        ],
+        "emphasis": "key",
         "basisScope": "node",
         "kind": "statutory",
         "authorityIds": [
@@ -288,7 +313,10 @@
           }
         ],
         "lane": "사업주",
-        "stage": "원문 확인 항목",
+        "stage": "신청 준비",
+        "purpose": "허가 유형에 맞는 첨부자료와 도면 전자서명을 갖춘다.",
+        "signals": [],
+        "outcomes": [],
         "emphasis": "normal",
         "basisScope": "node",
         "kind": "statutory",
@@ -323,8 +351,11 @@
           }
         ],
         "lane": "심사기관·사업주",
-        "stage": "원문 확인 항목",
-        "emphasis": "normal",
+        "stage": "경과조치",
+        "purpose": "시행 전 신청 건의 종전 규정 적용 여부를 확인한다.",
+        "signals": [],
+        "outcomes": [],
+        "emphasis": "bottleneck",
         "basisScope": "node",
         "kind": "statutory",
         "authorityIds": [
@@ -358,8 +389,11 @@
           }
         ],
         "lane": "사업주",
-        "stage": "원문 확인 항목",
-        "emphasis": "normal",
+        "stage": "G1 인수검사",
+        "purpose": "사용 전에 사업주가 준공 요건을 검사한다.",
+        "signals": [],
+        "outcomes": [],
+        "emphasis": "key",
         "basisScope": "node",
         "kind": "statutory",
         "authorityIds": [
@@ -397,7 +431,10 @@
           }
         ],
         "lane": "사업주·참여 시공자",
-        "stage": "원문 확인 항목",
+        "stage": "G2 준공기록",
+        "purpose": "인수검사 후 준공기록을 작성하고 작성 부분에 책임진다.",
+        "signals": [],
+        "outcomes": [],
         "emphasis": "normal",
         "basisScope": "node",
         "kind": "statutory",
@@ -419,7 +456,7 @@
         "id": "B15-B16",
         "source": "B15",
         "target": "B16",
-        "type": "sequence",
+        "type": "message",
         "label": "신청서 접수 후",
         "checkedOn": "2026-12-03",
         "legal_basis": [

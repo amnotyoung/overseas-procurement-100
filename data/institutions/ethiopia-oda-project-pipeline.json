@@ -85,12 +85,14 @@
     "unresolved": []
   },
   "process": {
+    "purpose": "재정부가 검토한 제안을 KOICA에 서면으로 요청하면, 정례협의회에서 우선순위를 매겨 본부의 조사 대상 선정으로 넘긴다.",
     "lanes": [
       "에티오피아 재정부",
       "KOICA 본부·현지 관계기관"
     ],
     "stages": [
-      "원문 확인 항목"
+      "G1 공식요청",
+      "G2 조사 대상 선정"
     ],
     "nodes": [
       {
@@ -101,7 +103,6 @@
         "type": "action",
         "status": "done",
         "lane": "에티오피아 재정부",
-        "stage": "원문 확인 항목",
         "legal_basis": [
           {
             "sourceId": "koica-2026-africa",
@@ -122,7 +123,12 @@
             "label": "공식 요청",
             "value": "KOICA에 서면으로 요청한다"
           }
-        ]
+        ],
+        "stage": "G1 공식요청",
+        "purpose": "관계부처 제안을 검토해 KOICA에 서면 요청한다.",
+        "emphasis": "normal",
+        "signals": [],
+        "outcomes": []
       },
       {
         "id": "P05",
@@ -132,7 +138,6 @@
         "type": "action",
         "status": "done",
         "lane": "KOICA 본부·현지 관계기관",
-        "stage": "원문 확인 항목",
         "legal_basis": [
           {
             "sourceId": "koica-2026-africa",
@@ -153,7 +158,12 @@
             "label": "조사 대상",
             "value": "우선순위에 따라 예비조사 대상을 선정한다"
           }
-        ]
+        ],
+        "stage": "G2 조사 대상 선정",
+        "purpose": "우선순위를 정해 본부로 보내고 조사 대상을 선별한다.",
+        "emphasis": "key",
+        "signals": [],
+        "outcomes": []
       }
     ],
     "edges": [

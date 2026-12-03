@@ -85,12 +85,14 @@
     "unresolved": []
   },
   "process": {
+    "purpose": "TICA에서 전달한 PCP를 KOICA 본부가 검토하고, 적합 판단이 나면 태국사무소가 TICA에 공식 서한을 보낸다.",
     "lanes": [
       "태국 국제협력청(TICA)",
       "KOICA 본부·태국사무소"
     ],
     "stages": [
-      "원문 확인 항목"
+      "G1 제안 전달",
+      "G2 검토 결과 통지"
     ],
     "nodes": [
       {
@@ -101,7 +103,6 @@
         "type": "action",
         "status": "done",
         "lane": "태국 국제협력청(TICA)",
-        "stage": "원문 확인 항목",
         "legal_basis": [
           {
             "sourceId": "koica-2026-asia-pacific",
@@ -122,7 +123,12 @@
             "label": "수신 기관",
             "value": "KOICA 태국사무소"
           }
-        ]
+        ],
+        "stage": "G1 제안 전달",
+        "purpose": "TICA가 KOICA 태국사무소에 제안서를 보낸다.",
+        "emphasis": "normal",
+        "signals": [],
+        "outcomes": []
       },
       {
         "id": "P05",
@@ -132,7 +138,6 @@
         "type": "action",
         "status": "done",
         "lane": "KOICA 본부·태국사무소",
-        "stage": "원문 확인 항목",
         "legal_basis": [
           {
             "sourceId": "koica-2026-asia-pacific",
@@ -157,7 +162,12 @@
             "label": "통지 방식",
             "value": "공식 서한"
           }
-        ]
+        ],
+        "stage": "G2 검토 결과 통지",
+        "purpose": "본부가 적합으로 판단하면 사무소가 TICA에 알린다.",
+        "emphasis": "key",
+        "signals": [],
+        "outcomes": []
       }
     ],
     "edges": [

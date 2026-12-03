@@ -85,12 +85,14 @@
     "unresolved": []
   },
   "process": {
+    "purpose": "제안 승인 후 수원부처와 공여기관이 실시를 협의하는 기능과, 조사 준비를 KOICA 본부·사무소가 나누는 방식을 보여 준다.",
     "lanes": [
       "수원부처·공여기관·재정경제기획부",
       "KOICA 본부·르완다사무소"
     ],
     "stages": [
-      "원문 확인 항목"
+      "실시 협의",
+      "조사 준비"
     ],
     "nodes": [
       {
@@ -101,7 +103,6 @@
         "type": "action",
         "status": "done",
         "lane": "수원부처·공여기관·재정경제기획부",
-        "stage": "원문 확인 항목",
         "legal_basis": [
           {
             "sourceId": "koica-2026-africa",
@@ -126,7 +127,12 @@
             "label": "협의의사록 참여",
             "value": "수원부처·공여기관·재정경제기획부"
           }
-        ]
+        ],
+        "stage": "실시 협의",
+        "purpose": "승인된 제안의 실시를 공여기관과 협의한다.",
+        "emphasis": "normal",
+        "signals": [],
+        "outcomes": []
       },
       {
         "id": "P05",
@@ -136,7 +142,6 @@
         "type": "action",
         "status": "done",
         "lane": "KOICA 본부·르완다사무소",
-        "stage": "원문 확인 항목",
         "legal_basis": [
           {
             "sourceId": "koica-2026-africa",
@@ -157,7 +162,12 @@
             "label": "현지 사무소 담당",
             "value": "구체적인 조사계획 및 일정 주선"
           }
-        ]
+        ],
+        "stage": "조사 준비",
+        "purpose": "본부는 전문가·경비를, 사무소는 세부 계획과 일정을 맡는다.",
+        "emphasis": "key",
+        "signals": [],
+        "outcomes": []
       }
     ],
     "edges": [],

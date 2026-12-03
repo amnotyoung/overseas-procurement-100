@@ -90,13 +90,16 @@
     "unresolved": []
   },
   "process": {
+    "purpose": "CDC/CRDB가 국가 우선순위에 맞는 수요를 개발협력 파트너에 전달하고, KOICA가 선정 결과를 부처와 총괄기관에 공유한다.",
     "lanes": [
       "수원부처·CDC/CRDB",
       "CDC/CRDB",
       "개발협력 파트너·KOICA"
     ],
     "stages": [
-      "원문 확인 항목"
+      "G1 수요 검토",
+      "G2 수요 전달",
+      "G3 결과 통지"
     ],
     "nodes": [
       {
@@ -107,7 +110,6 @@
         "type": "action",
         "status": "done",
         "lane": "수원부처·CDC/CRDB",
-        "stage": "원문 확인 항목",
         "legal_basis": [
           {
             "sourceId": "koica-2026-asia-pacific",
@@ -129,7 +131,12 @@
             "value": "국가발전전략과 정책 우선순위",
             "overview": true
           }
-        ]
+        ],
+        "stage": "G1 수요 검토",
+        "purpose": "부처 수요가 국가전략과 정책 우선순위에 맞는지 본다.",
+        "emphasis": "key",
+        "signals": [],
+        "outcomes": []
       },
       {
         "id": "P04",
@@ -139,7 +146,6 @@
         "type": "action",
         "status": "done",
         "lane": "CDC/CRDB",
-        "stage": "원문 확인 항목",
         "legal_basis": [
           {
             "sourceId": "koica-2026-asia-pacific",
@@ -161,7 +167,12 @@
             "label": "사전 협의",
             "value": "필요하면 제출 전에 협의한다"
           }
-        ]
+        ],
+        "stage": "G2 수요 전달",
+        "purpose": "검토한 수요를 해당 개발협력 파트너에 보낸다.",
+        "emphasis": "normal",
+        "signals": [],
+        "outcomes": []
       },
       {
         "id": "P05",
@@ -171,7 +182,6 @@
         "type": "action",
         "status": "done",
         "lane": "개발협력 파트너·KOICA",
-        "stage": "원문 확인 항목",
         "legal_basis": [
           {
             "sourceId": "koica-2026-asia-pacific",
@@ -198,7 +208,12 @@
             "value": "취합한 결과",
             "overview": true
           }
-        ]
+        ],
+        "stage": "G3 결과 통지",
+        "purpose": "부처에는 단계별 결과, 총괄기관에는 취합 결과를 알린다.",
+        "emphasis": "normal",
+        "signals": [],
+        "outcomes": []
       }
     ],
     "edges": [
@@ -225,7 +240,7 @@
         "id": "P04-P05",
         "source": "P04",
         "target": "P05",
-        "type": "sequence",
+        "type": "message",
         "label": "개발협력 파트너가 수요를 받으면",
         "checkedOn": "2026-12-03",
         "legal_basis": [

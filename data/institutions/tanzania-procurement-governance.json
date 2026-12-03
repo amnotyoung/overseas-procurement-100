@@ -80,11 +80,12 @@
     "unresolved": []
   },
   "process": {
+    "purpose": "입찰자가 불복 사유를 안 때 또는 알았어야 할 때를 기준으로 기한을 계산해 회계책임자에게 심사를 신청한다.",
     "lanes": [
       "입찰자"
     ],
     "stages": [
-      "원문 확인 항목"
+      "불복 접수"
     ],
     "nodes": [
       {
@@ -95,7 +96,6 @@
         "type": "action",
         "status": "done",
         "lane": "입찰자",
-        "stage": "원문 확인 항목",
         "legal_basis": [
           {
             "sourceId": "tz-reg",
@@ -120,7 +120,14 @@
             "label": "사본 수신",
             "value": "조달청에 사본을 보낸다"
           }
-        ]
+        ],
+        "stage": "불복 접수",
+        "purpose": "전자조달시스템으로 회계책임자에게 심사를 신청한다.",
+        "emphasis": "key",
+        "signals": [
+          "기산일·기한"
+        ],
+        "outcomes": []
       }
     ],
     "edges": [],

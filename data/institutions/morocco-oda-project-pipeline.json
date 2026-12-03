@@ -85,12 +85,14 @@
     "unresolved": []
   },
   "process": {
+    "purpose": "수원총괄기관이 전달한 제안을 공관과 사무소가 검토해 본부에 보내고, 본부 위원회가 조사 대상을 선별한다.",
     "lanes": [
       "모로코 수원총괄기관",
       "한국 공관·KOICA 사무소·본부"
     ],
     "stages": [
-      "원문 확인 항목"
+      "G1 제안 전달",
+      "G2 예비조사 심의"
     ],
     "nodes": [
       {
@@ -101,7 +103,6 @@
         "type": "action",
         "status": "done",
         "lane": "모로코 수원총괄기관",
-        "stage": "원문 확인 항목",
         "legal_basis": [
           {
             "sourceId": "koica-2026-africa",
@@ -122,7 +123,12 @@
             "label": "제출처",
             "value": "KOICA 사무소"
           }
-        ]
+        ],
+        "stage": "G1 제안 전달",
+        "purpose": "관계부처에서 받은 제안을 KOICA 사무소에 낸다.",
+        "emphasis": "normal",
+        "signals": [],
+        "outcomes": []
       },
       {
         "id": "P05",
@@ -132,7 +138,6 @@
         "type": "action",
         "status": "done",
         "lane": "한국 공관·KOICA 사무소·본부",
-        "stage": "원문 확인 항목",
         "legal_basis": [
           {
             "sourceId": "koica-2026-africa",
@@ -153,7 +158,12 @@
             "label": "본부 판단",
             "value": "우선순위에 따라 예비조사 대상을 선정한다"
           }
-        ]
+        ],
+        "stage": "G2 예비조사 심의",
+        "purpose": "현지 검토를 거친 제안을 본부에서 우선순위로 선별한다.",
+        "emphasis": "key",
+        "signals": [],
+        "outcomes": []
       }
     ],
     "edges": [
@@ -161,7 +171,7 @@
         "id": "P04-P05",
         "source": "P04",
         "target": "P05",
-        "type": "sequence",
+        "type": "message",
         "label": "사무소에 제안서가 제출된 후",
         "checkedOn": "2026-12-03",
         "legal_basis": [

@@ -85,12 +85,14 @@
     "unresolved": []
   },
   "process": {
+    "purpose": "외교부를 통해 사업제안서를 제출하는 경로와, 한국 국회 예산 승인 후 확정 결과가 누구에게 전달되는지를 확인한다.",
     "lanes": [
       "수원기관·외교부",
       "KOICA 코트디부아르사무소장"
     ],
     "stages": [
-      "원문 확인 항목"
+      "수요 조정",
+      "확정 통지"
     ],
     "nodes": [
       {
@@ -101,7 +103,6 @@
         "type": "action",
         "status": "done",
         "lane": "수원기관·외교부",
-        "stage": "원문 확인 항목",
         "legal_basis": [
           {
             "sourceId": "koica-2026-africa",
@@ -122,7 +123,12 @@
             "label": "조정 주체",
             "value": "외교부가 조정한다"
           }
-        ]
+        ],
+        "stage": "수요 조정",
+        "purpose": "통상 수원기관의 제안을 외교부를 통해 제출한다.",
+        "emphasis": "normal",
+        "signals": [],
+        "outcomes": []
       },
       {
         "id": "P06",
@@ -132,7 +138,6 @@
         "type": "action",
         "status": "done",
         "lane": "KOICA 코트디부아르사무소장",
-        "stage": "원문 확인 항목",
         "legal_basis": [
           {
             "sourceId": "koica-2026-africa",
@@ -157,7 +162,12 @@
             "label": "수신처",
             "value": "코트디부아르 외교부와 수원부처·기관"
           }
-        ]
+        ],
+        "stage": "확정 통지",
+        "purpose": "예산 승인 후 외교부와 수원기관에 확정 공한을 보낸다.",
+        "emphasis": "key",
+        "signals": [],
+        "outcomes": []
       }
     ],
     "edges": [],

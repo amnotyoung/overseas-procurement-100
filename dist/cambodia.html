@@ -181,15 +181,13 @@ select,.btn{font:inherit;font-size:13.5px;color:inherit;background:var(--bg);
 [id=&quot;summary&quot;],[id=&quot;practice&quot;],[id=&quot;sources&quot;],[id=&quot;results&quot;]{scroll-margin-top:6rem}
 .section-nav{display:flex;flex-wrap:wrap;gap:16px;margin:18px 0;font-size:14px}
 .scope-note{border-left:3px solid var(--key);padding:8px 14px;max-width:85ch;font-size:14px;line-height:1.8;background:var(--soft)}
-.review-map{margin:0}.review-map .map-toolbar{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 #workflow{scroll-margin-top:7rem}
-.review-map .map-toolbar h2{margin:0}.map-toolbar a{text-decoration:none}
+.map-toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px;margin:12px 0}.map-toolbar a{text-decoration:none}
 .map-picker{display:flex;align-items:center;gap:6px;max-width:100%;font-size:14px}.map-picker select{min-width:0;max-width:72vw;font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px}
-.review-map .map-help{margin:8px 0 14px;color:var(--muted);font-size:14px}
-.map-viewport{width:100%;max-width:760px}
-.map-viewport&gt;svg{display:block;width:100%;height:auto}
-.map-viewport&gt;svg[data-layout=&quot;narrow&quot;]{display:none}
-@media(max-width:640px){.map-viewport&gt;svg[data-layout=&quot;wide&quot;]{display:none}.map-viewport&gt;svg[data-layout=&quot;narrow&quot;]{display:block;width:100%;max-width:460px}}
+.map-purpose{margin:2px 0 12px;max-width:80ch;font-size:16px;line-height:1.6}
+.map-views{display:inline-flex;border:1px solid var(--line);border-radius:7px;overflow:hidden}
+.map-views button{padding:6px 11px;background:var(--bg);color:var(--muted);border:0;font:inherit;font-size:13px;cursor:pointer}
+.map-views button[aria-pressed=&quot;true&quot;]{background:var(--fg);color:var(--bg);font-weight:700}
 .map-evidence{margin:12px 0 0;max-width:82ch}.map-evidence summary{cursor:pointer;font-weight:650}
 .map-evidence li{margin-block:14px}.map-evidence h3,.map-evidence p{margin:4px 0}
 li[data-reviewed-step]{scroll-margin-top:6rem}
@@ -281,6 +279,56 @@ section.blk &gt; .desc{color:var(--muted);font-size:13.5px;margin:0 0 20px}
   max-width:100vw;max-height:100vh;margin:0;padding:0;border:0;background:transparent;overflow:hidden}
 .drawer[open]{display:block}
 .drawer::backdrop{background:rgba(0,0,0,.34)}
+.feature-map[data-view=&quot;features&quot;] .board-scroll-hint{display:none}
+.feature-map[data-view=&quot;features&quot;] .boardwrap{max-width:var(--flow-max)}
+.board[data-view=&quot;features&quot;]{min-width:0!important;display:grid;grid-template-columns:repeat(var(--stage-count),minmax(0,1fr));
+  gap:36px 26px;padding:0 15px 24px;align-items:center;background:var(--bg)}
+.board[data-view=&quot;features&quot;] .brow,.board[data-view=&quot;features&quot;] .bcell[data-stage]{display:contents}
+.board[data-view=&quot;features&quot;] .brow&gt;.bcell:first-child{display:none}
+.board[data-view=&quot;features&quot;] .brow.head .bcell[data-feature]{display:block;position:static;grid-row:1;grid-column:var(--col);
+  align-self:stretch;padding:8px 5px;border:0;border-bottom:2px solid var(--line);background:var(--soft)}
+.board[data-view=&quot;features&quot;] .node{grid-row:var(--rank);grid-column:var(--col);align-self:center}
+.board[data-view=&quot;features&quot;] .brow.head [data-context]{border-bottom-style:dashed}.feature-map [data-context] .stage-k{color:var(--muted)}
+.feature-map .node .nm,.node-purpose,.node-owner,.node-signal{display:block}
+.feature-map .stage-k:not(:empty){margin-right:.45em}.feature-map .node-case{border-left:2px solid var(--line);padding-left:6px}
+.node-purpose{margin-top:4px;font-size:12px;line-height:1.45;font-weight:450;color:var(--fg);word-break:keep-all;overflow-wrap:anywhere}
+.node-owner{margin-top:7px;font-size:11px;line-height:1.4;color:var(--muted)}
+.node-signal{margin-top:4px;font-size:11.5px;line-height:1.45;overflow-wrap:anywhere}.node-signal b{color:var(--key)}
+.board[data-view=&quot;actors&quot;] .node-owner{display:none}
+.feature-map .node[aria-pressed=&quot;true&quot;]{outline:2px solid var(--key);outline-offset:2px}
+.feature-map .edge-path{stroke-width:2.1;opacity:.9}
+.feature-map .edge-path.map-related{stroke-width:3;opacity:1}.feature-map .edge-path.map-muted{opacity:.16}
+.feature-map .edge-label-group.map-muted:not([data-edge-kind=&quot;sequence&quot;]){opacity:.25}
+.feature-map .edge-hit{pointer-events:stroke;cursor:pointer}
+.feature-map .edge-label-group:not([data-edge-kind=&quot;sequence&quot;]),.feature-map .edge-label-group.lit,
+.feature-map .show-all-labels .edge-label-group{pointer-events:all;cursor:pointer}
+.map-inspector{border-left:3px solid var(--key);margin:14px 0;padding:10px 16px;background:var(--soft);scroll-margin-top:6rem}
+.map-inspector h3,.map-inspector p{margin:4px 0}.map-inspector .map-path{font-size:12px;color:var(--muted)}
+.map-inspector .inspector-head{display:flex;gap:12px;justify-content:space-between;align-items:baseline}
+.map-inspector .map-connections{display:flex;flex-wrap:wrap;gap:8px 24px;font-size:13px}
+.map-connections p{display:flex;gap:6px;flex-wrap:wrap;align-items:baseline}.map-connections a{font-weight:650}
+.map-inspector .btn{font-size:12px;margin-top:6px}.map-portrait{margin:12px 0}.map-portrait summary{cursor:pointer;font-size:14px}
+.feature-map .compact-detail{display:none}.edge-captions:not(:empty){display:flex;gap:5px 8px;flex-wrap:wrap;margin:8px 0;font-size:12px}
+.edge-captions button{text-align:left;white-space:normal}
+.feature-map:not(.all-conditions) .edge-captions [data-kind=&quot;sequence&quot;]:not(.lit){display:none}
+.feature-map[data-dense]:not(.all-conditions) .edge-label-group[data-edge-kind=&quot;sequence-branch&quot;]:not(.lit){opacity:0;pointer-events:none}
+.feature-map[data-dense]:not(.all-conditions) .edge-captions [data-kind=&quot;sequence-branch&quot;]:not(.lit){display:none}
+.map-portrait img{display:block;max-width:100%;height:auto}.feature-map .legend{margin:8px 0}
+@media(max-width:760px){
+  .board[data-view=&quot;features&quot;]{grid-template-columns:minmax(56px,21%) minmax(0,1fr);gap:32px 17px;padding:14px 18px 24px 6px}
+  .board[data-view=&quot;features&quot;] .brow.head .bcell[data-feature]{grid-column:1;grid-row:var(--mobile-row) / span var(--span);
+    border:0;border-left:2px solid var(--line);padding:6px;overflow-wrap:anywhere}
+  .board[data-view=&quot;features&quot;] .node{grid-column:2;grid-row:var(--mobile-row)}
+  .board[data-view=&quot;features&quot;] .stage-k:not(:empty){display:block;margin:0 0 3px}
+  .feature-map .node-purpose{font-size:13px}.feature-map .node-signal,.feature-map .node-owner{font-size:12px}
+  .feature-map[data-view=&quot;features&quot;] .compact-detail{display:inline-flex}
+  .board[data-view=&quot;features&quot;][data-compact]{grid-template-columns:52px repeat(2,minmax(0,1fr));gap:28px 12px;padding:10px 14px 22px 4px}
+  .board[data-view=&quot;features&quot;][data-compact] .brow.head .bcell[data-feature]{grid-row:var(--small-row) / span var(--small-span);padding-inline:4px}
+  .board[data-view=&quot;features&quot;][data-compact] .node{grid-column:var(--small-col) / span var(--small-span);grid-row:var(--small-row);min-height:46px;padding:7px}
+  .board[data-view=&quot;features&quot;][data-compact]:not(.show-node-roles) .node-purpose,
+  .board[data-view=&quot;features&quot;][data-compact]:not(.show-node-roles) .node-owner,
+  .board[data-view=&quot;features&quot;][data-compact]:not(.show-node-roles) .node-signal{display:none}
+}
 .drawer .pane{position:absolute;right:0;top:0;bottom:0;width:min(440px,92vw);background:var(--bg);
   border-left:1px solid var(--line);padding:24px;overflow:auto}
 .guide-entry{margin:12px 0;display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px}
@@ -531,44 +579,31 @@ footer.site a{color:var(--muted)}
 &lt;main class=&quot;wrap&quot;&gt;
 &lt;section class=&quot;hero&quot;&gt;&lt;h1&gt;캄보디아 KOICA 사업형성&lt;/h1&gt;&lt;p class=&quot;lede&quot;&gt;KOICA 2026년 참여전략 자료집의 캄보디아 편에서 확인한 사업형성 안내. 해당 판본에 기재된 기관·행위에 한정한다.&lt;/p&gt;
 &lt;p class=&quot;meta&quot;&gt;자료집 판본 대조 · 대조일 &lt;time&gt;2026-12-03&lt;/time&gt;&lt;/p&gt;&lt;/section&gt;
-&lt;section class=&quot;blk&quot; id=&quot;workflow&quot;&gt;&lt;figure class=&quot;review-map&quot;&gt;&lt;div class=&quot;map-toolbar&quot;&gt;
-&lt;h2&gt;업무구조도&lt;/h2&gt;&lt;a class=&quot;btn&quot; href=&quot;data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI3NjAiIGRhdGEtcmV2aWV3ZWQtZGlhZ3JhbT0iY2FtYm9kaWEtb2RhLXByb2plY3QtcGlwZWxpbmUiIGRhdGEtbGF5b3V0PSJ3aWRlIiBjbGFzcz0icmV2aWV3ZWQtc3ZnIiByb2xlPSJncm91cCIgYXJpYS1sYWJlbGxlZGJ5PSJtYXAtdGl0bGUtY2FtYm9kaWEtb2RhLXByb2plY3QtcGlwZWxpbmUtd2lkZSBtYXAtZGVzYy1jYW1ib2RpYS1vZGEtcHJvamVjdC1waXBlbGluZS13aWRlIiBmb250LWZhbWlseT0iLWFwcGxlLXN5c3RlbSwgQmxpbmtNYWNTeXN0ZW1Gb250LCAnQXBwbGUgU0QgR290aGljIE5lbycsICdOb3RvIFNhbnMgS1InLCBzYW5zLXNlcmlmIiBoZWlnaHQ9IjExMDYiIHZpZXdCb3g9IjAgMCA3NjAgMTEwNiI+PHRpdGxlIGlkPSJtYXAtdGl0bGUtY2FtYm9kaWEtb2RhLXByb2plY3QtcGlwZWxpbmUtd2lkZSI+7LqE67O065SU7JWEIEtPSUNBIOyCrOyXhe2YleyEsSDsl4XrrLTqtazsobDrj4Q8L3RpdGxlPjxkZXNjIGlkPSJtYXAtZGVzYy1jYW1ib2RpYS1vZGEtcHJvamVjdC1waXBlbGluZS13aWRlIj5LT0lDQSAyMDI264WEIOywuOyXrOyghOuetSDsnpDro4zsp5HsnZgg7LqE67O065SU7JWEIO2OuOyXkOyEnCDtmZXsnbjtlZwg7IKs7JeF7ZiV7ISxIOyViOuCtC4g7ZW064u5IO2MkOuzuOyXkCDquLDsnqzrkJwg6riw6rSAwrftlonsnITsl5Ag7ZWc7KCV7ZWc64ukLjwvZGVzYz48c3R5bGU+LnJiLWJnLC5yYi1jYXJke2ZpbGw6dmFyKC0tYmcsI2ZmZil9LnJiLWNhcmR7c3Ryb2tlOnZhcigtLWxpbmUsI2M4ZDdkMCk7c3Ryb2tlLXdpZHRoOjEuMn0KLnJiLXJ1bGV7c3Ryb2tlOnZhcigtLWxpbmUsI2Q1ZGZkOSl9Ci5yYi10aXRsZSwucmItbmFtZSwucmItdmFsdWV7ZmlsbDp2YXIoLS1mZywjMTcyYjIzKX0ucmItdGl0bGUsLnJiLW5hbWV7Zm9udC13ZWlnaHQ6NzUwfQoucmItdmFsdWV7Zm9udC13ZWlnaHQ6NTAwfS5yYi12YWx1ZVtkYXRhLW51bWJlcl17ZmlsbDp2YXIoLS1rZXksIzE4NjU0MSk7Zm9udC13ZWlnaHQ6NzUwfQoucmItYWN0b3IsLnJiLWNvbmRpdGlvbiwucmItZGVzdGluYXRpb257ZmlsbDp2YXIoLS1rZXksIzE4NjU0MSk7Zm9udC13ZWlnaHQ6NjUwfQoucmItb3ZlcnZpZXctY2FyZHtmaWxsOnZhcigtLWtleS1iZywjZTdmMmVjKTtzdHJva2U6dmFyKC0ta2V5LCMxODY1NDEpO3N0cm9rZS1vcGFjaXR5Oi4yOH0KLnJiLWxpbms6aG92ZXIgLnJiLW92ZXJ2aWV3LWNhcmQsLnJiLWxpbms6Zm9jdXMgLnJiLW92ZXJ2aWV3LWNhcmR7c3Ryb2tlLW9wYWNpdHk6MTtzdHJva2Utd2lkdGg6Mn0KLnJiLWxhYmVsLC5yYi1jaXRlLC5yYi1mb290e2ZpbGw6dmFyKC0tbXV0ZWQsIzRhNjE1NSl9LnJiLWxhYmVse2ZvbnQtd2VpZ2h0OjY1MH0KLnJiLWxpbmt7Y3Vyc29yOnBvaW50ZXI7dGV4dC1kZWNvcmF0aW9uOm5vbmV9LnJiLWxpbms6Zm9jdXMgLnJiLWNhcmQsLnJiLWxpbms6aG92ZXIgLnJiLWNhcmR7c3Ryb2tlOnZhcigtLWtleSwjMTg2NTQxKTtzdHJva2Utd2lkdGg6Mi41fQoucmItbGluazpmb2N1cyAucmItY29uZGl0aW9uLC5yYi1saW5rOmhvdmVyIC5yYi1jb25kaXRpb24sLnJiLWxpbms6Zm9jdXMgLnJiLWRlc3RpbmF0aW9uLC5yYi1saW5rOmhvdmVyIC5yYi1kZXN0aW5hdGlvbnt0ZXh0LWRlY29yYXRpb246dW5kZXJsaW5lfQoucmItZmxvd3tmaWxsOm5vbmU7c3Ryb2tlOnZhcigtLWtleSwjMjE3MDRlKTtzdHJva2Utd2lkdGg6MjtzdHJva2UtbGluZWpvaW46cm91bmR9LnJiLXRpcHtmaWxsOnZhcigtLWtleSwjMjE3MDRlKX0KLnJiLWZsb3ctaGl0e2ZpbGw6bm9uZTtzdHJva2U6dHJhbnNwYXJlbnQ7c3Ryb2tlLXdpZHRoOjE0O3BvaW50ZXItZXZlbnRzOnN0cm9rZX0ucmItaGl0e2ZpbGw6dHJhbnNwYXJlbnQ7cG9pbnRlci1ldmVudHM6YWxsfQoucmItcmVzdWx0e2ZpbGw6dmFyKC0ta2V5LWJnLCNlN2YyZWMpfTwvc3R5bGU+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgY2xhc3M9InJiLWJnIiAvPjx0ZXh0IHg9IjE5IiB5PSIyOSIgZm9udC1zaXplPSIyMyIgY2xhc3M9InJiLXRpdGxlIj48dHNwYW4geD0iMTkiIGR5PSIwIj7suoTrs7TrlJTslYQgS09JQ0Eg7IKs7JeF7ZiV7ISxPC90c3Bhbj48L3RleHQ+PHRleHQgeD0iMTkiIHk9IjU2IiBmb250LXNpemU9IjE1IiBjbGFzcz0icmItZm9vdCI+PHRzcGFuIHg9IjE5IiBkeT0iMCI+S09JQ0EgMjAyNuuFhCDssLjsl6zsoITrnrUg7J6Q66OM7KeR7J2YIOy6hOuztOuUlOyVhCDtjrjsl5DshJwg7ZmV7J247ZWcIOyCrOyXhe2YleyEsSDslYjrgrQuIO2VtOuLuSDtjJDrs7jsl5A8L3RzcGFuPjx0c3BhbiB4PSIxOSIgZHk9IjIwIj7quLDsnqzrkJwg6riw6rSAwrftlonsnITsl5Ag7ZWc7KCV7ZWc64ukLjwvdHNwYW4+PC90ZXh0PjxnIGRhdGEtZGlhZ3JhbS1vdmVydmlldz0iZGVjaXNpb25zIiByb2xlPSJncm91cCIgYXJpYS1sYWJlbD0i7KO87JqUIO2MkOuLqCDquLDspIAiPjx0ZXh0IHg9IjE5IiB5PSIxMDkiIGZvbnQtc2l6ZT0iMTQiIGNsYXNzPSJyYi1hY3RvciI+PHRzcGFuIHg9IjE5IiBkeT0iMCI+7KO87JqUIO2MkOuLqCDquLDspIA8L3RzcGFuPjwvdGV4dD48YSBocmVmPSIjY2FtYm9kaWEtb2RhLXByb2plY3QtcGlwZWxpbmUtd2lkZS1QMDIiIGFyaWEtbGFiZWw9IuqwnOuwnCDsiJjsmpQg7KCc7LacwrfqsoDthqAg7IOB7IS466GcIOydtOuPmSIgdGFiaW5kZXg9IjAiIGRhdGEtZGlhZ3JhbS1zdW1tYXJ5PSJQMDIiIGNsYXNzPSJyYi1saW5rIj48cmVjdCB4PSIxNCIgeT0iMTE5IiB3aWR0aD0iMzYyIiByeD0iNyIgY2xhc3M9InJiLW92ZXJ2aWV3LWNhcmQiIGhlaWdodD0iODUiIC8+PHRleHQgeD0iMjUiIHk9IjE0NSIgZm9udC1zaXplPSIxOCIgY2xhc3M9InJiLW5hbWUiPjx0c3BhbiB4PSIyNSIgZHk9IjAiPuqwnOuwnCDsiJjsmpQg7KCc7LacwrfqsoDthqA8L3RzcGFuPjwvdGV4dD48ZyBkYXRhLW92ZXJ2aWV3LWZhY3Q9IuqygO2GoCDquLDspIAiPjx0ZXh0IHg9IjI1IiB5PSIxNjkiIGZvbnQtc2l6ZT0iMTUiIGNsYXNzPSJyYi1sYWJlbCI+PHRzcGFuIHg9IjI1IiBkeT0iMCI+6rKA7YagIOq4sOykgDwvdHNwYW4+PC90ZXh0Pjx0ZXh0IHg9IjI1IiB5PSIxODkiIGZvbnQtc2l6ZT0iMTYiIGNsYXNzPSJyYi1hY3RvciI+PHRzcGFuIHg9IjI1IiBkeT0iMCI+6rWt6rCA67Cc7KCE7KCE65616rO8IOygleyxhSDsmrDshKDsiJzsnIQ8L3RzcGFuPjwvdGV4dD48L2c+PC9hPjxhIGhyZWY9IiNjYW1ib2RpYS1vZGEtcHJvamVjdC1waXBlbGluZS13aWRlLVAwNCIgYXJpYS1sYWJlbD0i6rCc67Cc7ZiR66ClIO2MjO2KuOuEiOyXkCDsiJjsmpQg7KCc7LacIOyDgeyEuOuhnCDsnbTrj5kiIHRhYmluZGV4PSIwIiBkYXRhLWRpYWdyYW0tc3VtbWFyeT0iUDA0IiBjbGFzcz0icmItbGluayI+PHJlY3QgeD0iMzg0IiB5PSIxMTkiIHdpZHRoPSIzNjIiIHJ4PSI3IiBjbGFzcz0icmItb3ZlcnZpZXctY2FyZCIgaGVpZ2h0PSI4NSIgLz48dGV4dCB4PSIzOTUiIHk9IjE0NSIgZm9udC1zaXplPSIxOCIgY2xhc3M9InJiLW5hbWUiPjx0c3BhbiB4PSIzOTUiIGR5PSIwIj7qsJzrsJztmJHroKUg7YyM7Yq464SI7JeQIOyImOyalCDsoJzstpw8L3RzcGFuPjwvdGV4dD48ZyBkYXRhLW92ZXJ2aWV3LWZhY3Q9IuyghOuLrCDrjIDsg4EiPjx0ZXh0IHg9IjM5NSIgeT0iMTY5IiBmb250LXNpemU9IjE1IiBjbGFzcz0icmItbGFiZWwiPjx0c3BhbiB4PSIzOTUiIGR5PSIwIj7soITri6wg64yA7IOBPC90c3Bhbj48L3RleHQ+PHRleHQgeD0iMzk1IiB5PSIxODkiIGZvbnQtc2l6ZT0iMTYiIGNsYXNzPSJyYi1hY3RvciI+PHRzcGFuIHg9IjM5NSIgZHk9IjAiPu2VtOuLuSDqsJzrsJztmJHroKUg7YyM7Yq464SIPC90c3Bhbj48L3RleHQ+PC9nPjwvYT48YSBocmVmPSIjY2FtYm9kaWEtb2RhLXByb2plY3QtcGlwZWxpbmUtd2lkZS1QMDUiIGFyaWEtbGFiZWw9IuyEoOyglSDqsrDqs7wg7Ya17KeAIOyDgeyEuOuhnCDsnbTrj5kiIHRhYmluZGV4PSIwIiBkYXRhLWRpYWdyYW0tc3VtbWFyeT0iUDA1IiBjbGFzcz0icmItbGluayI+PHJlY3QgeD0iMTQiIHk9IjIxMiIgd2lkdGg9IjM2MiIgcng9IjciIGNsYXNzPSJyYi1vdmVydmlldy1jYXJkIiBoZWlnaHQ9IjEyOSIgLz48dGV4dCB4PSIyNSIgeT0iMjM4IiBmb250LXNpemU9IjE4IiBjbGFzcz0icmItbmFtZSI+PHRzcGFuIHg9IjI1IiBkeT0iMCI+7ISg7KCVIOqysOqzvCDthrXsp4A8L3RzcGFuPjwvdGV4dD48ZyBkYXRhLW92ZXJ2aWV3LWZhY3Q9IuyImOybkOu2gOyymMK36riw6rSAIj48dGV4dCB4PSIyNSIgeT0iMjYyIiBmb250LXNpemU9IjE1IiBjbGFzcz0icmItbGFiZWwiPjx0c3BhbiB4PSIyNSIgZHk9IjAiPuyImOybkOu2gOyymMK36riw6rSAPC90c3Bhbj48L3RleHQ+PHRleHQgeD0iMjUiIHk9IjI4MiIgZm9udC1zaXplPSIxNiIgY2xhc3M9InJiLWFjdG9yIj48dHNwYW4geD0iMjUiIGR5PSIwIj7ri6jqs4Trs4Qg6rKw6rO8PC90c3Bhbj48L3RleHQ+PC9nPjxnIGRhdGEtb3ZlcnZpZXctZmFjdD0i7IiY7JuQ7LSd6rSE6riw6rSAIj48dGV4dCB4PSIyNSIgeT0iMzA2IiBmb250LXNpemU9IjE1IiBjbGFzcz0icmItbGFiZWwiPjx0c3BhbiB4PSIyNSIgZHk9IjAiPuyImOybkOy0neq0hOq4sOq0gDwvdHNwYW4+PC90ZXh0Pjx0ZXh0IHg9IjI1IiB5PSIzMjYiIGZvbnQtc2l6ZT0iMTYiIGNsYXNzPSJyYi1hY3RvciI+PHRzcGFuIHg9IjI1IiBkeT0iMCI+7Leo7ZWp7ZWcIOqysOqzvDwvdHNwYW4+PC90ZXh0PjwvZz48L2E+PC9nPjxkZWZzPjxtYXJrZXIgaWQ9ImZsb3ctY2FtYm9kaWEtb2RhLXByb2plY3QtcGlwZWxpbmUtd2lkZSIgdmlld0JveD0iMCAwIDEwIDEwIiByZWZYPSI5IiByZWZZPSI1IiBtYXJrZXJXaWR0aD0iOCIgbWFya2VySGVpZ2h0PSI4IiBtYXJrZXJVbml0cz0idXNlclNwYWNlT25Vc2UiIG9yaWVudD0iYXV0byI+PHBhdGggZD0iTTAgMCBMMTAgNSBMMCAxMCBaIiBjbGFzcz0icmItdGlwIiAvPjwvbWFya2VyPjwvZGVmcz48YSBocmVmPSJodHRwczovL3Jhdy5naXRodWJ1c2VyY29udGVudC5jb20vYW1ub3R5b3VuZy9vdmVyc2Vhcy1wcm9jdXJlbWVudC0xMDAvZTE5MDNhODZmZmQ5MDE1OWU0YjQxYzFkMzkxY2EyZjM5OTIxMWU1Yi8lRUMlQjAlQjglRUMlOTclQUMlRUMlQTAlODQlRUIlOUUlQjUlRUMlODQlQTQlRUIlQUElODUlRUQlOUElOEMlMjAlRUMlOUUlOTAlRUIlQTMlOEMlRUMlQTclOTEvJUVDJUIwJUI4JUVDJTk3JUFDJUVDJUEwJTg0JUVCJTlFJUI1JUVDJTg0JUE0JUVCJUFBJTg1JUVEJTlBJThDJTIwJUVDJTlFJTkwJUVCJUEzJThDJUVDJUE3JTkxJTI4JUVDJTk1JTg0JUVDJThCJTlDJUVDJTk1JTg0JTIwJUVCJUIwJThGJTIwJUVEJTgzJTlDJUVEJThGJTg5JUVDJTk2JTkxJUVDJUE3JTgwJUVDJTk3JUFEJTI5LnBkZiNwYWdlPTExMiIgYXJpYS1sYWJlbD0i7IiY7JuQ67aA7LKYwrdDREMvQ1JEQiDCtyDqsJzrsJwg7IiY7JqUIOygnOy2nMK36rKA7YagIMK3IOygnOy2nOyymCBDREMvQ1JEQiAvIOqygO2GoCDquLDspIAg6rWt6rCA67Cc7KCE7KCE65616rO8IOygleyxhSDsmrDshKDsiJzsnIQgwrcg6re86rGwIOuztOq4sCIgdGFiaW5kZXg9IjAiIGRhdGEtZGlhZ3JhbS1ub2RlPSJQMDIiIGlkPSJjYW1ib2RpYS1vZGEtcHJvamVjdC1waXBlbGluZS13aWRlLVAwMiIgY2xhc3M9InJiLWxpbmsiIHRhcmdldD0iX2JsYW5rIiByZWw9Im5vb3BlbmVyIj48cmVjdCB4PSIxNCIgeT0iMzU4IiB3aWR0aD0iNjk4IiByeD0iOSIgY2xhc3M9InJiLWNhcmQiIGhlaWdodD0iMjE0IiAvPjx0ZXh0IHg9IjM0IiB5PSIzOTEiIGZvbnQtc2l6ZT0iMjMiIGNsYXNzPSJyYi1uYW1lIj48dHNwYW4geD0iMzQiIGR5PSIwIj7qsJzrsJwg7IiY7JqUIOygnOy2nMK36rKA7YagPC90c3Bhbj48L3RleHQ+PGcgZGF0YS1hY3Rvci1zdGVwPSJQMDIiIGRhdGEtZGlhZ3JhbS1hY3Rvcj0i7IiY7JuQ67aA7LKYwrdDREMvQ1JEQiI+PHRleHQgeD0iMzQiIHk9IjQxNSIgZm9udC1zaXplPSIxNSIgY2xhc3M9InJiLWFjdG9yIj48dHNwYW4geD0iMzQiIGR5PSIwIj7siJjsm5DrtoDsspjCt0NEQy9DUkRCPC90c3Bhbj48L3RleHQ+PC9nPjxnIGRhdGEtZGlhZ3JhbS1mYWN0PSJQMDIiPjxsaW5lIHgxPSIzNCIgeDI9IjY5MiIgeTE9IjQyOSIgeTI9IjQyOSIgY2xhc3M9InJiLXJ1bGUiIC8+PHRleHQgeD0iMzQiIHk9IjQ1MiIgZm9udC1zaXplPSIxNSIgY2xhc3M9InJiLWxhYmVsIj48dHNwYW4geD0iMzQiIGR5PSIwIj7soJzstpzsspg8L3RzcGFuPjwvdGV4dD48dGV4dCB4PSIyMTAiIHk9IjQ1NCIgZm9udC1zaXplPSIxOCIgY2xhc3M9InJiLXZhbHVlIj48dHNwYW4geD0iMjEwIiBkeT0iMCI+Q0RDL0NSREI8L3RzcGFuPjwvdGV4dD48L2c+PGcgZGF0YS1kaWFncmFtLWZhY3Q9IlAwMiI+PGxpbmUgeDE9IjM0IiB4Mj0iNjkyIiB5MT0iNDY3IiB5Mj0iNDY3IiBjbGFzcz0icmItcnVsZSIgLz48dGV4dCB4PSIzNCIgeT0iNDkwIiBmb250LXNpemU9IjE1IiBjbGFzcz0icmItbGFiZWwiPjx0c3BhbiB4PSIzNCIgZHk9IjAiPuqygO2GoCDquLDspIA8L3RzcGFuPjwvdGV4dD48dGV4dCB4PSIyMTAiIHk9IjQ5MiIgZm9udC1zaXplPSIxOCIgY2xhc3M9InJiLXZhbHVlIj48dHNwYW4geD0iMjEwIiBkeT0iMCI+6rWt6rCA67Cc7KCE7KCE65616rO8IOygleyxhSDsmrDshKDsiJzsnIQ8L3RzcGFuPjwvdGV4dD48L2c+PHRleHQgeD0iMzQiIHk9IjUyNCIgZm9udC1zaXplPSIxNSIgY2xhc3M9InJiLWNpdGUiPjx0c3BhbiB4PSIzNCIgZHk9IjAiPlBERiAxMTLrqbQ8L3RzcGFuPjwvdGV4dD48L2E+PGc+PHJlY3QgeD0iMTUiIHk9IjUzNiIgd2lkdGg9IjY5NiIgaGVpZ2h0PSIzNiIgcng9IjQiIGNsYXNzPSJyYi1yZXN1bHQiIC8+PGEgaHJlZj0iaHR0cHM6Ly9yYXcuZ2l0aHVidXNlcmNvbnRlbnQuY29tL2Ftbm90eW91bmcvb3ZlcnNlYXMtcHJvY3VyZW1lbnQtMTAwL2UxOTAzYTg2ZmZkOTAxNTllNGI0MWMxZDM5MWNhMmYzOTkyMTFlNWIvJUVDJUIwJUI4JUVDJTk3JUFDJUVDJUEwJTg0JUVCJTlFJUI1JUVDJTg0JUE0JUVCJUFBJTg1JUVEJTlBJThDJTIwJUVDJTlFJTkwJUVCJUEzJThDJUVDJUE3JTkxLyVFQyVCMCVCOCVFQyU5NyVBQyVFQyVBMCU4NCVFQiU5RSVCNSVFQyU4NCVBNCVFQiVBQSU4NSVFRCU5QSU4QyUyMCVFQyU5RSU5MCVFQiVBMyU4QyVFQyVBNyU5MSUyOCVFQyU5NSU4NCVFQyU4QiU5QyVFQyU5NSU4NCUyMCVFQiVCMCU4RiUyMCVFRCU4MyU5QyVFRCU4RiU4OSVFQyU5NiU5MSVFQyVBNyU4MCVFQyU5NyVBRCUyOS5wZGYjcGFnZT0xMTIiIGFyaWEtbGFiZWw9IuqygO2GoO2VnCDsiJjsmpQg7KCE64usIMK3IOyXsOqysCDqt7zqsbAg67O06riwIiB0YWJpbmRleD0iMCIgZGF0YS1kaWFncmFtLWVkZ2U9IlAwMi1QMDQiIGRhdGEtc291cmNlPSJQMDIiIGRhdGEtdGFyZ2V0PSJQMDQiIGNsYXNzPSJyYi1saW5rIiB0YXJnZXQ9Il9ibGFuayIgcmVsPSJub29wZW5lciI+PHJlY3QgeD0iMzEiIHk9IjUzNiIgd2lkdGg9IjMyNSIgaGVpZ2h0PSIzNiIgY2xhc3M9InJiLWhpdCIgLz48dGV4dCB4PSIzNCIgeT0iNTYwIiBmb250LXNpemU9IjE2IiBjbGFzcz0icmItY29uZGl0aW9uIj48dHNwYW4geD0iMzQiIGR5PSIwIj7qsoDthqDtlZwg7IiY7JqUIOyghOuLrDwvdHNwYW4+PC90ZXh0PjwvYT48YSBocmVmPSIjY2FtYm9kaWEtb2RhLXByb2plY3QtcGlwZWxpbmUtd2lkZS1QMDQiIGFyaWEtbGFiZWw9IuqwnOuwnO2YkeugpSDtjIztirjrhIjsl5Ag7IiY7JqUIOygnOy2nCDri6jqs4TroZwg7J2064+ZIiB0YWJpbmRleD0iMCIgZGF0YS1kaWFncmFtLWp1bXA9IlAwMi1QMDQiIGNsYXNzPSJyYi1saW5rIj48cmVjdCB4PSIzNjIiIHk9IjU0MiIgd2lkdGg9IjMzMSIgaGVpZ2h0PSIzMCIgY2xhc3M9InJiLWhpdCIgLz48dGV4dCB4PSIzNjUiIHk9IjU2MCIgZm9udC1zaXplPSIxNiIgY2xhc3M9InJiLWRlc3RpbmF0aW9uIj48dHNwYW4geD0iMzY1IiBkeT0iMCI+4oaSIOqwnOuwnO2YkeugpSDtjIztirjrhIjsl5Ag7IiY7JqUIOygnOy2nDwvdHNwYW4+PC90ZXh0PjwvYT48L2c+PGEgaHJlZj0iaHR0cHM6Ly9yYXcuZ2l0aHVidXNlcmNvbnRlbnQuY29tL2Ftbm90eW91bmcvb3ZlcnNlYXMtcHJvY3VyZW1lbnQtMTAwL2UxOTAzYTg2ZmZkOTAxNTllNGI0MWMxZDM5MWNhMmYzOTkyMTFlNWIvJUVDJUIwJUI4JUVDJTk3JUFDJUVDJUEwJTg0JUVCJTlFJUI1JUVDJTg0JUE0JUVCJUFBJTg1JUVEJTlBJThDJTIwJUVDJTlFJTkwJUVCJUEzJThDJUVDJUE3JTkxLyVFQyVCMCVCOCVFQyU5NyVBQyVFQyVBMCU4NCVFQiU5RSVCNSVFQyU4NCVBNCVFQiVBQSU4NSVFRCU5QSU4QyUyMCVFQyU5RSU5MCVFQiVBMyU4QyVFQyVBNyU5MSUyOCVFQyU5NSU4NCVFQyU4QiU5QyVFQyU5NSU4NCUyMCVFQiVCMCU4RiUyMCVFRCU4MyU5QyVFRCU4RiU4OSVFQyU5NiU5MSVFQyVBNyU4MCVFQyU5NyVBRCUyOS5wZGYjcGFnZT0xMTIiIGFyaWEtbGFiZWw9IkNEQy9DUkRCIMK3IOqwnOuwnO2YkeugpSDtjIztirjrhIjsl5Ag7IiY7JqUIOygnOy2nCDCtyDsoITri6wg64yA7IOBIO2VtOuLuSDqsJzrsJztmJHroKUg7YyM7Yq464SIIC8g7IKs7KCEIO2YkeydmCDtlYTsmpTtlZjrqbQg7KCc7LacIOyghOyXkCDtmJHsnZjtlZzri6Qgwrcg6re86rGwIOuztOq4sCIgdGFiaW5kZXg9IjAiIGRhdGEtZGlhZ3JhbS1ub2RlPSJQMDQiIGlkPSJjYW1ib2RpYS1vZGEtcHJvamVjdC1waXBlbGluZS13aWRlLVAwNCIgY2xhc3M9InJiLWxpbmsiIHRhcmdldD0iX2JsYW5rIiByZWw9Im5vb3BlbmVyIj48cmVjdCB4PSIxNCIgeT0iNTkyIiB3aWR0aD0iNjk4IiByeD0iOSIgY2xhc3M9InJiLWNhcmQiIGhlaWdodD0iMjE0IiAvPjx0ZXh0IHg9IjM0IiB5PSI2MjUiIGZvbnQtc2l6ZT0iMjMiIGNsYXNzPSJyYi1uYW1lIj48dHNwYW4geD0iMzQiIGR5PSIwIj7qsJzrsJztmJHroKUg7YyM7Yq464SI7JeQIOyImOyalCDsoJzstpw8L3RzcGFuPjwvdGV4dD48ZyBkYXRhLWFjdG9yLXN0ZXA9IlAwNCIgZGF0YS1kaWFncmFtLWFjdG9yPSJDREMvQ1JEQiI+PHRleHQgeD0iMzQiIHk9IjY0OSIgZm9udC1zaXplPSIxNSIgY2xhc3M9InJiLWFjdG9yIj48dHNwYW4geD0iMzQiIGR5PSIwIj5DREMvQ1JEQjwvdHNwYW4+PC90ZXh0PjwvZz48ZyBkYXRhLWRpYWdyYW0tZmFjdD0iUDA0Ij48bGluZSB4MT0iMzQiIHgyPSI2OTIiIHkxPSI2NjMiIHkyPSI2NjMiIGNsYXNzPSJyYi1ydWxlIiAvPjx0ZXh0IHg9IjM0IiB5PSI2ODYiIGZvbnQtc2l6ZT0iMTUiIGNsYXNzPSJyYi1sYWJlbCI+PHRzcGFuIHg9IjM0IiBkeT0iMCI+7KCE64usIOuMgOyDgTwvdHNwYW4+PC90ZXh0Pjx0ZXh0IHg9IjIxMCIgeT0iNjg4IiBmb250LXNpemU9IjE4IiBjbGFzcz0icmItdmFsdWUiPjx0c3BhbiB4PSIyMTAiIGR5PSIwIj7tlbTri7kg6rCc67Cc7ZiR66ClIO2MjO2KuOuEiDwvdHNwYW4+PC90ZXh0PjwvZz48ZyBkYXRhLWRpYWdyYW0tZmFjdD0iUDA0Ij48bGluZSB4MT0iMzQiIHgyPSI2OTIiIHkxPSI3MDEiIHkyPSI3MDEiIGNsYXNzPSJyYi1ydWxlIiAvPjx0ZXh0IHg9IjM0IiB5PSI3MjQiIGZvbnQtc2l6ZT0iMTUiIGNsYXNzPSJyYi1sYWJlbCI+PHRzcGFuIHg9IjM0IiBkeT0iMCI+7IKs7KCEIO2YkeydmDwvdHNwYW4+PC90ZXh0Pjx0ZXh0IHg9IjIxMCIgeT0iNzI2IiBmb250LXNpemU9IjE4IiBjbGFzcz0icmItdmFsdWUiPjx0c3BhbiB4PSIyMTAiIGR5PSIwIj7tlYTsmpTtlZjrqbQg7KCc7LacIOyghOyXkCDtmJHsnZjtlZzri6Q8L3RzcGFuPjwvdGV4dD48L2c+PHRleHQgeD0iMzQiIHk9Ijc1OCIgZm9udC1zaXplPSIxNSIgY2xhc3M9InJiLWNpdGUiPjx0c3BhbiB4PSIzNCIgZHk9IjAiPlBERiAxMTLrqbQ8L3RzcGFuPjwvdGV4dD48L2E+PGc+PHJlY3QgeD0iMTUiIHk9Ijc3MCIgd2lkdGg9IjY5NiIgaGVpZ2h0PSIzNiIgcng9IjQiIGNsYXNzPSJyYi1yZXN1bHQiIC8+PGEgaHJlZj0iaHR0cHM6Ly9yYXcuZ2l0aHVidXNlcmNvbnRlbnQuY29tL2Ftbm90eW91bmcvb3ZlcnNlYXMtcHJvY3VyZW1lbnQtMTAwL2UxOTAzYTg2ZmZkOTAxNTllNGI0MWMxZDM5MWNhMmYzOTkyMTFlNWIvJUVDJUIwJUI4JUVDJTk3JUFDJUVDJUEwJTg0JUVCJTlFJUI1JUVDJTg0JUE0JUVCJUFBJTg1JUVEJTlBJThDJTIwJUVDJTlFJTkwJUVCJUEzJThDJUVDJUE3JTkxLyVFQyVCMCVCOCVFQyU5NyVBQyVFQyVBMCU4NCVFQiU5RSVCNSVFQyU4NCVBNCVFQiVBQSU4NSVFRCU5QSU4QyUyMCVFQyU5RSU5MCVFQiVBMyU4QyVFQyVBNyU5MSUyOCVFQyU5NSU4NCVFQyU4QiU5QyVFQyU5NSU4NCUyMCVFQiVCMCU4RiUyMCVFRCU4MyU5QyVFRCU4RiU4OSVFQyU5NiU5MSVFQyVBNyU4MCVFQyU5NyVBRCUyOS5wZGYjcGFnZT0xMTIiIGFyaWEtbGFiZWw9IuqwnOuwnO2YkeugpSDtjIztirjrhIjqsIAg7IiY7JqU66W8IOuwm+ycvOuptCDCtyDsl7DqsrAg6re86rGwIOuztOq4sCIgdGFiaW5kZXg9IjAiIGRhdGEtZGlhZ3JhbS1lZGdlPSJQMDQtUDA1IiBkYXRhLXNvdXJjZT0iUDA0IiBkYXRhLXRhcmdldD0iUDA1IiBjbGFzcz0icmItbGluayIgdGFyZ2V0PSJfYmxhbmsiIHJlbD0ibm9vcGVuZXIiPjxyZWN0IHg9IjMxIiB5PSI3NzAiIHdpZHRoPSIzMjUiIGhlaWdodD0iMzYiIGNsYXNzPSJyYi1oaXQiIC8+PHRleHQgeD0iMzQiIHk9Ijc5NCIgZm9udC1zaXplPSIxNiIgY2xhc3M9InJiLWNvbmRpdGlvbiI+PHRzcGFuIHg9IjM0IiBkeT0iMCI+6rCc67Cc7ZiR66ClIO2MjO2KuOuEiOqwgCDsiJjsmpTrpbwg67Cb7Jy866m0PC90c3Bhbj48L3RleHQ+PC9hPjxhIGhyZWY9IiNjYW1ib2RpYS1vZGEtcHJvamVjdC1waXBlbGluZS13aWRlLVAwNSIgYXJpYS1sYWJlbD0i7ISg7KCVIOqysOqzvCDthrXsp4Ag64uo6rOE66GcIOydtOuPmSIgdGFiaW5kZXg9IjAiIGRhdGEtZGlhZ3JhbS1qdW1wPSJQMDQtUDA1IiBjbGFzcz0icmItbGluayI+PHJlY3QgeD0iMzYyIiB5PSI3NzYiIHdpZHRoPSIzMzEiIGhlaWdodD0iMzAiIGNsYXNzPSJyYi1oaXQiIC8+PHRleHQgeD0iMzY1IiB5PSI3OTQiIGZvbnQtc2l6ZT0iMTYiIGNsYXNzPSJyYi1kZXN0aW5hdGlvbiI+PHRzcGFuIHg9IjM2NSIgZHk9IjAiPuKGkiDshKDsoJUg6rKw6rO8IO2GteyngDwvdHNwYW4+PC90ZXh0PjwvYT48L2c+PGEgaHJlZj0iaHR0cHM6Ly9yYXcuZ2l0aHVidXNlcmNvbnRlbnQuY29tL2Ftbm90eW91bmcvb3ZlcnNlYXMtcHJvY3VyZW1lbnQtMTAwL2UxOTAzYTg2ZmZkOTAxNTllNGI0MWMxZDM5MWNhMmYzOTkyMTFlNWIvJUVDJUIwJUI4JUVDJTk3JUFDJUVDJUEwJTg0JUVCJTlFJUI1JUVDJTg0JUE0JUVCJUFBJTg1JUVEJTlBJThDJTIwJUVDJTlFJTkwJUVCJUEzJThDJUVDJUE3JTkxLyVFQyVCMCVCOCVFQyU5NyVBQyVFQyVBMCU4NCVFQiU5RSVCNSVFQyU4NCVBNCVFQiVBQSU4NSVFRCU5QSU4QyUyMCVFQyU5RSU5MCVFQiVBMyU4QyVFQyVBNyU5MSUyOCVFQyU5NSU4NCVFQyU4QiU5QyVFQyU5NSU4NCUyMCVFQiVCMCU4RiUyMCVFRCU4MyU5QyVFRCU4RiU4OSVFQyU5NiU5MSVFQyVBNyU4MCVFQyU5NyVBRCUyOS5wZGYjcGFnZT0xMTIiIGFyaWEtbGFiZWw9IuqwnOuwnO2YkeugpSDtjIztirjrhIjCt0tPSUNBIMK3IOyEoOyglSDqsrDqs7wg7Ya17KeAIMK3IO2MjO2KuOuEiOydmCDtm4Tsho0g7JeF66y0IOuCtOu2gCDshKDsoJUg7KCI7LCo66W8IOyLnOyeke2VnOuLpCAvIOyImOybkOu2gOyymMK36riw6rSAIOuLqOqzhOuzhCDqsrDqs7wgLyDsiJjsm5DstJ3qtITquLDqtIAg7Leo7ZWp7ZWcIOqysOqzvCDCtyDqt7zqsbAg67O06riwIiB0YWJpbmRleD0iMCIgZGF0YS1kaWFncmFtLW5vZGU9IlAwNSIgaWQ9ImNhbWJvZGlhLW9kYS1wcm9qZWN0LXBpcGVsaW5lLXdpZGUtUDA1IiBjbGFzcz0icmItbGluayIgdGFyZ2V0PSJfYmxhbmsiIHJlbD0ibm9vcGVuZXIiPjxyZWN0IHg9IjE0IiB5PSI4MjYiIHdpZHRoPSI2OTgiIHJ4PSI5IiBjbGFzcz0icmItY2FyZCIgaGVpZ2h0PSIyMTYiIC8+PHRleHQgeD0iMzQiIHk9Ijg1OSIgZm9udC1zaXplPSIyMyIgY2xhc3M9InJiLW5hbWUiPjx0c3BhbiB4PSIzNCIgZHk9IjAiPuyEoOyglSDqsrDqs7wg7Ya17KeAPC90c3Bhbj48L3RleHQ+PGcgZGF0YS1hY3Rvci1zdGVwPSJQMDUiIGRhdGEtZGlhZ3JhbS1hY3Rvcj0i6rCc67Cc7ZiR66ClIO2MjO2KuOuEiMK3S09JQ0EiPjx0ZXh0IHg9IjM0IiB5PSI4ODMiIGZvbnQtc2l6ZT0iMTUiIGNsYXNzPSJyYi1hY3RvciI+PHRzcGFuIHg9IjM0IiBkeT0iMCI+6rCc67Cc7ZiR66ClIO2MjO2KuOuEiMK3S09JQ0E8L3RzcGFuPjwvdGV4dD48L2c+PGcgZGF0YS1kaWFncmFtLWZhY3Q9IlAwNSI+PGxpbmUgeDE9IjM0IiB4Mj0iNjkyIiB5MT0iODk3IiB5Mj0iODk3IiBjbGFzcz0icmItcnVsZSIgLz48dGV4dCB4PSIzNCIgeT0iOTIwIiBmb250LXNpemU9IjE1IiBjbGFzcz0icmItbGFiZWwiPjx0c3BhbiB4PSIzNCIgZHk9IjAiPu2MjO2KuOuEiOydmCDtm4Tsho0g7JeF66y0PC90c3Bhbj48L3RleHQ+PHRleHQgeD0iMjEwIiB5PSI5MjIiIGZvbnQtc2l6ZT0iMTgiIGNsYXNzPSJyYi12YWx1ZSI+PHRzcGFuIHg9IjIxMCIgZHk9IjAiPuuCtOu2gCDshKDsoJUg7KCI7LCo66W8IOyLnOyeke2VnOuLpDwvdHNwYW4+PC90ZXh0PjwvZz48ZyBkYXRhLWRpYWdyYW0tZmFjdD0iUDA1Ij48bGluZSB4MT0iMzQiIHgyPSI2OTIiIHkxPSI5MzUiIHkyPSI5MzUiIGNsYXNzPSJyYi1ydWxlIiAvPjx0ZXh0IHg9IjM0IiB5PSI5NTgiIGZvbnQtc2l6ZT0iMTUiIGNsYXNzPSJyYi1sYWJlbCI+PHRzcGFuIHg9IjM0IiBkeT0iMCI+7IiY7JuQ67aA7LKYwrfquLDqtIA8L3RzcGFuPjwvdGV4dD48dGV4dCB4PSIyMTAiIHk9Ijk2MCIgZm9udC1zaXplPSIxOCIgY2xhc3M9InJiLXZhbHVlIj48dHNwYW4geD0iMjEwIiBkeT0iMCI+64uo6rOE67OEIOqysOqzvDwvdHNwYW4+PC90ZXh0PjwvZz48ZyBkYXRhLWRpYWdyYW0tZmFjdD0iUDA1Ij48bGluZSB4MT0iMzQiIHgyPSI2OTIiIHkxPSI5NzMiIHkyPSI5NzMiIGNsYXNzPSJyYi1ydWxlIiAvPjx0ZXh0IHg9IjM0IiB5PSI5OTYiIGZvbnQtc2l6ZT0iMTUiIGNsYXNzPSJyYi1sYWJlbCI+PHRzcGFuIHg9IjM0IiBkeT0iMCI+7IiY7JuQ7LSd6rSE6riw6rSAPC90c3Bhbj48L3RleHQ+PHRleHQgeD0iMjEwIiB5PSI5OTgiIGZvbnQtc2l6ZT0iMTgiIGNsYXNzPSJyYi12YWx1ZSI+PHRzcGFuIHg9IjIxMCIgZHk9IjAiPuy3qO2Vqe2VnCDqsrDqs7w8L3RzcGFuPjwvdGV4dD48L2c+PHRleHQgeD0iMzQiIHk9IjEwMzAiIGZvbnQtc2l6ZT0iMTUiIGNsYXNzPSJyYi1jaXRlIj48dHNwYW4geD0iMzQiIGR5PSIwIj5QREYgMTEy66m0PC90c3Bhbj48L3RleHQ+PC9hPjxhIGhyZWY9Imh0dHBzOi8vcmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbS9hbW5vdHlvdW5nL292ZXJzZWFzLXByb2N1cmVtZW50LTEwMC9lMTkwM2E4NmZmZDkwMTU5ZTRiNDFjMWQzOTFjYTJmMzk5MjExZTViLyVFQyVCMCVCOCVFQyU5NyVBQyVFQyVBMCU4NCVFQiU5RSVCNSVFQyU4NCVBNCVFQiVBQSU4NSVFRCU5QSU4QyUyMCVFQyU5RSU5MCVFQiVBMyU4QyVFQyVBNyU5MS8lRUMlQjAlQjglRUMlOTclQUMlRUMlQTAlODQlRUIlOUUlQjUlRUMlODQlQTQlRUIlQUElODUlRUQlOUElOEMlMjAlRUMlOUUlOTAlRUIlQTMlOEMlRUMlQTclOTElMjglRUMlOTUlODQlRUMlOEIlOUMlRUMlOTUlODQlMjAlRUIlQjAlOEYlMjAlRUQlODMlOUMlRUQlOEYlODklRUMlOTYlOTElRUMlQTclODAlRUMlOTclQUQlMjkucGRmI3BhZ2U9MTEyIiBhcmlhLWxhYmVsPSLqsoDthqDtlZwg7IiY7JqUIOyghOuLrCIgdGFiaW5kZXg9Ii0xIiBkYXRhLWRpYWdyYW0tcm91dGU9IlAwMi1QMDQiIGFyaWEtaGlkZGVuPSJ0cnVlIiBjbGFzcz0icmItbGluayIgdGFyZ2V0PSJfYmxhbmsiIHJlbD0ibm9vcGVuZXIiPjxwYXRoIGQ9Ik03MTMgNTU0IEg3MjAgVjYwNCBINzE0IiBjbGFzcz0icmItZmxvdy1oaXQiIC8+PHBhdGggZD0iTTcxMyA1NTQgSDcyMCBWNjA0IEg3MTQiIG1hcmtlci1lbmQ9InVybCgjZmxvdy1jYW1ib2RpYS1vZGEtcHJvamVjdC1waXBlbGluZS13aWRlKSIgY2xhc3M9InJiLWZsb3ciIC8+PC9hPjxhIGhyZWY9Imh0dHBzOi8vcmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbS9hbW5vdHlvdW5nL292ZXJzZWFzLXByb2N1cmVtZW50LTEwMC9lMTkwM2E4NmZmZDkwMTU5ZTRiNDFjMWQzOTFjYTJmMzk5MjExZTViLyVFQyVCMCVCOCVFQyU5NyVBQyVFQyVBMCU4NCVFQiU5RSVCNSVFQyU4NCVBNCVFQiVBQSU4NSVFRCU5QSU4QyUyMCVFQyU5RSU5MCVFQiVBMyU4QyVFQyVBNyU5MS8lRUMlQjAlQjglRUMlOTclQUMlRUMlQTAlODQlRUIlOUUlQjUlRUMlODQlQTQlRUIlQUElODUlRUQlOUElOEMlMjAlRUMlOUUlOTAlRUIlQTMlOEMlRUMlQTclOTElMjglRUMlOTUlODQlRUMlOEIlOUMlRUMlOTUlODQlMjAlRUIlQjAlOEYlMjAlRUQlODMlOUMlRUQlOEYlODklRUMlOTYlOTElRUMlQTclODAlRUMlOTclQUQlMjkucGRmI3BhZ2U9MTEyIiBhcmlhLWxhYmVsPSLqsJzrsJztmJHroKUg7YyM7Yq464SI6rCAIOyImOyalOulvCDrsJvsnLzrqbQiIHRhYmluZGV4PSItMSIgZGF0YS1kaWFncmFtLXJvdXRlPSJQMDQtUDA1IiBhcmlhLWhpZGRlbj0idHJ1ZSIgY2xhc3M9InJiLWxpbmsiIHRhcmdldD0iX2JsYW5rIiByZWw9Im5vb3BlbmVyIj48cGF0aCBkPSJNNzEzIDc4OCBINzMyIFY4MzggSDcxNCIgY2xhc3M9InJiLWZsb3ctaGl0IiAvPjxwYXRoIGQ9Ik03MTMgNzg4IEg3MzIgVjgzOCBINzE0IiBtYXJrZXItZW5kPSJ1cmwoI2Zsb3ctY2FtYm9kaWEtb2RhLXByb2plY3QtcGlwZWxpbmUtd2lkZSkiIGNsYXNzPSJyYi1mbG93IiAvPjwvYT48YSBocmVmPSJodHRwczovL3Jhdy5naXRodWJ1c2VyY29udGVudC5jb20vYW1ub3R5b3VuZy9vdmVyc2Vhcy1wcm9jdXJlbWVudC0xMDAvZTE5MDNhODZmZmQ5MDE1OWU0YjQxYzFkMzkxY2EyZjM5OTIxMWU1Yi8lRUMlQjAlQjglRUMlOTclQUMlRUMlQTAlODQlRUIlOUUlQjUlRUMlODQlQTQlRUIlQUElODUlRUQlOUElOEMlMjAlRUMlOUUlOTAlRUIlQTMlOEMlRUMlQTclOTEvJUVDJUIwJUI4JUVDJTk3JUFDJUVDJUEwJTg0JUVCJTlFJUI1JUVDJTg0JUE0JUVCJUFBJTg1JUVEJTlBJThDJTIwJUVDJTlFJTkwJUVCJUEzJThDJUVDJUE3JTkxJTI4JUVDJTk1JTg0JUVDJThCJTlDJUVDJTk1JTg0JTIwJUVCJUIwJThGJTIwJUVEJTgzJTlDJUVEJThGJTg5JUVDJTk2JTkxJUVDJUE3JTgwJUVDJTk3JUFEJTI5LnBkZiIgYXJpYS1sYWJlbD0iMjAyNiDqta3qsIDrs4Qg6rCc67Cc7ZiR66Cl7IKs7JeFIOywuOyXrOyghOuetSDsnpDro4zsp5Eg4oCUIOyVhOyLnOyVhCDrsI8g7YOc7Y+J7JaRIOyngOyXrSDsm5DrrLgiIGNsYXNzPSJyYi1saW5rIiB0YXJnZXQ9Il9ibGFuayIgcmVsPSJub29wZW5lciI+PHRleHQgeD0iMTkiIHk9IjEwNzciIGZvbnQtc2l6ZT0iMTUiIGNsYXNzPSJyYi1jaXRlIj48dHNwYW4geD0iMTkiIGR5PSIwIj4yMDI2IOq1reqwgOuzhCDqsJzrsJztmJHroKXsgqzsl4Ug7LC47Jes7KCE6561IOyekOujjOynkSDigJQg7JWE7Iuc7JWEIOuwjyDtg5ztj4nslpEg7KeA7JetIMK3IDIwMjbrhYTtjJA8L3RzcGFuPjwvdGV4dD48L2E+PHRleHQgeD0iMTkiIHk9IjEwOTYiIGZvbnQtc2l6ZT0iMTIiIGNsYXNzPSJyYi1mb290Ij48dHNwYW4geD0iMTkiIGR5PSIwIj7sm5DrrLgg64yA7KGwIDIwMjYtMTItMDM8L3RzcGFuPjwvdGV4dD48L3N2Zz4K&quot; download=&quot;cambodia-oda-project-pipeline.svg&quot;&gt;SVG 저장&lt;/a&gt;&lt;label class=&quot;map-picker&quot;&gt;항목 바로가기 &lt;select id=&quot;map-step&quot;&gt;&lt;option value=&quot;&quot;&gt;항목 선택&lt;/option&gt;&lt;option value=&quot;P02&quot;&gt;개발 수요 제출·검토&lt;/option&gt;&lt;option value=&quot;P04&quot;&gt;개발협력 파트너에 수요 제출&lt;/option&gt;&lt;option value=&quot;P05&quot;&gt;선정 결과 통지&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;&lt;/div&gt;
-&lt;figcaption class=&quot;map-help&quot;&gt;조건을 선택하면 연결 근거가 열립니다. 화살표 옆 단계 이름을 선택하면 그 단계로 이동합니다.&lt;/figcaption&gt;
-&lt;div class=&quot;map-viewport&quot; role=&quot;region&quot; aria-label=&quot;업무구조도&quot;&gt;&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; width=&quot;760&quot; data-reviewed-diagram=&quot;cambodia-oda-project-pipeline&quot; data-layout=&quot;wide&quot; class=&quot;reviewed-svg&quot; role=&quot;group&quot; aria-labelledby=&quot;map-title-cambodia-oda-project-pipeline-wide map-desc-cambodia-oda-project-pipeline-wide&quot; font-family=&quot;-apple-system, BlinkMacSystemFont, &#x27;Apple SD Gothic Neo&#x27;, &#x27;Noto Sans KR&#x27;, sans-serif&quot; height=&quot;1106&quot; viewBox=&quot;0 0 760 1106&quot;&gt;&lt;title id=&quot;map-title-cambodia-oda-project-pipeline-wide&quot;&gt;캄보디아 KOICA 사업형성 업무구조도&lt;/title&gt;&lt;desc id=&quot;map-desc-cambodia-oda-project-pipeline-wide&quot;&gt;KOICA 2026년 참여전략 자료집의 캄보디아 편에서 확인한 사업형성 안내. 해당 판본에 기재된 기관·행위에 한정한다.&lt;/desc&gt;&lt;style&gt;.rb-bg,.rb-card{fill:var(--bg,#fff)}.rb-card{stroke:var(--line,#c8d7d0);stroke-width:1.2}
-.rb-rule{stroke:var(--line,#d5dfd9)}
-.rb-title,.rb-name,.rb-value{fill:var(--fg,#172b23)}.rb-title,.rb-name{font-weight:750}
-.rb-value{font-weight:500}.rb-value[data-number]{fill:var(--key,#186541);font-weight:750}
-.rb-actor,.rb-condition,.rb-destination{fill:var(--key,#186541);font-weight:650}
-.rb-overview-card{fill:var(--key-bg,#e7f2ec);stroke:var(--key,#186541);stroke-opacity:.28}
-.rb-link:hover .rb-overview-card,.rb-link:focus .rb-overview-card{stroke-opacity:1;stroke-width:2}
-.rb-label,.rb-cite,.rb-foot{fill:var(--muted,#4a6155)}.rb-label{font-weight:650}
-.rb-link{cursor:pointer;text-decoration:none}.rb-link:focus .rb-card,.rb-link:hover .rb-card{stroke:var(--key,#186541);stroke-width:2.5}
-.rb-link:focus .rb-condition,.rb-link:hover .rb-condition,.rb-link:focus .rb-destination,.rb-link:hover .rb-destination{text-decoration:underline}
-.rb-flow{fill:none;stroke:var(--key,#21704e);stroke-width:2;stroke-linejoin:round}.rb-tip{fill:var(--key,#21704e)}
-.rb-flow-hit{fill:none;stroke:transparent;stroke-width:14;pointer-events:stroke}.rb-hit{fill:transparent;pointer-events:all}
-.rb-result{fill:var(--key-bg,#e7f2ec)}&lt;/style&gt;&lt;rect width=&quot;100%&quot; height=&quot;100%&quot; class=&quot;rb-bg&quot; /&gt;&lt;text x=&quot;19&quot; y=&quot;29&quot; font-size=&quot;23&quot; class=&quot;rb-title&quot;&gt;&lt;tspan x=&quot;19&quot; dy=&quot;0&quot;&gt;캄보디아 KOICA 사업형성&lt;/tspan&gt;&lt;/text&gt;&lt;text x=&quot;19&quot; y=&quot;56&quot; font-size=&quot;15&quot; class=&quot;rb-foot&quot;&gt;&lt;tspan x=&quot;19&quot; dy=&quot;0&quot;&gt;KOICA 2026년 참여전략 자료집의 캄보디아 편에서 확인한 사업형성 안내. 해당 판본에&lt;/tspan&gt;&lt;tspan x=&quot;19&quot; dy=&quot;20&quot;&gt;기재된 기관·행위에 한정한다.&lt;/tspan&gt;&lt;/text&gt;&lt;g data-diagram-overview=&quot;decisions&quot; role=&quot;group&quot; aria-label=&quot;주요 판단 기준&quot;&gt;&lt;text x=&quot;19&quot; y=&quot;109&quot; font-size=&quot;14&quot; class=&quot;rb-actor&quot;&gt;&lt;tspan x=&quot;19&quot; dy=&quot;0&quot;&gt;주요 판단 기준&lt;/tspan&gt;&lt;/text&gt;&lt;a href=&quot;#cambodia-oda-project-pipeline-wide-P02&quot; aria-label=&quot;개발 수요 제출·검토 상세로 이동&quot; tabindex=&quot;0&quot; data-diagram-summary=&quot;P02&quot; class=&quot;rb-link&quot;&gt;&lt;rect x=&quot;14&quot; y=&quot;119&quot; width=&quot;362&quot; rx=&quot;7&quot; class=&quot;rb-overview-card&quot; height=&quot;85&quot; /&gt;&lt;text x=&quot;25&quot; y=&quot;145&quot; font-size=&quot;18&quot; class=&quot;rb-name&quot;&gt;&lt;tspan x=&quot;25&quot; dy=&quot;0&quot;&gt;개발 수요 제출·검토&lt;/tspan&gt;&lt;/text&gt;&lt;g data-overview-fact=&quot;검토 기준&quot;&gt;&lt;text x=&quot;25&quot; y=&quot;169&quot; font-size=&quot;15&quot; class=&quot;rb-label&quot;&gt;&lt;tspan x=&quot;25&quot; dy=&quot;0&quot;&gt;검토 기준&lt;/tspan&gt;&lt;/text&gt;&lt;text x=&quot;25&quot; y=&quot;189&quot; font-size=&quot;16&quot; class=&quot;rb-actor&quot;&gt;&lt;tspan x=&quot;25&quot; dy=&quot;0&quot;&gt;국가발전전략과 정책 우선순위&lt;/tspan&gt;&lt;/text&gt;&lt;/g&gt;&lt;/a&gt;&lt;a href=&quot;#cambodia-oda-project-pipeline-wide-P04&quot; aria-label=&quot;개발협력 파트너에 수요 제출 상세로 이동&quot; tabindex=&quot;0&quot; data-diagram-summary=&quot;P04&quot; class=&quot;rb-link&quot;&gt;&lt;rect x=&quot;384&quot; y=&quot;119&quot; width=&quot;362&quot; rx=&quot;7&quot; class=&quot;rb-overview-card&quot; height=&quot;85&quot; /&gt;&lt;text x=&quot;395&quot; y=&quot;145&quot; font-size=&quot;18&quot; class=&quot;rb-name&quot;&gt;&lt;tspan x=&quot;395&quot; dy=&quot;0&quot;&gt;개발협력 파트너에 수요 제출&lt;/tspan&gt;&lt;/text&gt;&lt;g data-overview-fact=&quot;전달 대상&quot;&gt;&lt;text x=&quot;395&quot; y=&quot;169&quot; font-size=&quot;15&quot; class=&quot;rb-label&quot;&gt;&lt;tspan x=&quot;395&quot; dy=&quot;0&quot;&gt;전달 대상&lt;/tspan&gt;&lt;/text&gt;&lt;text x=&quot;395&quot; y=&quot;189&quot; font-size=&quot;16&quot; class=&quot;rb-actor&quot;&gt;&lt;tspan x=&quot;395&quot; dy=&quot;0&quot;&gt;해당 개발협력 파트너&lt;/tspan&gt;&lt;/text&gt;&lt;/g&gt;&lt;/a&gt;&lt;a href=&quot;#cambodia-oda-project-pipeline-wide-P05&quot; aria-label=&quot;선정 결과 통지 상세로 이동&quot; tabindex=&quot;0&quot; data-diagram-summary=&quot;P05&quot; class=&quot;rb-link&quot;&gt;&lt;rect x=&quot;14&quot; y=&quot;212&quot; width=&quot;362&quot; rx=&quot;7&quot; class=&quot;rb-overview-card&quot; height=&quot;129&quot; /&gt;&lt;text x=&quot;25&quot; y=&quot;238&quot; font-size=&quot;18&quot; class=&quot;rb-name&quot;&gt;&lt;tspan x=&quot;25&quot; dy=&quot;0&quot;&gt;선정 결과 통지&lt;/tspan&gt;&lt;/text&gt;&lt;g data-overview-fact=&quot;수원부처·기관&quot;&gt;&lt;text x=&quot;25&quot; y=&quot;262&quot; font-size=&quot;15&quot; class=&quot;rb-label&quot;&gt;&lt;tspan x=&quot;25&quot; dy=&quot;0&quot;&gt;수원부처·기관&lt;/tspan&gt;&lt;/text&gt;&lt;text x=&quot;25&quot; y=&quot;282&quot; font-size=&quot;16&quot; class=&quot;rb-actor&quot;&gt;&lt;tspan x=&quot;25&quot; dy=&quot;0&quot;&gt;단계별 결과&lt;/tspan&gt;&lt;/text&gt;&lt;/g&gt;&lt;g data-overview-fact=&quot;수원총괄기관&quot;&gt;&lt;text x=&quot;25&quot; y=&quot;306&quot; font-size=&quot;15&quot; class=&quot;rb-label&quot;&gt;&lt;tspan x=&quot;25&quot; dy=&quot;0&quot;&gt;수원총괄기관&lt;/tspan&gt;&lt;/text&gt;&lt;text x=&quot;25&quot; y=&quot;326&quot; font-size=&quot;16&quot; class=&quot;rb-actor&quot;&gt;&lt;tspan x=&quot;25&quot; dy=&quot;0&quot;&gt;취합한 결과&lt;/tspan&gt;&lt;/text&gt;&lt;/g&gt;&lt;/a&gt;&lt;/g&gt;&lt;defs&gt;&lt;marker id=&quot;flow-cambodia-oda-project-pipeline-wide&quot; viewBox=&quot;0 0 10 10&quot; refX=&quot;9&quot; refY=&quot;5&quot; markerWidth=&quot;8&quot; markerHeight=&quot;8&quot; markerUnits=&quot;userSpaceOnUse&quot; orient=&quot;auto&quot;&gt;&lt;path d=&quot;M0 0 L10 5 L0 10 Z&quot; class=&quot;rb-tip&quot; /&gt;&lt;/marker&gt;&lt;/defs&gt;&lt;a href=&quot;https://raw.githubusercontent.com/amnotyoung/overseas-procurement-100/e1903a86ffd90159e4b41c1d391ca2f399211e5b/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91%28%EC%95%84%EC%8B%9C%EC%95%84%20%EB%B0%8F%20%ED%83%9C%ED%8F%89%EC%96%91%EC%A7%80%EC%97%AD%29.pdf#page=112&quot; aria-label=&quot;수원부처·CDC/CRDB · 개발 수요 제출·검토 · 제출처 CDC/CRDB / 검토 기준 국가발전전략과 정책 우선순위 · 근거 보기&quot; tabindex=&quot;0&quot; data-diagram-node=&quot;P02&quot; id=&quot;cambodia-oda-project-pipeline-wide-P02&quot; class=&quot;rb-link&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;&lt;rect x=&quot;14&quot; y=&quot;358&quot; width=&quot;698&quot; rx=&quot;9&quot; class=&quot;rb-card&quot; height=&quot;214&quot; /&gt;&lt;text x=&quot;34&quot; y=&quot;391&quot; font-size=&quot;23&quot; class=&quot;rb-name&quot;&gt;&lt;tspan x=&quot;34&quot; dy=&quot;0&quot;&gt;개발 수요 제출·검토&lt;/tspan&gt;&lt;/text&gt;&lt;g data-actor-step=&quot;P02&quot; data-diagram-actor=&quot;수원부처·CDC/CRDB&quot;&gt;&lt;text x=&quot;34&quot; y=&quot;415&quot; font-size=&quot;15&quot; class=&quot;rb-actor&quot;&gt;&lt;tspan x=&quot;34&quot; dy=&quot;0&quot;&gt;수원부처·CDC/CRDB&lt;/tspan&gt;&lt;/text&gt;&lt;/g&gt;&lt;g data-diagram-fact=&quot;P02&quot;&gt;&lt;line x1=&quot;34&quot; x2=&quot;692&quot; y1=&quot;429&quot; y2=&quot;429&quot; class=&quot;rb-rule&quot; /&gt;&lt;text x=&quot;34&quot; y=&quot;452&quot; font-size=&quot;15&quot; class=&quot;rb-label&quot;&gt;&lt;tspan x=&quot;34&quot; dy=&quot;0&quot;&gt;제출처&lt;/tspan&gt;&lt;/text&gt;&lt;text x=&quot;210&quot; y=&quot;454&quot; font-size=&quot;18&quot; class=&quot;rb-value&quot;&gt;&lt;tspan x=&quot;210&quot; dy=&quot;0&quot;&gt;CDC/CRDB&lt;/tspan&gt;&lt;/text&gt;&lt;/g&gt;&lt;g data-diagram-fact=&quot;P02&quot;&gt;&lt;line x1=&quot;34&quot; x2=&quot;692&quot; y1=&quot;467&quot; y2=&quot;467&quot; class=&quot;rb-rule&quot; /&gt;&lt;text x=&quot;34&quot; y=&quot;490&quot; font-size=&quot;15&quot; class=&quot;rb-label&quot;&gt;&lt;tspan x=&quot;34&quot; dy=&quot;0&quot;&gt;검토 기준&lt;/tspan&gt;&lt;/text&gt;&lt;text x=&quot;210&quot; y=&quot;492&quot; font-size=&quot;18&quot; class=&quot;rb-value&quot;&gt;&lt;tspan x=&quot;210&quot; dy=&quot;0&quot;&gt;국가발전전략과 정책 우선순위&lt;/tspan&gt;&lt;/text&gt;&lt;/g&gt;&lt;text x=&quot;34&quot; y=&quot;524&quot; font-size=&quot;15&quot; class=&quot;rb-cite&quot;&gt;&lt;tspan x=&quot;34&quot; dy=&quot;0&quot;&gt;PDF 112면&lt;/tspan&gt;&lt;/text&gt;&lt;/a&gt;&lt;g&gt;&lt;rect x=&quot;15&quot; y=&quot;536&quot; width=&quot;696&quot; height=&quot;36&quot; rx=&quot;4&quot; class=&quot;rb-result&quot; /&gt;&lt;a href=&quot;https://raw.githubusercontent.com/amnotyoung/overseas-procurement-100/e1903a86ffd90159e4b41c1d391ca2f399211e5b/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91%28%EC%95%84%EC%8B%9C%EC%95%84%20%EB%B0%8F%20%ED%83%9C%ED%8F%89%EC%96%91%EC%A7%80%EC%97%AD%29.pdf#page=112&quot; aria-label=&quot;검토한 수요 전달 · 연결 근거 보기&quot; tabindex=&quot;0&quot; data-diagram-edge=&quot;P02-P04&quot; data-source=&quot;P02&quot; data-target=&quot;P04&quot; class=&quot;rb-link&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;&lt;rect x=&quot;31&quot; y=&quot;536&quot; width=&quot;325&quot; height=&quot;36&quot; class=&quot;rb-hit&quot; /&gt;&lt;text x=&quot;34&quot; y=&quot;560&quot; font-size=&quot;16&quot; class=&quot;rb-condition&quot;&gt;&lt;tspan x=&quot;34&quot; dy=&quot;0&quot;&gt;검토한 수요 전달&lt;/tspan&gt;&lt;/text&gt;&lt;/a&gt;&lt;a href=&quot;#cambodia-oda-project-pipeline-wide-P04&quot; aria-label=&quot;개발협력 파트너에 수요 제출 단계로 이동&quot; tabindex=&quot;0&quot; data-diagram-jump=&quot;P02-P04&quot; class=&quot;rb-link&quot;&gt;&lt;rect x=&quot;362&quot; y=&quot;542&quot; width=&quot;331&quot; height=&quot;30&quot; class=&quot;rb-hit&quot; /&gt;&lt;text x=&quot;365&quot; y=&quot;560&quot; font-size=&quot;16&quot; class=&quot;rb-destination&quot;&gt;&lt;tspan x=&quot;365&quot; dy=&quot;0&quot;&gt;→ 개발협력 파트너에 수요 제출&lt;/tspan&gt;&lt;/text&gt;&lt;/a&gt;&lt;/g&gt;&lt;a href=&quot;https://raw.githubusercontent.com/amnotyoung/overseas-procurement-100/e1903a86ffd90159e4b41c1d391ca2f399211e5b/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91%28%EC%95%84%EC%8B%9C%EC%95%84%20%EB%B0%8F%20%ED%83%9C%ED%8F%89%EC%96%91%EC%A7%80%EC%97%AD%29.pdf#page=112&quot; aria-label=&quot;CDC/CRDB · 개발협력 파트너에 수요 제출 · 전달 대상 해당 개발협력 파트너 / 사전 협의 필요하면 제출 전에 협의한다 · 근거 보기&quot; tabindex=&quot;0&quot; data-diagram-node=&quot;P04&quot; id=&quot;cambodia-oda-project-pipeline-wide-P04&quot; class=&quot;rb-link&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;&lt;rect x=&quot;14&quot; y=&quot;592&quot; width=&quot;698&quot; rx=&quot;9&quot; class=&quot;rb-card&quot; height=&quot;214&quot; /&gt;&lt;text x=&quot;34&quot; y=&quot;625&quot; font-size=&quot;23&quot; class=&quot;rb-name&quot;&gt;&lt;tspan x=&quot;34&quot; dy=&quot;0&quot;&gt;개발협력 파트너에 수요 제출&lt;/tspan&gt;&lt;/text&gt;&lt;g data-actor-step=&quot;P04&quot; data-diagram-actor=&quot;CDC/CRDB&quot;&gt;&lt;text x=&quot;34&quot; y=&quot;649&quot; font-size=&quot;15&quot; class=&quot;rb-actor&quot;&gt;&lt;tspan x=&quot;34&quot; dy=&quot;0&quot;&gt;CDC/CRDB&lt;/tspan&gt;&lt;/text&gt;&lt;/g&gt;&lt;g data-diagram-fact=&quot;P04&quot;&gt;&lt;line x1=&quot;34&quot; x2=&quot;692&quot; y1=&quot;663&quot; y2=&quot;663&quot; class=&quot;rb-rule&quot; /&gt;&lt;text x=&quot;34&quot; y=&quot;686&quot; font-size=&quot;15&quot; class=&quot;rb-label&quot;&gt;&lt;tspan x=&quot;34&quot; dy=&quot;0&quot;&gt;전달 대상&lt;/tspan&gt;&lt;/text&gt;&lt;text x=&quot;210&quot; y=&quot;688&quot; font-size=&quot;18&quot; class=&quot;rb-value&quot;&gt;&lt;tspan x=&quot;210&quot; dy=&quot;0&quot;&gt;해당 개발협력 파트너&lt;/tspan&gt;&lt;/text&gt;&lt;/g&gt;&lt;g data-diagram-fact=&quot;P04&quot;&gt;&lt;line x1=&quot;34&quot; x2=&quot;692&quot; y1=&quot;701&quot; y2=&quot;701&quot; class=&quot;rb-rule&quot; /&gt;&lt;text x=&quot;34&quot; y=&quot;724&quot; font-size=&quot;15&quot; class=&quot;rb-label&quot;&gt;&lt;tspan x=&quot;34&quot; dy=&quot;0&quot;&gt;사전 협의&lt;/tspan&gt;&lt;/text&gt;&lt;text x=&quot;210&quot; y=&quot;726&quot; font-size=&quot;18&quot; class=&quot;rb-value&quot;&gt;&lt;tspan x=&quot;210&quot; dy=&quot;0&quot;&gt;필요하면 제출 전에 협의한다&lt;/tspan&gt;&lt;/text&gt;&lt;/g&gt;&lt;text x=&quot;34&quot; y=&quot;758&quot; font-size=&quot;15&quot; class=&quot;rb-cite&quot;&gt;&lt;tspan x=&quot;34&quot; dy=&quot;0&quot;&gt;PDF 112면&lt;/tspan&gt;&lt;/text&gt;&lt;/a&gt;&lt;g&gt;&lt;rect x=&quot;15&quot; y=&quot;770&quot; width=&quot;696&quot; height=&quot;36&quot; rx=&quot;4&quot; class=&quot;rb-result&quot; /&gt;&lt;a href=&quot;https://raw.githubusercontent.com/amnotyoung/overseas-procurement-100/e1903a86ffd90159e4b41c1d391ca2f399211e5b/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91%28%EC%95%84%EC%8B%9C%EC%95%84%20%EB%B0%8F%20%ED%83%9C%ED%8F%89%EC%96%91%EC%A7%80%EC%97%AD%29.pdf#page=112&quot; aria-label=&quot;개발협력 파트너가 수요를 받으면 · 연결 근거 보기&quot; tabindex=&quot;0&quot; data-diagram-edge=&quot;P04-P05&quot; data-source=&quot;P04&quot; data-target=&quot;P05&quot; class=&quot;rb-link&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;&lt;rect x=&quot;31&quot; y=&quot;770&quot; width=&quot;325&quot; height=&quot;36&quot; class=&quot;rb-hit&quot; /&gt;&lt;text x=&quot;34&quot; y=&quot;794&quot; font-size=&quot;16&quot; class=&quot;rb-condition&quot;&gt;&lt;tspan x=&quot;34&quot; dy=&quot;0&quot;&gt;개발협력 파트너가 수요를 받으면&lt;/tspan&gt;&lt;/text&gt;&lt;/a&gt;&lt;a href=&quot;#cambodia-oda-project-pipeline-wide-P05&quot; aria-label=&quot;선정 결과 통지 단계로 이동&quot; tabindex=&quot;0&quot; data-diagram-jump=&quot;P04-P05&quot; class=&quot;rb-link&quot;&gt;&lt;rect x=&quot;362&quot; y=&quot;776&quot; width=&quot;331&quot; height=&quot;30&quot; class=&quot;rb-hit&quot; /&gt;&lt;text x=&quot;365&quot; y=&quot;794&quot; font-size=&quot;16&quot; class=&quot;rb-destination&quot;&gt;&lt;tspan x=&quot;365&quot; dy=&quot;0&quot;&gt;→ 선정 결과 통지&lt;/tspan&gt;&lt;/text&gt;&lt;/a&gt;&lt;/g&gt;&lt;a href=&quot;https://raw.githubusercontent.com/amnotyoung/overseas-procurement-100/e1903a86ffd90159e4b41c1d391ca2f399211e5b/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91%28%EC%95%84%EC%8B%9C%EC%95%84%20%EB%B0%8F%20%ED%83%9C%ED%8F%89%EC%96%91%EC%A7%80%EC%97%AD%29.pdf#page=112&quot; aria-label=&quot;개발협력 파트너·KOICA · 선정 결과 통지 · 파트너의 후속 업무 내부 선정 절차를 시작한다 / 수원부처·기관 단계별 결과 / 수원총괄기관 취합한 결과 · 근거 보기&quot; tabindex=&quot;0&quot; data-diagram-node=&quot;P05&quot; id=&quot;cambodia-oda-project-pipeline-wide-P05&quot; class=&quot;rb-link&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;&lt;rect x=&quot;14&quot; y=&quot;826&quot; width=&quot;698&quot; rx=&quot;9&quot; class=&quot;rb-card&quot; height=&quot;216&quot; /&gt;&lt;text x=&quot;34&quot; y=&quot;859&quot; font-size=&quot;23&quot; class=&quot;rb-name&quot;&gt;&lt;tspan x=&quot;34&quot; dy=&quot;0&quot;&gt;선정 결과 통지&lt;/tspan&gt;&lt;/text&gt;&lt;g data-actor-step=&quot;P05&quot; data-diagram-actor=&quot;개발협력 파트너·KOICA&quot;&gt;&lt;text x=&quot;34&quot; y=&quot;883&quot; font-size=&quot;15&quot; class=&quot;rb-actor&quot;&gt;&lt;tspan x=&quot;34&quot; dy=&quot;0&quot;&gt;개발협력 파트너·KOICA&lt;/tspan&gt;&lt;/text&gt;&lt;/g&gt;&lt;g data-diagram-fact=&quot;P05&quot;&gt;&lt;line x1=&quot;34&quot; x2=&quot;692&quot; y1=&quot;897&quot; y2=&quot;897&quot; class=&quot;rb-rule&quot; /&gt;&lt;text x=&quot;34&quot; y=&quot;920&quot; font-size=&quot;15&quot; class=&quot;rb-label&quot;&gt;&lt;tspan x=&quot;34&quot; dy=&quot;0&quot;&gt;파트너의 후속 업무&lt;/tspan&gt;&lt;/text&gt;&lt;text x=&quot;210&quot; y=&quot;922&quot; font-size=&quot;18&quot; class=&quot;rb-value&quot;&gt;&lt;tspan x=&quot;210&quot; dy=&quot;0&quot;&gt;내부 선정 절차를 시작한다&lt;/tspan&gt;&lt;/text&gt;&lt;/g&gt;&lt;g data-diagram-fact=&quot;P05&quot;&gt;&lt;line x1=&quot;34&quot; x2=&quot;692&quot; y1=&quot;935&quot; y2=&quot;935&quot; class=&quot;rb-rule&quot; /&gt;&lt;text x=&quot;34&quot; y=&quot;958&quot; font-size=&quot;15&quot; class=&quot;rb-label&quot;&gt;&lt;tspan x=&quot;34&quot; dy=&quot;0&quot;&gt;수원부처·기관&lt;/tspan&gt;&lt;/text&gt;&lt;text x=&quot;210&quot; y=&quot;960&quot; font-size=&quot;18&quot; class=&quot;rb-value&quot;&gt;&lt;tspan x=&quot;210&quot; dy=&quot;0&quot;&gt;단계별 결과&lt;/tspan&gt;&lt;/text&gt;&lt;/g&gt;&lt;g data-diagram-fact=&quot;P05&quot;&gt;&lt;line x1=&quot;34&quot; x2=&quot;692&quot; y1=&quot;973&quot; y2=&quot;973&quot; class=&quot;rb-rule&quot; /&gt;&lt;text x=&quot;34&quot; y=&quot;996&quot; font-size=&quot;15&quot; class=&quot;rb-label&quot;&gt;&lt;tspan x=&quot;34&quot; dy=&quot;0&quot;&gt;수원총괄기관&lt;/tspan&gt;&lt;/text&gt;&lt;text x=&quot;210&quot; y=&quot;998&quot; font-size=&quot;18&quot; class=&quot;rb-value&quot;&gt;&lt;tspan x=&quot;210&quot; dy=&quot;0&quot;&gt;취합한 결과&lt;/tspan&gt;&lt;/text&gt;&lt;/g&gt;&lt;text x=&quot;34&quot; y=&quot;1030&quot; font-size=&quot;15&quot; class=&quot;rb-cite&quot;&gt;&lt;tspan x=&quot;34&quot; dy=&quot;0&quot;&gt;PDF 112면&lt;/tspan&gt;&lt;/text&gt;&lt;/a&gt;&lt;a href=&quot;https://raw.githubusercontent.com/amnotyoung/overseas-procurement-100/e1903a86ffd90159e4b41c1d391ca2f399211e5b/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91%28%EC%95%84%EC%8B%9C%EC%95%84%20%EB%B0%8F%20%ED%83%9C%ED%8F%89%EC%96%91%EC%A7%80%EC%97%AD%29.pdf#page=112&quot; aria-label=&quot;검토한 수요 전달&quot; tabindex=&quot;-1&quot; data-diagram-route=&quot;P02-P04&quot; aria-hidden=&quot;true&quot; class=&quot;rb-link&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;&lt;path d=&quot;M713 554 H720 V604 H714&quot; class=&quot;rb-flow-hit&quot; /&gt;&lt;path d=&quot;M713 554 H720 V604 H714&quot; marker-end=&quot;url(#flow-cambodia-oda-project-pipeline-wide)&quot; class=&quot;rb-flow&quot; /&gt;&lt;/a&gt;&lt;a href=&quot;https://raw.githubusercontent.com/amnotyoung/overseas-procurement-100/e1903a86ffd90159e4b41c1d391ca2f399211e5b/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91%28%EC%95%84%EC%8B%9C%EC%95%84%20%EB%B0%8F%20%ED%83%9C%ED%8F%89%EC%96%91%EC%A7%80%EC%97%AD%29.pdf#page=112&quot; aria-label=&quot;개발협력 파트너가 수요를 받으면&quot; tabindex=&quot;-1&quot; data-diagram-route=&quot;P04-P05&quot; aria-hidden=&quot;true&quot; class=&quot;rb-link&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;&lt;path d=&quot;M713 788 H732 V838 H714&quot; class=&quot;rb-flow-hit&quot; /&gt;&lt;path d=&quot;M713 788 H732 V838 H714&quot; marker-end=&quot;url(#flow-cambodia-oda-project-pipeline-wide)&quot; class=&quot;rb-flow&quot; /&gt;&lt;/a&gt;&lt;a href=&quot;https://raw.githubusercontent.com/amnotyoung/overseas-procurement-100/e1903a86ffd90159e4b41c1d391ca2f399211e5b/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91%28%EC%95%84%EC%8B%9C%EC%95%84%20%EB%B0%8F%20%ED%83%9C%ED%8F%89%EC%96%91%EC%A7%80%EC%97%AD%29.pdf&quot; aria-label=&quot;2026 국가별 개발협력사업 참여전략 자료집 — 아시아 및 태평양 지역 원문&quot; class=&quot;rb-link&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;&lt;text x=&quot;19&quot; y=&quot;1077&quot; font-size=&quot;15&quot; class=&quot;rb-cite&quot;&gt;&lt;tspan x=&quot;19&quot; dy=&quot;0&quot;&gt;2026 국가별 개발협력사업 참여전략 자료집 — 아시아 및 태평양 지역 · 2026년판&lt;/tspan&gt;&lt;/text&gt;&lt;/a&gt;&lt;text x=&quot;19&quot; y=&quot;1096&quot; font-size=&quot;12&quot; class=&quot;rb-foot&quot;&gt;&lt;tspan x=&quot;19&quot; dy=&quot;0&quot;&gt;원문 대조 2026-12-03&lt;/tspan&gt;&lt;/text&gt;&lt;/svg&gt;&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; width=&quot;345&quot; data-reviewed-diagram=&quot;cambodia-oda-project-pipeline&quot; data-layout=&quot;narrow&quot; class=&quot;reviewed-svg&quot; role=&quot;group&quot; aria-labelledby=&quot;map-title-cambodia-oda-project-pipeline-narrow map-desc-cambodia-oda-project-pipeline-narrow&quot; font-family=&quot;-apple-system, BlinkMacSystemFont, &#x27;Apple SD Gothic Neo&#x27;, &#x27;Noto Sans KR&#x27;, sans-serif&quot; height=&quot;1371&quot; viewBox=&quot;0 0 345 1371&quot;&gt;&lt;title id=&quot;map-title-cambodia-oda-project-pipeline-narrow&quot;&gt;캄보디아 KOICA 사업형성 업무구조도&lt;/title&gt;&lt;desc id=&quot;map-desc-cambodia-oda-project-pipeline-narrow&quot;&gt;KOICA 2026년 참여전략 자료집의 캄보디아 편에서 확인한 사업형성 안내. 해당 판본에 기재된 기관·행위에 한정한다.&lt;/desc&gt;&lt;style&gt;.rb-bg,.rb-card{fill:var(--bg,#fff)}.rb-card{stroke:var(--line,#c8d7d0);stroke-width:1.2}
-.rb-rule{stroke:var(--line,#d5dfd9)}
-.rb-title,.rb-name,.rb-value{fill:var(--fg,#172b23)}.rb-title,.rb-name{font-weight:750}
-.rb-value{font-weight:500}.rb-value[data-number]{fill:var(--key,#186541);font-weight:750}
-.rb-actor,.rb-condition,.rb-destination{fill:var(--key,#186541);font-weight:650}
-.rb-overview-card{fill:var(--key-bg,#e7f2ec);stroke:var(--key,#186541);stroke-opacity:.28}
-.rb-link:hover .rb-overview-card,.rb-link:focus .rb-overview-card{stroke-opacity:1;stroke-width:2}
-.rb-label,.rb-cite,.rb-foot{fill:var(--muted,#4a6155)}.rb-label{font-weight:650}
-.rb-link{cursor:pointer;text-decoration:none}.rb-link:focus .rb-card,.rb-link:hover .rb-card{stroke:var(--key,#186541);stroke-width:2.5}
-.rb-link:focus .rb-condition,.rb-link:hover .rb-condition,.rb-link:focus .rb-destination,.rb-link:hover .rb-destination{text-decoration:underline}
-.rb-flow{fill:none;stroke:var(--key,#21704e);stroke-width:2;stroke-linejoin:round}.rb-tip{fill:var(--key,#21704e)}
-.rb-flow-hit{fill:none;stroke:transparent;stroke-width:14;pointer-events:stroke}.rb-hit{fill:transparent;pointer-events:all}
-.rb-result{fill:var(--key-bg,#e7f2ec)}&lt;/style&gt;&lt;rect width=&quot;100%&quot; height=&quot;100%&quot; class=&quot;rb-bg&quot; /&gt;&lt;text x=&quot;11&quot; y=&quot;27&quot; font-size=&quot;21&quot; class=&quot;rb-title&quot;&gt;&lt;tspan x=&quot;11&quot; dy=&quot;0&quot;&gt;캄보디아 KOICA 사업형성&lt;/tspan&gt;&lt;/text&gt;&lt;text x=&quot;11&quot; y=&quot;52&quot; font-size=&quot;13&quot; class=&quot;rb-foot&quot;&gt;&lt;tspan x=&quot;11&quot; dy=&quot;0&quot;&gt;KOICA 2026년 참여전략 자료집의 캄보디아&lt;/tspan&gt;&lt;tspan x=&quot;11&quot; dy=&quot;18&quot;&gt;편에서 확인한 사업형성 안내. 해당 판본에&lt;/tspan&gt;&lt;tspan x=&quot;11&quot; dy=&quot;18&quot;&gt;기재된 기관·행위에 한정한다.&lt;/tspan&gt;&lt;/text&gt;&lt;g data-diagram-overview=&quot;decisions&quot; role=&quot;group&quot; aria-label=&quot;주요 판단 기준&quot;&gt;&lt;text x=&quot;11&quot; y=&quot;121&quot; font-size=&quot;14&quot; class=&quot;rb-actor&quot;&gt;&lt;tspan x=&quot;11&quot; dy=&quot;0&quot;&gt;주요 판단 기준&lt;/tspan&gt;&lt;/text&gt;&lt;a href=&quot;#cambodia-oda-project-pipeline-narrow-P02&quot; aria-label=&quot;개발 수요 제출·검토 상세로 이동&quot; tabindex=&quot;0&quot; data-diagram-summary=&quot;P02&quot; class=&quot;rb-link&quot;&gt;&lt;rect x=&quot;6&quot; y=&quot;131&quot; width=&quot;333&quot; rx=&quot;7&quot; class=&quot;rb-overview-card&quot; height=&quot;79&quot; /&gt;&lt;text x=&quot;17&quot; y=&quot;155&quot; font-size=&quot;16&quot; class=&quot;rb-name&quot;&gt;&lt;tspan x=&quot;17&quot; dy=&quot;0&quot;&gt;개발 수요 제출·검토&lt;/tspan&gt;&lt;/text&gt;&lt;g data-overview-fact=&quot;검토 기준&quot;&gt;&lt;text x=&quot;17&quot; y=&quot;177&quot; font-size=&quot;13&quot; class=&quot;rb-label&quot;&gt;&lt;tspan x=&quot;17&quot; dy=&quot;0&quot;&gt;검토 기준&lt;/tspan&gt;&lt;/text&gt;&lt;text x=&quot;17&quot; y=&quot;195&quot; font-size=&quot;14&quot; class=&quot;rb-actor&quot;&gt;&lt;tspan x=&quot;17&quot; dy=&quot;0&quot;&gt;국가발전전략과 정책 우선순위&lt;/tspan&gt;&lt;/text&gt;&lt;/g&gt;&lt;/a&gt;&lt;a href=&quot;#cambodia-oda-project-pipeline-narrow-P04&quot; aria-label=&quot;개발협력 파트너에 수요 제출 상세로 이동&quot; tabindex=&quot;0&quot; data-diagram-summary=&quot;P04&quot; class=&quot;rb-link&quot;&gt;&lt;rect x=&quot;6&quot; y=&quot;218&quot; width=&quot;333&quot; rx=&quot;7&quot; class=&quot;rb-overview-card&quot; height=&quot;79&quot; /&gt;&lt;text x=&quot;17&quot; y=&quot;242&quot; font-size=&quot;16&quot; class=&quot;rb-name&quot;&gt;&lt;tspan x=&quot;17&quot; dy=&quot;0&quot;&gt;개발협력 파트너에 수요 제출&lt;/tspan&gt;&lt;/text&gt;&lt;g data-overview-fact=&quot;전달 대상&quot;&gt;&lt;text x=&quot;17&quot; y=&quot;264&quot; font-size=&quot;13&quot; class=&quot;rb-label&quot;&gt;&lt;tspan x=&quot;17&quot; dy=&quot;0&quot;&gt;전달 대상&lt;/tspan&gt;&lt;/text&gt;&lt;text x=&quot;17&quot; y=&quot;282&quot; font-size=&quot;14&quot; class=&quot;rb-actor&quot;&gt;&lt;tspan x=&quot;17&quot; dy=&quot;0&quot;&gt;해당 개발협력 파트너&lt;/tspan&gt;&lt;/text&gt;&lt;/g&gt;&lt;/a&gt;&lt;a href=&quot;#cambodia-oda-project-pipeline-narrow-P05&quot; aria-label=&quot;선정 결과 통지 상세로 이동&quot; tabindex=&quot;0&quot; data-diagram-summary=&quot;P05&quot; class=&quot;rb-link&quot;&gt;&lt;rect x=&quot;6&quot; y=&quot;305&quot; width=&quot;333&quot; rx=&quot;7&quot; class=&quot;rb-overview-card&quot; height=&quot;119&quot; /&gt;&lt;text x=&quot;17&quot; y=&quot;329&quot; font-size=&quot;16&quot; class=&quot;rb-name&quot;&gt;&lt;tspan x=&quot;17&quot; dy=&quot;0&quot;&gt;선정 결과 통지&lt;/tspan&gt;&lt;/text&gt;&lt;g data-overview-fact=&quot;수원부처·기관&quot;&gt;&lt;text x=&quot;17&quot; y=&quot;351&quot; font-size=&quot;13&quot; class=&quot;rb-label&quot;&gt;&lt;tspan x=&quot;17&quot; dy=&quot;0&quot;&gt;수원부처·기관&lt;/tspan&gt;&lt;/text&gt;&lt;text x=&quot;17&quot; y=&quot;369&quot; font-size=&quot;14&quot; class=&quot;rb-actor&quot;&gt;&lt;tspan x=&quot;17&quot; dy=&quot;0&quot;&gt;단계별 결과&lt;/tspan&gt;&lt;/text&gt;&lt;/g&gt;&lt;g data-overview-fact=&quot;수원총괄기관&quot;&gt;&lt;text x=&quot;17&quot; y=&quot;391&quot; font-size=&quot;13&quot; class=&quot;rb-label&quot;&gt;&lt;tspan x=&quot;17&quot; dy=&quot;0&quot;&gt;수원총괄기관&lt;/tspan&gt;&lt;/text&gt;&lt;text x=&quot;17&quot; y=&quot;409&quot; font-size=&quot;14&quot; class=&quot;rb-actor&quot;&gt;&lt;tspan x=&quot;17&quot; dy=&quot;0&quot;&gt;취합한 결과&lt;/tspan&gt;&lt;/text&gt;&lt;/g&gt;&lt;/a&gt;&lt;/g&gt;&lt;defs&gt;&lt;marker id=&quot;flow-cambodia-oda-project-pipeline-narrow&quot; viewBox=&quot;0 0 10 10&quot; refX=&quot;9&quot; refY=&quot;5&quot; markerWidth=&quot;8&quot; markerHeight=&quot;8&quot; markerUnits=&quot;userSpaceOnUse&quot; orient=&quot;auto&quot;&gt;&lt;path d=&quot;M0 0 L10 5 L0 10 Z&quot; class=&quot;rb-tip&quot; /&gt;&lt;/marker&gt;&lt;/defs&gt;&lt;a href=&quot;https://raw.githubusercontent.com/amnotyoung/overseas-procurement-100/e1903a86ffd90159e4b41c1d391ca2f399211e5b/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91%28%EC%95%84%EC%8B%9C%EC%95%84%20%EB%B0%8F%20%ED%83%9C%ED%8F%89%EC%96%91%EC%A7%80%EC%97%AD%29.pdf#page=112&quot; aria-label=&quot;수원부처·CDC/CRDB · 개발 수요 제출·검토 · 제출처 CDC/CRDB / 검토 기준 국가발전전략과 정책 우선순위 · 근거 보기&quot; tabindex=&quot;0&quot; data-diagram-node=&quot;P02&quot; id=&quot;cambodia-oda-project-pipeline-narrow-P02&quot; class=&quot;rb-link&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;&lt;rect x=&quot;6&quot; y=&quot;441&quot; width=&quot;309&quot; rx=&quot;9&quot; class=&quot;rb-card&quot; height=&quot;265&quot; /&gt;&lt;text x=&quot;18&quot; y=&quot;472&quot; font-size=&quot;21&quot; class=&quot;rb-name&quot;&gt;&lt;tspan x=&quot;18&quot; dy=&quot;0&quot;&gt;개발 수요 제출·검토&lt;/tspan&gt;&lt;/text&gt;&lt;g data-actor-step=&quot;P02&quot; data-diagram-actor=&quot;수원부처·CDC/CRDB&quot;&gt;&lt;text x=&quot;18&quot; y=&quot;494&quot; font-size=&quot;13&quot; class=&quot;rb-actor&quot;&gt;&lt;tspan x=&quot;18&quot; dy=&quot;0&quot;&gt;수원부처·CDC/CRDB&lt;/tspan&gt;&lt;/text&gt;&lt;/g&gt;&lt;g data-diagram-fact=&quot;P02&quot;&gt;&lt;line x1=&quot;18&quot; x2=&quot;303&quot; y1=&quot;508&quot; y2=&quot;508&quot; class=&quot;rb-rule&quot; /&gt;&lt;text x=&quot;18&quot; y=&quot;529&quot; font-size=&quot;13&quot; class=&quot;rb-label&quot;&gt;&lt;tspan x=&quot;18&quot; dy=&quot;0&quot;&gt;제출처&lt;/tspan&gt;&lt;/text&gt;&lt;text x=&quot;18&quot; y=&quot;552&quot; font-size=&quot;17&quot; class=&quot;rb-value&quot;&gt;&lt;tspan x=&quot;18&quot; dy=&quot;0&quot;&gt;CDC/CRDB&lt;/tspan&gt;&lt;/text&gt;&lt;/g&gt;&lt;g data-diagram-fact=&quot;P02&quot;&gt;&lt;line x1=&quot;18&quot; x2=&quot;303&quot; y1=&quot;565&quot; y2=&quot;565&quot; class=&quot;rb-rule&quot; /&gt;&lt;text x=&quot;18&quot; y=&quot;586&quot; font-size=&quot;13&quot; class=&quot;rb-label&quot;&gt;&lt;tspan x=&quot;18&quot; dy=&quot;0&quot;&gt;검토 기준&lt;/tspan&gt;&lt;/text&gt;&lt;text x=&quot;18&quot; y=&quot;609&quot; font-size=&quot;17&quot; class=&quot;rb-value&quot;&gt;&lt;tspan x=&quot;18&quot; dy=&quot;0&quot;&gt;국가발전전략과 정책 우선순위&lt;/tspan&gt;&lt;/text&gt;&lt;/g&gt;&lt;text x=&quot;18&quot; y=&quot;639&quot; font-size=&quot;13&quot; class=&quot;rb-cite&quot;&gt;&lt;tspan x=&quot;18&quot; dy=&quot;0&quot;&gt;PDF 112면&lt;/tspan&gt;&lt;/text&gt;&lt;/a&gt;&lt;g&gt;&lt;rect x=&quot;7&quot; y=&quot;651&quot; width=&quot;307&quot; height=&quot;55&quot; rx=&quot;4&quot; class=&quot;rb-result&quot; /&gt;&lt;a href=&quot;https://raw.githubusercontent.com/amnotyoung/overseas-procurement-100/e1903a86ffd90159e4b41c1d391ca2f399211e5b/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91%28%EC%95%84%EC%8B%9C%EC%95%84%20%EB%B0%8F%20%ED%83%9C%ED%8F%89%EC%96%91%EC%A7%80%EC%97%AD%29.pdf#page=112&quot; aria-label=&quot;검토한 수요 전달 · 연결 근거 보기&quot; tabindex=&quot;0&quot; data-diagram-edge=&quot;P02-P04&quot; data-source=&quot;P02&quot; data-target=&quot;P04&quot; class=&quot;rb-link&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;&lt;rect x=&quot;15&quot; y=&quot;651&quot; width=&quot;285&quot; height=&quot;24&quot; class=&quot;rb-hit&quot; /&gt;&lt;text x=&quot;18&quot; y=&quot;673&quot; font-size=&quot;14&quot; class=&quot;rb-condition&quot;&gt;&lt;tspan x=&quot;18&quot; dy=&quot;0&quot;&gt;검토한 수요 전달&lt;/tspan&gt;&lt;/text&gt;&lt;/a&gt;&lt;a href=&quot;#cambodia-oda-project-pipeline-narrow-P04&quot; aria-label=&quot;개발협력 파트너에 수요 제출 단계로 이동&quot; tabindex=&quot;0&quot; data-diagram-jump=&quot;P02-P04&quot; class=&quot;rb-link&quot;&gt;&lt;rect x=&quot;15&quot; y=&quot;678&quot; width=&quot;289&quot; height=&quot;28&quot; class=&quot;rb-hit&quot; /&gt;&lt;text x=&quot;18&quot; y=&quot;694&quot; font-size=&quot;14&quot; class=&quot;rb-destination&quot;&gt;&lt;tspan x=&quot;18&quot; dy=&quot;0&quot;&gt;→ 개발협력 파트너에 수요 제출&lt;/tspan&gt;&lt;/text&gt;&lt;/a&gt;&lt;/g&gt;&lt;a href=&quot;https://raw.githubusercontent.com/amnotyoung/overseas-procurement-100/e1903a86ffd90159e4b41c1d391ca2f399211e5b/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91%28%EC%95%84%EC%8B%9C%EC%95%84%20%EB%B0%8F%20%ED%83%9C%ED%8F%89%EC%96%91%EC%A7%80%EC%97%AD%29.pdf#page=112&quot; aria-label=&quot;CDC/CRDB · 개발협력 파트너에 수요 제출 · 전달 대상 해당 개발협력 파트너 / 사전 협의 필요하면 제출 전에 협의한다 · 근거 보기&quot; tabindex=&quot;0&quot; data-diagram-node=&quot;P04&quot; id=&quot;cambodia-oda-project-pipeline-narrow-P04&quot; class=&quot;rb-link&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;&lt;rect x=&quot;6&quot; y=&quot;722&quot; width=&quot;309&quot; rx=&quot;9&quot; class=&quot;rb-card&quot; height=&quot;291&quot; /&gt;&lt;text x=&quot;18&quot; y=&quot;753&quot; font-size=&quot;21&quot; class=&quot;rb-name&quot;&gt;&lt;tspan x=&quot;18&quot; dy=&quot;0&quot;&gt;개발협력 파트너에 수요&lt;/tspan&gt;&lt;tspan x=&quot;18&quot; dy=&quot;26&quot;&gt;제출&lt;/tspan&gt;&lt;/text&gt;&lt;g data-actor-step=&quot;P04&quot; data-diagram-actor=&quot;CDC/CRDB&quot;&gt;&lt;text x=&quot;18&quot; y=&quot;801&quot; font-size=&quot;13&quot; class=&quot;rb-actor&quot;&gt;&lt;tspan x=&quot;18&quot; dy=&quot;0&quot;&gt;CDC/CRDB&lt;/tspan&gt;&lt;/text&gt;&lt;/g&gt;&lt;g data-diagram-fact=&quot;P04&quot;&gt;&lt;line x1=&quot;18&quot; x2=&quot;303&quot; y1=&quot;815&quot; y2=&quot;815&quot; class=&quot;rb-rule&quot; /&gt;&lt;text x=&quot;18&quot; y=&quot;836&quot; font-size=&quot;13&quot; class=&quot;rb-label&quot;&gt;&lt;tspan x=&quot;18&quot; dy=&quot;0&quot;&gt;전달 대상&lt;/tspan&gt;&lt;/text&gt;&lt;text x=&quot;18&quot; y=&quot;859&quot; font-size=&quot;17&quot; class=&quot;rb-value&quot;&gt;&lt;tspan x=&quot;18&quot; dy=&quot;0&quot;&gt;해당 개발협력 파트너&lt;/tspan&gt;&lt;/text&gt;&lt;/g&gt;&lt;g data-diagram-fact=&quot;P04&quot;&gt;&lt;line x1=&quot;18&quot; x2=&quot;303&quot; y1=&quot;872&quot; y2=&quot;872&quot; class=&quot;rb-rule&quot; /&gt;&lt;text x=&quot;18&quot; y=&quot;893&quot; font-size=&quot;13&quot; class=&quot;rb-label&quot;&gt;&lt;tspan x=&quot;18&quot; dy=&quot;0&quot;&gt;사전 협의&lt;/tspan&gt;&lt;/text&gt;&lt;text x=&quot;18&quot; y=&quot;916&quot; font-size=&quot;17&quot; class=&quot;rb-value&quot;&gt;&lt;tspan x=&quot;18&quot; dy=&quot;0&quot;&gt;필요하면 제출 전에 협의한다&lt;/tspan&gt;&lt;/text&gt;&lt;/g&gt;&lt;text x=&quot;18&quot; y=&quot;946&quot; font-size=&quot;13&quot; class=&quot;rb-cite&quot;&gt;&lt;tspan x=&quot;18&quot; dy=&quot;0&quot;&gt;PDF 112면&lt;/tspan&gt;&lt;/text&gt;&lt;/a&gt;&lt;g&gt;&lt;rect x=&quot;7&quot; y=&quot;958&quot; width=&quot;307&quot; height=&quot;55&quot; rx=&quot;4&quot; class=&quot;rb-result&quot; /&gt;&lt;a href=&quot;https://raw.githubusercontent.com/amnotyoung/overseas-procurement-100/e1903a86ffd90159e4b41c1d391ca2f399211e5b/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91%28%EC%95%84%EC%8B%9C%EC%95%84%20%EB%B0%8F%20%ED%83%9C%ED%8F%89%EC%96%91%EC%A7%80%EC%97%AD%29.pdf#page=112&quot; aria-label=&quot;개발협력 파트너가 수요를 받으면 · 연결 근거 보기&quot; tabindex=&quot;0&quot; data-diagram-edge=&quot;P04-P05&quot; data-source=&quot;P04&quot; data-target=&quot;P05&quot; class=&quot;rb-link&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;&lt;rect x=&quot;15&quot; y=&quot;958&quot; width=&quot;285&quot; height=&quot;24&quot; class=&quot;rb-hit&quot; /&gt;&lt;text x=&quot;18&quot; y=&quot;980&quot; font-size=&quot;14&quot; class=&quot;rb-condition&quot;&gt;&lt;tspan x=&quot;18&quot; dy=&quot;0&quot;&gt;개발협력 파트너가 수요를 받으면&lt;/tspan&gt;&lt;/text&gt;&lt;/a&gt;&lt;a href=&quot;#cambodia-oda-project-pipeline-narrow-P05&quot; aria-label=&quot;선정 결과 통지 단계로 이동&quot; tabindex=&quot;0&quot; data-diagram-jump=&quot;P04-P05&quot; class=&quot;rb-link&quot;&gt;&lt;rect x=&quot;15&quot; y=&quot;985&quot; width=&quot;289&quot; height=&quot;28&quot; class=&quot;rb-hit&quot; /&gt;&lt;text x=&quot;18&quot; y=&quot;1001&quot; font-size=&quot;14&quot; class=&quot;rb-destination&quot;&gt;&lt;tspan x=&quot;18&quot; dy=&quot;0&quot;&gt;→ 선정 결과 통지&lt;/tspan&gt;&lt;/text&gt;&lt;/a&gt;&lt;/g&gt;&lt;a href=&quot;https://raw.githubusercontent.com/amnotyoung/overseas-procurement-100/e1903a86ffd90159e4b41c1d391ca2f399211e5b/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91%28%EC%95%84%EC%8B%9C%EC%95%84%20%EB%B0%8F%20%ED%83%9C%ED%8F%89%EC%96%91%EC%A7%80%EC%97%AD%29.pdf#page=112&quot; aria-label=&quot;개발협력 파트너·KOICA · 선정 결과 통지 · 파트너의 후속 업무 내부 선정 절차를 시작한다 / 수원부처·기관 단계별 결과 / 수원총괄기관 취합한 결과 · 근거 보기&quot; tabindex=&quot;0&quot; data-diagram-node=&quot;P05&quot; id=&quot;cambodia-oda-project-pipeline-narrow-P05&quot; class=&quot;rb-link&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;&lt;rect x=&quot;6&quot; y=&quot;1029&quot; width=&quot;309&quot; rx=&quot;9&quot; class=&quot;rb-card&quot; height=&quot;267&quot; /&gt;&lt;text x=&quot;18&quot; y=&quot;1060&quot; font-size=&quot;21&quot; class=&quot;rb-name&quot;&gt;&lt;tspan x=&quot;18&quot; dy=&quot;0&quot;&gt;선정 결과 통지&lt;/tspan&gt;&lt;/text&gt;&lt;g data-actor-step=&quot;P05&quot; data-diagram-actor=&quot;개발협력 파트너·KOICA&quot;&gt;&lt;text x=&quot;18&quot; y=&quot;1082&quot; font-size=&quot;13&quot; class=&quot;rb-actor&quot;&gt;&lt;tspan x=&quot;18&quot; dy=&quot;0&quot;&gt;개발협력 파트너·KOICA&lt;/tspan&gt;&lt;/text&gt;&lt;/g&gt;&lt;g data-diagram-fact=&quot;P05&quot;&gt;&lt;line x1=&quot;18&quot; x2=&quot;303&quot; y1=&quot;1096&quot; y2=&quot;1096&quot; class=&quot;rb-rule&quot; /&gt;&lt;text x=&quot;18&quot; y=&quot;1117&quot; font-size=&quot;13&quot; class=&quot;rb-label&quot;&gt;&lt;tspan x=&quot;18&quot; dy=&quot;0&quot;&gt;파트너의 후속 업무&lt;/tspan&gt;&lt;/text&gt;&lt;text x=&quot;18&quot; y=&quot;1140&quot; font-size=&quot;17&quot; class=&quot;rb-value&quot;&gt;&lt;tspan x=&quot;18&quot; dy=&quot;0&quot;&gt;내부 선정 절차를 시작한다&lt;/tspan&gt;&lt;/text&gt;&lt;/g&gt;&lt;g data-diagram-fact=&quot;P05&quot;&gt;&lt;line x1=&quot;18&quot; x2=&quot;303&quot; y1=&quot;1153&quot; y2=&quot;1153&quot; class=&quot;rb-rule&quot; /&gt;&lt;text x=&quot;18&quot; y=&quot;1174&quot; font-size=&quot;13&quot; class=&quot;rb-label&quot;&gt;&lt;tspan x=&quot;18&quot; dy=&quot;0&quot;&gt;수원부처·기관&lt;/tspan&gt;&lt;/text&gt;&lt;text x=&quot;18&quot; y=&quot;1197&quot; font-size=&quot;17&quot; class=&quot;rb-value&quot;&gt;&lt;tspan x=&quot;18&quot; dy=&quot;0&quot;&gt;단계별 결과&lt;/tspan&gt;&lt;/text&gt;&lt;/g&gt;&lt;g data-diagram-fact=&quot;P05&quot;&gt;&lt;line x1=&quot;18&quot; x2=&quot;303&quot; y1=&quot;1210&quot; y2=&quot;1210&quot; class=&quot;rb-rule&quot; /&gt;&lt;text x=&quot;18&quot; y=&quot;1231&quot; font-size=&quot;13&quot; class=&quot;rb-label&quot;&gt;&lt;tspan x=&quot;18&quot; dy=&quot;0&quot;&gt;수원총괄기관&lt;/tspan&gt;&lt;/text&gt;&lt;text x=&quot;18&quot; y=&quot;1254&quot; font-size=&quot;17&quot; class=&quot;rb-value&quot;&gt;&lt;tspan x=&quot;18&quot; dy=&quot;0&quot;&gt;취합한 결과&lt;/tspan&gt;&lt;/text&gt;&lt;/g&gt;&lt;text x=&quot;18&quot; y=&quot;1284&quot; font-size=&quot;13&quot; class=&quot;rb-cite&quot;&gt;&lt;tspan x=&quot;18&quot; dy=&quot;0&quot;&gt;PDF 112면&lt;/tspan&gt;&lt;/text&gt;&lt;/a&gt;&lt;a href=&quot;https://raw.githubusercontent.com/amnotyoung/overseas-procurement-100/e1903a86ffd90159e4b41c1d391ca2f399211e5b/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91%28%EC%95%84%EC%8B%9C%EC%95%84%20%EB%B0%8F%20%ED%83%9C%ED%8F%89%EC%96%91%EC%A7%80%EC%97%AD%29.pdf#page=112&quot; aria-label=&quot;검토한 수요 전달&quot; tabindex=&quot;-1&quot; data-diagram-route=&quot;P02-P04&quot; aria-hidden=&quot;true&quot; class=&quot;rb-link&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;&lt;path d=&quot;M316 678 H323 V734 H317&quot; class=&quot;rb-flow-hit&quot; /&gt;&lt;path d=&quot;M316 678 H323 V734 H317&quot; marker-end=&quot;url(#flow-cambodia-oda-project-pipeline-narrow)&quot; class=&quot;rb-flow&quot; /&gt;&lt;/a&gt;&lt;a href=&quot;https://raw.githubusercontent.com/amnotyoung/overseas-procurement-100/e1903a86ffd90159e4b41c1d391ca2f399211e5b/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91%28%EC%95%84%EC%8B%9C%EC%95%84%20%EB%B0%8F%20%ED%83%9C%ED%8F%89%EC%96%91%EC%A7%80%EC%97%AD%29.pdf#page=112&quot; aria-label=&quot;개발협력 파트너가 수요를 받으면&quot; tabindex=&quot;-1&quot; data-diagram-route=&quot;P04-P05&quot; aria-hidden=&quot;true&quot; class=&quot;rb-link&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;&lt;path d=&quot;M316 985 H330 V1041 H317&quot; class=&quot;rb-flow-hit&quot; /&gt;&lt;path d=&quot;M316 985 H330 V1041 H317&quot; marker-end=&quot;url(#flow-cambodia-oda-project-pipeline-narrow)&quot; class=&quot;rb-flow&quot; /&gt;&lt;/a&gt;&lt;a href=&quot;https://raw.githubusercontent.com/amnotyoung/overseas-procurement-100/e1903a86ffd90159e4b41c1d391ca2f399211e5b/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91%28%EC%95%84%EC%8B%9C%EC%95%84%20%EB%B0%8F%20%ED%83%9C%ED%8F%89%EC%96%91%EC%A7%80%EC%97%AD%29.pdf&quot; aria-label=&quot;2026 국가별 개발협력사업 참여전략 자료집 — 아시아 및 태평양 지역 원문&quot; class=&quot;rb-link&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;&lt;text x=&quot;11&quot; y=&quot;1325&quot; font-size=&quot;13&quot; class=&quot;rb-cite&quot;&gt;&lt;tspan x=&quot;11&quot; dy=&quot;0&quot;&gt;2026 국가별 개발협력사업 참여전략 자료집 —&lt;/tspan&gt;&lt;tspan x=&quot;11&quot; dy=&quot;17&quot;&gt;아시아 및 태평양 지역 · 2026년판&lt;/tspan&gt;&lt;/text&gt;&lt;/a&gt;&lt;text x=&quot;11&quot; y=&quot;1361&quot; font-size=&quot;12&quot; class=&quot;rb-foot&quot;&gt;&lt;tspan x=&quot;11&quot; dy=&quot;0&quot;&gt;원문 대조 2026-12-03&lt;/tspan&gt;&lt;/text&gt;&lt;/svg&gt;&lt;/div&gt;
-&lt;details class=&quot;map-evidence&quot;&gt;&lt;summary&gt;연결 근거 2건&lt;/summary&gt;&lt;ul&gt;&lt;li id=&quot;relation-P02-P04&quot; data-reviewed-transition=&quot;P02-P04&quot;&gt;&lt;h3&gt;개발 수요 제출·검토 → 개발협력 파트너에 수요 제출&lt;/h3&gt;&lt;p&gt;검토한 수요 전달&lt;/p&gt;&lt;p class=&quot;cite&quot;&gt;&lt;a class=&quot;ref&quot; href=&quot;https://raw.githubusercontent.com/amnotyoung/overseas-procurement-100/e1903a86ffd90159e4b41c1d391ca2f399211e5b/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91%28%EC%95%84%EC%8B%9C%EC%95%84%20%EB%B0%8F%20%ED%83%9C%ED%8F%89%EC%96%91%EC%A7%80%EC%97%AD%29.pdf#page=112&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;한국국제협력단(KOICA) · 2026 국가별 개발협력사업 참여전략 자료집 — 아시아 및 태평양 지역 · 2026년판 · PDF 112면&lt;/a&gt; · 연결 대조 2026-12-03&lt;/p&gt;&lt;/li&gt;&lt;li id=&quot;relation-P04-P05&quot; data-reviewed-transition=&quot;P04-P05&quot;&gt;&lt;h3&gt;개발협력 파트너에 수요 제출 → 선정 결과 통지&lt;/h3&gt;&lt;p&gt;개발협력 파트너가 수요를 받으면&lt;/p&gt;&lt;p class=&quot;cite&quot;&gt;&lt;a class=&quot;ref&quot; href=&quot;https://raw.githubusercontent.com/amnotyoung/overseas-procurement-100/e1903a86ffd90159e4b41c1d391ca2f399211e5b/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91%28%EC%95%84%EC%8B%9C%EC%95%84%20%EB%B0%8F%20%ED%83%9C%ED%8F%89%EC%96%91%EC%A7%80%EC%97%AD%29.pdf#page=112&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;한국국제협력단(KOICA) · 2026 국가별 개발협력사업 참여전략 자료집 — 아시아 및 태평양 지역 · 2026년판 · PDF 112면&lt;/a&gt; · 연결 대조 2026-12-03&lt;/p&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/details&gt;&lt;/figure&gt;&lt;/section&gt;
+&lt;section class=&quot;blk&quot; id=&quot;workflow&quot;&gt;&lt;h2&gt;캄보디아 KOICA 사업형성 업무구조도&lt;/h2&gt;&lt;p class=&quot;map-purpose&quot;&gt;CDC/CRDB가 국가 우선순위에 맞는 수요를 개발협력 파트너에 전달하고, KOICA가 선정 결과를 부처와 총괄기관에 공유한다.&lt;/p&gt;
+&lt;div class=&quot;feature-map&quot; data-view=&quot;features&quot; data-model=&quot;캄보디아 KOICA 사업형성&quot; style=&quot;--flow-max:787px&quot;&gt;
+&lt;div class=&quot;map-toolbar&quot;&gt;&lt;div class=&quot;map-views&quot; role=&quot;group&quot; aria-label=&quot;흐름도 보기&quot;&gt;
+&lt;button type=&quot;button&quot; data-map-view=&quot;features&quot; aria-pressed=&quot;true&quot;&gt;기능별 흐름&lt;/button&gt;
+&lt;button type=&quot;button&quot; data-map-view=&quot;actors&quot; aria-pressed=&quot;false&quot;&gt;담당 주체별&lt;/button&gt;&lt;/div&gt;&lt;label class=&quot;map-picker&quot;&gt;항목 바로가기 &lt;select id=&quot;map-step&quot;&gt;&lt;option value=&quot;&quot;&gt;항목 선택&lt;/option&gt;&lt;option value=&quot;P02&quot;&gt;개발 수요 제출·검토&lt;/option&gt;&lt;option value=&quot;P04&quot;&gt;개발협력 파트너에 수요 제출&lt;/option&gt;&lt;option value=&quot;P05&quot;&gt;선정 결과 통지&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;&lt;label class=&quot;legend-toggle&quot;&gt;&lt;input type=&quot;checkbox&quot; id=&quot;labelall&quot;&gt;연결 조건 모두 보기&lt;/label&gt;&lt;/div&gt;
+&lt;div class=&quot;board-scroll-hint&quot; aria-hidden=&quot;true&quot;&gt;← 좌우로 넘겨 전체 절차 보기 →&lt;/div&gt;&lt;div class=&quot;boardwrap&quot; role=&quot;region&quot; aria-label=&quot;업무 흐름도&quot; tabindex=&quot;0&quot;&gt;&lt;div class=&quot;board&quot; id=&quot;board&quot; data-view=&quot;features&quot; style=&quot;min-width:750px;--mobile-board-width:700px;--stage-count:3&quot;&gt;&lt;svg class=&quot;edges&quot; id=&quot;edges&quot; aria-hidden=&quot;true&quot;&gt;&lt;/svg&gt;&lt;div class=&quot;brow head&quot; style=&quot;grid-template-columns:180px repeat(3,minmax(190px,1fr))&quot;&gt;&lt;div class=&quot;bcell&quot;&gt;&lt;span class=&quot;lane-t&quot;&gt;레인 \ 게이트&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;bcell&quot; data-feature=&quot;G1 수요 검토&quot; style=&quot;--col:1;--mobile-row:1;--span:1;--small-row:1;--small-span:1&quot;&gt;&lt;span class=&quot;stage-k&quot;&gt;G1&lt;/span&gt;&lt;span class=&quot;stage-t&quot;&gt;수요 검토&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;bcell&quot; data-feature=&quot;G2 수요 전달&quot; style=&quot;--col:2;--mobile-row:2;--span:1;--small-row:2;--small-span:1&quot;&gt;&lt;span class=&quot;stage-k&quot;&gt;G2&lt;/span&gt;&lt;span class=&quot;stage-t&quot;&gt;수요 전달&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;bcell&quot; data-feature=&quot;G3 결과 통지&quot; style=&quot;--col:3;--mobile-row:3;--span:1;--small-row:3;--small-span:1&quot;&gt;&lt;span class=&quot;stage-k&quot;&gt;G3&lt;/span&gt;&lt;span class=&quot;stage-t&quot;&gt;결과 통지&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;brow&quot; style=&quot;grid-template-columns:180px repeat(3,minmax(190px,1fr))&quot;&gt;&lt;div class=&quot;bcell&quot;&gt;&lt;span class=&quot;lane-t&quot;&gt;수원부처·CDC/CRDB&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;bcell&quot; data-lane=&quot;수원부처·CDC/CRDB&quot; data-stage=&quot;G1 수요 검토&quot;&gt;&lt;button class=&quot;node&quot; data-id=&quot;P02&quot; type=&quot;button&quot; data-tone=&quot;key&quot; style=&quot;--col:1;--rank:2;--mobile-row:1&quot; data-feature=&quot;G1 수요 검토&quot; aria-pressed=&quot;false&quot; aria-description=&quot;부처 수요가 국가전략과 정책 우선순위에 맞는지 본다.&quot;&gt;&lt;span class=&quot;id&quot;&gt;&lt;span&gt;P02&lt;/span&gt;&lt;span class=&quot;tags&quot;&gt;&lt;span class=&quot;tag&quot;&gt;핵심&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&quot;nm&quot;&gt;개발 수요 제출·검토&lt;/span&gt;&lt;span class=&quot;node-purpose&quot;&gt;부처 수요가 국가전략과 정책 우선순위에 맞는지 본다.&lt;/span&gt;&lt;span class=&quot;node-owner&quot;&gt;수원부처·CDC/CRDB&lt;/span&gt;&lt;/button&gt;&lt;/div&gt;&lt;div class=&quot;bcell&quot; data-lane=&quot;수원부처·CDC/CRDB&quot; data-stage=&quot;G2 수요 전달&quot;&gt;&lt;/div&gt;&lt;div class=&quot;bcell&quot; data-lane=&quot;수원부처·CDC/CRDB&quot; data-stage=&quot;G3 결과 통지&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;brow&quot; style=&quot;grid-template-columns:180px repeat(3,minmax(190px,1fr))&quot;&gt;&lt;div class=&quot;bcell&quot;&gt;&lt;span class=&quot;lane-t&quot;&gt;CDC/CRDB&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;bcell&quot; data-lane=&quot;CDC/CRDB&quot; data-stage=&quot;G1 수요 검토&quot;&gt;&lt;/div&gt;&lt;div class=&quot;bcell&quot; data-lane=&quot;CDC/CRDB&quot; data-stage=&quot;G2 수요 전달&quot;&gt;&lt;button class=&quot;node&quot; data-id=&quot;P04&quot; type=&quot;button&quot; style=&quot;--col:2;--rank:2;--mobile-row:2&quot; data-feature=&quot;G2 수요 전달&quot; aria-pressed=&quot;false&quot; aria-description=&quot;검토한 수요를 해당 개발협력 파트너에 보낸다.&quot;&gt;&lt;span class=&quot;id&quot;&gt;&lt;span&gt;P04&lt;/span&gt;&lt;span class=&quot;tags&quot;&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&quot;nm&quot;&gt;개발협력 파트너에 수요 제출&lt;/span&gt;&lt;span class=&quot;node-purpose&quot;&gt;검토한 수요를 해당 개발협력 파트너에 보낸다.&lt;/span&gt;&lt;span class=&quot;node-owner&quot;&gt;CDC/CRDB&lt;/span&gt;&lt;/button&gt;&lt;/div&gt;&lt;div class=&quot;bcell&quot; data-lane=&quot;CDC/CRDB&quot; data-stage=&quot;G3 결과 통지&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;brow&quot; style=&quot;grid-template-columns:180px repeat(3,minmax(190px,1fr))&quot;&gt;&lt;div class=&quot;bcell&quot;&gt;&lt;span class=&quot;lane-t&quot;&gt;개발협력 파트너·KOICA&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;bcell&quot; data-lane=&quot;개발협력 파트너·KOICA&quot; data-stage=&quot;G1 수요 검토&quot;&gt;&lt;/div&gt;&lt;div class=&quot;bcell&quot; data-lane=&quot;개발협력 파트너·KOICA&quot; data-stage=&quot;G2 수요 전달&quot;&gt;&lt;/div&gt;&lt;div class=&quot;bcell&quot; data-lane=&quot;개발협력 파트너·KOICA&quot; data-stage=&quot;G3 결과 통지&quot;&gt;&lt;button class=&quot;node&quot; data-id=&quot;P05&quot; type=&quot;button&quot; style=&quot;--col:3;--rank:2;--mobile-row:3&quot; data-feature=&quot;G3 결과 통지&quot; aria-pressed=&quot;false&quot; aria-description=&quot;부처에는 단계별 결과, 총괄기관에는 취합 결과를 알린다.&quot;&gt;&lt;span class=&quot;id&quot;&gt;&lt;span&gt;P05&lt;/span&gt;&lt;span class=&quot;tags&quot;&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&quot;nm&quot;&gt;선정 결과 통지&lt;/span&gt;&lt;span class=&quot;node-purpose&quot;&gt;부처에는 단계별 결과, 총괄기관에는 취합 결과를 알린다.&lt;/span&gt;&lt;span class=&quot;node-owner&quot;&gt;개발협력 파트너·KOICA&lt;/span&gt;&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;edge-captions&quot; aria-label=&quot;연결 조건&quot;&gt;&lt;/div&gt;
+&lt;p class=&quot;desc&quot;&gt;화살표는 원문에서 확인한 연결입니다. 노드를 선택하면 앞뒤 업무와 전달 조건을 볼 수 있습니다.&lt;/p&gt;
+&lt;section class=&quot;map-inspector&quot; id=&quot;map-inspector&quot; aria-labelledby=&quot;map-selection-name&quot; hidden&gt;
+&lt;p class=&quot;map-path&quot;&gt;&lt;/p&gt;&lt;div class=&quot;inspector-head&quot;&gt;&lt;h3 id=&quot;map-selection-name&quot; tabindex=&quot;-1&quot;&gt;&lt;/h3&gt;
+&lt;button type=&quot;button&quot; class=&quot;btn&quot; data-map-reset&gt;전체 흐름으로&lt;/button&gt;&lt;/div&gt;&lt;p class=&quot;selected-purpose&quot;&gt;&lt;/p&gt;
+&lt;div class=&quot;map-connections&quot;&gt;&lt;/div&gt;&lt;div class=&quot;selected-facts&quot;&gt;&lt;/div&gt;&lt;button type=&quot;button&quot; class=&quot;btn&quot; data-map-proof&gt;원문 근거 보기&lt;/button&gt;&lt;/section&gt;&lt;/div&gt;
+&lt;details class=&quot;map-evidence&quot;&gt;&lt;summary&gt;연결 근거 2건&lt;/summary&gt;&lt;ul&gt;&lt;li id=&quot;relation-P02-P04&quot; data-reviewed-transition=&quot;P02-P04&quot;&gt;&lt;h3&gt;개발 수요 제출·검토 → 개발협력 파트너에 수요 제출&lt;/h3&gt;&lt;p&gt;검토한 수요 전달&lt;/p&gt;&lt;p class=&quot;cite&quot;&gt;&lt;a class=&quot;ref&quot; href=&quot;https://raw.githubusercontent.com/amnotyoung/overseas-procurement-100/e1903a86ffd90159e4b41c1d391ca2f399211e5b/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91%28%EC%95%84%EC%8B%9C%EC%95%84%20%EB%B0%8F%20%ED%83%9C%ED%8F%89%EC%96%91%EC%A7%80%EC%97%AD%29.pdf#page=112&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;한국국제협력단(KOICA) · 2026 국가별 개발협력사업 참여전략 자료집 — 아시아 및 태평양 지역 · 2026년판 · PDF 112면&lt;/a&gt; · 연결 대조 2026-12-03&lt;/p&gt;&lt;/li&gt;&lt;li id=&quot;relation-P04-P05&quot; data-reviewed-transition=&quot;P04-P05&quot;&gt;&lt;h3&gt;개발협력 파트너에 수요 제출 → 선정 결과 통지&lt;/h3&gt;&lt;p&gt;개발협력 파트너가 수요를 받으면&lt;/p&gt;&lt;p class=&quot;cite&quot;&gt;&lt;a class=&quot;ref&quot; href=&quot;https://raw.githubusercontent.com/amnotyoung/overseas-procurement-100/e1903a86ffd90159e4b41c1d391ca2f399211e5b/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91%28%EC%95%84%EC%8B%9C%EC%95%84%20%EB%B0%8F%20%ED%83%9C%ED%8F%89%EC%96%91%EC%A7%80%EC%97%AD%29.pdf#page=112&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;한국국제협력단(KOICA) · 2026 국가별 개발협력사업 참여전략 자료집 — 아시아 및 태평양 지역 · 2026년판 · PDF 112면&lt;/a&gt; · 연결 대조 2026-12-03&lt;/p&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/details&gt;
+&lt;details class=&quot;map-portrait&quot;&gt;&lt;summary&gt;세로판 보기 · Korea 100 Studio&lt;/summary&gt;
+&lt;img alt=&quot;캄보디아 KOICA 사업형성 행위주체별 세로판&quot; src=&quot;data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxODAwIiBoZWlnaHQ9IjI0MDAiIHZpZXdCb3g9IjAgMCAxODAwIDI0MDAiPgo8ZGVmcz4KICAgICAgPGZpbHRlciBpZD0iY2FyZC1zaGFkb3ciIHg9Ii0yMCUiIHk9Ii0yNSUiIHdpZHRoPSIxNDAlIiBoZWlnaHQ9IjE2MCUiPgogICAgICAgIDxmZURyb3BTaGFkb3cgZHg9IjAiIGR5PSIzIiBzdGREZXZpYXRpb249IjQiIGZsb29kLWNvbG9yPSIjMTIyNzFlIiBmbG9vZC1vcGFjaXR5PSIwLjEwIi8+CiAgICAgIDwvZmlsdGVyPgogICAgICA8bWFya2VyIGlkPSJhcnJvdy1zZXF1ZW5jZSIgbWFya2VyV2lkdGg9IjE3IiBtYXJrZXJIZWlnaHQ9IjEzIiByZWZYPSIxNSIgcmVmWT0iNi41IiBvcmllbnQ9ImF1dG8iIG1hcmtlclVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICA8cGF0aCBkPSJNMSwxIEwxNiw2LjUgTDEsMTIgWiIgZmlsbD0iIzUzNjc1ZCIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjEuMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogIDwvbWFya2VyPgogICAgICA8bWFya2VyIGlkPSJhcnJvdy1tZXNzYWdlIiBtYXJrZXJXaWR0aD0iMTciIG1hcmtlckhlaWdodD0iMTMiIHJlZlg9IjE1IiByZWZZPSI2LjUiIG9yaWVudD0iYXV0byIgbWFya2VyVW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KICAgIDxwYXRoIGQ9Ik0xLDEgTDE2LDYuNSBMMSwxMiBaIiBmaWxsPSIjMGY4YTY1IiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMS4zIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPC9tYXJrZXI+CiAgICAgIDxtYXJrZXIgaWQ9ImFycm93LWxvb3AiIG1hcmtlcldpZHRoPSIxNyIgbWFya2VySGVpZ2h0PSIxMyIgcmVmWD0iMTUiIHJlZlk9IjYuNSIgb3JpZW50PSJhdXRvIiBtYXJrZXJVbml0cz0idXNlclNwYWNlT25Vc2UiPgogICAgPHBhdGggZD0iTTEsMSBMMTYsNi41IEwxLDEyIFoiIGZpbGw9IiMzNDc4ZGIiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIxLjMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8L21hcmtlcj4KICAgICAgPHN0eWxlPgogICAgICAgIHRleHQgeyBmb250LWZhbWlseTogLWFwcGxlLXN5c3RlbSwgIlNlZ29lIFVJIiwgIkhlbHZldGljYSBOZXVlIiwgQXJpYWwsICJBcHBsZSBTRCBHb3RoaWMgTmVvIiwgIk5vdG8gU2FucyBDSksgS1IiLCAiTm90byBTYW5zIEtSIiwgc2Fucy1zZXJpZjsgfQogICAgICAgIC5tb25vIHsgZm9udC1mYW1pbHk6ICJTRk1vbm8tUmVndWxhciIsICJNZW5sbyIsIG1vbm9zcGFjZTsgfQogICAgICA8L3N0eWxlPgogICAgPC9kZWZzPgo8cmVjdCB3aWR0aD0iMTgwMCIgaGVpZ2h0PSIyNDAwIiBmaWxsPSIjZmZmZmZmIi8+CjxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSIxODAwIiBoZWlnaHQ9IjI0MCIgZmlsbD0iIzA3MTUwZiIvPgo8cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iMTgwMCIgaGVpZ2h0PSI5IiBmaWxsPSIjMThhODdiIi8+CgogICAgPHRleHQgeD0iMTc2MCIgeT0iNDUiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiM4ZmEyOTkiPuuFuOuTnCAzIMK3IOugiOyduCAzIMK3IOqyjOydtO2KuCAzPC90ZXh0PgogICAgPHRleHQgeD0iNDAiIHk9IjEzMiIgZm9udC1zaXplPSI0OCIgZm9udC13ZWlnaHQ9Ijg1MCIgZmlsbD0iI2ZmZmZmZiI+7LqE67O065SU7JWEIEtPSUNBIOyCrOyXhe2YleyEsTwvdGV4dD4KICAgIDx0ZXh0IHg9IjQwIiB5PSIxNzQiIGZvbnQtc2l6ZT0iMTkiIGZvbnQtd2VpZ2h0PSI1MjAiIGZpbGw9IiNiN2M3YmYiPkNEQy9DUkRC6rCAIOq1reqwgCDsmrDshKDsiJzsnITsl5Ag66ee64qUIOyImOyalOulvCDqsJzrsJztmJHroKUg7YyM7Yq464SI7JeQIOyghOuLrO2VmOqzoCwgS09JQ0HqsIAg7ISg7KCVIOqysOqzvOulvCDrtoDsspjsmYAg7LSd6rSE6riw6rSA7JeQIOqzteycoO2VnOuLpC48L3RleHQ+CiAgICAKICAKPHJlY3QgeD0iMzgiIHk9IjI2MCIgd2lkdGg9IjE3MjQiIGhlaWdodD0iMTk0MCIgcng9IjEwIiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiNiOGM3YmYiIHN0cm9rZS13aWR0aD0iMiIvPgo8cmVjdCB4PSIzOCIgeT0iMjYwIiB3aWR0aD0iMTkwIiBoZWlnaHQ9IjEwMCIgcng9IjEwIiBmaWxsPSIjZWFmMmVlIi8+Cjx0ZXh0IHg9IjU4IiB5PSIyOTkiIGZvbnQtc2l6ZT0iMTciIGZvbnQtd2VpZ2h0PSI4MDAiIGZpbGw9IiMxNzIzMWQiPuuLqOqzhCDihpM8L3RleHQ+Cjx0ZXh0IHg9IjU4IiB5PSIzMzIiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSI2NTAiIGZpbGw9IiM2ODc3NmYiPu2WieychOyekCDrrLbsnYwg4oaSPC90ZXh0Pgo8cmVjdCB4PSIzOCIgeT0iMzYwIiB3aWR0aD0iMTcyNCIgaGVpZ2h0PSI2MTMuMyIgZmlsbD0iIzg0YmFhOSIvPgo8cmVjdCB4PSIzOCIgeT0iMzYwIiB3aWR0aD0iMTkwIiBoZWlnaHQ9IjYxMy4zIiBmaWxsPSIjMDg3NDUyIi8+Cjx0ZXh0IHg9IjU4IiB5PSIzOTIiIGNsYXNzPSJtb25vIiBmb250LXNpemU9IjE2IiBmb250LXdlaWdodD0iODAwIiBmaWxsPSIjZmZmZmZmIj5HMTwvdGV4dD4KPHRleHQgeD0iNTgiIHk9IjQyNSIgZm9udC1zaXplPSIxOSIgZm9udC13ZWlnaHQ9IjgwMCIgZmlsbD0iI2ZmZmZmZiI+PHRzcGFuIHg9IjU4IiBkeT0iMCI+7IiY7JqUIOqygO2GoDwvdHNwYW4+PC90ZXh0Pgo8cmVjdCB4PSIzOCIgeT0iOTczLjMiIHdpZHRoPSIxNzI0IiBoZWlnaHQ9IjYxMy4zIiBmaWxsPSIjZjVmOGY2Ii8+CjxyZWN0IHg9IjM4IiB5PSI5NzMuMyIgd2lkdGg9IjE5MCIgaGVpZ2h0PSI2MTMuMyIgZmlsbD0iI2VlZjNmMCIvPgo8dGV4dCB4PSI1OCIgeT0iMTAwNS4zIiBjbGFzcz0ibW9ubyIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9IjgwMCIgZmlsbD0iIzUzNjQ1YiI+RzI8L3RleHQ+Cjx0ZXh0IHg9IjU4IiB5PSIxMDM4LjMiIGZvbnQtc2l6ZT0iMTkiIGZvbnQtd2VpZ2h0PSI4MDAiIGZpbGw9IiM1MzY0NWIiPjx0c3BhbiB4PSI1OCIgZHk9IjAiPuyImOyalCDsoITri6w8L3RzcGFuPjwvdGV4dD4KPHJlY3QgeD0iMzgiIHk9IjE1ODYuNyIgd2lkdGg9IjE3MjQiIGhlaWdodD0iNjEzLjMiIGZpbGw9IiNmYmZjZmIiLz4KPHJlY3QgeD0iMzgiIHk9IjE1ODYuNyIgd2lkdGg9IjE5MCIgaGVpZ2h0PSI2MTMuMyIgZmlsbD0iI2VlZjNmMCIvPgo8dGV4dCB4PSI1OCIgeT0iMTYxOC43IiBjbGFzcz0ibW9ubyIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9IjgwMCIgZmlsbD0iIzUzNjQ1YiI+RzM8L3RleHQ+Cjx0ZXh0IHg9IjU4IiB5PSIxNjUxLjciIGZvbnQtc2l6ZT0iMTkiIGZvbnQtd2VpZ2h0PSI4MDAiIGZpbGw9IiM1MzY0NWIiPjx0c3BhbiB4PSI1OCIgZHk9IjAiPuqysOqzvCDthrXsp4A8L3RzcGFuPjwvdGV4dD4KPHJlY3QgeD0iMjI4IiB5PSIyNjAiIHdpZHRoPSI1MTEuMyIgaGVpZ2h0PSIxMDAiIGZpbGw9IiNmN2ZhZjgiLz4KPHJlY3QgeD0iMjI4IiB5PSIyNjAiIHdpZHRoPSI1MTEuMyIgaGVpZ2h0PSI3IiBmaWxsPSIjMGY5ZjcyIi8+Cjx0ZXh0IHg9IjI0OCIgeT0iMjk5IiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iODAwIiBmaWxsPSIjMTcyMzFkIj7siJjsm5DrtoDsspg8L3RleHQ+Cjx0ZXh0IHg9IjI0OCIgeT0iMzI5IiBmb250LXNpemU9IjEzLjUiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiM2ODc3NmYiPjx0c3BhbiB4PSIyNDgiIGR5PSIwIj7siJjsm5DrtoDsspjCt0NEQy9DUkRCPC90c3Bhbj48L3RleHQ+CjxyZWN0IHg9IjczOS4zIiB5PSIyNjAiIHdpZHRoPSI1MTEuMyIgaGVpZ2h0PSIxMDAiIGZpbGw9IiNmN2ZhZjgiLz4KPHJlY3QgeD0iNzM5LjMiIHk9IjI2MCIgd2lkdGg9IjUxMS4zIiBoZWlnaHQ9IjciIGZpbGw9IiMzYjgyZjYiLz4KPHRleHQgeD0iNzU5LjMiIHk9IjI5OSIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9IjgwMCIgZmlsbD0iIzE3MjMxZCI+Q0RDwrdDUkRCPC90ZXh0Pgo8dGV4dCB4PSI3NTkuMyIgeT0iMzI5IiBmb250LXNpemU9IjEzLjUiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiM2ODc3NmYiPjx0c3BhbiB4PSI3NTkuMyIgZHk9IjAiPkNEQy9DUkRCPC90c3Bhbj48L3RleHQ+CjxyZWN0IHg9IjEyNTAuNyIgeT0iMjYwIiB3aWR0aD0iNTExLjMiIGhlaWdodD0iMTAwIiBmaWxsPSIjZjdmYWY4Ii8+CjxyZWN0IHg9IjEyNTAuNyIgeT0iMjYwIiB3aWR0aD0iNTExLjMiIGhlaWdodD0iNyIgZmlsbD0iI2M3ODExNiIvPgo8dGV4dCB4PSIxMjcwLjciIHk9IjI5OSIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9IjgwMCIgZmlsbD0iIzE3MjMxZCI+6rCc67Cc7ZiR66ClIO2MjO2KuOuEiDwvdGV4dD4KPHRleHQgeD0iMTI3MC43IiB5PSIzMjkiIGZvbnQtc2l6ZT0iMTMuNSIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzY4Nzc2ZiI+PHRzcGFuIHg9IjEyNzAuNyIgZHk9IjAiPuqwnOuwnO2YkeugpSDtjIztirjrhIjCt0tPSUNBPC90c3Bhbj48L3RleHQ+CjxsaW5lIHgxPSIyMjgiIHkxPSIyNjAiIHgyPSIyMjgiIHkyPSIyMjAwIiBzdHJva2U9IiNkM2RjZDciIHN0cm9rZS13aWR0aD0iMS41Ii8+CjxsaW5lIHgxPSI3MzkuMyIgeTE9IjI2MCIgeDI9IjczOS4zIiB5Mj0iMjIwMCIgc3Ryb2tlPSIjZDNkY2Q3IiBzdHJva2Utd2lkdGg9IjEuNSIvPgo8bGluZSB4MT0iMTI1MC43IiB5MT0iMjYwIiB4Mj0iMTI1MC43IiB5Mj0iMjIwMCIgc3Ryb2tlPSIjZDNkY2Q3IiBzdHJva2Utd2lkdGg9IjEuNSIvPgo8bGluZSB4MT0iMTc2MiIgeTE9IjI2MCIgeDI9IjE3NjIiIHkyPSIyMjAwIiBzdHJva2U9IiNkM2RjZDciIHN0cm9rZS13aWR0aD0iMS41Ii8+CjxsaW5lIHgxPSIzOCIgeTE9IjM2MCIgeDI9IjE3NjIiIHkyPSIzNjAiIHN0cm9rZT0iI2I4YzdiZiIgc3Ryb2tlLXdpZHRoPSIyIi8+CjxsaW5lIHgxPSIzOCIgeTE9IjM2MCIgeDI9IjE3NjIiIHkyPSIzNjAiIHN0cm9rZT0iI2M4ZDNjZCIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KPGxpbmUgeDE9IjM4IiB5MT0iOTczLjMiIHgyPSIxNzYyIiB5Mj0iOTczLjMiIHN0cm9rZT0iI2M4ZDNjZCIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KPGxpbmUgeDE9IjM4IiB5MT0iMTU4Ni43IiB4Mj0iMTc2MiIgeTI9IjE1ODYuNyIgc3Ryb2tlPSIjYzhkM2NkIiBzdHJva2Utd2lkdGg9IjEuNSIvPgo8bGluZSB4MT0iMzgiIHkxPSIyMjAwIiB4Mj0iMTc2MiIgeTI9IjIyMDAiIHN0cm9rZT0iI2I4YzdiZiIgc3Ryb2tlLXdpZHRoPSIyIi8+CjxwYXRoIGQ9Ik0gNDgzLjcgNzExLjcgViA5NjEuMyBIIDk4NSBWIDEyMjciIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSI3LjQiICBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuOTQiLz4KPHBhdGggZD0iTSA0ODMuNyA3MTEuNyBWIDk2MS4zIEggOTg1IFYgMTIyNyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNTM2NzVkIiBzdHJva2Utd2lkdGg9IjMuNCIgIG1hcmtlci1lbmQ9InVybCgjYXJyb3ctc2VxdWVuY2UpIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuOTYiLz4KPHBhdGggZD0iTSAxMDA1IDEzMjUgViAxNTc0LjcgSCAxNTA2LjMgViAxODQwLjMiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSI3LjQiIHN0cm9rZS1kYXNoYXJyYXk9IjExIDgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgb3BhY2l0eT0iMC45NCIvPgo8cGF0aCBkPSJNIDEwMDUgMTMyNSBWIDE1NzQuNyBIIDE1MDYuMyBWIDE4NDAuMyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMGY4YTY1IiBzdHJva2Utd2lkdGg9IjMuNCIgc3Ryb2tlLWRhc2hhcnJheT0iMTEgOCIgbWFya2VyLWVuZD0idXJsKCNhcnJvdy1tZXNzYWdlKSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjk2Ii8+CjxyZWN0IHg9IjY2Ny40IiB5PSI5MjkuMyIgd2lkdGg9IjEzMy44IiBoZWlnaHQ9IjMwIiByeD0iNiIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjNTM2NzVkIiBzdHJva2Utd2lkdGg9IjEuNCIvPgo8dGV4dCB4PSI3MzQuMyIgeT0iOTQ5LjMiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTQiIGZvbnQtd2VpZ2h0PSI3NTAiIGZpbGw9IiM1MzY3NWQiPuqygO2GoO2VnCDsiJjsmpQg7KCE64usPC90ZXh0Pgo8cmVjdCB4PSIxMTM3LjMiIHk9IjE1NDIuNyIgd2lkdGg9IjIzNi43IiBoZWlnaHQ9IjMwIiByeD0iNiIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjMGY4YTY1IiBzdHJva2Utd2lkdGg9IjEuNCIvPgo8dGV4dCB4PSIxMjU1LjciIHk9IjE1NjIuNyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNCIgZm9udC13ZWlnaHQ9Ijc1MCIgZmlsbD0iIzBmOGE2NSI+6rCc67Cc7ZiR66ClIO2MjO2KuOuEiOqwgCDsiJjsmpTrpbwg67Cb7Jy866m0PC90ZXh0PgoKICAgIDxnIGZpbHRlcj0idXJsKCNjYXJkLXNoYWRvdykiPgogICAgICAKICAgICAgPHJlY3QgeD0iMzQ4LjciIHk9IjYyMS43IiB3aWR0aD0iMjcwIiBoZWlnaHQ9IjkwIiByeD0iOCIgZmlsbD0iIzA4NzQ1MiIgc3Ryb2tlPSIjMDg3NDUyIiBzdHJva2Utd2lkdGg9IjIuMyIvPgogICAgICA8cmVjdCB4PSIzNDguNyIgeT0iNjIxLjciIHdpZHRoPSI2IiBoZWlnaHQ9IjkwIiByeD0iMyIgZmlsbD0iIzA4NzQ1MiIvPgogICAgICA8dGV4dCB4PSIzNjMuNyIgeT0iNjQxLjciIGNsYXNzPSJtb25vIiBmb250LXNpemU9IjEyLjUiIGZvbnQtd2VpZ2h0PSI3NTAiIGZpbGw9IiNkOGY0ZTgiPlAwMjwvdGV4dD4KICAgICAgCiAgICAgIDxyZWN0IHg9IjU1OC43IiB5PSI2MjguNyIgd2lkdGg9IjUwIiBoZWlnaHQ9IjI0IiByeD0iNSIgZmlsbD0iI2ZmZmZmZiIgb3BhY2l0eT0iMC4xOCIvPgogICAgICA8dGV4dCB4PSI1ODMuNyIgeT0iNjQ1LjciIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTIiIGZvbnQtd2VpZ2h0PSI4MDAiIGZpbGw9IiNmZmZmZmYiPu2VteyLrDwvdGV4dD4KICAgICAgPHRleHQgeD0iMzYzLjciIHk9IjY3OC43IiBmb250LXNpemU9IjE1LjUiIGZvbnQtd2VpZ2h0PSI4MDAiIGZpbGw9IiNmZmZmZmYiPjx0c3BhbiB4PSIzNjMuNyIgZHk9IjAiPuqwnOuwnCDsiJjsmpQg7KCc7LacwrfqsoDthqA8L3RzcGFuPjwvdGV4dD4KICAgICAgPHRleHQgeD0iMzYzLjciIHk9IjcwMy43IiBmb250LXNpemU9IjExIiBmb250LXdlaWdodD0iNjUwIiBmaWxsPSIjZDhmNGU4Ij7rtoDsspgg7IiY7JqU6rCAIOq1reqwgOyghOueteqzvCDsoJXssYUg7Jqw7ISg7Iic7JyE7JeQIOunnuuKlOKApjwvdGV4dD4KICAgIDwvZz4KICAKCiAgICA8ZyBmaWx0ZXI9InVybCgjY2FyZC1zaGFkb3cpIj4KICAgICAgCiAgICAgIDxyZWN0IHg9Ijg2MCIgeT0iMTIzNSIgd2lkdGg9IjI3MCIgaGVpZ2h0PSI5MCIgcng9IjgiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iI2I5YzdiZiIgc3Ryb2tlLXdpZHRoPSIyLjMiLz4KICAgICAgPHJlY3QgeD0iODYwIiB5PSIxMjM1IiB3aWR0aD0iNiIgaGVpZ2h0PSI5MCIgcng9IjMiIGZpbGw9IiNiOWM3YmYiLz4KICAgICAgPHRleHQgeD0iODc1IiB5PSIxMjU1IiBjbGFzcz0ibW9ubyIgZm9udC1zaXplPSIxMi41IiBmb250LXdlaWdodD0iNzUwIiBmaWxsPSIjNjI3MTY5Ij5QMDQ8L3RleHQ+CiAgICAgIAogICAgICA8cmVjdCB4PSIxMDcwIiB5PSIxMjQyIiB3aWR0aD0iNTAiIGhlaWdodD0iMjQiIHJ4PSI1IiBmaWxsPSIjYjljN2JmIiBvcGFjaXR5PSIwLjE0Ii8+CiAgICAgIDx0ZXh0IHg9IjEwOTUiIHk9IjEyNTkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTIiIGZvbnQtd2VpZ2h0PSI4MDAiIGZpbGw9IiMxNzIzMWQiPu2bhOyGjTwvdGV4dD4KICAgICAgPHRleHQgeD0iODc1IiB5PSIxMjkyIiBmb250LXNpemU9IjE1LjUiIGZvbnQtd2VpZ2h0PSI4MDAiIGZpbGw9IiMxNzIzMWQiPjx0c3BhbiB4PSI4NzUiIGR5PSIwIj7qsJzrsJztmJHroKUg7YyM7Yq464SI7JeQIOyImOyalCDsoJzstpw8L3RzcGFuPjwvdGV4dD4KICAgICAgPHRleHQgeD0iODc1IiB5PSIxMzE3IiBmb250LXNpemU9IjExIiBmb250LXdlaWdodD0iNjUwIiBmaWxsPSIjNjI3MTY5Ij7qsoDthqDtlZwg7IiY7JqU66W8IO2VtOuLuSDqsJzrsJztmJHroKUg7YyM7Yq464SI7JeQIOuztOuCuOuLpC48L3RleHQ+CiAgICA8L2c+CiAgCgogICAgPGcgZmlsdGVyPSJ1cmwoI2NhcmQtc2hhZG93KSI+CiAgICAgIAogICAgICA8cmVjdCB4PSIxMzcxLjMiIHk9IjE4NDguMyIgd2lkdGg9IjI3MCIgaGVpZ2h0PSI5MCIgcng9IjgiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iI2I5YzdiZiIgc3Ryb2tlLXdpZHRoPSIyLjMiLz4KICAgICAgPHJlY3QgeD0iMTM3MS4zIiB5PSIxODQ4LjMiIHdpZHRoPSI2IiBoZWlnaHQ9IjkwIiByeD0iMyIgZmlsbD0iI2I5YzdiZiIvPgogICAgICA8dGV4dCB4PSIxMzg2LjMiIHk9IjE4NjguMyIgY2xhc3M9Im1vbm8iIGZvbnQtc2l6ZT0iMTIuNSIgZm9udC13ZWlnaHQ9Ijc1MCIgZmlsbD0iIzYyNzE2OSI+UDA1PC90ZXh0PgogICAgICAKICAgICAgPHJlY3QgeD0iMTU4MS4zIiB5PSIxODU1LjMiIHdpZHRoPSI1MCIgaGVpZ2h0PSIyNCIgcng9IjUiIGZpbGw9IiNiOWM3YmYiIG9wYWNpdHk9IjAuMTQiLz4KICAgICAgPHRleHQgeD0iMTYwNi4zIiB5PSIxODcyLjMiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTIiIGZvbnQtd2VpZ2h0PSI4MDAiIGZpbGw9IiMxNzIzMWQiPu2bhOyGjTwvdGV4dD4KICAgICAgPHRleHQgeD0iMTM4Ni4zIiB5PSIxOTA1LjMiIGZvbnQtc2l6ZT0iMTUuNSIgZm9udC13ZWlnaHQ9IjgwMCIgZmlsbD0iIzE3MjMxZCI+PHRzcGFuIHg9IjEzODYuMyIgZHk9IjAiPuyEoOyglSDqsrDqs7wg7Ya17KeAPC90c3Bhbj48L3RleHQ+CiAgICAgIDx0ZXh0IHg9IjEzODYuMyIgeT0iMTkzMC4zIiBmb250LXNpemU9IjExIiBmb250LXdlaWdodD0iNjUwIiBmaWxsPSIjNjI3MTY5Ij7rtoDsspjsl5DripQg64uo6rOE67OEIOqysOqzvCwg7LSd6rSE6riw6rSA7JeQ64qUIOy3qO2VqSDqsrDigKY8L3RleHQ+CiAgICA8L2c+CiAgCgogICAgPHRleHQgeD0iMzgiIHk9IjIyNDUiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSI4MDAiIGZpbGw9IiMxODI1MWUiPuydveuKlCDrspU8L3RleHQ+CiAgICA8cmVjdCB4PSIxMTgiIHk9IjIyMTkiIHdpZHRoPSIxNyIgaGVpZ2h0PSIxNyIgcng9IjQiIGZpbGw9IiMzNWE3N2QiLz48dGV4dCB4PSIxNDQiIHk9IjIyMzMiIGZvbnQtc2l6ZT0iMTQuNSIgZmlsbD0iIzUyNjE1OSI+7ISg7ZaJPC90ZXh0Pgo8cmVjdCB4PSIyMTYiIHk9IjIyMTkiIHdpZHRoPSIxNyIgaGVpZ2h0PSIxNyIgcng9IjQiIGZpbGw9IiMwODc0NTIiLz48dGV4dCB4PSIyNDIiIHk9IjIyMzMiIGZvbnQtc2l6ZT0iMTQuNSIgZmlsbD0iIzUyNjE1OSI+7ZW17IusPC90ZXh0Pgo8cmVjdCB4PSIzMTQiIHk9IjIyMTkiIHdpZHRoPSIxNyIgaGVpZ2h0PSIxNyIgcng9IjQiIGZpbGw9IiNkOTkwMWEiLz48dGV4dCB4PSIzNDAiIHk9IjIyMzMiIGZvbnQtc2l6ZT0iMTQuNSIgZmlsbD0iIzUyNjE1OSI+67OR66qpPC90ZXh0Pgo8cmVjdCB4PSI0MTIiIHk9IjIyMTkiIHdpZHRoPSIxNyIgaGVpZ2h0PSIxNyIgcng9IjQiIGZpbGw9IiMzNDc4ZGIiLz48dGV4dCB4PSI0MzgiIHk9IjIyMzMiIGZvbnQtc2l6ZT0iMTQuNSIgZmlsbD0iIzUyNjE1OSI+7ZqM6reAPC90ZXh0PgogICAgPHJlY3QgeD0iNTAwIiB5PSIyMjE5IiB3aWR0aD0iMTciIGhlaWdodD0iMTciIHJ4PSI0IiBmaWxsPSJub25lIiBzdHJva2U9IiM3YzNhZWQiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWRhc2hhcnJheT0iNSA0Ii8+CiAgICA8dGV4dCB4PSI1MjYiIHk9IjIyMzMiIGZvbnQtc2l6ZT0iMTQuNSIgZmlsbD0iIzUyNjE1OSI+7KGw66y4PC90ZXh0PgogICAgPGxpbmUgeDE9IjY0OCIgeTE9IjIyMzciIHgyPSI3MDAiIHkyPSIyMjM3IiBzdHJva2U9IiM1MzY3NWQiIHN0cm9rZS13aWR0aD0iNCIgbWFya2VyLWVuZD0idXJsKCNhcnJvdy1zZXF1ZW5jZSkiLz4KICAgIDx0ZXh0IHg9IjcyMCIgeT0iMjI0MyIgZm9udC1zaXplPSIxNSIgZmlsbD0iIzUyNjE1OSI+7KCI7LCoIOyInOyEnDwvdGV4dD4KICAgIDxsaW5lIHgxPSI4NjAiIHkxPSIyMjM3IiB4Mj0iOTEyIiB5Mj0iMjIzNyIgc3Ryb2tlPSIjMGY4YTY1IiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1kYXNoYXJyYXk9IjEwIDgiIG1hcmtlci1lbmQ9InVybCgjYXJyb3ctbWVzc2FnZSkiLz4KICAgIDx0ZXh0IHg9IjkzMiIgeT0iMjI0MyIgZm9udC1zaXplPSIxNSIgZmlsbD0iIzUyNjE1OSI+7KCV67O0IOyghOuLrDwvdGV4dD4KICAgIDxsaW5lIHgxPSIxMDcyIiB5MT0iMjIzNyIgeDI9IjExMjQiIHkyPSIyMjM3IiBzdHJva2U9IiMzNDc4ZGIiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWRhc2hhcnJheT0iMTAgOCIgbWFya2VyLWVuZD0idXJsKCNhcnJvdy1sb29wKSIvPgogICAgPHRleHQgeD0iMTE0NCIgeT0iMjI0MyIgZm9udC1zaXplPSIxNSIgZmlsbD0iIzUyNjE1OSI+67O07JmEIO2ajOq3gDwvdGV4dD4KICAgIDx0ZXh0IHg9IjM4IiB5PSIyMjkxIiBmb250LXNpemU9IjE1LjUiIGZvbnQtd2VpZ2h0PSI2NTAiIGZpbGw9IiM1NjY1NWQiPuuLqOqzhOuKlCDsnITihpLslYTrnpgsIO2WieychOyekCDrrLbsnYzsnYAg7KKM4oaS7Jqw66GcIOydveyKteuLiOuLpC48L3RleHQ+CiAgICA8dGV4dCB4PSIzOCIgeT0iMjMyMSIgZm9udC1zaXplPSIxNC41IiBmaWxsPSIjNjg3NzZmIj7sm5DrnpggM+qwnCDtlonsnITsnpAg66CI7J247J2EIDPqsJwg66CI7J207JWE7JuDIOustuydjOycvOuhnCDrsLDsuZjtlojsnLzrqbAsIDPqsJwg7JeF66y07JmAIDLqsJwg7Jew6rKwIOq0gOqzhOuKlCDsnKDsp4DtlojsirXri4jri6QuPC90ZXh0PgogICAgPHRleHQgeD0iMzgiIHk9IjIzNjEiIGZvbnQtc2l6ZT0iMTMuNSIgZmlsbD0iIzdiODg4MSI+7Lac7LKYOiDtlbTri7kg7KCc64+E7J2YIOuyleuloMK37Iuc7ZaJ66C5wrfsi5ztlonqt5zsuZkg6riw67CYIOuqqOuNuCDCtyDsi6TsoJwg7IKs6rG07J2YIOynhO2WiSDsg4Htg5zrgpgg67KV66WgIOyekOusuOydhCDsnZjrr7jtlZjsp4Ag7JWK7Iq164uI64ukLjwvdGV4dD4KICAgIAogIAo8L3N2Zz4=&quot; loading=&quot;lazy&quot;&gt;&lt;/details&gt;
+&lt;a class=&quot;btn&quot; href=&quot;data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxODAwIiBoZWlnaHQ9IjI0MDAiIHZpZXdCb3g9IjAgMCAxODAwIDI0MDAiPgo8ZGVmcz4KICAgICAgPGZpbHRlciBpZD0iY2FyZC1zaGFkb3ciIHg9Ii0yMCUiIHk9Ii0yNSUiIHdpZHRoPSIxNDAlIiBoZWlnaHQ9IjE2MCUiPgogICAgICAgIDxmZURyb3BTaGFkb3cgZHg9IjAiIGR5PSIzIiBzdGREZXZpYXRpb249IjQiIGZsb29kLWNvbG9yPSIjMTIyNzFlIiBmbG9vZC1vcGFjaXR5PSIwLjEwIi8+CiAgICAgIDwvZmlsdGVyPgogICAgICA8bWFya2VyIGlkPSJhcnJvdy1zZXF1ZW5jZSIgbWFya2VyV2lkdGg9IjE3IiBtYXJrZXJIZWlnaHQ9IjEzIiByZWZYPSIxNSIgcmVmWT0iNi41IiBvcmllbnQ9ImF1dG8iIG1hcmtlclVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICA8cGF0aCBkPSJNMSwxIEwxNiw2LjUgTDEsMTIgWiIgZmlsbD0iIzUzNjc1ZCIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjEuMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogIDwvbWFya2VyPgogICAgICA8bWFya2VyIGlkPSJhcnJvdy1tZXNzYWdlIiBtYXJrZXJXaWR0aD0iMTciIG1hcmtlckhlaWdodD0iMTMiIHJlZlg9IjE1IiByZWZZPSI2LjUiIG9yaWVudD0iYXV0byIgbWFya2VyVW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KICAgIDxwYXRoIGQ9Ik0xLDEgTDE2LDYuNSBMMSwxMiBaIiBmaWxsPSIjMGY4YTY1IiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMS4zIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPC9tYXJrZXI+CiAgICAgIDxtYXJrZXIgaWQ9ImFycm93LWxvb3AiIG1hcmtlcldpZHRoPSIxNyIgbWFya2VySGVpZ2h0PSIxMyIgcmVmWD0iMTUiIHJlZlk9IjYuNSIgb3JpZW50PSJhdXRvIiBtYXJrZXJVbml0cz0idXNlclNwYWNlT25Vc2UiPgogICAgPHBhdGggZD0iTTEsMSBMMTYsNi41IEwxLDEyIFoiIGZpbGw9IiMzNDc4ZGIiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIxLjMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8L21hcmtlcj4KICAgICAgPHN0eWxlPgogICAgICAgIHRleHQgeyBmb250LWZhbWlseTogLWFwcGxlLXN5c3RlbSwgIlNlZ29lIFVJIiwgIkhlbHZldGljYSBOZXVlIiwgQXJpYWwsICJBcHBsZSBTRCBHb3RoaWMgTmVvIiwgIk5vdG8gU2FucyBDSksgS1IiLCAiTm90byBTYW5zIEtSIiwgc2Fucy1zZXJpZjsgfQogICAgICAgIC5tb25vIHsgZm9udC1mYW1pbHk6ICJTRk1vbm8tUmVndWxhciIsICJNZW5sbyIsIG1vbm9zcGFjZTsgfQogICAgICA8L3N0eWxlPgogICAgPC9kZWZzPgo8cmVjdCB3aWR0aD0iMTgwMCIgaGVpZ2h0PSIyNDAwIiBmaWxsPSIjZmZmZmZmIi8+CjxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSIxODAwIiBoZWlnaHQ9IjI0MCIgZmlsbD0iIzA3MTUwZiIvPgo8cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iMTgwMCIgaGVpZ2h0PSI5IiBmaWxsPSIjMThhODdiIi8+CgogICAgPHRleHQgeD0iMTc2MCIgeT0iNDUiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiM4ZmEyOTkiPuuFuOuTnCAzIMK3IOugiOyduCAzIMK3IOqyjOydtO2KuCAzPC90ZXh0PgogICAgPHRleHQgeD0iNDAiIHk9IjEzMiIgZm9udC1zaXplPSI0OCIgZm9udC13ZWlnaHQ9Ijg1MCIgZmlsbD0iI2ZmZmZmZiI+7LqE67O065SU7JWEIEtPSUNBIOyCrOyXhe2YleyEsTwvdGV4dD4KICAgIDx0ZXh0IHg9IjQwIiB5PSIxNzQiIGZvbnQtc2l6ZT0iMTkiIGZvbnQtd2VpZ2h0PSI1MjAiIGZpbGw9IiNiN2M3YmYiPkNEQy9DUkRC6rCAIOq1reqwgCDsmrDshKDsiJzsnITsl5Ag66ee64qUIOyImOyalOulvCDqsJzrsJztmJHroKUg7YyM7Yq464SI7JeQIOyghOuLrO2VmOqzoCwgS09JQ0HqsIAg7ISg7KCVIOqysOqzvOulvCDrtoDsspjsmYAg7LSd6rSE6riw6rSA7JeQIOqzteycoO2VnOuLpC48L3RleHQ+CiAgICAKICAKPHJlY3QgeD0iMzgiIHk9IjI2MCIgd2lkdGg9IjE3MjQiIGhlaWdodD0iMTk0MCIgcng9IjEwIiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiNiOGM3YmYiIHN0cm9rZS13aWR0aD0iMiIvPgo8cmVjdCB4PSIzOCIgeT0iMjYwIiB3aWR0aD0iMTkwIiBoZWlnaHQ9IjEwMCIgcng9IjEwIiBmaWxsPSIjZWFmMmVlIi8+Cjx0ZXh0IHg9IjU4IiB5PSIyOTkiIGZvbnQtc2l6ZT0iMTciIGZvbnQtd2VpZ2h0PSI4MDAiIGZpbGw9IiMxNzIzMWQiPuuLqOqzhCDihpM8L3RleHQ+Cjx0ZXh0IHg9IjU4IiB5PSIzMzIiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSI2NTAiIGZpbGw9IiM2ODc3NmYiPu2WieychOyekCDrrLbsnYwg4oaSPC90ZXh0Pgo8cmVjdCB4PSIzOCIgeT0iMzYwIiB3aWR0aD0iMTcyNCIgaGVpZ2h0PSI2MTMuMyIgZmlsbD0iIzg0YmFhOSIvPgo8cmVjdCB4PSIzOCIgeT0iMzYwIiB3aWR0aD0iMTkwIiBoZWlnaHQ9IjYxMy4zIiBmaWxsPSIjMDg3NDUyIi8+Cjx0ZXh0IHg9IjU4IiB5PSIzOTIiIGNsYXNzPSJtb25vIiBmb250LXNpemU9IjE2IiBmb250LXdlaWdodD0iODAwIiBmaWxsPSIjZmZmZmZmIj5HMTwvdGV4dD4KPHRleHQgeD0iNTgiIHk9IjQyNSIgZm9udC1zaXplPSIxOSIgZm9udC13ZWlnaHQ9IjgwMCIgZmlsbD0iI2ZmZmZmZiI+PHRzcGFuIHg9IjU4IiBkeT0iMCI+7IiY7JqUIOqygO2GoDwvdHNwYW4+PC90ZXh0Pgo8cmVjdCB4PSIzOCIgeT0iOTczLjMiIHdpZHRoPSIxNzI0IiBoZWlnaHQ9IjYxMy4zIiBmaWxsPSIjZjVmOGY2Ii8+CjxyZWN0IHg9IjM4IiB5PSI5NzMuMyIgd2lkdGg9IjE5MCIgaGVpZ2h0PSI2MTMuMyIgZmlsbD0iI2VlZjNmMCIvPgo8dGV4dCB4PSI1OCIgeT0iMTAwNS4zIiBjbGFzcz0ibW9ubyIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9IjgwMCIgZmlsbD0iIzUzNjQ1YiI+RzI8L3RleHQ+Cjx0ZXh0IHg9IjU4IiB5PSIxMDM4LjMiIGZvbnQtc2l6ZT0iMTkiIGZvbnQtd2VpZ2h0PSI4MDAiIGZpbGw9IiM1MzY0NWIiPjx0c3BhbiB4PSI1OCIgZHk9IjAiPuyImOyalCDsoITri6w8L3RzcGFuPjwvdGV4dD4KPHJlY3QgeD0iMzgiIHk9IjE1ODYuNyIgd2lkdGg9IjE3MjQiIGhlaWdodD0iNjEzLjMiIGZpbGw9IiNmYmZjZmIiLz4KPHJlY3QgeD0iMzgiIHk9IjE1ODYuNyIgd2lkdGg9IjE5MCIgaGVpZ2h0PSI2MTMuMyIgZmlsbD0iI2VlZjNmMCIvPgo8dGV4dCB4PSI1OCIgeT0iMTYxOC43IiBjbGFzcz0ibW9ubyIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9IjgwMCIgZmlsbD0iIzUzNjQ1YiI+RzM8L3RleHQ+Cjx0ZXh0IHg9IjU4IiB5PSIxNjUxLjciIGZvbnQtc2l6ZT0iMTkiIGZvbnQtd2VpZ2h0PSI4MDAiIGZpbGw9IiM1MzY0NWIiPjx0c3BhbiB4PSI1OCIgZHk9IjAiPuqysOqzvCDthrXsp4A8L3RzcGFuPjwvdGV4dD4KPHJlY3QgeD0iMjI4IiB5PSIyNjAiIHdpZHRoPSI1MTEuMyIgaGVpZ2h0PSIxMDAiIGZpbGw9IiNmN2ZhZjgiLz4KPHJlY3QgeD0iMjI4IiB5PSIyNjAiIHdpZHRoPSI1MTEuMyIgaGVpZ2h0PSI3IiBmaWxsPSIjMGY5ZjcyIi8+Cjx0ZXh0IHg9IjI0OCIgeT0iMjk5IiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iODAwIiBmaWxsPSIjMTcyMzFkIj7siJjsm5DrtoDsspg8L3RleHQ+Cjx0ZXh0IHg9IjI0OCIgeT0iMzI5IiBmb250LXNpemU9IjEzLjUiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiM2ODc3NmYiPjx0c3BhbiB4PSIyNDgiIGR5PSIwIj7siJjsm5DrtoDsspjCt0NEQy9DUkRCPC90c3Bhbj48L3RleHQ+CjxyZWN0IHg9IjczOS4zIiB5PSIyNjAiIHdpZHRoPSI1MTEuMyIgaGVpZ2h0PSIxMDAiIGZpbGw9IiNmN2ZhZjgiLz4KPHJlY3QgeD0iNzM5LjMiIHk9IjI2MCIgd2lkdGg9IjUxMS4zIiBoZWlnaHQ9IjciIGZpbGw9IiMzYjgyZjYiLz4KPHRleHQgeD0iNzU5LjMiIHk9IjI5OSIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9IjgwMCIgZmlsbD0iIzE3MjMxZCI+Q0RDwrdDUkRCPC90ZXh0Pgo8dGV4dCB4PSI3NTkuMyIgeT0iMzI5IiBmb250LXNpemU9IjEzLjUiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiM2ODc3NmYiPjx0c3BhbiB4PSI3NTkuMyIgZHk9IjAiPkNEQy9DUkRCPC90c3Bhbj48L3RleHQ+CjxyZWN0IHg9IjEyNTAuNyIgeT0iMjYwIiB3aWR0aD0iNTExLjMiIGhlaWdodD0iMTAwIiBmaWxsPSIjZjdmYWY4Ii8+CjxyZWN0IHg9IjEyNTAuNyIgeT0iMjYwIiB3aWR0aD0iNTExLjMiIGhlaWdodD0iNyIgZmlsbD0iI2M3ODExNiIvPgo8dGV4dCB4PSIxMjcwLjciIHk9IjI5OSIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9IjgwMCIgZmlsbD0iIzE3MjMxZCI+6rCc67Cc7ZiR66ClIO2MjO2KuOuEiDwvdGV4dD4KPHRleHQgeD0iMTI3MC43IiB5PSIzMjkiIGZvbnQtc2l6ZT0iMTMuNSIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzY4Nzc2ZiI+PHRzcGFuIHg9IjEyNzAuNyIgZHk9IjAiPuqwnOuwnO2YkeugpSDtjIztirjrhIjCt0tPSUNBPC90c3Bhbj48L3RleHQ+CjxsaW5lIHgxPSIyMjgiIHkxPSIyNjAiIHgyPSIyMjgiIHkyPSIyMjAwIiBzdHJva2U9IiNkM2RjZDciIHN0cm9rZS13aWR0aD0iMS41Ii8+CjxsaW5lIHgxPSI3MzkuMyIgeTE9IjI2MCIgeDI9IjczOS4zIiB5Mj0iMjIwMCIgc3Ryb2tlPSIjZDNkY2Q3IiBzdHJva2Utd2lkdGg9IjEuNSIvPgo8bGluZSB4MT0iMTI1MC43IiB5MT0iMjYwIiB4Mj0iMTI1MC43IiB5Mj0iMjIwMCIgc3Ryb2tlPSIjZDNkY2Q3IiBzdHJva2Utd2lkdGg9IjEuNSIvPgo8bGluZSB4MT0iMTc2MiIgeTE9IjI2MCIgeDI9IjE3NjIiIHkyPSIyMjAwIiBzdHJva2U9IiNkM2RjZDciIHN0cm9rZS13aWR0aD0iMS41Ii8+CjxsaW5lIHgxPSIzOCIgeTE9IjM2MCIgeDI9IjE3NjIiIHkyPSIzNjAiIHN0cm9rZT0iI2I4YzdiZiIgc3Ryb2tlLXdpZHRoPSIyIi8+CjxsaW5lIHgxPSIzOCIgeTE9IjM2MCIgeDI9IjE3NjIiIHkyPSIzNjAiIHN0cm9rZT0iI2M4ZDNjZCIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KPGxpbmUgeDE9IjM4IiB5MT0iOTczLjMiIHgyPSIxNzYyIiB5Mj0iOTczLjMiIHN0cm9rZT0iI2M4ZDNjZCIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KPGxpbmUgeDE9IjM4IiB5MT0iMTU4Ni43IiB4Mj0iMTc2MiIgeTI9IjE1ODYuNyIgc3Ryb2tlPSIjYzhkM2NkIiBzdHJva2Utd2lkdGg9IjEuNSIvPgo8bGluZSB4MT0iMzgiIHkxPSIyMjAwIiB4Mj0iMTc2MiIgeTI9IjIyMDAiIHN0cm9rZT0iI2I4YzdiZiIgc3Ryb2tlLXdpZHRoPSIyIi8+CjxwYXRoIGQ9Ik0gNDgzLjcgNzExLjcgViA5NjEuMyBIIDk4NSBWIDEyMjciIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSI3LjQiICBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuOTQiLz4KPHBhdGggZD0iTSA0ODMuNyA3MTEuNyBWIDk2MS4zIEggOTg1IFYgMTIyNyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNTM2NzVkIiBzdHJva2Utd2lkdGg9IjMuNCIgIG1hcmtlci1lbmQ9InVybCgjYXJyb3ctc2VxdWVuY2UpIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuOTYiLz4KPHBhdGggZD0iTSAxMDA1IDEzMjUgViAxNTc0LjcgSCAxNTA2LjMgViAxODQwLjMiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSI3LjQiIHN0cm9rZS1kYXNoYXJyYXk9IjExIDgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgb3BhY2l0eT0iMC45NCIvPgo8cGF0aCBkPSJNIDEwMDUgMTMyNSBWIDE1NzQuNyBIIDE1MDYuMyBWIDE4NDAuMyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMGY4YTY1IiBzdHJva2Utd2lkdGg9IjMuNCIgc3Ryb2tlLWRhc2hhcnJheT0iMTEgOCIgbWFya2VyLWVuZD0idXJsKCNhcnJvdy1tZXNzYWdlKSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjk2Ii8+CjxyZWN0IHg9IjY2Ny40IiB5PSI5MjkuMyIgd2lkdGg9IjEzMy44IiBoZWlnaHQ9IjMwIiByeD0iNiIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjNTM2NzVkIiBzdHJva2Utd2lkdGg9IjEuNCIvPgo8dGV4dCB4PSI3MzQuMyIgeT0iOTQ5LjMiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTQiIGZvbnQtd2VpZ2h0PSI3NTAiIGZpbGw9IiM1MzY3NWQiPuqygO2GoO2VnCDsiJjsmpQg7KCE64usPC90ZXh0Pgo8cmVjdCB4PSIxMTM3LjMiIHk9IjE1NDIuNyIgd2lkdGg9IjIzNi43IiBoZWlnaHQ9IjMwIiByeD0iNiIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjMGY4YTY1IiBzdHJva2Utd2lkdGg9IjEuNCIvPgo8dGV4dCB4PSIxMjU1LjciIHk9IjE1NjIuNyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNCIgZm9udC13ZWlnaHQ9Ijc1MCIgZmlsbD0iIzBmOGE2NSI+6rCc67Cc7ZiR66ClIO2MjO2KuOuEiOqwgCDsiJjsmpTrpbwg67Cb7Jy866m0PC90ZXh0PgoKICAgIDxnIGZpbHRlcj0idXJsKCNjYXJkLXNoYWRvdykiPgogICAgICAKICAgICAgPHJlY3QgeD0iMzQ4LjciIHk9IjYyMS43IiB3aWR0aD0iMjcwIiBoZWlnaHQ9IjkwIiByeD0iOCIgZmlsbD0iIzA4NzQ1MiIgc3Ryb2tlPSIjMDg3NDUyIiBzdHJva2Utd2lkdGg9IjIuMyIvPgogICAgICA8cmVjdCB4PSIzNDguNyIgeT0iNjIxLjciIHdpZHRoPSI2IiBoZWlnaHQ9IjkwIiByeD0iMyIgZmlsbD0iIzA4NzQ1MiIvPgogICAgICA8dGV4dCB4PSIzNjMuNyIgeT0iNjQxLjciIGNsYXNzPSJtb25vIiBmb250LXNpemU9IjEyLjUiIGZvbnQtd2VpZ2h0PSI3NTAiIGZpbGw9IiNkOGY0ZTgiPlAwMjwvdGV4dD4KICAgICAgCiAgICAgIDxyZWN0IHg9IjU1OC43IiB5PSI2MjguNyIgd2lkdGg9IjUwIiBoZWlnaHQ9IjI0IiByeD0iNSIgZmlsbD0iI2ZmZmZmZiIgb3BhY2l0eT0iMC4xOCIvPgogICAgICA8dGV4dCB4PSI1ODMuNyIgeT0iNjQ1LjciIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTIiIGZvbnQtd2VpZ2h0PSI4MDAiIGZpbGw9IiNmZmZmZmYiPu2VteyLrDwvdGV4dD4KICAgICAgPHRleHQgeD0iMzYzLjciIHk9IjY3OC43IiBmb250LXNpemU9IjE1LjUiIGZvbnQtd2VpZ2h0PSI4MDAiIGZpbGw9IiNmZmZmZmYiPjx0c3BhbiB4PSIzNjMuNyIgZHk9IjAiPuqwnOuwnCDsiJjsmpQg7KCc7LacwrfqsoDthqA8L3RzcGFuPjwvdGV4dD4KICAgICAgPHRleHQgeD0iMzYzLjciIHk9IjcwMy43IiBmb250LXNpemU9IjExIiBmb250LXdlaWdodD0iNjUwIiBmaWxsPSIjZDhmNGU4Ij7rtoDsspgg7IiY7JqU6rCAIOq1reqwgOyghOueteqzvCDsoJXssYUg7Jqw7ISg7Iic7JyE7JeQIOunnuuKlOKApjwvdGV4dD4KICAgIDwvZz4KICAKCiAgICA8ZyBmaWx0ZXI9InVybCgjY2FyZC1zaGFkb3cpIj4KICAgICAgCiAgICAgIDxyZWN0IHg9Ijg2MCIgeT0iMTIzNSIgd2lkdGg9IjI3MCIgaGVpZ2h0PSI5MCIgcng9IjgiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iI2I5YzdiZiIgc3Ryb2tlLXdpZHRoPSIyLjMiLz4KICAgICAgPHJlY3QgeD0iODYwIiB5PSIxMjM1IiB3aWR0aD0iNiIgaGVpZ2h0PSI5MCIgcng9IjMiIGZpbGw9IiNiOWM3YmYiLz4KICAgICAgPHRleHQgeD0iODc1IiB5PSIxMjU1IiBjbGFzcz0ibW9ubyIgZm9udC1zaXplPSIxMi41IiBmb250LXdlaWdodD0iNzUwIiBmaWxsPSIjNjI3MTY5Ij5QMDQ8L3RleHQ+CiAgICAgIAogICAgICA8cmVjdCB4PSIxMDcwIiB5PSIxMjQyIiB3aWR0aD0iNTAiIGhlaWdodD0iMjQiIHJ4PSI1IiBmaWxsPSIjYjljN2JmIiBvcGFjaXR5PSIwLjE0Ii8+CiAgICAgIDx0ZXh0IHg9IjEwOTUiIHk9IjEyNTkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTIiIGZvbnQtd2VpZ2h0PSI4MDAiIGZpbGw9IiMxNzIzMWQiPu2bhOyGjTwvdGV4dD4KICAgICAgPHRleHQgeD0iODc1IiB5PSIxMjkyIiBmb250LXNpemU9IjE1LjUiIGZvbnQtd2VpZ2h0PSI4MDAiIGZpbGw9IiMxNzIzMWQiPjx0c3BhbiB4PSI4NzUiIGR5PSIwIj7qsJzrsJztmJHroKUg7YyM7Yq464SI7JeQIOyImOyalCDsoJzstpw8L3RzcGFuPjwvdGV4dD4KICAgICAgPHRleHQgeD0iODc1IiB5PSIxMzE3IiBmb250LXNpemU9IjExIiBmb250LXdlaWdodD0iNjUwIiBmaWxsPSIjNjI3MTY5Ij7qsoDthqDtlZwg7IiY7JqU66W8IO2VtOuLuSDqsJzrsJztmJHroKUg7YyM7Yq464SI7JeQIOuztOuCuOuLpC48L3RleHQ+CiAgICA8L2c+CiAgCgogICAgPGcgZmlsdGVyPSJ1cmwoI2NhcmQtc2hhZG93KSI+CiAgICAgIAogICAgICA8cmVjdCB4PSIxMzcxLjMiIHk9IjE4NDguMyIgd2lkdGg9IjI3MCIgaGVpZ2h0PSI5MCIgcng9IjgiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iI2I5YzdiZiIgc3Ryb2tlLXdpZHRoPSIyLjMiLz4KICAgICAgPHJlY3QgeD0iMTM3MS4zIiB5PSIxODQ4LjMiIHdpZHRoPSI2IiBoZWlnaHQ9IjkwIiByeD0iMyIgZmlsbD0iI2I5YzdiZiIvPgogICAgICA8dGV4dCB4PSIxMzg2LjMiIHk9IjE4NjguMyIgY2xhc3M9Im1vbm8iIGZvbnQtc2l6ZT0iMTIuNSIgZm9udC13ZWlnaHQ9Ijc1MCIgZmlsbD0iIzYyNzE2OSI+UDA1PC90ZXh0PgogICAgICAKICAgICAgPHJlY3QgeD0iMTU4MS4zIiB5PSIxODU1LjMiIHdpZHRoPSI1MCIgaGVpZ2h0PSIyNCIgcng9IjUiIGZpbGw9IiNiOWM3YmYiIG9wYWNpdHk9IjAuMTQiLz4KICAgICAgPHRleHQgeD0iMTYwNi4zIiB5PSIxODcyLjMiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTIiIGZvbnQtd2VpZ2h0PSI4MDAiIGZpbGw9IiMxNzIzMWQiPu2bhOyGjTwvdGV4dD4KICAgICAgPHRleHQgeD0iMTM4Ni4zIiB5PSIxOTA1LjMiIGZvbnQtc2l6ZT0iMTUuNSIgZm9udC13ZWlnaHQ9IjgwMCIgZmlsbD0iIzE3MjMxZCI+PHRzcGFuIHg9IjEzODYuMyIgZHk9IjAiPuyEoOyglSDqsrDqs7wg7Ya17KeAPC90c3Bhbj48L3RleHQ+CiAgICAgIDx0ZXh0IHg9IjEzODYuMyIgeT0iMTkzMC4zIiBmb250LXNpemU9IjExIiBmb250LXdlaWdodD0iNjUwIiBmaWxsPSIjNjI3MTY5Ij7rtoDsspjsl5DripQg64uo6rOE67OEIOqysOqzvCwg7LSd6rSE6riw6rSA7JeQ64qUIOy3qO2VqSDqsrDigKY8L3RleHQ+CiAgICA8L2c+CiAgCgogICAgPHRleHQgeD0iMzgiIHk9IjIyNDUiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSI4MDAiIGZpbGw9IiMxODI1MWUiPuydveuKlCDrspU8L3RleHQ+CiAgICA8cmVjdCB4PSIxMTgiIHk9IjIyMTkiIHdpZHRoPSIxNyIgaGVpZ2h0PSIxNyIgcng9IjQiIGZpbGw9IiMzNWE3N2QiLz48dGV4dCB4PSIxNDQiIHk9IjIyMzMiIGZvbnQtc2l6ZT0iMTQuNSIgZmlsbD0iIzUyNjE1OSI+7ISg7ZaJPC90ZXh0Pgo8cmVjdCB4PSIyMTYiIHk9IjIyMTkiIHdpZHRoPSIxNyIgaGVpZ2h0PSIxNyIgcng9IjQiIGZpbGw9IiMwODc0NTIiLz48dGV4dCB4PSIyNDIiIHk9IjIyMzMiIGZvbnQtc2l6ZT0iMTQuNSIgZmlsbD0iIzUyNjE1OSI+7ZW17IusPC90ZXh0Pgo8cmVjdCB4PSIzMTQiIHk9IjIyMTkiIHdpZHRoPSIxNyIgaGVpZ2h0PSIxNyIgcng9IjQiIGZpbGw9IiNkOTkwMWEiLz48dGV4dCB4PSIzNDAiIHk9IjIyMzMiIGZvbnQtc2l6ZT0iMTQuNSIgZmlsbD0iIzUyNjE1OSI+67OR66qpPC90ZXh0Pgo8cmVjdCB4PSI0MTIiIHk9IjIyMTkiIHdpZHRoPSIxNyIgaGVpZ2h0PSIxNyIgcng9IjQiIGZpbGw9IiMzNDc4ZGIiLz48dGV4dCB4PSI0MzgiIHk9IjIyMzMiIGZvbnQtc2l6ZT0iMTQuNSIgZmlsbD0iIzUyNjE1OSI+7ZqM6reAPC90ZXh0PgogICAgPHJlY3QgeD0iNTAwIiB5PSIyMjE5IiB3aWR0aD0iMTciIGhlaWdodD0iMTciIHJ4PSI0IiBmaWxsPSJub25lIiBzdHJva2U9IiM3YzNhZWQiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWRhc2hhcnJheT0iNSA0Ii8+CiAgICA8dGV4dCB4PSI1MjYiIHk9IjIyMzMiIGZvbnQtc2l6ZT0iMTQuNSIgZmlsbD0iIzUyNjE1OSI+7KGw66y4PC90ZXh0PgogICAgPGxpbmUgeDE9IjY0OCIgeTE9IjIyMzciIHgyPSI3MDAiIHkyPSIyMjM3IiBzdHJva2U9IiM1MzY3NWQiIHN0cm9rZS13aWR0aD0iNCIgbWFya2VyLWVuZD0idXJsKCNhcnJvdy1zZXF1ZW5jZSkiLz4KICAgIDx0ZXh0IHg9IjcyMCIgeT0iMjI0MyIgZm9udC1zaXplPSIxNSIgZmlsbD0iIzUyNjE1OSI+7KCI7LCoIOyInOyEnDwvdGV4dD4KICAgIDxsaW5lIHgxPSI4NjAiIHkxPSIyMjM3IiB4Mj0iOTEyIiB5Mj0iMjIzNyIgc3Ryb2tlPSIjMGY4YTY1IiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1kYXNoYXJyYXk9IjEwIDgiIG1hcmtlci1lbmQ9InVybCgjYXJyb3ctbWVzc2FnZSkiLz4KICAgIDx0ZXh0IHg9IjkzMiIgeT0iMjI0MyIgZm9udC1zaXplPSIxNSIgZmlsbD0iIzUyNjE1OSI+7KCV67O0IOyghOuLrDwvdGV4dD4KICAgIDxsaW5lIHgxPSIxMDcyIiB5MT0iMjIzNyIgeDI9IjExMjQiIHkyPSIyMjM3IiBzdHJva2U9IiMzNDc4ZGIiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWRhc2hhcnJheT0iMTAgOCIgbWFya2VyLWVuZD0idXJsKCNhcnJvdy1sb29wKSIvPgogICAgPHRleHQgeD0iMTE0NCIgeT0iMjI0MyIgZm9udC1zaXplPSIxNSIgZmlsbD0iIzUyNjE1OSI+67O07JmEIO2ajOq3gDwvdGV4dD4KICAgIDx0ZXh0IHg9IjM4IiB5PSIyMjkxIiBmb250LXNpemU9IjE1LjUiIGZvbnQtd2VpZ2h0PSI2NTAiIGZpbGw9IiM1NjY1NWQiPuuLqOqzhOuKlCDsnITihpLslYTrnpgsIO2WieychOyekCDrrLbsnYzsnYAg7KKM4oaS7Jqw66GcIOydveyKteuLiOuLpC48L3RleHQ+CiAgICA8dGV4dCB4PSIzOCIgeT0iMjMyMSIgZm9udC1zaXplPSIxNC41IiBmaWxsPSIjNjg3NzZmIj7sm5DrnpggM+qwnCDtlonsnITsnpAg66CI7J247J2EIDPqsJwg66CI7J207JWE7JuDIOustuydjOycvOuhnCDrsLDsuZjtlojsnLzrqbAsIDPqsJwg7JeF66y07JmAIDLqsJwg7Jew6rKwIOq0gOqzhOuKlCDsnKDsp4DtlojsirXri4jri6QuPC90ZXh0PgogICAgPHRleHQgeD0iMzgiIHk9IjIzNjEiIGZvbnQtc2l6ZT0iMTMuNSIgZmlsbD0iIzdiODg4MSI+7Lac7LKYOiDtlbTri7kg7KCc64+E7J2YIOuyleuloMK37Iuc7ZaJ66C5wrfsi5ztlonqt5zsuZkg6riw67CYIOuqqOuNuCDCtyDsi6TsoJwg7IKs6rG07J2YIOynhO2WiSDsg4Htg5zrgpgg67KV66WgIOyekOusuOydhCDsnZjrr7jtlZjsp4Ag7JWK7Iq164uI64ukLjwvdGV4dD4KICAgIAogIAo8L3N2Zz4=&quot; download=&quot;cambodia-oda-project-pipeline.svg&quot;&gt;SVG 저장&lt;/a&gt;&lt;/section&gt;
 &lt;section class=&quot;blk&quot;&gt;&lt;h2&gt;원문을 확인한 항목&lt;/h2&gt;
 &lt;p class=&quot;desc&quot;&gt;각 항목에 적용 주체와 근거 위치를 표시합니다. 항목의 배열은 법정 선후관계를 뜻하지 않습니다.&lt;/p&gt;
 &lt;button id=&quot;copy-steps&quot; class=&quot;btn&quot; type=&quot;button&quot;&gt;항목과 출처 복사&lt;/button&gt; &lt;small id=&quot;copy-status&quot; role=&quot;status&quot;&gt;&lt;/small&gt;
 &lt;ul class=&quot;plain&quot; id=&quot;readable-steps&quot;&gt;&lt;li id=&quot;step-P02&quot; data-reviewed-step=&quot;P02&quot;&gt;
-  &lt;h3&gt;개발 수요 제출·검토&lt;/h3&gt;&lt;p&gt;&lt;b&gt;수원부처·CDC/CRDB&lt;/b&gt; · 부처·기관이 구체화한 수요를 CDC/CRDB에 내면 국가발전전략과 정책 우선순위에 따라 검토한다.&lt;/p&gt;
+  &lt;h3&gt;개발 수요 제출·검토&lt;/h3&gt;&lt;p&gt;&lt;b&gt;수원부처·CDC/CRDB&lt;/b&gt; · 부처·기관이 구체화한 수요를 CDC/CRDB에 내면 국가발전전략과 정책 우선순위에 따라 검토한다.&lt;/p&gt;&lt;dl class=&quot;kv&quot;&gt;&lt;dt&gt;제출처&lt;/dt&gt;&lt;dd&gt;CDC/CRDB&lt;/dd&gt;&lt;dt&gt;검토 기준&lt;/dt&gt;&lt;dd&gt;국가발전전략과 정책 우선순위&lt;/dd&gt;&lt;/dl&gt;
   &lt;p class=&quot;cite&quot;&gt;근거 원문 · &lt;a class=&quot;ref&quot; href=&quot;https://raw.githubusercontent.com/amnotyoung/overseas-procurement-100/e1903a86ffd90159e4b41c1d391ca2f399211e5b/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91%28%EC%95%84%EC%8B%9C%EC%95%84%20%EB%B0%8F%20%ED%83%9C%ED%8F%89%EC%96%91%EC%A7%80%EC%97%AD%29.pdf#page=112&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;한국국제협력단(KOICA) · 2026 국가별 개발협력사업 참여전략 자료집 — 아시아 및 태평양 지역 · 2026년판 · PDF 112면&lt;/a&gt;&lt;/p&gt;&lt;/li&gt;&lt;li id=&quot;step-P04&quot; data-reviewed-step=&quot;P04&quot;&gt;
-  &lt;h3&gt;개발협력 파트너에 수요 제출&lt;/h3&gt;&lt;p&gt;&lt;b&gt;CDC/CRDB&lt;/b&gt; · 검토한 수요를 해당 개발협력 파트너에 전달하며 필요하면 제출 전에 협의한다.&lt;/p&gt;
+  &lt;h3&gt;개발협력 파트너에 수요 제출&lt;/h3&gt;&lt;p&gt;&lt;b&gt;CDC/CRDB&lt;/b&gt; · 검토한 수요를 해당 개발협력 파트너에 전달하며 필요하면 제출 전에 협의한다.&lt;/p&gt;&lt;dl class=&quot;kv&quot;&gt;&lt;dt&gt;전달 대상&lt;/dt&gt;&lt;dd&gt;해당 개발협력 파트너&lt;/dd&gt;&lt;dt&gt;사전 협의&lt;/dt&gt;&lt;dd&gt;필요하면 제출 전에 협의한다&lt;/dd&gt;&lt;/dl&gt;
   &lt;p class=&quot;cite&quot;&gt;근거 원문 · &lt;a class=&quot;ref&quot; href=&quot;https://raw.githubusercontent.com/amnotyoung/overseas-procurement-100/e1903a86ffd90159e4b41c1d391ca2f399211e5b/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91%28%EC%95%84%EC%8B%9C%EC%95%84%20%EB%B0%8F%20%ED%83%9C%ED%8F%89%EC%96%91%EC%A7%80%EC%97%AD%29.pdf#page=112&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;한국국제협력단(KOICA) · 2026 국가별 개발협력사업 참여전략 자료집 — 아시아 및 태평양 지역 · 2026년판 · PDF 112면&lt;/a&gt;&lt;/p&gt;&lt;/li&gt;&lt;li id=&quot;step-P05&quot; data-reviewed-step=&quot;P05&quot;&gt;
-  &lt;h3&gt;선정 결과 통지&lt;/h3&gt;&lt;p&gt;&lt;b&gt;개발협력 파트너·KOICA&lt;/b&gt; · 수요를 받은 개발협력 파트너가 내부 선정 절차를 시작한다. KOICA는 단계별 결과를 해당 수원부처·기관에, 취합한 결과를 수원총괄기관에 공유한다.&lt;/p&gt;
+  &lt;h3&gt;선정 결과 통지&lt;/h3&gt;&lt;p&gt;&lt;b&gt;개발협력 파트너·KOICA&lt;/b&gt; · 수요를 받은 개발협력 파트너가 내부 선정 절차를 시작한다. KOICA는 단계별 결과를 해당 수원부처·기관에, 취합한 결과를 수원총괄기관에 공유한다.&lt;/p&gt;&lt;dl class=&quot;kv&quot;&gt;&lt;dt&gt;파트너의 후속 업무&lt;/dt&gt;&lt;dd&gt;내부 선정 절차를 시작한다&lt;/dd&gt;&lt;dt&gt;수원부처·기관&lt;/dt&gt;&lt;dd&gt;단계별 결과&lt;/dd&gt;&lt;dt&gt;수원총괄기관&lt;/dt&gt;&lt;dd&gt;취합한 결과&lt;/dd&gt;&lt;/dl&gt;
   &lt;p class=&quot;cite&quot;&gt;근거 원문 · &lt;a class=&quot;ref&quot; href=&quot;https://raw.githubusercontent.com/amnotyoung/overseas-procurement-100/e1903a86ffd90159e4b41c1d391ca2f399211e5b/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91/%EC%B0%B8%EC%97%AC%EC%A0%84%EB%9E%B5%EC%84%A4%EB%AA%85%ED%9A%8C%20%EC%9E%90%EB%A3%8C%EC%A7%91%28%EC%95%84%EC%8B%9C%EC%95%84%20%EB%B0%8F%20%ED%83%9C%ED%8F%89%EC%96%91%EC%A7%80%EC%97%AD%29.pdf#page=112&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;한국국제협력단(KOICA) · 2026 국가별 개발협력사업 참여전략 자료집 — 아시아 및 태평양 지역 · 2026년판 · PDF 112면&lt;/a&gt;&lt;/p&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/section&gt;&lt;/main&gt;
 &lt;dialog class=&quot;drawer&quot; id=&quot;map-dialog&quot; aria-labelledby=&quot;map-dialog-title&quot;&gt;&lt;div class=&quot;pane&quot;&gt;&lt;form method=&quot;dialog&quot;&gt;&lt;button class=&quot;close&quot; aria-label=&quot;상세 닫기&quot;&gt;×&lt;/button&gt;&lt;/form&gt;&lt;div class=&quot;map-dialog-body&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;/dialog&gt;
 &lt;footer class=&quot;site&quot;&gt;&lt;div class=&quot;wrap&quot;&gt;
@@ -577,7 +612,8 @@ footer.site a{color:var(--muted)}
   1차 출처 KOICA 2026 국가별 개발협력사업 참여전략 자료집 및 각국 정부 공식 법령·관보&lt;br&gt;
   제도 추가·정정 제안 · Threads &lt;a href=&quot;https://www.threads.net/@amnotyoung.k&quot; target=&quot;_blank&quot; rel=&quot;me noopener noreferrer&quot;&gt;@amnotyoung.k&lt;/a&gt;
 &lt;/div&gt;&lt;/footer&gt;
-&lt;script&gt;const listState = new URLSearchParams(location.search).get(&#x27;list&#x27;);
+&lt;script&gt;var EDGES=[{&quot;id&quot;:&quot;P02-P04&quot;,&quot;source&quot;:&quot;P02&quot;,&quot;target&quot;:&quot;P04&quot;,&quot;type&quot;:&quot;sequence&quot;,&quot;label&quot;:&quot;검토한 수요 전달&quot;},{&quot;id&quot;:&quot;P04-P05&quot;,&quot;source&quot;:&quot;P04&quot;,&quot;target&quot;:&quot;P05&quot;,&quot;type&quot;:&quot;message&quot;,&quot;label&quot;:&quot;개발협력 파트너가 수요를 받으면&quot;}];
+const listState = new URLSearchParams(location.search).get(&#x27;list&#x27;);
 if (listState !== null) {
   const input = new URLSearchParams(listState);
   const state = new URLSearchParams();
@@ -640,63 +676,657 @@ document.querySelector(&#x27;#dbody&#x27;)?.addEventListener(&#x27;click&#x27;, 
   }
 });
 
-const map = document.querySelector(&#x27;.map-viewport&#x27;);
-const hostDialog = window.frameElement?.ownerDocument.querySelector(&#x27;#bundle-evidence&#x27;);
-const mapDialog = hostDialog || document.querySelector(&#x27;#map-dialog&#x27;);
-const mapPicker = document.querySelector(&#x27;#map-step&#x27;);
-function goToDiagramStep(key) {
-  if (!map || !/^[BP][0-9]{2,3}$/.test(key)) return;
-  const cards = map.querySelectorAll(&#x27;[data-diagram-node=&quot;&#x27; + key + &#x27;&quot;]&#x27;);
-  const card = Array.from(cards).find(item =&gt; item.getClientRects().length);
-  if (!card) return;
-  card.scrollIntoView({block: &#x27;center&#x27;});
-  card.focus({preventScroll: true});
-  if (mapPicker) mapPicker.value = key;
-}
-function openDiagramFragment() {
-  if (location.hash.startsWith(&#x27;#workflow-&#x27;)) goToDiagramStep(location.hash.slice(10));
-}
-function followDiagramStep(key) {
-  goToDiagramStep(key);
-  if (location.protocol === &#x27;http:&#x27; || location.protocol === &#x27;https:&#x27;) {
-    history.replaceState(null, &#x27;&#x27;, &#x27;#workflow-&#x27; + key);
-  }
-}
+const map = document.querySelector(&#x27;.feature-map&#x27;);
 if (map) {
-  window.addEventListener(&#x27;hashchange&#x27;, openDiagramFragment);
-  window.addEventListener(&#x27;load&#x27;, openDiagramFragment);
-  mapPicker?.addEventListener(&#x27;change&#x27;, () =&gt; {
-    if (!mapPicker.value) return;
-    followDiagramStep(mapPicker.value);
-  });
-}
-if (map &amp;&amp; mapDialog &amp;&amp; typeof mapDialog.showModal === &#x27;function&#x27;) {
-  map.addEventListener(&#x27;click&#x27;, event =&gt; {
-    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    const jump = event.target.closest(&#x27;a[data-diagram-jump], a[data-diagram-summary]&#x27;);
-    if (jump) {
-      const key = document.getElementById(jump.getAttribute(&#x27;href&#x27;).slice(1))?.dataset.diagramNode;
-      if (!key) return;
-      event.preventDefault();
-      followDiagramStep(key);
-      return;
-    }
-    const card = event.target.closest(&#x27;a[data-diagram-node], a[data-diagram-edge], a[data-diagram-route]&#x27;);
-    if (!card) return;
-    const edgeId = card.dataset.diagramEdge || card.dataset.diagramRoute;
-    const target = edgeId ? &#x27;relation-&#x27; + edgeId : &#x27;step-&#x27; + card.dataset.diagramNode;
-    const original = document.getElementById(target);
-    if (!original) return;
-    event.preventDefault();
-    const opener = card.dataset.diagramRoute ? card.closest(&#x27;svg&#x27;).querySelector(&#x27;[data-diagram-edge=&quot;&#x27; + edgeId + &#x27;&quot;]&#x27;) : card;
-    const body = mapDialog.querySelector(&#x27;.map-dialog-body&#x27;);
+  const board = map.querySelector(&#x27;#board&#x27;);
+  const cards = new Map([...board.querySelectorAll(&#x27;.node&#x27;)].map(card =&gt; [card.dataset.id, card]));
+  const inspector = map.querySelector(&#x27;#map-inspector&#x27;);
+  const picker = map.querySelector(&#x27;#map-step&#x27;);
+  const frame = window.frameElement;
+  const dialog = frame?.ownerDocument.querySelector(&#x27;#bundle-evidence&#x27;) || document.querySelector(&#x27;#map-dialog&#x27;);
+  let returnFocus;
+
+  function fitBundle() {
+    if (frame &amp;&amp; frame.classList.contains(&#x27;fr&#x27;)) requestAnimationFrame(() =&gt; frame.ownerDocument.defaultView.fit?.(frame));
+  }
+
+  function showEvidence(original, opener) {
+    if (!original || !dialog) return;
+    const body = dialog.querySelector(&#x27;.map-dialog-body&#x27;);
     body.replaceChildren(...Array.from(original.children, child =&gt; child.cloneNode(true)));
     body.querySelector(&#x27;h3&#x27;).id = &#x27;map-dialog-title&#x27;;
-    mapDialog.onclick = event =&gt; { if (event.target === mapDialog) mapDialog.close(); };
-    mapDialog.addEventListener(&#x27;close&#x27;, () =&gt; opener?.focus({preventScroll: true}), {once: true});
-    mapDialog.showModal();
+    dialog.onclick = event =&gt; { if (event.target === dialog) dialog.close(); };
+    dialog.addEventListener(&#x27;close&#x27;, () =&gt; opener?.focus({preventScroll: true}), {once: true});
+    dialog.showModal();
+  }
+
+  function setFragment(id) {
+    if (location.protocol === &#x27;https:&#x27; || location.protocol === &#x27;http:&#x27;) {
+      history.replaceState(null, &#x27;&#x27;, id ? &#x27;#workflow-&#x27; + id : &#x27;#workflow&#x27;);
+    }
+  }
+
+  function connectionLine(edge, incoming) {
+    const other = incoming ? edge.source : edge.target;
+    const line = document.createElement(&#x27;p&#x27;);
+    const direction = document.createElement(&#x27;b&#x27;);
+    direction.textContent = incoming ? &#x27;이전 업무&#x27; : &#x27;다음 업무&#x27;;
+    const jump = document.createElement(&#x27;a&#x27;);
+    jump.href = &#x27;#workflow-&#x27; + other;
+    jump.dataset.mapJump = other;
+    jump.textContent = cards.get(other).querySelector(&#x27;.nm&#x27;).textContent;
+    const condition = document.createElement(&#x27;button&#x27;);
+    condition.type = &#x27;button&#x27;;
+    condition.className = &#x27;btn&#x27;;
+    condition.dataset.mapEdge = edge.id;
+    condition.textContent = edge.label;
+    condition.setAttribute(&#x27;aria-label&#x27;, edge.label + &#x27; · 연결 근거 보기&#x27;);
+    line.append(direction, jump, condition);
+    return line;
+  }
+
+  function selectNode(id, changeLocation, revealPanel) {
+    const card = cards.get(id);
+    if (!card) return;
+    board.dataset.selected = id;
+    for (const item of cards.values()) item.setAttribute(&#x27;aria-pressed&#x27;, String(item === card));
+    peek(id, true);
+    if (picker) picker.value = id;
+    inspector.querySelector(&#x27;.map-path&#x27;).textContent = [map.dataset.model, card.dataset.feature, card.querySelector(&#x27;.node-owner&#x27;).textContent].join(&#x27; › &#x27;);
+    inspector.querySelector(&#x27;#map-selection-name&#x27;).textContent = card.querySelector(&#x27;.nm&#x27;).textContent;
+    inspector.querySelector(&#x27;.selected-purpose&#x27;).textContent = card.querySelector(&#x27;.node-purpose&#x27;).textContent;
+    const links = inspector.querySelector(&#x27;.map-connections&#x27;);
+    links.replaceChildren(...EDGES.filter(e =&gt; e.target === id).map(e =&gt; connectionLine(e, true)),
+                          ...EDGES.filter(e =&gt; e.source === id).map(e =&gt; connectionLine(e, false)));
+    if (!links.childElementCount) {
+      const scope = document.createElement(&#x27;p&#x27;);
+      scope.textContent = &#x27;원문 대조 범위는 이 기능의 요건과 결과까지입니다.&#x27;;
+      links.append(scope);
+    }
+    inspector.querySelector(&#x27;.selected-facts&#x27;).replaceChildren(document.getElementById(&#x27;step-&#x27; + id).querySelector(&#x27;dl&#x27;).cloneNode(true));
+    inspector.hidden = false;
+    returnFocus = card;
+    if (changeLocation) setFragment(id);
+    card.scrollIntoView({block: &#x27;nearest&#x27;, inline: &#x27;nearest&#x27;});
+    if (revealPanel) {
+      inspector.scrollIntoView({block: &#x27;nearest&#x27;});
+      inspector.querySelector(&#x27;#map-selection-name&#x27;).focus({preventScroll: true});
+    } else {
+      card.focus({preventScroll: true});
+    }
+    fitBundle();
+  }
+
+  function reset(changeLocation) {
+    delete board.dataset.selected;
+    for (const item of cards.values()) item.setAttribute(&#x27;aria-pressed&#x27;, &#x27;false&#x27;);
+    peek(&#x27;&#x27;, false);
+    if (picker) picker.value = &#x27;&#x27;;
+    inspector.hidden = true;
+    if (changeLocation) {
+      setFragment(&#x27;&#x27;);
+      map.querySelector(&#x27;.boardwrap&#x27;).focus({preventScroll: true});
+      map.scrollIntoView({block: &#x27;nearest&#x27;});
+    }
+    fitBundle();
+  }
+
+  function openFragment() {
+    if (location.hash.startsWith(&#x27;#workflow-&#x27;)) selectNode(location.hash.slice(10), false, false);
+    else if (board.dataset.selected) reset(false);
+  }
+
+  map.addEventListener(&#x27;click&#x27;, event =&gt; {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const view = event.target.closest(&#x27;[data-map-view]&#x27;);
+    if (view) {
+      board.dataset.view = map.dataset.view = view.dataset.mapView;
+      for (const button of map.querySelectorAll(&#x27;[data-map-view]&#x27;)) button.setAttribute(&#x27;aria-pressed&#x27;, String(button === view));
+      redraw();
+      fitBundle();
+      return;
+    }
+    const card = event.target.closest(&#x27;button.node&#x27;);
+    const jump = event.target.closest(&#x27;[data-map-jump]&#x27;);
+    if (card || jump) {
+      event.preventDefault();
+      selectNode(card ? card.dataset.id : jump.dataset.mapJump, true, true);
+      return;
+    }
+    const edge = event.target.closest(&#x27;[data-map-edge], .edge-hit, .edge-label-group&#x27;);
+    if (edge) {
+      showEvidence(document.getElementById(&#x27;relation-&#x27; + (edge.dataset.mapEdge || edge.dataset.edgeId)),
+                   edge.tagName === &#x27;BUTTON&#x27; ? edge : returnFocus || map.querySelector(&#x27;.boardwrap&#x27;));
+    } else if (event.target.closest(&#x27;[data-map-proof]&#x27;)) {
+      showEvidence(document.getElementById(&#x27;step-&#x27; + board.dataset.selected), event.target.closest(&#x27;button&#x27;));
+    } else if (event.target.closest(&#x27;[data-map-reset]&#x27;)) {
+      reset(true);
+    }
+  });
+  document.addEventListener(&#x27;keydown&#x27;, event =&gt; {
+    if (event.key === &#x27;Escape&#x27; &amp;&amp; !dialog?.open &amp;&amp; !inspector.hidden) reset(true);
+  });
+  picker?.addEventListener(&#x27;change&#x27;, () =&gt; picker.value ? selectNode(picker.value, true, false) : reset(true));
+  map.querySelector(&#x27;#map-density&#x27;)?.addEventListener(&#x27;change&#x27;, event =&gt; {
+    board.classList.toggle(&#x27;show-node-roles&#x27;, event.target.checked);
+    redraw();
+    fitBundle();
+  });
+  window.addEventListener(&#x27;load&#x27;, openFragment);
+  window.addEventListener(&#x27;hashchange&#x27;, openFragment);
+}
+
+/* 엣지 그리기 — 노드 DOM 위치를 재서 SVG로 연결 */
+function draw(){
+  var board=document.getElementById(&#x27;board&#x27;),svg=document.getElementById(&#x27;edges&#x27;);
+  if(!board||!svg)return;
+  var bb=board.getBoundingClientRect();
+  if(!bb.width || !bb.height)return;
+  svg.setAttribute(&#x27;viewBox&#x27;,&#x27;0 0 &#x27;+board.scrollWidth+&#x27; &#x27;+board.scrollHeight);
+  svg.setAttribute(&#x27;width&#x27;,board.scrollWidth); svg.setAttribute(&#x27;height&#x27;,board.scrollHeight);
+  var cs=getComputedStyle(document.documentElement);
+  var C={sequence:cs.getPropertyValue(&#x27;--muted&#x27;).trim(),
+         message:cs.getPropertyValue(&#x27;--info&#x27;).trim(),
+         loop:cs.getPropertyValue(&#x27;--back&#x27;).trim()};
+  var BG=cs.getPropertyValue(&#x27;--bg&#x27;).trim();
+  var d=&#x27;&lt;defs&gt;&#x27;;
+  [&#x27;sequence&#x27;,&#x27;message&#x27;,&#x27;loop&#x27;].forEach(function(t){
+    d+=&#x27;&lt;marker id=&quot;m-&#x27;+t+&#x27;&quot; viewBox=&quot;0 0 8 8&quot; refX=&quot;7&quot; refY=&quot;4&quot; markerWidth=&quot;6&quot; markerHeight=&quot;6&quot; orient=&quot;auto&quot;&gt;&#x27;
+      +&#x27;&lt;path d=&quot;M0 0 L8 4 L0 8 z&quot; fill=&quot;&#x27;+C[t]+&#x27;&quot;/&gt;&lt;/marker&gt;&#x27;;
+  });
+  d+=&#x27;&lt;/defs&gt;&#x27;;
+  var GAP=5;
+  function rel(rc){return {x:rc.left-bb.left+board.scrollLeft, y:rc.top-bb.top+board.scrollTop,
+                            r:rc.right-bb.left+board.scrollLeft, b:rc.bottom-bb.top+board.scrollTop,
+                            w:rc.width, h:rc.height};}
+  function box(id){
+    var el=Array.prototype.find.call(
+      board.querySelectorAll(&#x27;.node&#x27;),function(node){return node.dataset.id===id;}
+    );
+    if(!el)return null; return rel(el.getBoundingClientRect());
+  }
+
+  /* 라우팅은 korea100studio의 거터 라우팅을 우리 그리드에 이식한 것이다.
+     핵심: 카드를 지나야 하는 선은 카드가 없는 거터(행 하단·열 측면)로 우회한다.
+     DOM에서 노드·행·열을 실측할 수 있어, 여러 직교 경로 후보를 만들고
+     무관한 카드를 가장 적게 관통하는(동수면 가장 짧은) 것을 고른다. */
+
+  // 장애물(모든 노드)과 거터(노드 없는 띠) 실측
+  var OB=[];
+  board.querySelectorAll(&#x27;.node&#x27;).forEach(function(el){ var r=box(el.dataset.id); r.id=el.dataset.id; OB.push(r); });
+  // 단계 머리글과 각 행의 행위주체 셀도 텍스트 장애물이다. 카드만 피하면
+  // 긴 회귀 라벨이 머리글 뒤로 올라가거나 행위주체명을 가릴 수 있다.
+  var TB=[];
+  board.querySelectorAll(&#x27;.brow.head .bcell,.brow:not(.head) .bcell:first-child&#x27;).forEach(function(el){
+    var r=rel(el.getBoundingClientRect());
+    if(r.w &amp;&amp; r.h) TB.push(r);
+  });
+  var rowGut=[], colGut=[];
+  board.querySelectorAll(&#x27;.brow:not(.head)&#x27;).forEach(function(el){ var r=rel(el.getBoundingClientRect());
+    rowGut.push(r.y+9); rowGut.push(r.b-9); });
+  var hc=board.querySelectorAll(&#x27;.brow.head .bcell&#x27;);
+  for(var i=1;i&lt;hc.length;i++){ var r=rel(hc[i].getBoundingClientRect()); colGut.push(r.x+11); colGut.push(r.r-11); }
+  if(board.dataset.view===&#x27;features&#x27;){
+    rowGut=[board.scrollHeight-10];
+    colGut=[4,9,board.scrollWidth-4,board.scrollWidth-10];
+    OB.forEach(function(o){
+      rowGut.push(o.y-7,o.y-17,o.b+7,o.b+17);
+      colGut.push(o.x-10,o.r+10);
+    });
+  }
+
+  var obstacles=board.dataset.view?OB.concat(TB):OB;
+  function segHit(ax,ay,bx,by,e1,e2){
+    var n=0, M=3;
+    for(var i=0;i&lt;obstacles.length;i++){ var o=obstacles[i]; if(!board.dataset.view &amp;&amp; (o.id===e1||o.id===e2)) continue;
+      var L=o.x+M,R=o.r-M,T=o.y+M,B=o.b-M;
+      if(Math.abs(ay-by)&lt;0.5){ if(ay&gt;T&amp;&amp;ay&lt;B &amp;&amp; Math.max(ax,bx)&gt;L &amp;&amp; Math.min(ax,bx)&lt;R) n++; }
+      else { if(ax&gt;L&amp;&amp;ax&lt;R &amp;&amp; Math.max(ay,by)&gt;T &amp;&amp; Math.min(ay,by)&lt;B) n++; }
+    } return n;
+  }
+  // Separate routes sharing a corridor so distinct conditional destinations stay traceable.
+  function sharedRun(a,b){
+    var length=0, vertical=Math.abs(a.x-b.x)&lt;.5;
+    for(var seg of pathSegs){
+      if(vertical &amp;&amp; Math.abs(seg.x1-seg.x2)&lt;.5 &amp;&amp; Math.abs(seg.x1-a.x)&lt;3)
+        length+=Math.max(0,Math.min(Math.max(a.y,b.y),Math.max(seg.y1,seg.y2))-Math.max(Math.min(a.y,b.y),Math.min(seg.y1,seg.y2)));
+      if(!vertical &amp;&amp; Math.abs(seg.y1-seg.y2)&lt;.5 &amp;&amp; Math.abs(seg.y1-a.y)&lt;3)
+        length+=Math.max(0,Math.min(Math.max(a.x,b.x),Math.max(seg.x1,seg.x2))-Math.max(Math.min(a.x,b.x),Math.min(seg.x1,seg.x2)));
+    }
+    return length;
+  }
+  function uniq(pts){ return pts.filter(function(p,i){ return i===0 || Math.abs(p.x-pts[i-1].x)&gt;0.5 || Math.abs(p.y-pts[i-1].y)&gt;0.5; }); }
+  function score(pts,e1,e2){ pts=uniq(pts); var p=0,l=0;
+    for(var i=0;i&lt;pts.length-1;i++){ p+=segHit(pts[i].x,pts[i].y,pts[i+1].x,pts[i+1].y,e1,e2);
+      l+=Math.abs(pts[i].x-pts[i+1].x)+Math.abs(pts[i].y-pts[i+1].y);
+      if(board.dataset.view) l+=5*sharedRun(pts[i],pts[i+1]); }
+    return {pts:pts,p:p,l:l}; }
+
+  function route(a,b,ed){
+    var acx=a.x+a.w/2,acy=a.y+a.h/2,bcx=b.x+b.w/2,bcy=b.y+b.h/2, e1=ed.source,e2=ed.target, cs=[];
+    if(board.dataset.view){
+      function port(id,size){
+        var attached=EDGES.filter(edge=&gt;edge.source===id || edge.target===id);
+        var slot=attached.indexOf(ed)-(attached.length-1)/2;
+        return slot*Math.min(14,(size-14)/Math.max(1,attached.length-1));
+      }
+      acx+=port(e1,a.w); acy+=port(e1,a.h); bcx+=port(e2,b.w); bcy+=port(e2,b.h);
+    }
+    // 보완 회귀는 source 오른쪽 거터로 빠진 뒤 target 행의 위·아래 여백을
+    // 거쳐 진입한다. target 중심 높이로 곧장 되돌리면 같은 행의 중간 카드를
+    // 관통할 수 있으므로, 실측한 행 거터 후보를 장애물 수·길이로 비교한다.
+    if(ed.type===&#x27;loop&#x27;&amp;&amp;ed.label){
+      if(board.dataset.view===&#x27;features&#x27; &amp;&amp; Math.abs(a.x-b.x)&lt;1 &amp;&amp; a.x&gt;=10){
+        var rail=a.x-8;
+        var back=score([{x:a.x,y:acy},{x:rail,y:acy},{x:rail,y:bcy},{x:b.x,y:bcy}],e1,e2);
+        if(back.p===0) return back;
+      }
+      var maxRight=Math.max(a.r,b.r), gx0=Math.min(board.scrollWidth-4,maxRight+28);
+      var gxVals=[gx0,board.scrollWidth-4], loopCandidates=[];
+      colGut.forEach(function(gx){if(gx&gt;maxRight+10)gxVals.push(gx);});
+      gxVals=gxVals.filter(function(gx,i){return gx&gt;maxRight+6&amp;&amp;gxVals.indexOf(gx)===i;});
+      var gyVals=rowGut.filter(function(gy){return gy&lt;b.y-6||gy&gt;b.b+6;});
+      gxVals.forEach(function(gx){
+        gyVals.forEach(function(gy){
+          var above=gy&lt;b.y;
+          var tp={x:bcx,y:above?b.y:b.b};
+          var pre={x:bcx,y:tp.y+(above?-GAP:GAP)};
+          loopCandidates.push(score([
+            {x:a.r,y:acy},{x:gx,y:acy},{x:gx,y:gy},{x:bcx,y:gy},pre,tp
+          ],e1,e2));
+        });
+      });
+      // 극단적으로 거터 후보가 없는 단일 행 보드에서도 선은 계속 표시한다.
+      loopCandidates.push(score([
+        {x:a.r,y:acy},{x:gx0,y:acy},{x:gx0,y:bcy},{x:b.r+GAP,y:bcy},{x:b.r,y:bcy}
+      ],e1,e2));
+      if(board.dataset.view) colGut.forEach(function(gx){
+        if(gx&gt;=Math.min(a.x,b.x)-3 &amp;&amp; gx&lt;=Math.max(a.r,b.r)+3)return;
+        loopCandidates.push(score([{x:gx&lt;a.x?a.x:a.r,y:acy},{x:gx,y:acy},{x:gx,y:bcy},
+                                   {x:gx&lt;b.x?b.x:b.r,y:bcy}],e1,e2));
+      });
+      loopCandidates.sort(function(x,y){return x.p-y.p||x.l-y.l;});
+      return loopCandidates[0];
+    }
+    // 세로 계열 — a의 위/아래 변에서 나가 b의 위/아래 변으로
+    var below=bcy&gt;acy, sp={x:acx,y:below?a.b:a.y}, tp={x:bcx,y:below?b.y:b.b}, tg={x:tp.x,y:tp.y+(below?-GAP:GAP)};
+    cs.push(score([sp,{x:sp.x,y:tg.y},tg,tp],e1,e2));                                   // 직선/L
+    rowGut.forEach(function(my){ if(my&gt;Math.min(sp.y,tp.y)+6&amp;&amp;my&lt;Math.max(sp.y,tp.y)-6)   // 행 거터 크로스
+      cs.push(score([sp,{x:sp.x,y:my},{x:tp.x,y:my},tg,tp],e1,e2)); });
+    colGut.forEach(function(gx){                                                          // 열 측면 탈출
+      var as={x:gx&gt;acx?a.r:a.x,y:acy};
+      cs.push(score([as,{x:gx,y:acy},{x:gx,y:tg.y},tg,tp],e1,e2)); });
+    // 가로 계열 — a의 좌/우 변에서 나가 b의 좌/우 변으로
+    var right=bcx&gt;acx, sp2={x:right?a.r:a.x,y:acy}, tp2={x:right?b.x:b.r,y:bcy}, tg2={x:tp2.x+(right?-GAP:GAP),y:tp2.y};
+    cs.push(score([sp2,{x:tg2.x,y:sp2.y},tg2,tp2],e1,e2));
+    colGut.forEach(function(mx){ if(mx&gt;Math.min(sp2.x,tp2.x)+6&amp;&amp;mx&lt;Math.max(sp2.x,tp2.x)-6)
+      cs.push(score([sp2,{x:mx,y:sp2.y},{x:mx,y:tp2.y},tg2,tp2],e1,e2)); });
+    if(board.dataset.view) colGut.forEach(function(gx){
+      if(gx&gt;=Math.min(a.x,b.x)-3 &amp;&amp; gx&lt;=Math.max(a.r,b.r)+3) return;
+      var sx=gx&lt;a.x?a.x:a.r, tx=gx&lt;b.x?b.x:b.r;
+      cs.push(score([{x:sx,y:acy},{x:gx,y:acy},{x:gx,y:bcy},{x:tx,y:bcy}],e1,e2));
+    });
+    rowGut.forEach(function(gy){                                                          // 행 거터 우회
+      var as={x:acx,y:gy&gt;acy?a.b:a.y};
+      cs.push(score([as,{x:acx,y:gy},{x:tg2.x,y:gy},tg2,tp2],e1,e2)); });
+    cs=cs.filter(function(c){return c.pts.length&gt;=2;});
+    cs.sort(function(x,y){ return x.p-y.p || x.l-y.l; });
+    return cs[0];
+  }
+
+  function rnd(v){return Math.round(v*10)/10;}
+  function orthPath(pts){                    // 직교 경로 + 모서리 라운딩
+    pts=uniq(pts); if(pts.length&lt;2)return &#x27;&#x27;;
+    var d=&#x27;M&#x27;+rnd(pts[0].x)+&#x27; &#x27;+rnd(pts[0].y);
+    for(var i=1;i&lt;pts.length-1;i++){
+      var p=pts[i-1],c=pts[i],n=pts[i+1];
+      var d1=Math.hypot(c.x-p.x,c.y-p.y)||1, d2=Math.hypot(n.x-c.x,n.y-c.y)||1, r=Math.min(7,d1/2,d2/2);
+      d+=&#x27; L&#x27;+rnd(c.x-(c.x-p.x)/d1*r)+&#x27; &#x27;+rnd(c.y-(c.y-p.y)/d1*r);
+      d+=&#x27; Q&#x27;+rnd(c.x)+&#x27; &#x27;+rnd(c.y)+&#x27; &#x27;+rnd(c.x+(n.x-c.x)/d2*r)+&#x27; &#x27;+rnd(c.y+(n.y-c.y)/d2*r);
+    }
+    var e=pts[pts.length-1]; return d+&#x27; L&#x27;+rnd(e.x)+&#x27; &#x27;+rnd(e.y);
+  }
+
+  var labelJobs=[],pathSegs=[],allArrows=[];
+  var drawOrder=board.dataset.view ? EDGES.slice().sort((a,b)=&gt;Number(b.type===&#x27;loop&#x27;)-Number(a.type===&#x27;loop&#x27;)) : EDGES;
+  drawOrder.forEach(function(ed){
+    var a=box(ed.source),b=box(ed.target); if(!a||!b)return;
+    var t=ed.type||&#x27;sequence&#x27;, rt=route(a,b,ed), pts=uniq(rt.pts);
+    /* 라벨 배경이 남의 연결선을 덮어 선이 끊겨 보이는 것을 막으려면 모든
+       연결선의 위치를 알아야 한다. 라벨 없는 엣지도 덮이면 똑같이 끊겨
+       보이므로 전부 모은다. 엣지 객체 참조를 그대로 담아 자기 경로인지
+       판정한다 — id 문자열 비교는 id가 없을 때 전부 자기 것이 된다. */
+    for(var si=0;si&lt;pts.length-1;si++)
+      pathSegs.push({x1:pts[si].x,y1:pts[si].y,x2:pts[si+1].x,y2:pts[si+1].y,ed:ed});
+    var tip=pts[pts.length-1];
+    allArrows.push({x:tip.x-11,y:tip.y-11,r:tip.x+11,b:tip.y+11});
+    d+=&#x27;&lt;path class=&quot;edge-path&quot; data-edge-id=&quot;&#x27;+ed.id+&#x27;&quot; d=&quot;&#x27;+orthPath(rt.pts)
+      +&#x27;&quot; fill=&quot;none&quot; stroke=&quot;&#x27;+C[t]+&#x27;&quot; stroke-width=&quot;1.5&quot; opacity=&quot;&#x27;
+      +(t===&#x27;sequence&#x27;?&#x27;.55&#x27;:&#x27;.8&#x27;)+&#x27;&quot;&#x27;+(t!==&#x27;sequence&#x27;?&#x27; stroke-dasharray=&quot;4 3&quot;&#x27;:&#x27;&#x27;)
+      +&#x27; marker-end=&quot;url(#m-&#x27;+t+&#x27;)&quot;/&gt;&#x27;;
+    if(board.dataset.view) d+=&#x27;&lt;path class=&quot;edge-hit&quot; data-edge-id=&quot;&#x27;+ed.id+&#x27;&quot; d=&quot;&#x27;+orthPath(rt.pts)+&#x27;&quot; fill=&quot;none&quot; stroke=&quot;transparent&quot; stroke-width=&quot;12&quot;/&gt;&#x27;;
+    if(ed.label) labelJobs.push({ed:ed,rt:rt,color:C[t],sourceBox:a,targetBox:b});
+  });
+  svg.innerHTML=d;
+
+  // 한 노드에서 순차선이 두 갈래 이상 나가면 그건 전이가 아니라 결정이다.
+  // 그 라벨(&quot;상세평가 면제&quot;/&quot;상세평가 요구&quot;)이 없으면 왜 선이 갈라지는지
+  // 읽을 수 없으므로, 갈림길의 순차 라벨은 접지 않고 상시 표시한다.
+  var seqOut={};
+  EDGES.forEach(function(x){ if((x.type||&#x27;sequence&#x27;)===&#x27;sequence&#x27;) seqOut[x.source]=(seqOut[x.source]||0)+1; });
+  function isBranch(ed){ return (ed.type||&#x27;sequence&#x27;)===&#x27;sequence&#x27; &amp;&amp; seqOut[ed.source]&gt;1; }
+
+  // 보완·분기선은 긴 우회 경로를 쓰므로 먼저 라벨 자리를 확보한다.
+  // 상시 표시되는 갈림길 라벨이 그다음, 접힌 순차 라벨이 마지막이다.
+  // 최신 엔진의 안정 정렬로 원래 상대순서는 유지된다.
+  labelJobs.sort(function(a,b){
+    function tier(j){ var t=j.ed.type||&#x27;sequence&#x27;; return t!==&#x27;sequence&#x27;?0:(isBranch(j.ed)?1:2); }
+    return tier(a)-tier(b);
+  });
+
+  /* 라벨은 경로와 별도 2차 배치한다. 실제 글자 폭을 잰 뒤 카드·화살촉·
+     다른 라벨과 겹치지 않는 후보를 고르므로 세로선 중점에 긴 문구를
+     얹어 카드 뒤로 잘리던 문제를 막는다. */
+  var NS=&#x27;http://www.w3.org/2000/svg&#x27;, labelBoxes=[],leaderSegments=[];
+  // 라벨 없는 엣지의 화살촉도 가려지면 안 되므로 전체 엣지 기준으로 둔다.
+  var arrowBoxes=allArrows;
+  function overlaps(a,b){return a.x&lt;b.r&amp;&amp;a.r&gt;b.x&amp;&amp;a.y&lt;b.b&amp;&amp;a.b&gt;b.y;}
+  function overlapArea(a,b){
+    return Math.max(0,Math.min(a.r,b.r)-Math.max(a.x,b.x))*
+           Math.max(0,Math.min(a.b,b.b)-Math.max(a.y,b.y));
+  }
+  function labelCandidates(rt,w,h,sourceBox,targetBox){
+    var pts=uniq(rt.pts),segs=[],fractions=[.5,.33,.67,.2,.8];
+    // 인접 카드 사이 거터가 좁은 경우에도 카드 한 줄 밖까지 탐색한다.
+    var sideOffsets=[3,7,19,31,43,55,71,87,103,119,135,151,167,183,199,215];
+    for(var i=0;i&lt;pts.length-1;i++){
+      var a=pts[i],b=pts[i+1],horizontal=Math.abs(a.y-b.y)&lt;.5;
+      var length=Math.abs(a.x-b.x)+Math.abs(a.y-b.y);
+      if(length&gt;8) segs.push({a:a,b:b,horizontal:horizontal,length:length});
+    }
+    segs.sort(function(a,b){return (b.horizontal-a.horizontal)||b.length-a.length;});
+    var out=[];
+    if(rt.label) out.push({x:rt.label.x,y:rt.label.y,offset:0,anchor:rt.label});
+    // 같은 행·열의 카드 사이 라벨은 카드 사이의 실제 연결선에 먼저 붙인다.
+    // 그 자리가 막힐 때만 카드 바깥 후보를 써서 라벨이 고아처럼 멀어지지
+    // 않으면서도 카드나 단계 제목 뒤에 가려지지 않게 한다.
+    if(sourceBox&amp;&amp;targetBox){
+      var sx=sourceBox.x+sourceBox.w/2,sy=sourceBox.y+sourceBox.h/2;
+      var tx=targetBox.x+targetBox.w/2,ty=targetBox.y+targetBox.h/2;
+      if(Math.abs(sy-ty)&lt;=Math.max(sourceBox.h,targetBox.h)*.45){
+        var left=sx&lt;=tx?sourceBox:targetBox,right=sx&lt;=tx?targetBox:sourceBox;
+        var gapX=(left.r+right.x)/2;
+        var attachY=(sy+ty)/2;
+        for(var hi=0;hi&lt;segs.length;hi++){
+          var hs=segs[hi];
+          if(hs.horizontal&amp;&amp;gapX&gt;=Math.min(hs.a.x,hs.b.x)-.5&amp;&amp;gapX&lt;=Math.max(hs.a.x,hs.b.x)+.5){
+            attachY=hs.a.y; break;
+          }
+        }
+        var hAnchor={x:gapX,y:attachY};
+        out.push({x:gapX,y:Math.min(sourceBox.y,targetBox.y)-h/2-5,offset:4,anchor:hAnchor});
+        out.push({x:gapX,y:Math.max(sourceBox.b,targetBox.b)+h/2+5,offset:8,anchor:hAnchor});
+      }
+      if(Math.abs(sx-tx)&lt;=Math.max(sourceBox.w,targetBox.w)*.45){
+        var top=sy&lt;=ty?sourceBox:targetBox,bottom=sy&lt;=ty?targetBox:sourceBox;
+        var gapY=(top.b+bottom.y)/2;
+        var attachX=(sx+tx)/2;
+        for(var vi=0;vi&lt;segs.length;vi++){
+          var vs=segs[vi];
+          if(!vs.horizontal&amp;&amp;gapY&gt;=Math.min(vs.a.y,vs.b.y)-.5&amp;&amp;gapY&lt;=Math.max(vs.a.y,vs.b.y)+.5){
+            attachX=vs.a.x; break;
+          }
+        }
+        var vAnchor={x:attachX,y:gapY};
+        out.push({x:attachX+w/2+7,y:gapY,offset:2,anchor:vAnchor});
+        out.push({x:attachX-w/2-7,y:gapY,offset:3,anchor:vAnchor});
+        out.push({x:Math.min(sourceBox.x,targetBox.x)-w/2-7,y:gapY,offset:6,anchor:vAnchor});
+        out.push({x:Math.max(sourceBox.r,targetBox.r)+w/2+7,y:gapY,offset:10,anchor:vAnchor});
+      }
+    }
+    segs.forEach(function(seg){
+      fractions.forEach(function(f){
+        var x=seg.a.x+(seg.b.x-seg.a.x)*f,y=seg.a.y+(seg.b.y-seg.a.y)*f;
+        // 빈 선 구간에는 흰 배경 라벨을 선 위에 직접 놓는다. 라벨과 선의
+        // 소속관계가 가장 분명하고, 충돌 시에만 아래의 측면 후보로 밀린다.
+        var anchor={x:x,y:y};
+        out.push({x:x,y:y,offset:0,anchor:anchor});
+        if(seg.horizontal){
+          sideOffsets.forEach(function(gap){
+            [-(h/2+gap),h/2+gap].forEach(function(o){
+              out.push({x:x,y:y+o,offset:Math.abs(o),anchor:anchor});
+            });
+          });
+        }else{
+          sideOffsets.forEach(function(gap){
+            [-(w/2+gap),w/2+gap].forEach(function(o){
+              out.push({x:x+o,y:y,offset:Math.abs(o),anchor:anchor});
+            });
+          });
+        }
+      });
+    });
+    return out;
+  }
+  function candidateBox(p,w,h){
+    return {x:p.x-w/2,y:p.y-h/2,r:p.x+w/2,b:p.y+h/2,w:w,h:h};
+  }
+  function leaderSegment(box,p){
+    var anchor=p.anchor;
+    if(!anchor)return null;
+    var x2=Math.max(box.x,Math.min(anchor.x,box.r));
+    var y2=Math.max(box.y,Math.min(anchor.y,box.b));
+    if(Math.hypot(anchor.x-x2,anchor.y-y2)&lt;=24)return null;
+    return {x1:anchor.x,y1:anchor.y,x2:x2,y2:y2};
+  }
+  function segmentHitsBox(seg,o){
+    // 테두리를 따라가는 선은 허용하되 카드·머리글·행위주체 셀 내부를
+    // 통과하는 리더선은 source/target 구분 없이 후보 점수에 반영한다.
+    var M=1.5,L=o.x+M,R=o.r-M,T=o.y+M,B=o.b-M;
+    if(L&gt;=R||T&gt;=B)return false;
+    var dx=seg.x2-seg.x1,dy=seg.y2-seg.y1,t0=0,t1=1;
+    function clip(p,q){
+      if(Math.abs(p)&lt;.000001)return q&gt;=0;
+      var t=q/p;
+      if(p&lt;0){if(t&gt;t1)return false;if(t&gt;t0)t0=t;}
+      else {if(t&lt;t0)return false;if(t&lt;t1)t1=t;}
+      return true;
+    }
+    return clip(-dx,seg.x1-L)&amp;&amp;clip(dx,R-seg.x1)
+      &amp;&amp;clip(-dy,seg.y1-T)&amp;&amp;clip(dy,B-seg.y1)&amp;&amp;t1&gt;=t0;
+  }
+  function segmentCoverLength(s,box){
+    // 직교 세그먼트가 라벨 박스에 가려지는 길이. route()의 점은 전부 직교라
+    // 나눗셈 없이 겹친 구간 길이만 재면 된다. 테두리에 스치는 선은 제외한다.
+    var M=1;
+    if(Math.abs(s.y1-s.y2)&lt;.5){
+      if(s.y1&lt;=box.y+M||s.y1&gt;=box.b-M)return 0;
+      return Math.max(0,Math.min(Math.max(s.x1,s.x2),box.r)-Math.max(Math.min(s.x1,s.x2),box.x));
+    }
+    if(Math.abs(s.x1-s.x2)&lt;.5){
+      if(s.x1&lt;=box.x+M||s.x1&gt;=box.r-M)return 0;
+      return Math.max(0,Math.min(Math.max(s.y1,s.y2),box.b)-Math.max(Math.min(s.y1,s.y2),box.y));
+    }
+    return 0;
+  }
+  function labelPenalty(box,p,own,limit){
+    var score=p.offset||0;
+    if(limit===undefined)limit=Infinity;
+    if(box.x&lt;4)score+=(4-box.x)*100000;
+    if(box.y&lt;4)score+=(4-box.y)*100000;
+    if(box.r&gt;board.scrollWidth-4)score+=(box.r-board.scrollWidth+4)*100000;
+    if(box.b&gt;board.scrollHeight-4)score+=(box.b-board.scrollHeight+4)*100000;
+    if(score&gt;=limit)return score;
+    OB.forEach(function(o){
+      var padded={x:o.x-6,y:o.y-6,r:o.r+6,b:o.b+6};
+      if(overlaps(box,padded))score+=1000000+overlapArea(box,padded)*1000;
+    });
+    if(score&gt;=limit)return score;
+    TB.forEach(function(o){
+      var padded={x:o.x-4,y:o.y-4,r:o.r+4,b:o.b+4};
+      if(overlaps(box,padded))score+=1000000+overlapArea(box,padded)*1000;
+    });
+    if(score&gt;=limit)return score;
+    /* 남의 연결선을 덮으면 그 선이 끊어져 보인다. 가린 길이에 비례해 매긴다 —
+       수직 교차는 라벨 높이(~18px)만 가려 점선처럼 보이지만, 평행하게 얹히면
+       라벨 폭 전체가 사라져 &quot;선이 끊겼다&quot;로 읽힌다. 자기 경로 위에 얹는 것은
+       라벨과 선의 소속을 분명히 하려는 의도된 배치이므로 제외한다. */
+    pathSegs.forEach(function(s){
+      if(s.ed===own)return;
+      var cov=segmentCoverLength(s,box);
+      if(cov&gt;2)score+=80000+cov*5000;
+    });
+    if(score&gt;=limit)return score;
+    arrowBoxes.forEach(function(o){if(overlaps(box,o))score+=250000+overlapArea(box,o)*100;});
+    labelBoxes.forEach(function(o){if(overlaps(box,o))score+=750000+overlapArea(box,o)*1000;});
+    var leader=leaderSegment(box,p);
+    if(leader){
+      // 일반 거리 점수와 화살촉 패널티보다 크게 두되 라벨·카드 겹침보다는
+      // 낮게 두어, 카드 내부를 가로지르는 리더선보다 빈 거터를 우선한다.
+      OB.forEach(function(o){if(segmentHitsBox(leader,o))score+=500000;});
+      TB.forEach(function(o){if(segmentHitsBox(leader,o))score+=500000;});
+      labelBoxes.forEach(function(o){if(segmentHitsBox(leader,o))score+=500000;});
+    }
+    // 현재 라벨도 앞서 확정된 리더선을 덮지 않게 하여 어느 연결선의
+    // 설명인지 시각적으로 뒤바뀌는 일을 막는다.
+    leaderSegments.forEach(function(seg){if(segmentHitsBox(seg,box))score+=500000;});
+    return score;
+  }
+  var captions=board.closest(&#x27;.feature-map&#x27;)?.querySelector(&#x27;.edge-captions&#x27;);
+  captions?.replaceChildren();
+  labelJobs.forEach(function(job){
+    var group=document.createElementNS(NS,&#x27;g&#x27;); group.setAttribute(&#x27;class&#x27;,&#x27;edge-label-group&#x27;);
+    group.setAttribute(&#x27;data-edge-id&#x27;,job.ed.id);
+    group.setAttribute(&#x27;data-edge-kind&#x27;,isBranch(job.ed)?&#x27;sequence-branch&#x27;:(job.ed.type||&#x27;sequence&#x27;));
+    group.setAttribute(&#x27;data-edge-source&#x27;,job.ed.source);
+    group.setAttribute(&#x27;data-edge-target&#x27;,job.ed.target);
+    var bg=document.createElementNS(NS,&#x27;rect&#x27;); bg.setAttribute(&#x27;class&#x27;,&#x27;edge-label-bg&#x27;);
+    bg.setAttribute(&#x27;rx&#x27;,&#x27;4&#x27;); bg.setAttribute(&#x27;fill&#x27;,BG); bg.setAttribute(&#x27;fill-opacity&#x27;,&#x27;.96&#x27;);
+    var txt=document.createElementNS(NS,&#x27;text&#x27;); txt.setAttribute(&#x27;class&#x27;,&#x27;edge-label&#x27;);
+    txt.setAttribute(&#x27;x&#x27;,&#x27;0&#x27;); txt.setAttribute(&#x27;y&#x27;,&#x27;0&#x27;); txt.setAttribute(&#x27;text-anchor&#x27;,&#x27;middle&#x27;);
+    txt.setAttribute(&#x27;dominant-baseline&#x27;,&#x27;central&#x27;); txt.setAttribute(&#x27;fill&#x27;,job.color);
+    txt.setAttribute(&#x27;font-size&#x27;,&#x27;10&#x27;); txt.setAttribute(&#x27;font-weight&#x27;,&#x27;700&#x27;);
+    txt.style.visibility=&#x27;hidden&#x27;; txt.textContent=job.ed.label;
+    var title=document.createElementNS(NS,&#x27;title&#x27;); title.textContent=txt.textContent;
+    group.appendChild(bg); group.appendChild(txt); group.appendChild(title); svg.appendChild(group);
+    var measured=txt.getBBox(),w=Math.max(measured.width,txt.getComputedTextLength())+7;
+    var h=Math.max(measured.height,12)+5;
+    var candidates=labelCandidates(job.rt,w,h,job.sourceBox,job.targetBox);
+    /* 점수는 offset에 음이 아닌 패널티만 더하므로 score &gt;= offset 이 늘 성립한다.
+       offset 오름차순으로 보면 bestScore &lt;= 현재 offset 인 순간 남은 후보는
+       전부 개선 불가다. 후보 수백 개 중 대개 수십 개만 평가하고 끝난다. */
+    candidates.sort(function(x,y){return (x.offset||0)-(y.offset||0);});
+    var best=null,bestScore=Infinity;
+    for(var ci=0;ci&lt;candidates.length;ci++){
+      var p=candidates[ci];
+      if(bestScore&lt;=(p.offset||0))break;
+      var b=candidateBox(p,w,h),s=labelPenalty(b,p,job.ed,bestScore);
+      if(s&lt;bestScore){best={p:p,box:b};bestScore=s;}
+    }
+    if(!best){
+      var first=uniq(job.rt.pts)[0]; best={p:{x:first.x,y:first.y,anchor:first},box:candidateBox(first,w,h)};
+    }
+    if(captions &amp;&amp; [...OB,...TB,...labelBoxes].some(o=&gt;overlapArea(best.box,o)&gt;3)){
+      var note=document.createElement(&#x27;button&#x27;);
+      note.type=&#x27;button&#x27;; note.className=&#x27;btn&#x27;; note.dataset.mapEdge=job.ed.id;
+      note.dataset.kind=group.dataset.edgeKind; note.dataset.source=job.ed.source; note.dataset.target=job.ed.target;
+      var first=board.querySelector(&#x27;[data-id=&quot;&#x27;+job.ed.source+&#x27;&quot;] .nm&#x27;).textContent;
+      var last=board.querySelector(&#x27;[data-id=&quot;&#x27;+job.ed.target+&#x27;&quot;] .nm&#x27;).textContent;
+      note.textContent=first+&#x27; → &#x27;+last+&#x27; · &#x27;+job.ed.label;
+      captions.append(note); group.remove(); return;
+    }
+    var lead=leaderSegment(best.box,best.p);
+    if(lead){
+      var leader=document.createElementNS(NS,&#x27;line&#x27;);
+      leader.setAttribute(&#x27;class&#x27;,&#x27;edge-label-leader&#x27;);
+      leader.setAttribute(&#x27;x1&#x27;,rnd(lead.x1)); leader.setAttribute(&#x27;y1&#x27;,rnd(lead.y1));
+      leader.setAttribute(&#x27;x2&#x27;,rnd(lead.x2)); leader.setAttribute(&#x27;y2&#x27;,rnd(lead.y2));
+      leader.setAttribute(&#x27;stroke&#x27;,job.color); leader.setAttribute(&#x27;stroke-width&#x27;,&#x27;1&#x27;);
+      leader.setAttribute(&#x27;stroke-dasharray&#x27;,&#x27;2 2&#x27;); leader.setAttribute(&#x27;opacity&#x27;,&#x27;.55&#x27;);
+      group.insertBefore(leader,bg);
+      leaderSegments.push(lead);
+    }
+    labelBoxes.push(best.box);
+    bg.setAttribute(&#x27;x&#x27;,rnd(best.box.x)); bg.setAttribute(&#x27;y&#x27;,rnd(best.box.y));
+    bg.setAttribute(&#x27;width&#x27;,rnd(w)); bg.setAttribute(&#x27;height&#x27;,rnd(h));
+    bg.setAttribute(&#x27;stroke&#x27;,job.color); bg.setAttribute(&#x27;stroke-opacity&#x27;,&#x27;.18&#x27;);
+    txt.setAttribute(&#x27;x&#x27;,rnd(best.p.x)); txt.setAttribute(&#x27;y&#x27;,rnd(best.p.y));
+    /* 패널티로도 못 피한 겹침이 남으면 불투명 사각형을 고집하지 않는다.
+       배경을 낮추고 글자 획 주변만 배경색으로 둘러(헤일로) 선이 라벨 뒤로
+       이어져 보이게 한다. 지도 라벨의 표준 기법이며, 가리는 면적이 사각형
+       전체에서 글자 윤곽으로 줄어 &quot;선이 끊겼다&quot;로 읽히지 않는다. */
+    var residual=0;
+    pathSegs.forEach(function(s){ if(s.ed!==job.ed) residual+=segmentCoverLength(s,best.box); });
+    if(residual&gt;2){
+      bg.setAttribute(&#x27;fill-opacity&#x27;,&#x27;.55&#x27;);
+      txt.setAttribute(&#x27;paint-order&#x27;,&#x27;stroke&#x27;);
+      txt.setAttribute(&#x27;stroke&#x27;,BG); txt.setAttribute(&#x27;stroke-width&#x27;,&#x27;3&#x27;);
+      txt.setAttribute(&#x27;stroke-linejoin&#x27;,&#x27;round&#x27;);
+      group.setAttribute(&#x27;data-covers&#x27;,rnd(residual));
+    }
+    txt.style.visibility=&#x27;visible&#x27;;
+  });
+  if(board.dataset.selected) peek(board.dataset.selected,true);
+}
+
+/* 인접 카드 강조와 숨긴 순차 라벨 노출을 한 곳에서 처리한다. focus·blur를 함께
+   걸어 마우스 없이 Tab만으로도 같은 정보에 닿게 한다 — 카드는 button이라 원래
+   포커스를 받는데 지금까지 hover에만 반응해 키보드에서는 강조가 동작하지 않았다. */
+function peek(id,on){
+  var board=document.getElementById(&#x27;board&#x27;);
+  if(!on &amp;&amp; board?.dataset.selected){id=board.dataset.selected;on=true;}
+  var rel={};rel[id]=1;
+  EDGES.forEach(function(x){if(x.source===id)rel[x.target]=1;if(x.target===id)rel[x.source]=1;});
+  var traced=new Set();
+  if(on &amp;&amp; board?.dataset.selected===id){
+    // Walk each direction independently; a sibling branch is not a predecessor.
+    for(var from of [&#x27;source&#x27;,&#x27;target&#x27;]){
+      var to=from===&#x27;source&#x27;?&#x27;target&#x27;:&#x27;source&#x27;, pending=[id], seen=new Set(pending);
+      while(pending.length){
+        var node=pending.pop();
+        for(var edge of EDGES){
+          if(edge[from]!==node)continue;
+          traced.add(edge.id);rel[edge[to]]=1;
+          if(!seen.has(edge[to])){seen.add(edge[to]);pending.push(edge[to]);}
+        }
+      }
+    }
+  }
+  document.querySelectorAll(&#x27;.node&#x27;).forEach(function(o){o.classList.toggle(&#x27;dim&#x27;,on&amp;&amp;!rel[o.dataset.id])});
+  var sv=document.getElementById(&#x27;edges&#x27;); if(!sv)return;
+  board?.closest(&#x27;.feature-map&#x27;)?.querySelectorAll(&#x27;.edge-captions button&#x27;).forEach(function(button){
+    button.classList.toggle(&#x27;lit&#x27;,Boolean(on &amp;&amp; (button.dataset.source===id || button.dataset.target===id)));
+  });
+  if(board?.dataset.view) sv.querySelectorAll(&#x27;.edge-path&#x27;).forEach(function(path){
+    var edge=EDGES.find(function(e){return e.id===path.dataset.edgeId;});
+    var related=edge &amp;&amp; (edge.source===id || edge.target===id);
+    path.classList.toggle(&#x27;map-related&#x27;,Boolean(on &amp;&amp; related));
+    path.classList.toggle(&#x27;map-muted&#x27;,Boolean(on &amp;&amp; !related &amp;&amp; !traced.has(path.dataset.edgeId)));
+  });
+  sv.querySelectorAll(&#x27;.edge-label-group&#x27;).forEach(function(g){
+    var adjacent=g.getAttribute(&#x27;data-edge-source&#x27;)===id || g.getAttribute(&#x27;data-edge-target&#x27;)===id;
+    g.classList.toggle(&#x27;lit&#x27;, on &amp;&amp; adjacent);
+    if(board?.dataset.view) g.classList.toggle(&#x27;map-muted&#x27;,Boolean(on &amp;&amp; !adjacent &amp;&amp; !traced.has(g.dataset.edgeId)));
   });
 }
+document.querySelectorAll(&#x27;.node&#x27;).forEach(function(b){
+  b.addEventListener(&#x27;mouseenter&#x27;,function(){peek(b.dataset.id,true)});
+  b.addEventListener(&#x27;focus&#x27;,function(){peek(b.dataset.id,true)});
+  b.addEventListener(&#x27;mouseleave&#x27;,function(){peek(b.dataset.id,false)});
+  b.addEventListener(&#x27;blur&#x27;,function(){peek(b.dataset.id,false)});
+});
+var _all=document.getElementById(&#x27;labelall&#x27;);
+if(_all) _all.addEventListener(&#x27;change&#x27;,function(){
+  var bd=document.getElementById(&#x27;board&#x27;);
+  if(bd) bd.classList.toggle(&#x27;show-all-labels&#x27;,this.checked);
+  bd?.closest(&#x27;.feature-map&#x27;)?.classList.toggle(&#x27;all-conditions&#x27;,this.checked);
+});
+// 리사이즈는 연속으로 쏟아지므로 프레임당 한 번으로 모은다.
+var _raf=0;
+function redraw(){ if(_raf)return; _raf=requestAnimationFrame(function(){_raf=0;draw();}); }
+addEventListener(&#x27;load&#x27;,draw); addEventListener(&#x27;resize&#x27;,redraw);
+if(document.fonts&amp;&amp;document.fonts.ready) document.fonts.ready.then(draw);
+new MutationObserver(redraw).observe(document.documentElement,{attributes:true,attributeFilter:[&#x27;data-theme&#x27;]});
 &lt;/script&gt;
 &lt;/body&gt;&lt;/html&gt;"></iframe></div>
 <div class="foot">

@@ -85,12 +85,14 @@
     "unresolved": []
   },
   "process": {
+    "purpose": "재무부 공한을 붙인 PCP가 KOICA 사무소에 제출되면 검토위원회를 거쳐 예비조사 여부가 정해진다.",
     "lanes": [
       "수원기관 상급부처·네팔 재무부",
       "KOICA"
     ],
     "stages": [
-      "원문 확인 항목"
+      "G1 공식요청",
+      "G2 후보 심의"
     ],
     "nodes": [
       {
@@ -101,7 +103,6 @@
         "type": "action",
         "status": "done",
         "lane": "수원기관 상급부처·네팔 재무부",
-        "stage": "원문 확인 항목",
         "legal_basis": [
           {
             "sourceId": "koica-2026-asia-pacific",
@@ -126,7 +127,12 @@
             "label": "제안 접수처",
             "value": "KOICA 네팔사무소"
           }
-        ]
+        ],
+        "stage": "G1 공식요청",
+        "purpose": "상급부처·재무부 검토 후 공한과 PCP를 함께 낸다.",
+        "emphasis": "normal",
+        "signals": [],
+        "outcomes": []
       },
       {
         "id": "P07",
@@ -136,7 +142,6 @@
         "type": "action",
         "status": "done",
         "lane": "KOICA",
-        "stage": "원문 확인 항목",
         "legal_basis": [
           {
             "sourceId": "koica-2026-asia-pacific",
@@ -161,7 +166,12 @@
             "label": "통과하면",
             "value": "예비조사를 실시한다"
           }
-        ]
+        ],
+        "stage": "G2 후보 심의",
+        "purpose": "검토위원회를 통과한 PCP를 예비조사로 넘긴다.",
+        "emphasis": "key",
+        "signals": [],
+        "outcomes": []
       }
     ],
     "edges": [
@@ -169,7 +179,7 @@
         "id": "P04-P07",
         "source": "P04",
         "target": "P07",
-        "type": "sequence",
+        "type": "message",
         "label": "PCP가 제출된 후",
         "checkedOn": "2026-12-03",
         "legal_basis": [

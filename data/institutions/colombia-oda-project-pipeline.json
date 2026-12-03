@@ -85,12 +85,14 @@
     "unresolved": []
   },
   "process": {
+    "purpose": "APC가 신규사업 제안을 검토해 공식 송부하는 업무와, 최종 승인 사업에서 누가 협의의사록에 서명·입회하는지를 보여 준다.",
     "lanes": [
       "콜롬비아 국제협력청(APC)",
       "KOICA 사무소장·수원부처 장관 또는 기관장"
     ],
     "stages": [
-      "원문 확인 항목"
+      "제안 접수",
+      "협의의사록"
     ],
     "nodes": [
       {
@@ -101,7 +103,6 @@
         "type": "action",
         "status": "done",
         "lane": "콜롬비아 국제협력청(APC)",
-        "stage": "원문 확인 항목",
         "legal_basis": [
           {
             "sourceId": "koica-2026-latin-america",
@@ -122,7 +123,12 @@
             "label": "1차 검토와 회신",
             "value": "APC가 1차 검토한 뒤 사무소에 제출 공문을 보낸다"
           }
-        ]
+        ],
+        "stage": "제안 접수",
+        "purpose": "사무소와 작성한 제안을 APC가 검토해 공문으로 보낸다.",
+        "emphasis": "normal",
+        "signals": [],
+        "outcomes": []
       },
       {
         "id": "P07",
@@ -132,7 +138,6 @@
         "type": "action",
         "status": "done",
         "lane": "KOICA 사무소장·수원부처 장관 또는 기관장",
-        "stage": "원문 확인 항목",
         "legal_basis": [
           {
             "sourceId": "koica-2026-latin-america",
@@ -157,7 +162,12 @@
             "label": "입회 서명",
             "value": "한국 대사와 APC 기관장"
           }
-        ]
+        ],
+        "stage": "협의의사록",
+        "purpose": "승인 사업의 체결 주체와 입회 서명자를 구분한다.",
+        "emphasis": "key",
+        "signals": [],
+        "outcomes": []
       }
     ],
     "edges": [],

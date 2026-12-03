@@ -85,12 +85,14 @@
     "unresolved": []
   },
   "process": {
+    "purpose": "수원기관이 재무·기획부에 제안서를 내면 총괄부처가 우선순위를 선정해 KOICA 사무소에 제출한다.",
     "lanes": [
       "수원기관",
       "재무·기획부"
     ],
     "stages": [
-      "원문 확인 항목"
+      "G1 제안 접수",
+      "G2 우선순위 송부"
     ],
     "nodes": [
       {
@@ -101,7 +103,6 @@
         "type": "action",
         "status": "done",
         "lane": "수원기관",
-        "stage": "원문 확인 항목",
         "legal_basis": [
           {
             "sourceId": "koica-2026-middle-east-cis",
@@ -122,7 +123,12 @@
             "label": "제출 문서",
             "value": "PCP"
           }
-        ]
+        ],
+        "stage": "G1 제안 접수",
+        "purpose": "재무·기획부에 PCP를 낸다.",
+        "emphasis": "normal",
+        "signals": [],
+        "outcomes": []
       },
       {
         "id": "P04",
@@ -132,7 +138,6 @@
         "type": "action",
         "status": "done",
         "lane": "재무·기획부",
-        "stage": "원문 확인 항목",
         "legal_basis": [
           {
             "sourceId": "koica-2026-middle-east-cis",
@@ -157,7 +162,12 @@
             "label": "제출처",
             "value": "KOICA 사무소"
           }
-        ]
+        ],
+        "stage": "G2 우선순위 송부",
+        "purpose": "제안의 우선순위를 정해 KOICA 사무소로 보낸다.",
+        "emphasis": "key",
+        "signals": [],
+        "outcomes": []
       }
     ],
     "edges": [
@@ -165,7 +175,7 @@
         "id": "P02-P04",
         "source": "P02",
         "target": "P04",
-        "type": "sequence",
+        "type": "message",
         "label": "재무·기획부가 제안서를 접수하면",
         "checkedOn": "2026-12-03",
         "legal_basis": [

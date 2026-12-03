@@ -86,12 +86,14 @@
     "unresolved": []
   },
   "process": {
+    "purpose": "전자구매 방식을 선택하고 구매 결과를 전자카탈로그에서 전자서명한 주문으로 확인한다.",
     "lanes": [
       "조달담당자·약정담당관(PPK)·선정 실무그룹",
       "약정담당관(PPK)·공급자"
     ],
     "stages": [
-      "원문 확인 항목"
+      "G1 방식 선택",
+      "G2 주문 확인"
     ],
     "nodes": [
       {
@@ -102,7 +104,6 @@
         "type": "action",
         "status": "done",
         "lane": "조달담당자·약정담당관(PPK)·선정 실무그룹",
-        "stage": "원문 확인 항목",
         "legal_basis": [
           {
             "sourceId": "id-lkpp-reg2",
@@ -128,7 +129,12 @@
             "label": "선택 기준",
             "value": "시장 특성 등 제14조의 판단 요소"
           }
-        ]
+        ],
+        "stage": "G1 방식 선택",
+        "purpose": "시장 특성 등을 고려해 세 가지 구매방식 중 하나를 고른다.",
+        "emphasis": "key",
+        "signals": [],
+        "outcomes": []
       },
       {
         "id": "P07",
@@ -138,7 +144,6 @@
         "type": "action",
         "status": "done",
         "lane": "약정담당관(PPK)·공급자",
-        "stage": "원문 확인 항목",
         "legal_basis": [
           {
             "sourceId": "id-lkpp-reg2",
@@ -164,7 +169,12 @@
             "label": "서명 대상·방식",
             "value": "전자카탈로그 시스템에서 주문서 또는 주문증빙에 전자서명한다"
           }
-        ]
+        ],
+        "stage": "G2 주문 확인",
+        "purpose": "약정담당관과 공급자가 주문서 또는 주문증빙에 전자서명한다.",
+        "emphasis": "normal",
+        "signals": [],
+        "outcomes": []
       }
     ],
     "edges": [

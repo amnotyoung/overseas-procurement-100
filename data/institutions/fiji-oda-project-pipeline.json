@@ -85,12 +85,14 @@
     "unresolved": []
   },
   "process": {
+    "purpose": "BACC 승인을 거쳐 공여기관에 제안한 후, 양해각서를 법무차관실·수원부처·내각 절차를 거쳐 서명한다.",
     "lanes": [
       "피지 외교부",
       "수원부처·법무차관실·내각"
     ],
     "stages": [
-      "원문 확인 항목"
+      "G1 제안 전달",
+      "G2 양해각서 승인"
     ],
     "nodes": [
       {
@@ -101,7 +103,6 @@
         "type": "action",
         "status": "done",
         "lane": "피지 외교부",
-        "stage": "원문 확인 항목",
         "legal_basis": [
           {
             "sourceId": "koica-2026-asia-pacific",
@@ -122,7 +123,12 @@
             "label": "공식 제출처",
             "value": "해당 공여국 정부나 공여기관"
           }
-        ]
+        ],
+        "stage": "G1 제안 전달",
+        "purpose": "BACC가 승인한 제안을 외교부가 공여기관에 낸다.",
+        "emphasis": "normal",
+        "signals": [],
+        "outcomes": []
       },
       {
         "id": "P07",
@@ -132,7 +138,6 @@
         "type": "action",
         "status": "done",
         "lane": "수원부처·법무차관실·내각",
-        "stage": "원문 확인 항목",
         "legal_basis": [
           {
             "sourceId": "koica-2026-asia-pacific",
@@ -157,7 +162,12 @@
             "label": "서명 후",
             "value": "사업 진행이 가능하다"
           }
-        ]
+        ],
+        "stage": "G2 양해각서 승인",
+        "purpose": "검토와 승인을 거친 양해각서에 서명해 사업을 진행한다.",
+        "emphasis": "key",
+        "signals": [],
+        "outcomes": []
       }
     ],
     "edges": [

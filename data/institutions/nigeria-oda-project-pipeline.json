@@ -85,12 +85,14 @@
     "unresolved": []
   },
   "process": {
+    "purpose": "MBEP가 국가계획과 정책 타당성을 검토해 승인 공한을 보내면, 그 공한을 근거로 외교부를 통한 합의 절차를 진행한다.",
     "lanes": [
       "예산경제기획부(MBEP)",
       "수원국 외교부·관계기관"
     ],
     "stages": [
-      "원문 확인 항목"
+      "G1 제안 승인",
+      "G2 외교 절차"
     ],
     "nodes": [
       {
@@ -101,7 +103,6 @@
         "type": "action",
         "status": "done",
         "lane": "예산경제기획부(MBEP)",
-        "stage": "원문 확인 항목",
         "legal_basis": [
           {
             "sourceId": "koica-2026-africa",
@@ -122,7 +123,12 @@
             "label": "검토 결과",
             "value": "의견을 담은 승인 공한을 공여기관에 보낸다"
           }
-        ]
+        ],
+        "stage": "G1 제안 승인",
+        "purpose": "국가계획·정책 타당성을 검토해 승인 의견을 보낸다.",
+        "emphasis": "key",
+        "signals": [],
+        "outcomes": []
       },
       {
         "id": "P07",
@@ -132,7 +138,6 @@
         "type": "action",
         "status": "done",
         "lane": "수원국 외교부·관계기관",
-        "stage": "원문 확인 항목",
         "legal_basis": [
           {
             "sourceId": "koica-2026-africa",
@@ -157,7 +162,12 @@
             "label": "경유 기관",
             "value": "나이지리아 외교부"
           }
-        ]
+        ],
+        "stage": "G2 외교 절차",
+        "purpose": "승인 공한을 근거로 협의의사록·구상서 절차를 진행한다.",
+        "emphasis": "normal",
+        "signals": [],
+        "outcomes": []
       }
     ],
     "edges": [

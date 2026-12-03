@@ -85,12 +85,14 @@
     "unresolved": []
   },
   "process": {
+    "purpose": "수원부처나 지방정부가 PCP를 첨부해 ERD에 승인을 요청하면, ERD가 국가개발계획과의 부합성을 검토해 KOICA에 요청한다.",
     "lanes": [
       "수원부처 또는 지방정부",
       "대외경제협력국(ERD)"
     ],
     "stages": [
-      "원문 확인 항목"
+      "G1 승인 요청",
+      "G2 정책 검토"
     ],
     "nodes": [
       {
@@ -101,7 +103,6 @@
         "type": "action",
         "status": "done",
         "lane": "수원부처 또는 지방정부",
-        "stage": "원문 확인 항목",
         "legal_basis": [
           {
             "sourceId": "koica-2026-asia-pacific",
@@ -122,7 +123,12 @@
             "label": "승인 요청처",
             "value": "ERD"
           }
-        ]
+        ],
+        "stage": "G1 승인 요청",
+        "purpose": "PCP를 갖춰 ERD에 사업 승인을 요청한다.",
+        "emphasis": "normal",
+        "signals": [],
+        "outcomes": []
       },
       {
         "id": "P04",
@@ -132,7 +138,6 @@
         "type": "action",
         "status": "done",
         "lane": "대외경제협력국(ERD)",
-        "stage": "원문 확인 항목",
         "legal_basis": [
           {
             "sourceId": "koica-2026-asia-pacific",
@@ -153,7 +158,12 @@
             "label": "검토 후",
             "value": "KOICA에 사업을 요청한다"
           }
-        ]
+        ],
+        "stage": "G2 정책 검토",
+        "purpose": "국가개발계획과 대조한 요청을 KOICA에 전달한다.",
+        "emphasis": "key",
+        "signals": [],
+        "outcomes": []
       }
     ],
     "edges": [
@@ -161,7 +171,7 @@
         "id": "P02-P04",
         "source": "P02",
         "target": "P04",
-        "type": "sequence",
+        "type": "message",
         "label": "ERD가 요청서를 접수하면",
         "checkedOn": "2026-12-03",
         "legal_basis": [

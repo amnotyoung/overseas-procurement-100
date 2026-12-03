@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Publish the reviewed diagrams; use korea100studio for the full research-board audit.
+// Use the locked Korea 100 Studio renderer for public portraits and research boards.
 
 import { execFileSync } from "node:child_process";
 import {
@@ -70,7 +70,7 @@ function displayEdges(edges) {
 }
 
 if (!research) {
-  // The interactive page, downloadable SVG and offline view share this renderer.
+  // The web and offline feature maps use the same reviewed inputs as these portraits.
   const args = [join(HERE, "reviewed_diagram.py")];
   if (shardArg) args.push(shardArg);
   execFileSync("python3", args, { stdio: "inherit" });

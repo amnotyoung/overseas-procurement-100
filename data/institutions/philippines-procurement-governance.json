@@ -85,12 +85,14 @@
     "unresolved": []
   },
   "process": {
+    "purpose": "입찰자가 BAC에 재고를 청구하고, 기각 결정을 받으면 발주기관장에게 불복할 수 있다.",
     "lanes": [
       "입찰자·BAC",
       "재고 요청이 기각된 당사자"
     ],
     "stages": [
-      "원문 확인 항목"
+      "G1 재고 요청",
+      "G2 기각 후 불복"
     ],
     "nodes": [
       {
@@ -101,7 +103,6 @@
         "type": "action",
         "status": "done",
         "lane": "입찰자·BAC",
-        "stage": "원문 확인 항목",
         "legal_basis": [
           {
             "sourceId": "ph-irr",
@@ -126,7 +127,15 @@
             "label": "날짜 계산",
             "value": "모두 달력일 기준"
           }
-        ]
+        ],
+        "stage": "G1 재고 요청",
+        "purpose": "위원회에 결정을 다시 검토해 달라고 청구한다.",
+        "emphasis": "key",
+        "signals": [
+          "BAC 결정기한",
+          "날짜 계산"
+        ],
+        "outcomes": []
       },
       {
         "id": "P07",
@@ -136,7 +145,6 @@
         "type": "action",
         "status": "done",
         "lane": "재고 요청이 기각된 당사자",
-        "stage": "원문 확인 항목",
         "legal_basis": [
           {
             "sourceId": "ph-irr",
@@ -165,7 +173,12 @@
             "label": "불복 수수료",
             "value": "환불되지 않는 불복 수수료를 전자로 납부한다"
           }
-        ]
+        ],
+        "stage": "G2 기각 후 불복",
+        "purpose": "기각 통지를 받은 당사자가 발주기관장에게 불복한다.",
+        "emphasis": "loop",
+        "signals": [],
+        "outcomes": []
       }
     ],
     "edges": [

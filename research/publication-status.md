@@ -118,7 +118,7 @@
 | kenya-permit-environment-construction-regulations | 미등재 | 0 |
 | kenya-procurement-governance | 확인 범위 공개 | 2 |
 | kenya-site-urban-construction-regulations | 미등재 | 0 |
-| koica-bidding-system | 확인 범위 공개 | 9 |
+| koica-bidding-system | 확인 범위 공개 | 12 |
 | koica-oda-project-pipeline | 확인 범위 공개 | 5 |
 | koica-procurement-governance | 확인 범위 공개 | 7 |
 | kyrgyzstan-bidding-system | 미등재 | 0 |

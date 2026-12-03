@@ -85,12 +85,14 @@
     "unresolved": []
   },
   "process": {
+    "purpose": "MOPIC이 취합한 제안서를 요르단사무소에서 검토해 본부로 보내면, 본부가 예비조사 대상을 선정한다.",
     "lanes": [
       "기획국제협력부(MOPIC)",
       "KOICA 요르단사무소·본부"
     ],
     "stages": [
-      "원문 확인 항목"
+      "G1 공식요청",
+      "G2 조사 대상 선정"
     ],
     "nodes": [
       {
@@ -101,7 +103,6 @@
         "type": "action",
         "status": "done",
         "lane": "기획국제협력부(MOPIC)",
-        "stage": "원문 확인 항목",
         "legal_basis": [
           {
             "sourceId": "koica-2026-middle-east-cis",
@@ -122,7 +123,12 @@
             "label": "제출처",
             "value": "KOICA 요르단사무소"
           }
-        ]
+        ],
+        "stage": "G1 공식요청",
+        "purpose": "관계기관의 제안서를 모아 요르단사무소에 제출한다.",
+        "emphasis": "normal",
+        "signals": [],
+        "outcomes": []
       },
       {
         "id": "P05",
@@ -132,7 +138,6 @@
         "type": "action",
         "status": "done",
         "lane": "KOICA 요르단사무소·본부",
-        "stage": "원문 확인 항목",
         "legal_basis": [
           {
             "sourceId": "koica-2026-middle-east-cis",
@@ -153,7 +158,12 @@
             "label": "본부 판단",
             "value": "절차와 우선순위에 따라 예비조사 대상을 선정한다"
           }
-        ]
+        ],
+        "stage": "G2 조사 대상 선정",
+        "purpose": "사무소의 검토를 거친 제안에서 본부가 조사 대상을 고른다.",
+        "emphasis": "key",
+        "signals": [],
+        "outcomes": []
       }
     ],
     "edges": [
@@ -161,7 +171,7 @@
         "id": "P04-P05",
         "source": "P04",
         "target": "P05",
-        "type": "sequence",
+        "type": "message",
         "label": "MOPIC의 제안서를 사무소가 접수하면",
         "checkedOn": "2026-12-03",
         "legal_basis": [

@@ -28,6 +28,7 @@
       "procedureScope": "도시계획법 2023-20이 정한 필지의 건축 가능성 및 도시계획확인서 발급 주체를 다룬다.",
       "verificationScope": "도시계획법 2023-20이 정한 필지의 건축 가능성 및 도시계획확인서 발급 주체를 다룬다.",
       "procedureStatus": "article-linked",
+      "workflow": "필지에서 건축이나 지정 사업이 가능한지 나타내는 도시계획확인서의 내용과 발급 주체를 확인한다.",
       "nodeIds": [
         "B01",
         "B02"
@@ -49,6 +50,7 @@
       "procedureScope": "도시계획법 L.281조에 정한 특정 유형 사업의 건축허가권자에 한정한다.",
       "verificationScope": "도시계획법 L.281조에 정한 특정 유형 사업의 건축허가권자에 한정한다.",
       "procedureStatus": "article-linked",
+      "workflow": "도시계획법이 열거한 특정 사업의 허가권자와 허가 후 통지 대상을 확인한다.",
       "nodeIds": [
         "B10"
       ],
@@ -69,6 +71,7 @@
       "procedureScope": "허가받은 택지분할(lotissement) 조성공사의 완료 절차에 한정한다.",
       "verificationScope": "허가받은 택지분할(lotissement) 조성공사의 완료 절차에 한정한다.",
       "procedureStatus": "article-linked",
+      "workflow": "택지분할 조성공사 종료를 신고하고, 허가조건에 맞게 시공했을 때 적합증명서를 받는다.",
       "nodeIds": [
         "B16",
         "B17"
@@ -112,7 +115,11 @@
       "도시계획 행정서비스 책임자"
     ],
     "stages": [
-      "원문 확인 항목"
+      "G1 완료 신고",
+      "G2 적합 판정",
+      "필지 판단",
+      "확인서 발급",
+      "장관 허가"
     ],
     "nodes": [
       {
@@ -130,8 +137,11 @@
           }
         ],
         "lane": "관할 도시계획 행정서비스",
-        "stage": "원문 확인 항목",
-        "emphasis": "normal",
+        "stage": "필지 판단",
+        "purpose": "필지에서 건축이나 지정 사업이 가능한지 확인한다.",
+        "signals": [],
+        "outcomes": [],
+        "emphasis": "key",
         "basisScope": "node",
         "kind": "statutory",
         "authorityIds": [
@@ -165,7 +175,10 @@
           }
         ],
         "lane": "관할 도시계획 행정서비스",
-        "stage": "원문 확인 항목",
+        "stage": "확인서 발급",
+        "purpose": "관할 도시계획 행정서비스가 신청을 심사해 확인서를 발급한다.",
+        "signals": [],
+        "outcomes": [],
         "emphasis": "normal",
         "basisScope": "node",
         "kind": "statutory",
@@ -200,8 +213,11 @@
           }
         ],
         "lane": "도시계획 담당 장관",
-        "stage": "원문 확인 항목",
-        "emphasis": "normal",
+        "stage": "장관 허가",
+        "purpose": "대상 사업의 건축허가를 발급하고 관할 시장에게 알린다.",
+        "signals": [],
+        "outcomes": [],
+        "emphasis": "key",
         "basisScope": "node",
         "kind": "statutory",
         "authorityIds": [
@@ -235,7 +251,10 @@
           }
         ],
         "lane": "토지 소유자·수임인 또는 지방자치단체",
-        "stage": "원문 확인 항목",
+        "stage": "G1 완료 신고",
+        "purpose": "공사 종료를 알리고 관할 행정서비스에 증명서를 신청한다.",
+        "signals": [],
+        "outcomes": [],
         "emphasis": "normal",
         "basisScope": "node",
         "kind": "statutory",
@@ -266,8 +285,11 @@
           }
         ],
         "lane": "도시계획 행정서비스 책임자",
-        "stage": "원문 확인 항목",
-        "emphasis": "normal",
+        "stage": "G2 적합 판정",
+        "purpose": "허가조건대로 조성됐을 때 적합증명서를 발급한다.",
+        "signals": [],
+        "outcomes": [],
+        "emphasis": "key",
         "basisScope": "node",
         "kind": "statutory",
         "authorityIds": [

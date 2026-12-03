@@ -3,6 +3,7 @@ from collections import defaultdict
 from html import unescape
 from html.parser import HTMLParser
 import base64
+import json
 import re
 import os
 from pathlib import Path
@@ -10,7 +11,7 @@ from urllib.parse import unquote, urlsplit
 from xml.etree import ElementTree as ET
 
 from publication import ROOT, reviewed_catalog, sync_public_data
-from reviewed_diagram import svg_diagram
+from reviewed_diagram import studio_diagrams, svg_diagram
 
 
 class Page(HTMLParser):
@@ -28,11 +29,24 @@ class Page(HTMLParser):
         self.current = None
         self.in_main = False
         self.main_text = []
+        self.grid = None
+        self.grid_builder = None
+        self.grid_depth = 0
+        self.images = []
         self.feed(html)
         self.close()
 
     def handle_starttag(self, tag, attributes):
         attrs = dict(attributes)
+        if tag == "div" and attrs.get("id") == "board":
+            if self.grid is not None or self.grid_builder is not None:
+                raise ValueError("duplicated workflow board")
+            self.grid_builder = ET.TreeBuilder()
+        if self.grid_builder is not None:
+            self.grid_builder.start(tag, attrs)
+            self.grid_depth += 1
+        if tag == "img":
+            self.images.append((attrs.get("alt"), attrs.get("src")))
         if tag == "main":
             self.in_main = True
         if tag == "li" and "data-reviewed-step" in attrs:
@@ -54,12 +68,20 @@ class Page(HTMLParser):
             self.frames.append(attrs.get("srcdoc", ""))
 
     def handle_data(self, data):
-        if self.in_main:
+        if self.grid_builder is not None:
+            self.grid_builder.data(data)
+        elif self.in_main:
             self.main_text.append(data)
         if self.current:
             self.step_text[self.current].append(data)
 
     def handle_endtag(self, tag):
+        if self.grid_builder is not None:
+            self.grid_builder.end(tag)
+            self.grid_depth -= 1
+            if not self.grid_depth:
+                self.grid = self.grid_builder.close()
+                self.grid_builder = None
         if tag == "main":
             self.in_main = False
         if tag == "li":
@@ -76,123 +98,121 @@ def compact(value):
     return "".join(value.split())
 
 
-def check_diagram(xml, model, *, narrow=False):
+def check_diagram(xml, model):
     root = ET.fromstring(xml)
     ns = "{http://www.w3.org/2000/svg}"
-    layout = "narrow" if narrow else "wide"
-    uid = model["slug"] + "-" + layout
-    if root.tag != ns + "svg" or root.get("data-reviewed-diagram") != model["slug"] or root.get("data-layout") != layout:
-        raise ValueError(f'{model["slug"]}: invalid diagram identity')
-    nodes = {n["id"]: n for n in model["process"]["nodes"]}
-    edges = {e["id"]: e for e in model["process"]["edges"]}
-    cards = root.findall(f'.//{ns}a[@data-diagram-node]')
-    arrows = root.findall(f'.//{ns}a[@data-diagram-edge]')
-    routes = {a.get("data-diagram-route"): a for a in root.findall(f'.//{ns}a[@data-diagram-route]')}
-    jumps = {a.get("data-diagram-jump"): a for a in root.findall(f'.//{ns}a[@data-diagram-jump]')}
-    exact([c.get("data-diagram-node") for c in cards], nodes, "diagram cards")
-    exact([a.get("data-diagram-edge") for a in arrows], edges, "diagram transitions")
-    exact(routes, edges, "diagram routes")
-    exact(jumps, edges, "diagram destinations")
-    def visible(parent, style):
-        field = parent.find(f'{ns}text[@class="{style}"]')
-        return compact("".join(field.itertext())) if field is not None else None
-    overviews = {n["id"]: [f for f in n["facts"] if f.get("overview")] for n in nodes.values()}
-    overviews = {key: fields for key, fields in overviews.items() if fields}
-    if len(overviews) < 2:
-        overviews = {}
-    summaries = root.findall(f'.//{ns}a[@data-diagram-summary]')
-    exact([s.get("data-diagram-summary") for s in summaries], overviews, "diagram overview")
-    period_labels = {"시기", "착수 연도"}
-    schedule = bool(overviews) and all(any(f["label"] in period_labels for f in fields) for fields in overviews.values())
-    overview_edges = [edge["id"] for one, two in zip(overviews, list(overviews)[1:]) for edge in edges.values()
-                      if schedule and (edge["source"], edge["target"]) == (one, two)]
-    exact([p.get("data-summary-edge") for p in root.findall(".//*[@data-summary-edge]")], overview_edges,
-          "timeline arrows between reviewed neighbors")
-    for s in summaries:
-        key = s.get("data-diagram-summary")
-        if visible(s, "rb-name") != compact(nodes[key]["name"]) or s.get("href") != "#" + uid + "-" + key:
-            raise ValueError(f'{model["slug"]}: incorrect overview destination')
-        displayed = [(g.get("data-overview-fact"), visible(g, "rb-label"), visible(g, "rb-actor") or visible(g, "rb-value"))
-                     for g in s.findall(f'{ns}g[@data-overview-fact]')]
-        fields = sorted(overviews[key], key=lambda f: f["label"] not in period_labels) if schedule else overviews[key]
-        if displayed != [(f["label"], None if schedule else compact(f["label"]), compact(f["value"])) for f in fields]:
-            raise ValueError(f'{model["slug"]}/{key}: incorrect overview facts')
-    bounds = {}
-    for card in cards:
-        node = nodes[card.get("data-diagram-node")]
-        labels = {t.get("class"): compact("".join(t.itertext())) for t in card.findall(ns + "text")}
-        expected = {"rb-name": compact(node["name"]),
-                    "rb-cite": compact(" · ".join(r["article"] for r in node["legal_basis"]))}
-        actor = card.find(f'{ns}g[@data-actor-step="{node["id"]}"]')
-        if actor is None or actor.get("data-diagram-actor") != node["actor"] or visible(actor, "rb-actor") != compact(node["actor"]):
-            raise ValueError(f'{model["slug"]}/{node["id"]}: incorrect visible actor')
-        fields = card.findall(f'{ns}g[@data-diagram-fact="{node["id"]}"]')
-        if [(visible(g, "rb-label"), visible(g, "rb-value")) for g in fields] != [
-                (compact(f["label"]), compact(f["value"])) for f in node["facts"]]:
-            raise ValueError(f'{model["slug"]}/{node["id"]}: missing or altered visible decision facts')
-        ref = node["legal_basis"][0]
-        if labels != expected or card.get("id") != uid + "-" + node["id"] or card.get("href") != (ref.get("archiveUrl") or ref["url"]):
-            raise ValueError(f'{model["slug"]}/{node["id"]}: incorrect diagram label or evidence')
-        rect = card.find(ns + "rect")
-        bounds[node["id"]] = (float(rect.get("x")) + float(rect.get("width")), float(rect.get("y")), float(rect.get("height")))
-    if len(root.findall(".//*[@marker-end]")) != len(edges) + len(overview_edges):
-        raise ValueError(f'{model["slug"]}: arrow without a reviewed transition')
-    for arrow in arrows:
-        edge = edges[arrow.get("data-diagram-edge")]
-        start, end = edge["source"], edge["target"]
-        ref = edge["legal_basis"][0]
-        if (arrow.get("data-source"), arrow.get("data-target"), arrow.get("href")) != (start, end, ref.get("archiveUrl") or ref["url"]):
-            raise ValueError(f'{model["slug"]}: transition endpoints or citation differ')
-        if visible(arrow, "rb-condition") != compact(edge["label"]):
-            raise ValueError(f'{model["slug"]}: incorrect visible transition condition')
-        jump = jumps[edge["id"]]
-        if jump.get("href") != "#" + uid + "-" + end or visible(jump, "rb-destination") != compact("→ " + nodes[end]["name"]):
-            raise ValueError(f'{model["slug"]}: incorrect visible transition destination')
-        route = routes[edge["id"]]
-        hit = arrow.find(ns + "rect")
-        if route.get("href") != arrow.get("href") or hit is None or float(hit.get("height")) < 24:
-            raise ValueError(f'{model["slug"]}: invalid transition click target')
-        path = route.find(f'{ns}path[@marker-end]')
-        wide_path = route.find(f'{ns}path[@class="rb-flow-hit"]')
-        if path is None or wide_path is None or wide_path.get("d") != path.get("d"):
-            raise ValueError(f'{model["slug"]}: invalid clickable route')
-        match = re.fullmatch(r"M(\d+) (\d+) H(\d+) V(\d+) H(\d+)", path.get("d"))
-        if not match or path.get("marker-end") != f'url(#flow-{uid})':
-            raise ValueError(f'{model["slug"]}: missing directed route')
-        x1, y1, rail, y2, x2 = map(int, match.groups())
-        right1, top1, h1 = bounds[start]
-        right2, top2, h2 = bounds[end]
-        if not (right1 <= x1 <= right1+3 and right2 <= x2 <= right2+3 and rail > max(x1,x2)
-                and top1 < y1 < top1+h1 and top2 < y2 < top2+h2):
-            raise ValueError(f'{model["slug"]}: arrow is not attached to the reviewed source and target cards')
+    if root.tag != ns + "svg" or root.get("viewBox") != "0 0 1800 2400":
+        raise ValueError(f'{model["slug"]}: missing Korea 100 Studio portrait')
+    nodes = model["process"]["nodes"]
+    blocks = root.findall(f'{ns}g[@filter="url(#card-shadow)"]')
+    ids = [g.find(ns + "text").text for g in blocks]
+    exact(ids, [n["id"] for n in nodes], "portrait steps")
+    paths = [el for el in root.findall(ns + "path") if el.get("marker-end")]
+    if len(paths) != len(model["process"]["edges"]):
+        raise ValueError(f'{model["slug"]}: portrait transition count differs')
+    labels = {el.text for el in root.findall(ns + "text")}
+    if not {"단계 ↓", "행위자 묶음 →", model["name"]} <= labels:
+        raise ValueError(f'{model["slug"]}: wrong portrait profile or title')
 
 
-def check_detail(html, model, *, standalone=False):
-    diagrams = re.findall(r"<svg\b.*?</svg>", html, re.S)
-    if diagrams != [svg_diagram(model), svg_diagram(model, narrow=True)]:
-        raise ValueError(f'{model["slug"]}: missing or changed inline diagram')
-    check_diagram(diagrams[0], model)
-    check_diagram(diagrams[1], model, narrow=True)
-    page = Page(html.replace(diagrams[0], "", 1).replace(diagrams[1], "", 1))
+def element_text(el):
+    return "".join(el.itertext()).strip() if el is not None else ""
+
+
+def check_grid(root, model):
+    p = model["process"]
+    if root is None or root.get("data-view") != "features" or root.find('svg[@id="edges"]') is None:
+        raise ValueError(f'{model["slug"]}: missing interactive feature map')
+    rows = root.findall("div")
+    headers = rows[0].findall("div")[1:]
+    if [el.get("data-feature") for el in headers] != p["stages"]:
+        raise ValueError(f'{model["slug"]}: feature headings differ')
+    axis = "행위주체 \\ 절차 구간" if model["axis"] == "construction" else "레인 \\ 게이트"
+    expected_text = [axis]
+    connected = {edge[k] for edge in p["edges"] for k in ("source", "target")}
+    positions = {}
+    mobile = small = 1
+    for column, stage in enumerate(p["stages"], 1):
+        members = [n for n in p["nodes"] if n["stage"] == stage]
+        for index, member in enumerate(members):
+            positions[member["id"]] = f"--col:{column};--rank:{index+2};--mobile-row:{mobile}"
+            if len(p["nodes"]) >= 6:
+                positions[member["id"]] += f";--small-col:{2+index%2};--small-row:{small+index//2};--small-span:{2 if len(members)==1 else 1}"
+            mobile += 1
+        small += (len(members) + 1) // 2
+    for el, stage in zip(headers, p["stages"]):
+        contextual = connected and not any(n["id"] in connected for n in p["nodes"] if n["stage"] == stage)
+        heading = ("관련 기능" if contextual and not re.match(r"^[A-Z]\d+ ", stage) else "") + stage
+        expected_text.append(heading)
+        if compact(element_text(el)) != compact(heading):
+            raise ValueError(f'{model["slug"]}: feature heading text differs')
+    if len(rows) != len(p["lanes"]) + 1:
+        raise ValueError(f'{model["slug"]}: actor row count differs')
+    for row, actor in zip(rows[1:], p["lanes"]):
+        expected_text.append(actor)
+        cells = row.findall("div")
+        if element_text(cells[0]) != actor or len(cells) != len(headers) + 1:
+            raise ValueError(f'{model["slug"]}: actor or stage grid differs')
+        for cell, stage in zip(cells[1:], p["stages"]):
+            if (cell.get("data-lane"), cell.get("data-stage")) != (actor, stage):
+                raise ValueError(f'{model["slug"]}: incorrect actor/feature assignment')
+            nodes = [n for n in p["nodes"] if n["stage"] == stage and n["lane"] == actor]
+            buttons = cell.findall("button")
+            if [b.get("data-id") for b in buttons] != [n["id"] for n in nodes]:
+                raise ValueError(f'{model["slug"]}: unexpected steps in feature cell')
+            for button, node in zip(buttons, nodes):
+                tag = {"key": "핵심", "bottleneck": "유의", "loop": "회귀"}.get(node["emphasis"], "")
+                facts = {f["label"]: f["value"] for f in node["facts"]}
+                signals = "".join(k + facts[k] for k in node["signals"]) + "".join(k + "→" + facts[k] for k in node["outcomes"])
+                expected = node["id"] + tag + node["name"] + node["purpose"] + signals + actor
+                expected_text.append(expected)
+                if button.get("style") != positions[node["id"]]:
+                    raise ValueError(f'{model["slug"]}/{node["id"]}: wrong desktop or mobile feature position')
+                if button.get("data-feature") != stage or compact(element_text(button)) != compact(expected):
+                    raise ValueError(f'{model["slug"]}/{node["id"]}: incorrect visible node role or decision facts')
+                role = element_text(button.find('span[@class="node-purpose"]'))
+                name = element_text(button.find('span[@class="nm"]'))
+                if role != node["purpose"] or name != node["name"]:
+                    raise ValueError(f'{model["slug"]}/{node["id"]}: missing visible node role')
+    if compact(element_text(root)) != compact("".join(expected_text)):
+        raise ValueError(f'{model["slug"]}: unexpected wording in workflow board')
+
+
+def check_detail(html, model, *, standalone=False, studio_svg=None):
+    page = Page(html)
+    check_grid(page.grid, model)
+    p = model["process"]
+    serialized = re.findall(r"(?:<script>|\n)var EDGES=([^\n]+);\n", html)
+    expected_edges = [{k: edge[k] for k in ("id", "source", "target", "type", "label")} for edge in p["edges"]]
+    if len(serialized) != 1 or json.loads(serialized[0]) != expected_edges:
+        raise ValueError(f'{model["slug"]}: incorrect interactive transition endpoints or conditions')
     asset = model["slug"] + ".svg"
-    download = ("data:image/svg+xml;base64," + base64.b64encode((diagrams[0] + "\n").encode()).decode()
-                if standalone else "../../boards/" + asset)
-    if page.downloads != [(asset, download)]:
-        raise ValueError(f'{model["slug"]}: incorrect diagram download')
+    download = "../../boards/" + asset
+    if standalone:
+        svg = studio_svg if studio_svg is not None else svg_diagram(model)
+        download = "data:image/svg+xml;base64," + base64.b64encode(svg.encode()).decode("ascii")
+    if page.downloads != [(asset, download)] or page.images != [(model["name"] + " 행위주체별 세로판", download)]:
+        raise ValueError(f'{model["slug"]}: incorrect portrait preview or download')
     nodes = model["process"]["nodes"]
     if page.steps != [n["id"] for n in nodes]:
         raise ValueError(f'{model["slug"]}: missing, extra or reordered steps')
     if model["publication"]["scope"] not in unescape(html) or model["asOfDate"] not in html:
         raise ValueError(f'{model["slug"]}: review scope or date missing')
     expected_main = [model["name"], model["publication"]["scope"], model["publication"]["label"],
-                     "· 대조일", model["asOfDate"], "업무구조도", "SVG 저장"]
+                     "· 대조일", model["asOfDate"], model["name"] + " 업무구조도", p["purpose"], "기능별 흐름", "담당 주체별"]
     if len(nodes) >= 3:
         expected_main.extend(["항목 바로가기", "항목 선택", *(node["name"] for node in nodes)])
     edges = model["process"]["edges"]
     if page.transitions != [edge["id"] for edge in edges]:
         raise ValueError(f'{model["slug"]}: transition evidence list differs')
-    expected_main.append("조건을 선택하면 연결 근거가 열립니다. 화살표 옆 단계 이름을 선택하면 그 단계로 이동합니다."
-                         if edges else "항목을 선택하면 전체 설명과 원문 근거가 열립니다.")
+    if edges:
+        expected_main.append("연결 조건 모두 보기")
+    if len(nodes) >= 6:
+        expected_main.append("노드 설명 펼치기")
+    expected_main.append("← 좌우로 넘겨 전체 절차 보기 →")
+    expected_main.append("화살표는 원문에서 확인한 연결입니다. 노드를 선택하면 앞뒤 업무와 전달 조건을 볼 수 있습니다."
+                         if edges else "원문에서 확인된 기능을 표시합니다. 노드를 선택하면 담당 업무와 근거를 볼 수 있습니다.")
+    expected_main.extend(["전체 흐름으로", "원문 근거 보기"])
     if edges:
         names = {n["id"]: n["name"] for n in nodes}
         expected_main.append(f"연결 근거 {len(edges)}건")
@@ -207,7 +227,7 @@ def check_detail(html, model, *, standalone=False):
                 raise ValueError(f'{model["slug"]}: incorrect source URL for transition {edge["id"]}')
             expected_main.extend([names[edge["source"]] + " → " + names[edge["target"]], edge["label"], label,
                                   " · 연결 대조 " + edge["checkedOn"]])
-    expected_main.extend(["원문을 확인한 항목", "각 항목에 적용 주체와 근거 위치를 표시합니다. 항목의 배열은 법정 선후관계를 뜻하지 않습니다.",
+    expected_main.extend(["세로판 보기 · Korea 100 Studio", "SVG 저장", "원문을 확인한 항목", "각 항목에 적용 주체와 근거 위치를 표시합니다. 항목의 배열은 법정 선후관계를 뜻하지 않습니다.",
                           "항목과 출처 복사"])
     for node in nodes:
         text = "".join(page.step_text[node["id"]])
@@ -219,7 +239,8 @@ def check_detail(html, model, *, standalone=False):
             if ref.get("archiveUrl"):
                 labels.append("같은 원문 보관 사본")
                 urls.append(ref["archiveUrl"])
-        expected = node["name"] + node["actor"] + " · " + node["action"] + "근거 원문 · " + "".join(labels)
+        fields = "".join(f["label"] + f["value"] for f in node["facts"])
+        expected = node["name"] + node["actor"] + " · " + node["action"] + fields + "근거 원문 · " + "".join(labels)
         expected_main.append(expected)
         if re.sub(r"\s+", "", text) != re.sub(r"\s+", "", expected):
             raise ValueError(f'{model["slug"]}/{node["id"]}: published wording differs')
@@ -234,6 +255,7 @@ def check_detail(html, model, *, standalone=False):
 
 def check_site(models, site, dist):
     countries = defaultdict(list)
+    portraits = studio_diagrams(models)
     expected = {"index.html", "verification/index.html", "errata/index.html", "construction/index.html"}
     catalog_links = Page((site / "index.html").read_text()).links
     model_paths = {f'model/{m["slug"]}/index.html' for m in models}
@@ -247,7 +269,8 @@ def check_site(models, site, dist):
         asset = f'boards/{m["slug"]}.svg'
         expected.add(asset)
         stored = (site / asset).read_text(encoding="utf-8")
-        if stored != svg_diagram(m) + "\n":
+        check_diagram(stored, m)
+        if stored != portraits[m["slug"]]:
             raise ValueError(f"{asset}: downloadable diagram differs")
     for key, subset in countries.items():
         if any(m["axis"] == "construction" for m in subset):
@@ -257,7 +280,7 @@ def check_site(models, site, dist):
         if len(frames) != len(ordered):
             raise ValueError(f"{key}: offline model set differs")
         for frame, model in zip(frames, ordered):
-            check_detail(frame, model, standalone=True)
+            check_detail(frame, model, standalone=True, studio_svg=portraits[model["slug"]])
     exact([p.relative_to(site).as_posix() for p in site.rglob("*") if p.is_file()], expected, "published files")
     exact([p.name for p in dist.iterdir()], [key + ".html" for key in countries], "offline downloads")
     for relative in expected:

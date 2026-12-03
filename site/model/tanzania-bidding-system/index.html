@@ -140,15 +140,13 @@ select,.btn{font:inherit;font-size:13.5px;color:inherit;background:var(--bg);
 [id="summary"],[id="practice"],[id="sources"],[id="results"]{scroll-margin-top:6rem}
 .section-nav{display:flex;flex-wrap:wrap;gap:16px;margin:18px 0;font-size:14px}
 .scope-note{border-left:3px solid var(--key);padding:8px 14px;max-width:85ch;font-size:14px;line-height:1.8;background:var(--soft)}
-.review-map{margin:0}.review-map .map-toolbar{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 #workflow{scroll-margin-top:7rem}
-.review-map .map-toolbar h2{margin:0}.map-toolbar a{text-decoration:none}
+.map-toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px;margin:12px 0}.map-toolbar a{text-decoration:none}
 .map-picker{display:flex;align-items:center;gap:6px;max-width:100%;font-size:14px}.map-picker select{min-width:0;max-width:72vw;font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px}
-.review-map .map-help{margin:8px 0 14px;color:var(--muted);font-size:14px}
-.map-viewport{width:100%;max-width:760px}
-.map-viewport>svg{display:block;width:100%;height:auto}
-.map-viewport>svg[data-layout="narrow"]{display:none}
-@media(max-width:640px){.map-viewport>svg[data-layout="wide"]{display:none}.map-viewport>svg[data-layout="narrow"]{display:block;width:100%;max-width:460px}}
+.map-purpose{margin:2px 0 12px;max-width:80ch;font-size:16px;line-height:1.6}
+.map-views{display:inline-flex;border:1px solid var(--line);border-radius:7px;overflow:hidden}
+.map-views button{padding:6px 11px;background:var(--bg);color:var(--muted);border:0;font:inherit;font-size:13px;cursor:pointer}
+.map-views button[aria-pressed="true"]{background:var(--fg);color:var(--bg);font-weight:700}
 .map-evidence{margin:12px 0 0;max-width:82ch}.map-evidence summary{cursor:pointer;font-weight:650}
 .map-evidence li{margin-block:14px}.map-evidence h3,.map-evidence p{margin:4px 0}
 li[data-reviewed-step]{scroll-margin-top:6rem}
@@ -240,6 +238,56 @@ section.blk > .desc{color:var(--muted);font-size:13.5px;margin:0 0 20px}
   max-width:100vw;max-height:100vh;margin:0;padding:0;border:0;background:transparent;overflow:hidden}
 .drawer[open]{display:block}
 .drawer::backdrop{background:rgba(0,0,0,.34)}
+.feature-map[data-view="features"] .board-scroll-hint{display:none}
+.feature-map[data-view="features"] .boardwrap{max-width:var(--flow-max)}
+.board[data-view="features"]{min-width:0!important;display:grid;grid-template-columns:repeat(var(--stage-count),minmax(0,1fr));
+  gap:36px 26px;padding:0 15px 24px;align-items:center;background:var(--bg)}
+.board[data-view="features"] .brow,.board[data-view="features"] .bcell[data-stage]{display:contents}
+.board[data-view="features"] .brow>.bcell:first-child{display:none}
+.board[data-view="features"] .brow.head .bcell[data-feature]{display:block;position:static;grid-row:1;grid-column:var(--col);
+  align-self:stretch;padding:8px 5px;border:0;border-bottom:2px solid var(--line);background:var(--soft)}
+.board[data-view="features"] .node{grid-row:var(--rank);grid-column:var(--col);align-self:center}
+.board[data-view="features"] .brow.head [data-context]{border-bottom-style:dashed}.feature-map [data-context] .stage-k{color:var(--muted)}
+.feature-map .node .nm,.node-purpose,.node-owner,.node-signal{display:block}
+.feature-map .stage-k:not(:empty){margin-right:.45em}.feature-map .node-case{border-left:2px solid var(--line);padding-left:6px}
+.node-purpose{margin-top:4px;font-size:12px;line-height:1.45;font-weight:450;color:var(--fg);word-break:keep-all;overflow-wrap:anywhere}
+.node-owner{margin-top:7px;font-size:11px;line-height:1.4;color:var(--muted)}
+.node-signal{margin-top:4px;font-size:11.5px;line-height:1.45;overflow-wrap:anywhere}.node-signal b{color:var(--key)}
+.board[data-view="actors"] .node-owner{display:none}
+.feature-map .node[aria-pressed="true"]{outline:2px solid var(--key);outline-offset:2px}
+.feature-map .edge-path{stroke-width:2.1;opacity:.9}
+.feature-map .edge-path.map-related{stroke-width:3;opacity:1}.feature-map .edge-path.map-muted{opacity:.16}
+.feature-map .edge-label-group.map-muted:not([data-edge-kind="sequence"]){opacity:.25}
+.feature-map .edge-hit{pointer-events:stroke;cursor:pointer}
+.feature-map .edge-label-group:not([data-edge-kind="sequence"]),.feature-map .edge-label-group.lit,
+.feature-map .show-all-labels .edge-label-group{pointer-events:all;cursor:pointer}
+.map-inspector{border-left:3px solid var(--key);margin:14px 0;padding:10px 16px;background:var(--soft);scroll-margin-top:6rem}
+.map-inspector h3,.map-inspector p{margin:4px 0}.map-inspector .map-path{font-size:12px;color:var(--muted)}
+.map-inspector .inspector-head{display:flex;gap:12px;justify-content:space-between;align-items:baseline}
+.map-inspector .map-connections{display:flex;flex-wrap:wrap;gap:8px 24px;font-size:13px}
+.map-connections p{display:flex;gap:6px;flex-wrap:wrap;align-items:baseline}.map-connections a{font-weight:650}
+.map-inspector .btn{font-size:12px;margin-top:6px}.map-portrait{margin:12px 0}.map-portrait summary{cursor:pointer;font-size:14px}
+.feature-map .compact-detail{display:none}.edge-captions:not(:empty){display:flex;gap:5px 8px;flex-wrap:wrap;margin:8px 0;font-size:12px}
+.edge-captions button{text-align:left;white-space:normal}
+.feature-map:not(.all-conditions) .edge-captions [data-kind="sequence"]:not(.lit){display:none}
+.feature-map[data-dense]:not(.all-conditions) .edge-label-group[data-edge-kind="sequence-branch"]:not(.lit){opacity:0;pointer-events:none}
+.feature-map[data-dense]:not(.all-conditions) .edge-captions [data-kind="sequence-branch"]:not(.lit){display:none}
+.map-portrait img{display:block;max-width:100%;height:auto}.feature-map .legend{margin:8px 0}
+@media(max-width:760px){
+  .board[data-view="features"]{grid-template-columns:minmax(56px,21%) minmax(0,1fr);gap:32px 17px;padding:14px 18px 24px 6px}
+  .board[data-view="features"] .brow.head .bcell[data-feature]{grid-column:1;grid-row:var(--mobile-row) / span var(--span);
+    border:0;border-left:2px solid var(--line);padding:6px;overflow-wrap:anywhere}
+  .board[data-view="features"] .node{grid-column:2;grid-row:var(--mobile-row)}
+  .board[data-view="features"] .stage-k:not(:empty){display:block;margin:0 0 3px}
+  .feature-map .node-purpose{font-size:13px}.feature-map .node-signal,.feature-map .node-owner{font-size:12px}
+  .feature-map[data-view="features"] .compact-detail{display:inline-flex}
+  .board[data-view="features"][data-compact]{grid-template-columns:52px repeat(2,minmax(0,1fr));gap:28px 12px;padding:10px 14px 22px 4px}
+  .board[data-view="features"][data-compact] .brow.head .bcell[data-feature]{grid-row:var(--small-row) / span var(--small-span);padding-inline:4px}
+  .board[data-view="features"][data-compact] .node{grid-column:var(--small-col) / span var(--small-span);grid-row:var(--small-row);min-height:46px;padding:7px}
+  .board[data-view="features"][data-compact]:not(.show-node-roles) .node-purpose,
+  .board[data-view="features"][data-compact]:not(.show-node-roles) .node-owner,
+  .board[data-view="features"][data-compact]:not(.show-node-roles) .node-signal{display:none}
+}
 .drawer .pane{position:absolute;right:0;top:0;bottom:0;width:min(440px,92vw);background:var(--bg);
   border-left:1px solid var(--line);padding:24px;overflow:auto}
 .guide-entry{margin:12px 0;display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px}
@@ -499,42 +547,29 @@ footer.site a{color:var(--muted)}
   <label for="sel">제도 선택</label><select id="sel"><option value="tanzania-bidding-system" selected>탄자니아 공공입찰서 제출</option><option value="tanzania-procurement-governance">탄자니아 조달 불복 접수</option><option value="tanzania-oda-project-pipeline">탄자니아 KOICA 사업형성</option></select></div></div><main class="wrap">
 <section class="hero"><h1>탄자니아 공공입찰서 제출</h1><p class="lede">탄자니아 본토 발주기관의 2024년 공공조달규정에 따른 입찰서 제출에 한정한다.</p>
 <p class="meta">법령·규정 조문 대조 · 대조일 <time>2026-12-03</time></p></section>
-<section class="blk" id="workflow"><figure class="review-map"><div class="map-toolbar">
-<h2>업무구조도</h2><a class="btn" href="../../boards/tanzania-bidding-system.svg" download="tanzania-bidding-system.svg">SVG 저장</a></div>
-<figcaption class="map-help">항목을 선택하면 전체 설명과 원문 근거가 열립니다.</figcaption>
-<div class="map-viewport" role="region" aria-label="업무구조도"><svg xmlns="http://www.w3.org/2000/svg" width="760" data-reviewed-diagram="tanzania-bidding-system" data-layout="wide" class="reviewed-svg" role="group" aria-labelledby="map-title-tanzania-bidding-system-wide map-desc-tanzania-bidding-system-wide" font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" height="554" viewBox="0 0 760 554"><title id="map-title-tanzania-bidding-system-wide">탄자니아 공공입찰서 제출 업무구조도</title><desc id="map-desc-tanzania-bidding-system-wide">탄자니아 본토 발주기관의 2024년 공공조달규정에 따른 입찰서 제출에 한정한다.</desc><style>.rb-bg,.rb-card{fill:var(--bg,#fff)}.rb-card{stroke:var(--line,#c8d7d0);stroke-width:1.2}
-.rb-rule{stroke:var(--line,#d5dfd9)}
-.rb-title,.rb-name,.rb-value{fill:var(--fg,#172b23)}.rb-title,.rb-name{font-weight:750}
-.rb-value{font-weight:500}.rb-value[data-number]{fill:var(--key,#186541);font-weight:750}
-.rb-actor,.rb-condition,.rb-destination{fill:var(--key,#186541);font-weight:650}
-.rb-overview-card{fill:var(--key-bg,#e7f2ec);stroke:var(--key,#186541);stroke-opacity:.28}
-.rb-link:hover .rb-overview-card,.rb-link:focus .rb-overview-card{stroke-opacity:1;stroke-width:2}
-.rb-label,.rb-cite,.rb-foot{fill:var(--muted,#4a6155)}.rb-label{font-weight:650}
-.rb-link{cursor:pointer;text-decoration:none}.rb-link:focus .rb-card,.rb-link:hover .rb-card{stroke:var(--key,#186541);stroke-width:2.5}
-.rb-link:focus .rb-condition,.rb-link:hover .rb-condition,.rb-link:focus .rb-destination,.rb-link:hover .rb-destination{text-decoration:underline}
-.rb-flow{fill:none;stroke:var(--key,#21704e);stroke-width:2;stroke-linejoin:round}.rb-tip{fill:var(--key,#21704e)}
-.rb-flow-hit{fill:none;stroke:transparent;stroke-width:14;pointer-events:stroke}.rb-hit{fill:transparent;pointer-events:all}
-.rb-result{fill:var(--key-bg,#e7f2ec)}</style><rect width="100%" height="100%" class="rb-bg" /><text x="19" y="29" font-size="23" class="rb-title"><tspan x="19" dy="0">탄자니아 공공입찰서 제출</tspan></text><text x="19" y="56" font-size="15" class="rb-foot"><tspan x="19" dy="0">탄자니아 본토 발주기관의 2024년 공공조달규정에 따른 입찰서 제출에 한정한다.</tspan></text><a href="https://www.mof.go.tz/uploads/documents/en-1758539549-GN%20No.%20261%20OF%202025%20-%20THE%20PUBLIC%20PROCUREMENT%20REGULATIONS%20%20-%20ENGLISH%20VERSION.pdf" aria-label="발주기관·입찰자 · 제출시각 지정과 전자서명 · 마감 지정 발주기관이 제출 일시를 정한다 / 입찰자 제출 지정된 시간과 방식으로 제출 / 봉인 방법 제출할 입찰서를 전자서명으로 봉인한다 · 근거 보기" tabindex="0" data-diagram-node="P03" id="tanzania-bidding-system-wide-P03" class="rb-link" target="_blank" rel="noopener"><rect x="14" y="76" width="732" rx="9" class="rb-card" height="216" /><text x="34" y="109" font-size="23" class="rb-name"><tspan x="34" dy="0">제출시각 지정과 전자서명</tspan></text><g data-actor-step="P03" data-diagram-actor="발주기관·입찰자"><text x="34" y="133" font-size="15" class="rb-actor"><tspan x="34" dy="0">발주기관·입찰자</tspan></text></g><g data-diagram-fact="P03"><line x1="34" x2="726" y1="147" y2="147" class="rb-rule" /><text x="34" y="170" font-size="15" class="rb-label"><tspan x="34" dy="0">마감 지정</tspan></text><text x="210" y="172" font-size="18" class="rb-value"><tspan x="210" dy="0">발주기관이 제출 일시를 정한다</tspan></text></g><g data-diagram-fact="P03"><line x1="34" x2="726" y1="185" y2="185" class="rb-rule" /><text x="34" y="208" font-size="15" class="rb-label"><tspan x="34" dy="0">입찰자 제출</tspan></text><text x="210" y="210" font-size="18" class="rb-value"><tspan x="210" dy="0">지정된 시간과 방식으로 제출</tspan></text></g><g data-diagram-fact="P03"><line x1="34" x2="726" y1="223" y2="223" class="rb-rule" /><text x="34" y="246" font-size="15" class="rb-label"><tspan x="34" dy="0">봉인 방법</tspan></text><text x="210" y="248" font-size="18" class="rb-value"><tspan x="210" dy="0">제출할 입찰서를 전자서명으로 봉인한다</tspan></text></g><text x="34" y="280" font-size="15" class="rb-cite"><tspan x="34" dy="0">규칙 제199조 제1~3항</tspan></text></a><a href="https://www.mof.go.tz/uploads/documents/en-1758539549-GN%20No.%20261%20OF%202025%20-%20THE%20PUBLIC%20PROCUREMENT%20REGULATIONS%20%20-%20ENGLISH%20VERSION.pdf" aria-label="입찰자 · 요구된 보증 제출 · 보증을 내는 경우 입찰서류가 입찰보증 또는 다른 보증을 요구하면 / 시점·요건 마감 전에 정해진 금액·양식·방식으로 제출한다 · 근거 보기" tabindex="0" data-diagram-node="P04" id="tanzania-bidding-system-wide-P04" class="rb-link" target="_blank" rel="noopener"><rect x="14" y="312" width="732" rx="9" class="rb-card" height="178" /><text x="34" y="345" font-size="23" class="rb-name"><tspan x="34" dy="0">요구된 보증 제출</tspan></text><g data-actor-step="P04" data-diagram-actor="입찰자"><text x="34" y="369" font-size="15" class="rb-actor"><tspan x="34" dy="0">입찰자</tspan></text></g><g data-diagram-fact="P04"><line x1="34" x2="726" y1="383" y2="383" class="rb-rule" /><text x="34" y="406" font-size="15" class="rb-label"><tspan x="34" dy="0">보증을 내는 경우</tspan></text><text x="210" y="408" font-size="18" class="rb-value"><tspan x="210" dy="0">입찰서류가 입찰보증 또는 다른 보증을 요구하면</tspan></text></g><g data-diagram-fact="P04"><line x1="34" x2="726" y1="421" y2="421" class="rb-rule" /><text x="34" y="444" font-size="15" class="rb-label"><tspan x="34" dy="0">시점·요건</tspan></text><text x="210" y="446" font-size="18" class="rb-value"><tspan x="210" dy="0">마감 전에 정해진 금액·양식·방식으로 제출한다</tspan></text></g><text x="34" y="478" font-size="15" class="rb-cite"><tspan x="34" dy="0">규칙 제199조 제4항</tspan></text></a><a href="https://www.mof.go.tz/uploads/documents/en-1758539549-GN%20No.%20261%20OF%202025%20-%20THE%20PUBLIC%20PROCUREMENT%20REGULATIONS%20%20-%20ENGLISH%20VERSION.pdf" aria-label="2024년 공공조달규정 원문" class="rb-link" target="_blank" rel="noopener"><text x="19" y="525" font-size="15" class="rb-cite"><tspan x="19" dy="0">2024년 공공조달규정 · 공식 영문 관보 GN 261, 2025-04-25</tspan></text></a><text x="19" y="544" font-size="12" class="rb-foot"><tspan x="19" dy="0">원문 대조 2026-12-03</tspan></text></svg><svg xmlns="http://www.w3.org/2000/svg" width="345" data-reviewed-diagram="tanzania-bidding-system" data-layout="narrow" class="reviewed-svg" role="group" aria-labelledby="map-title-tanzania-bidding-system-narrow map-desc-tanzania-bidding-system-narrow" font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" height="727" viewBox="0 0 345 727"><title id="map-title-tanzania-bidding-system-narrow">탄자니아 공공입찰서 제출 업무구조도</title><desc id="map-desc-tanzania-bidding-system-narrow">탄자니아 본토 발주기관의 2024년 공공조달규정에 따른 입찰서 제출에 한정한다.</desc><style>.rb-bg,.rb-card{fill:var(--bg,#fff)}.rb-card{stroke:var(--line,#c8d7d0);stroke-width:1.2}
-.rb-rule{stroke:var(--line,#d5dfd9)}
-.rb-title,.rb-name,.rb-value{fill:var(--fg,#172b23)}.rb-title,.rb-name{font-weight:750}
-.rb-value{font-weight:500}.rb-value[data-number]{fill:var(--key,#186541);font-weight:750}
-.rb-actor,.rb-condition,.rb-destination{fill:var(--key,#186541);font-weight:650}
-.rb-overview-card{fill:var(--key-bg,#e7f2ec);stroke:var(--key,#186541);stroke-opacity:.28}
-.rb-link:hover .rb-overview-card,.rb-link:focus .rb-overview-card{stroke-opacity:1;stroke-width:2}
-.rb-label,.rb-cite,.rb-foot{fill:var(--muted,#4a6155)}.rb-label{font-weight:650}
-.rb-link{cursor:pointer;text-decoration:none}.rb-link:focus .rb-card,.rb-link:hover .rb-card{stroke:var(--key,#186541);stroke-width:2.5}
-.rb-link:focus .rb-condition,.rb-link:hover .rb-condition,.rb-link:focus .rb-destination,.rb-link:hover .rb-destination{text-decoration:underline}
-.rb-flow{fill:none;stroke:var(--key,#21704e);stroke-width:2;stroke-linejoin:round}.rb-tip{fill:var(--key,#21704e)}
-.rb-flow-hit{fill:none;stroke:transparent;stroke-width:14;pointer-events:stroke}.rb-hit{fill:transparent;pointer-events:all}
-.rb-result{fill:var(--key-bg,#e7f2ec)}</style><rect width="100%" height="100%" class="rb-bg" /><text x="11" y="27" font-size="21" class="rb-title"><tspan x="11" dy="0">탄자니아 공공입찰서 제출</tspan></text><text x="11" y="52" font-size="13" class="rb-foot"><tspan x="11" dy="0">탄자니아 본토 발주기관의 2024년</tspan><tspan x="11" dy="18">공공조달규정에 따른 입찰서 제출에 한정한다.</tspan></text><a href="https://www.mof.go.tz/uploads/documents/en-1758539549-GN%20No.%20261%20OF%202025%20-%20THE%20PUBLIC%20PROCUREMENT%20REGULATIONS%20%20-%20ENGLISH%20VERSION.pdf" aria-label="발주기관·입찰자 · 제출시각 지정과 전자서명 · 마감 지정 발주기관이 제출 일시를 정한다 / 입찰자 제출 지정된 시간과 방식으로 제출 / 봉인 방법 제출할 입찰서를 전자서명으로 봉인한다 · 근거 보기" tabindex="0" data-diagram-node="P03" id="tanzania-bidding-system-narrow-P03" class="rb-link" target="_blank" rel="noopener"><rect x="6" y="90" width="333" rx="9" class="rb-card" height="290" /><text x="18" y="121" font-size="21" class="rb-name"><tspan x="18" dy="0">제출시각 지정과 전자서명</tspan></text><g data-actor-step="P03" data-diagram-actor="발주기관·입찰자"><text x="18" y="143" font-size="13" class="rb-actor"><tspan x="18" dy="0">발주기관·입찰자</tspan></text></g><g data-diagram-fact="P03"><line x1="18" x2="327" y1="157" y2="157" class="rb-rule" /><text x="18" y="178" font-size="13" class="rb-label"><tspan x="18" dy="0">마감 지정</tspan></text><text x="18" y="201" font-size="17" class="rb-value"><tspan x="18" dy="0">발주기관이 제출 일시를 정한다</tspan></text></g><g data-diagram-fact="P03"><line x1="18" x2="327" y1="214" y2="214" class="rb-rule" /><text x="18" y="235" font-size="13" class="rb-label"><tspan x="18" dy="0">입찰자 제출</tspan></text><text x="18" y="258" font-size="17" class="rb-value"><tspan x="18" dy="0">지정된 시간과 방식으로 제출</tspan></text></g><g data-diagram-fact="P03"><line x1="18" x2="327" y1="271" y2="271" class="rb-rule" /><text x="18" y="292" font-size="13" class="rb-label"><tspan x="18" dy="0">봉인 방법</tspan></text><text x="18" y="315" font-size="17" class="rb-value"><tspan x="18" dy="0">제출할 입찰서를 전자서명으로</tspan><tspan x="18" dy="23">봉인한다</tspan></text></g><text x="18" y="368" font-size="13" class="rb-cite"><tspan x="18" dy="0">규칙 제199조 제1~3항</tspan></text></a><a href="https://www.mof.go.tz/uploads/documents/en-1758539549-GN%20No.%20261%20OF%202025%20-%20THE%20PUBLIC%20PROCUREMENT%20REGULATIONS%20%20-%20ENGLISH%20VERSION.pdf" aria-label="입찰자 · 요구된 보증 제출 · 보증을 내는 경우 입찰서류가 입찰보증 또는 다른 보증을 요구하면 / 시점·요건 마감 전에 정해진 금액·양식·방식으로 제출한다 · 근거 보기" tabindex="0" data-diagram-node="P04" id="tanzania-bidding-system-narrow-P04" class="rb-link" target="_blank" rel="noopener"><rect x="6" y="396" width="333" rx="9" class="rb-card" height="256" /><text x="18" y="427" font-size="21" class="rb-name"><tspan x="18" dy="0">요구된 보증 제출</tspan></text><g data-actor-step="P04" data-diagram-actor="입찰자"><text x="18" y="449" font-size="13" class="rb-actor"><tspan x="18" dy="0">입찰자</tspan></text></g><g data-diagram-fact="P04"><line x1="18" x2="327" y1="463" y2="463" class="rb-rule" /><text x="18" y="484" font-size="13" class="rb-label"><tspan x="18" dy="0">보증을 내는 경우</tspan></text><text x="18" y="507" font-size="17" class="rb-value"><tspan x="18" dy="0">입찰서류가 입찰보증 또는 다른</tspan><tspan x="18" dy="23">보증을 요구하면</tspan></text></g><g data-diagram-fact="P04"><line x1="18" x2="327" y1="543" y2="543" class="rb-rule" /><text x="18" y="564" font-size="13" class="rb-label"><tspan x="18" dy="0">시점·요건</tspan></text><text x="18" y="587" font-size="17" class="rb-value"><tspan x="18" dy="0">마감 전에 정해진</tspan><tspan x="18" dy="23">금액·양식·방식으로 제출한다</tspan></text></g><text x="18" y="640" font-size="13" class="rb-cite"><tspan x="18" dy="0">규칙 제199조 제4항</tspan></text></a><a href="https://www.mof.go.tz/uploads/documents/en-1758539549-GN%20No.%20261%20OF%202025%20-%20THE%20PUBLIC%20PROCUREMENT%20REGULATIONS%20%20-%20ENGLISH%20VERSION.pdf" aria-label="2024년 공공조달규정 원문" class="rb-link" target="_blank" rel="noopener"><text x="11" y="681" font-size="13" class="rb-cite"><tspan x="11" dy="0">2024년 공공조달규정 · 공식 영문 관보 GN 261,</tspan><tspan x="11" dy="17">2025-04-25</tspan></text></a><text x="11" y="717" font-size="12" class="rb-foot"><tspan x="11" dy="0">원문 대조 2026-12-03</tspan></text></svg></div>
-</figure></section>
+<section class="blk" id="workflow"><h2>탄자니아 공공입찰서 제출 업무구조도</h2><p class="map-purpose">입찰서를 지정 시각·방식에 맞춰 전자서명해 제출하고, 공고에서 요구한 보증을 기한 안에 낸다.</p>
+<div class="feature-map" data-view="features" data-model="탄자니아 공공입찰서 제출" style="--flow-max:532px">
+<div class="map-toolbar"><div class="map-views" role="group" aria-label="흐름도 보기">
+<button type="button" data-map-view="features" aria-pressed="true">기능별 흐름</button>
+<button type="button" data-map-view="actors" aria-pressed="false">담당 주체별</button></div></div>
+<div class="board-scroll-hint" aria-hidden="true">← 좌우로 넘겨 전체 절차 보기 →</div><div class="boardwrap" role="region" aria-label="업무 흐름도" tabindex="0"><div class="board" id="board" data-view="features" style="min-width:560px;--mobile-board-width:510px;--stage-count:2"><svg class="edges" id="edges" aria-hidden="true"></svg><div class="brow head" style="grid-template-columns:180px repeat(2,minmax(190px,1fr))"><div class="bcell"><span class="lane-t">레인 \ 게이트</span></div><div class="bcell" data-feature="입찰서 제출" style="--col:1;--mobile-row:1;--span:1;--small-row:1;--small-span:1"><span class="stage-k"></span><span class="stage-t">입찰서 제출</span></div><div class="bcell" data-feature="입찰보증" style="--col:2;--mobile-row:2;--span:1;--small-row:2;--small-span:1"><span class="stage-k"></span><span class="stage-t">입찰보증</span></div></div><div class="brow" style="grid-template-columns:180px repeat(2,minmax(190px,1fr))"><div class="bcell"><span class="lane-t">발주기관·입찰자</span></div><div class="bcell" data-lane="발주기관·입찰자" data-stage="입찰서 제출"><button class="node" data-id="P03" type="button" data-tone="key" style="--col:1;--rank:2;--mobile-row:1" data-feature="입찰서 제출" aria-pressed="false" aria-description="제출시각을 확인하고 입찰서를 전자서명해 봉인한다."><span class="id"><span>P03</span><span class="tags"><span class="tag">핵심</span></span></span><span class="nm">제출시각 지정과 전자서명</span><span class="node-purpose">제출시각을 확인하고 입찰서를 전자서명해 봉인한다.</span><span class="node-owner">발주기관·입찰자</span></button></div><div class="bcell" data-lane="발주기관·입찰자" data-stage="입찰보증"></div></div><div class="brow" style="grid-template-columns:180px repeat(2,minmax(190px,1fr))"><div class="bcell"><span class="lane-t">입찰자</span></div><div class="bcell" data-lane="입찰자" data-stage="입찰서 제출"></div><div class="bcell" data-lane="입찰자" data-stage="입찰보증"><button class="node" data-id="P04" type="button" style="--col:2;--rank:2;--mobile-row:2" data-feature="입찰보증" aria-pressed="false" aria-description="입찰서류에서 요구한 보증을 마감 전에 낸다."><span class="id"><span>P04</span><span class="tags"></span></span><span class="nm">요구된 보증 제출</span><span class="node-purpose">입찰서류에서 요구한 보증을 마감 전에 낸다.</span><span class="node-owner">입찰자</span></button></div></div></div></div>
+<div class="edge-captions" aria-label="연결 조건"></div>
+<p class="desc">원문에서 확인된 기능을 표시합니다. 노드를 선택하면 담당 업무와 근거를 볼 수 있습니다.</p>
+<section class="map-inspector" id="map-inspector" aria-labelledby="map-selection-name" hidden>
+<p class="map-path"></p><div class="inspector-head"><h3 id="map-selection-name" tabindex="-1"></h3>
+<button type="button" class="btn" data-map-reset>전체 흐름으로</button></div><p class="selected-purpose"></p>
+<div class="map-connections"></div><div class="selected-facts"></div><button type="button" class="btn" data-map-proof>원문 근거 보기</button></section></div>
+
+<details class="map-portrait"><summary>세로판 보기 · Korea 100 Studio</summary>
+<img alt="탄자니아 공공입찰서 제출 행위주체별 세로판" src="../../boards/tanzania-bidding-system.svg" loading="lazy"></details>
+<a class="btn" href="../../boards/tanzania-bidding-system.svg" download="tanzania-bidding-system.svg">SVG 저장</a></section>
 <section class="blk"><h2>원문을 확인한 항목</h2>
 <p class="desc">각 항목에 적용 주체와 근거 위치를 표시합니다. 항목의 배열은 법정 선후관계를 뜻하지 않습니다.</p>
 <button id="copy-steps" class="btn" type="button">항목과 출처 복사</button> <small id="copy-status" role="status"></small>
 <ul class="plain" id="readable-steps"><li id="step-P03" data-reviewed-step="P03">
-  <h3>제출시각 지정과 전자서명</h3><p><b>발주기관·입찰자</b> · 발주기관이 제출 일시를 정한다. 입찰자는 지정된 시간과 방식으로 제출하고 제출할 입찰서를 전자서명으로 봉인한다.</p>
+  <h3>제출시각 지정과 전자서명</h3><p><b>발주기관·입찰자</b> · 발주기관이 제출 일시를 정한다. 입찰자는 지정된 시간과 방식으로 제출하고 제출할 입찰서를 전자서명으로 봉인한다.</p><dl class="kv"><dt>마감 지정</dt><dd>발주기관이 제출 일시를 정한다</dd><dt>입찰자 제출</dt><dd>지정된 시간과 방식으로 제출</dd><dt>봉인 방법</dt><dd>제출할 입찰서를 전자서명으로 봉인한다</dd></dl>
   <p class="cite">근거 원문 · <a class="ref" href="https://www.mof.go.tz/uploads/documents/en-1758539549-GN%20No.%20261%20OF%202025%20-%20THE%20PUBLIC%20PROCUREMENT%20REGULATIONS%20%20-%20ENGLISH%20VERSION.pdf" target="_blank" rel="noopener">탄자니아 재무부 · 2024년 공공조달규정 · 공식 영문 관보 GN 261, 2025-04-25 · 규칙 제199조 제1~3항</a></p></li><li id="step-P04" data-reviewed-step="P04">
-  <h3>요구된 보증 제출</h3><p><b>입찰자</b> · 입찰서류가 입찰보증 또는 다른 보증을 요구하면 마감 전에 정해진 금액·양식·방식으로 제출한다.</p>
+  <h3>요구된 보증 제출</h3><p><b>입찰자</b> · 입찰서류가 입찰보증 또는 다른 보증을 요구하면 마감 전에 정해진 금액·양식·방식으로 제출한다.</p><dl class="kv"><dt>보증을 내는 경우</dt><dd>입찰서류가 입찰보증 또는 다른 보증을 요구하면</dd><dt>시점·요건</dt><dd>마감 전에 정해진 금액·양식·방식으로 제출한다</dd></dl>
   <p class="cite">근거 원문 · <a class="ref" href="https://www.mof.go.tz/uploads/documents/en-1758539549-GN%20No.%20261%20OF%202025%20-%20THE%20PUBLIC%20PROCUREMENT%20REGULATIONS%20%20-%20ENGLISH%20VERSION.pdf" target="_blank" rel="noopener">탄자니아 재무부 · 2024년 공공조달규정 · 공식 영문 관보 GN 261, 2025-04-25 · 규칙 제199조 제4항</a></p></li></ul></section></main>
 <dialog class="drawer" id="map-dialog" aria-labelledby="map-dialog-title"><div class="pane"><form method="dialog"><button class="close" aria-label="상세 닫기">×</button></form><div class="map-dialog-body"></div></div></dialog>
 <footer class="site"><div class="wrap">
@@ -543,7 +578,8 @@ footer.site a{color:var(--muted)}
   1차 출처 KOICA 2026 국가별 개발협력사업 참여전략 자료집 및 각국 정부 공식 법령·관보<br>
   제도 추가·정정 제안 · Threads <a href="https://www.threads.net/@amnotyoung.k" target="_blank" rel="me noopener noreferrer">@amnotyoung.k</a>
 </div></footer>
-<script>const listState = new URLSearchParams(location.search).get('list');
+<script>var EDGES=[];
+const listState = new URLSearchParams(location.search).get('list');
 if (listState !== null) {
   const input = new URLSearchParams(listState);
   const state = new URLSearchParams();
@@ -606,62 +642,656 @@ document.querySelector('#dbody')?.addEventListener('click', async event => {
   }
 });
 
-const map = document.querySelector('.map-viewport');
-const hostDialog = window.frameElement?.ownerDocument.querySelector('#bundle-evidence');
-const mapDialog = hostDialog || document.querySelector('#map-dialog');
-const mapPicker = document.querySelector('#map-step');
-function goToDiagramStep(key) {
-  if (!map || !/^[BP][0-9]{2,3}$/.test(key)) return;
-  const cards = map.querySelectorAll('[data-diagram-node="' + key + '"]');
-  const card = Array.from(cards).find(item => item.getClientRects().length);
-  if (!card) return;
-  card.scrollIntoView({block: 'center'});
-  card.focus({preventScroll: true});
-  if (mapPicker) mapPicker.value = key;
-}
-function openDiagramFragment() {
-  if (location.hash.startsWith('#workflow-')) goToDiagramStep(location.hash.slice(10));
-}
-function followDiagramStep(key) {
-  goToDiagramStep(key);
-  if (location.protocol === 'http:' || location.protocol === 'https:') {
-    history.replaceState(null, '', '#workflow-' + key);
-  }
-}
+const map = document.querySelector('.feature-map');
 if (map) {
-  window.addEventListener('hashchange', openDiagramFragment);
-  window.addEventListener('load', openDiagramFragment);
-  mapPicker?.addEventListener('change', () => {
-    if (!mapPicker.value) return;
-    followDiagramStep(mapPicker.value);
-  });
-}
-if (map && mapDialog && typeof mapDialog.showModal === 'function') {
-  map.addEventListener('click', event => {
-    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    const jump = event.target.closest('a[data-diagram-jump], a[data-diagram-summary]');
-    if (jump) {
-      const key = document.getElementById(jump.getAttribute('href').slice(1))?.dataset.diagramNode;
-      if (!key) return;
-      event.preventDefault();
-      followDiagramStep(key);
-      return;
-    }
-    const card = event.target.closest('a[data-diagram-node], a[data-diagram-edge], a[data-diagram-route]');
-    if (!card) return;
-    const edgeId = card.dataset.diagramEdge || card.dataset.diagramRoute;
-    const target = edgeId ? 'relation-' + edgeId : 'step-' + card.dataset.diagramNode;
-    const original = document.getElementById(target);
-    if (!original) return;
-    event.preventDefault();
-    const opener = card.dataset.diagramRoute ? card.closest('svg').querySelector('[data-diagram-edge="' + edgeId + '"]') : card;
-    const body = mapDialog.querySelector('.map-dialog-body');
+  const board = map.querySelector('#board');
+  const cards = new Map([...board.querySelectorAll('.node')].map(card => [card.dataset.id, card]));
+  const inspector = map.querySelector('#map-inspector');
+  const picker = map.querySelector('#map-step');
+  const frame = window.frameElement;
+  const dialog = frame?.ownerDocument.querySelector('#bundle-evidence') || document.querySelector('#map-dialog');
+  let returnFocus;
+
+  function fitBundle() {
+    if (frame && frame.classList.contains('fr')) requestAnimationFrame(() => frame.ownerDocument.defaultView.fit?.(frame));
+  }
+
+  function showEvidence(original, opener) {
+    if (!original || !dialog) return;
+    const body = dialog.querySelector('.map-dialog-body');
     body.replaceChildren(...Array.from(original.children, child => child.cloneNode(true)));
     body.querySelector('h3').id = 'map-dialog-title';
-    mapDialog.onclick = event => { if (event.target === mapDialog) mapDialog.close(); };
-    mapDialog.addEventListener('close', () => opener?.focus({preventScroll: true}), {once: true});
-    mapDialog.showModal();
+    dialog.onclick = event => { if (event.target === dialog) dialog.close(); };
+    dialog.addEventListener('close', () => opener?.focus({preventScroll: true}), {once: true});
+    dialog.showModal();
+  }
+
+  function setFragment(id) {
+    if (location.protocol === 'https:' || location.protocol === 'http:') {
+      history.replaceState(null, '', id ? '#workflow-' + id : '#workflow');
+    }
+  }
+
+  function connectionLine(edge, incoming) {
+    const other = incoming ? edge.source : edge.target;
+    const line = document.createElement('p');
+    const direction = document.createElement('b');
+    direction.textContent = incoming ? '이전 업무' : '다음 업무';
+    const jump = document.createElement('a');
+    jump.href = '#workflow-' + other;
+    jump.dataset.mapJump = other;
+    jump.textContent = cards.get(other).querySelector('.nm').textContent;
+    const condition = document.createElement('button');
+    condition.type = 'button';
+    condition.className = 'btn';
+    condition.dataset.mapEdge = edge.id;
+    condition.textContent = edge.label;
+    condition.setAttribute('aria-label', edge.label + ' · 연결 근거 보기');
+    line.append(direction, jump, condition);
+    return line;
+  }
+
+  function selectNode(id, changeLocation, revealPanel) {
+    const card = cards.get(id);
+    if (!card) return;
+    board.dataset.selected = id;
+    for (const item of cards.values()) item.setAttribute('aria-pressed', String(item === card));
+    peek(id, true);
+    if (picker) picker.value = id;
+    inspector.querySelector('.map-path').textContent = [map.dataset.model, card.dataset.feature, card.querySelector('.node-owner').textContent].join(' › ');
+    inspector.querySelector('#map-selection-name').textContent = card.querySelector('.nm').textContent;
+    inspector.querySelector('.selected-purpose').textContent = card.querySelector('.node-purpose').textContent;
+    const links = inspector.querySelector('.map-connections');
+    links.replaceChildren(...EDGES.filter(e => e.target === id).map(e => connectionLine(e, true)),
+                          ...EDGES.filter(e => e.source === id).map(e => connectionLine(e, false)));
+    if (!links.childElementCount) {
+      const scope = document.createElement('p');
+      scope.textContent = '원문 대조 범위는 이 기능의 요건과 결과까지입니다.';
+      links.append(scope);
+    }
+    inspector.querySelector('.selected-facts').replaceChildren(document.getElementById('step-' + id).querySelector('dl').cloneNode(true));
+    inspector.hidden = false;
+    returnFocus = card;
+    if (changeLocation) setFragment(id);
+    card.scrollIntoView({block: 'nearest', inline: 'nearest'});
+    if (revealPanel) {
+      inspector.scrollIntoView({block: 'nearest'});
+      inspector.querySelector('#map-selection-name').focus({preventScroll: true});
+    } else {
+      card.focus({preventScroll: true});
+    }
+    fitBundle();
+  }
+
+  function reset(changeLocation) {
+    delete board.dataset.selected;
+    for (const item of cards.values()) item.setAttribute('aria-pressed', 'false');
+    peek('', false);
+    if (picker) picker.value = '';
+    inspector.hidden = true;
+    if (changeLocation) {
+      setFragment('');
+      map.querySelector('.boardwrap').focus({preventScroll: true});
+      map.scrollIntoView({block: 'nearest'});
+    }
+    fitBundle();
+  }
+
+  function openFragment() {
+    if (location.hash.startsWith('#workflow-')) selectNode(location.hash.slice(10), false, false);
+    else if (board.dataset.selected) reset(false);
+  }
+
+  map.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const view = event.target.closest('[data-map-view]');
+    if (view) {
+      board.dataset.view = map.dataset.view = view.dataset.mapView;
+      for (const button of map.querySelectorAll('[data-map-view]')) button.setAttribute('aria-pressed', String(button === view));
+      redraw();
+      fitBundle();
+      return;
+    }
+    const card = event.target.closest('button.node');
+    const jump = event.target.closest('[data-map-jump]');
+    if (card || jump) {
+      event.preventDefault();
+      selectNode(card ? card.dataset.id : jump.dataset.mapJump, true, true);
+      return;
+    }
+    const edge = event.target.closest('[data-map-edge], .edge-hit, .edge-label-group');
+    if (edge) {
+      showEvidence(document.getElementById('relation-' + (edge.dataset.mapEdge || edge.dataset.edgeId)),
+                   edge.tagName === 'BUTTON' ? edge : returnFocus || map.querySelector('.boardwrap'));
+    } else if (event.target.closest('[data-map-proof]')) {
+      showEvidence(document.getElementById('step-' + board.dataset.selected), event.target.closest('button'));
+    } else if (event.target.closest('[data-map-reset]')) {
+      reset(true);
+    }
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !dialog?.open && !inspector.hidden) reset(true);
+  });
+  picker?.addEventListener('change', () => picker.value ? selectNode(picker.value, true, false) : reset(true));
+  map.querySelector('#map-density')?.addEventListener('change', event => {
+    board.classList.toggle('show-node-roles', event.target.checked);
+    redraw();
+    fitBundle();
+  });
+  window.addEventListener('load', openFragment);
+  window.addEventListener('hashchange', openFragment);
+}
+
+/* 엣지 그리기 — 노드 DOM 위치를 재서 SVG로 연결 */
+function draw(){
+  var board=document.getElementById('board'),svg=document.getElementById('edges');
+  if(!board||!svg)return;
+  var bb=board.getBoundingClientRect();
+  if(!bb.width || !bb.height)return;
+  svg.setAttribute('viewBox','0 0 '+board.scrollWidth+' '+board.scrollHeight);
+  svg.setAttribute('width',board.scrollWidth); svg.setAttribute('height',board.scrollHeight);
+  var cs=getComputedStyle(document.documentElement);
+  var C={sequence:cs.getPropertyValue('--muted').trim(),
+         message:cs.getPropertyValue('--info').trim(),
+         loop:cs.getPropertyValue('--back').trim()};
+  var BG=cs.getPropertyValue('--bg').trim();
+  var d='<defs>';
+  ['sequence','message','loop'].forEach(function(t){
+    d+='<marker id="m-'+t+'" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">'
+      +'<path d="M0 0 L8 4 L0 8 z" fill="'+C[t]+'"/></marker>';
+  });
+  d+='</defs>';
+  var GAP=5;
+  function rel(rc){return {x:rc.left-bb.left+board.scrollLeft, y:rc.top-bb.top+board.scrollTop,
+                            r:rc.right-bb.left+board.scrollLeft, b:rc.bottom-bb.top+board.scrollTop,
+                            w:rc.width, h:rc.height};}
+  function box(id){
+    var el=Array.prototype.find.call(
+      board.querySelectorAll('.node'),function(node){return node.dataset.id===id;}
+    );
+    if(!el)return null; return rel(el.getBoundingClientRect());
+  }
+
+  /* 라우팅은 korea100studio의 거터 라우팅을 우리 그리드에 이식한 것이다.
+     핵심: 카드를 지나야 하는 선은 카드가 없는 거터(행 하단·열 측면)로 우회한다.
+     DOM에서 노드·행·열을 실측할 수 있어, 여러 직교 경로 후보를 만들고
+     무관한 카드를 가장 적게 관통하는(동수면 가장 짧은) 것을 고른다. */
+
+  // 장애물(모든 노드)과 거터(노드 없는 띠) 실측
+  var OB=[];
+  board.querySelectorAll('.node').forEach(function(el){ var r=box(el.dataset.id); r.id=el.dataset.id; OB.push(r); });
+  // 단계 머리글과 각 행의 행위주체 셀도 텍스트 장애물이다. 카드만 피하면
+  // 긴 회귀 라벨이 머리글 뒤로 올라가거나 행위주체명을 가릴 수 있다.
+  var TB=[];
+  board.querySelectorAll('.brow.head .bcell,.brow:not(.head) .bcell:first-child').forEach(function(el){
+    var r=rel(el.getBoundingClientRect());
+    if(r.w && r.h) TB.push(r);
+  });
+  var rowGut=[], colGut=[];
+  board.querySelectorAll('.brow:not(.head)').forEach(function(el){ var r=rel(el.getBoundingClientRect());
+    rowGut.push(r.y+9); rowGut.push(r.b-9); });
+  var hc=board.querySelectorAll('.brow.head .bcell');
+  for(var i=1;i<hc.length;i++){ var r=rel(hc[i].getBoundingClientRect()); colGut.push(r.x+11); colGut.push(r.r-11); }
+  if(board.dataset.view==='features'){
+    rowGut=[board.scrollHeight-10];
+    colGut=[4,9,board.scrollWidth-4,board.scrollWidth-10];
+    OB.forEach(function(o){
+      rowGut.push(o.y-7,o.y-17,o.b+7,o.b+17);
+      colGut.push(o.x-10,o.r+10);
+    });
+  }
+
+  var obstacles=board.dataset.view?OB.concat(TB):OB;
+  function segHit(ax,ay,bx,by,e1,e2){
+    var n=0, M=3;
+    for(var i=0;i<obstacles.length;i++){ var o=obstacles[i]; if(!board.dataset.view && (o.id===e1||o.id===e2)) continue;
+      var L=o.x+M,R=o.r-M,T=o.y+M,B=o.b-M;
+      if(Math.abs(ay-by)<0.5){ if(ay>T&&ay<B && Math.max(ax,bx)>L && Math.min(ax,bx)<R) n++; }
+      else { if(ax>L&&ax<R && Math.max(ay,by)>T && Math.min(ay,by)<B) n++; }
+    } return n;
+  }
+  // Separate routes sharing a corridor so distinct conditional destinations stay traceable.
+  function sharedRun(a,b){
+    var length=0, vertical=Math.abs(a.x-b.x)<.5;
+    for(var seg of pathSegs){
+      if(vertical && Math.abs(seg.x1-seg.x2)<.5 && Math.abs(seg.x1-a.x)<3)
+        length+=Math.max(0,Math.min(Math.max(a.y,b.y),Math.max(seg.y1,seg.y2))-Math.max(Math.min(a.y,b.y),Math.min(seg.y1,seg.y2)));
+      if(!vertical && Math.abs(seg.y1-seg.y2)<.5 && Math.abs(seg.y1-a.y)<3)
+        length+=Math.max(0,Math.min(Math.max(a.x,b.x),Math.max(seg.x1,seg.x2))-Math.max(Math.min(a.x,b.x),Math.min(seg.x1,seg.x2)));
+    }
+    return length;
+  }
+  function uniq(pts){ return pts.filter(function(p,i){ return i===0 || Math.abs(p.x-pts[i-1].x)>0.5 || Math.abs(p.y-pts[i-1].y)>0.5; }); }
+  function score(pts,e1,e2){ pts=uniq(pts); var p=0,l=0;
+    for(var i=0;i<pts.length-1;i++){ p+=segHit(pts[i].x,pts[i].y,pts[i+1].x,pts[i+1].y,e1,e2);
+      l+=Math.abs(pts[i].x-pts[i+1].x)+Math.abs(pts[i].y-pts[i+1].y);
+      if(board.dataset.view) l+=5*sharedRun(pts[i],pts[i+1]); }
+    return {pts:pts,p:p,l:l}; }
+
+  function route(a,b,ed){
+    var acx=a.x+a.w/2,acy=a.y+a.h/2,bcx=b.x+b.w/2,bcy=b.y+b.h/2, e1=ed.source,e2=ed.target, cs=[];
+    if(board.dataset.view){
+      function port(id,size){
+        var attached=EDGES.filter(edge=>edge.source===id || edge.target===id);
+        var slot=attached.indexOf(ed)-(attached.length-1)/2;
+        return slot*Math.min(14,(size-14)/Math.max(1,attached.length-1));
+      }
+      acx+=port(e1,a.w); acy+=port(e1,a.h); bcx+=port(e2,b.w); bcy+=port(e2,b.h);
+    }
+    // 보완 회귀는 source 오른쪽 거터로 빠진 뒤 target 행의 위·아래 여백을
+    // 거쳐 진입한다. target 중심 높이로 곧장 되돌리면 같은 행의 중간 카드를
+    // 관통할 수 있으므로, 실측한 행 거터 후보를 장애물 수·길이로 비교한다.
+    if(ed.type==='loop'&&ed.label){
+      if(board.dataset.view==='features' && Math.abs(a.x-b.x)<1 && a.x>=10){
+        var rail=a.x-8;
+        var back=score([{x:a.x,y:acy},{x:rail,y:acy},{x:rail,y:bcy},{x:b.x,y:bcy}],e1,e2);
+        if(back.p===0) return back;
+      }
+      var maxRight=Math.max(a.r,b.r), gx0=Math.min(board.scrollWidth-4,maxRight+28);
+      var gxVals=[gx0,board.scrollWidth-4], loopCandidates=[];
+      colGut.forEach(function(gx){if(gx>maxRight+10)gxVals.push(gx);});
+      gxVals=gxVals.filter(function(gx,i){return gx>maxRight+6&&gxVals.indexOf(gx)===i;});
+      var gyVals=rowGut.filter(function(gy){return gy<b.y-6||gy>b.b+6;});
+      gxVals.forEach(function(gx){
+        gyVals.forEach(function(gy){
+          var above=gy<b.y;
+          var tp={x:bcx,y:above?b.y:b.b};
+          var pre={x:bcx,y:tp.y+(above?-GAP:GAP)};
+          loopCandidates.push(score([
+            {x:a.r,y:acy},{x:gx,y:acy},{x:gx,y:gy},{x:bcx,y:gy},pre,tp
+          ],e1,e2));
+        });
+      });
+      // 극단적으로 거터 후보가 없는 단일 행 보드에서도 선은 계속 표시한다.
+      loopCandidates.push(score([
+        {x:a.r,y:acy},{x:gx0,y:acy},{x:gx0,y:bcy},{x:b.r+GAP,y:bcy},{x:b.r,y:bcy}
+      ],e1,e2));
+      if(board.dataset.view) colGut.forEach(function(gx){
+        if(gx>=Math.min(a.x,b.x)-3 && gx<=Math.max(a.r,b.r)+3)return;
+        loopCandidates.push(score([{x:gx<a.x?a.x:a.r,y:acy},{x:gx,y:acy},{x:gx,y:bcy},
+                                   {x:gx<b.x?b.x:b.r,y:bcy}],e1,e2));
+      });
+      loopCandidates.sort(function(x,y){return x.p-y.p||x.l-y.l;});
+      return loopCandidates[0];
+    }
+    // 세로 계열 — a의 위/아래 변에서 나가 b의 위/아래 변으로
+    var below=bcy>acy, sp={x:acx,y:below?a.b:a.y}, tp={x:bcx,y:below?b.y:b.b}, tg={x:tp.x,y:tp.y+(below?-GAP:GAP)};
+    cs.push(score([sp,{x:sp.x,y:tg.y},tg,tp],e1,e2));                                   // 직선/L
+    rowGut.forEach(function(my){ if(my>Math.min(sp.y,tp.y)+6&&my<Math.max(sp.y,tp.y)-6)   // 행 거터 크로스
+      cs.push(score([sp,{x:sp.x,y:my},{x:tp.x,y:my},tg,tp],e1,e2)); });
+    colGut.forEach(function(gx){                                                          // 열 측면 탈출
+      var as={x:gx>acx?a.r:a.x,y:acy};
+      cs.push(score([as,{x:gx,y:acy},{x:gx,y:tg.y},tg,tp],e1,e2)); });
+    // 가로 계열 — a의 좌/우 변에서 나가 b의 좌/우 변으로
+    var right=bcx>acx, sp2={x:right?a.r:a.x,y:acy}, tp2={x:right?b.x:b.r,y:bcy}, tg2={x:tp2.x+(right?-GAP:GAP),y:tp2.y};
+    cs.push(score([sp2,{x:tg2.x,y:sp2.y},tg2,tp2],e1,e2));
+    colGut.forEach(function(mx){ if(mx>Math.min(sp2.x,tp2.x)+6&&mx<Math.max(sp2.x,tp2.x)-6)
+      cs.push(score([sp2,{x:mx,y:sp2.y},{x:mx,y:tp2.y},tg2,tp2],e1,e2)); });
+    if(board.dataset.view) colGut.forEach(function(gx){
+      if(gx>=Math.min(a.x,b.x)-3 && gx<=Math.max(a.r,b.r)+3) return;
+      var sx=gx<a.x?a.x:a.r, tx=gx<b.x?b.x:b.r;
+      cs.push(score([{x:sx,y:acy},{x:gx,y:acy},{x:gx,y:bcy},{x:tx,y:bcy}],e1,e2));
+    });
+    rowGut.forEach(function(gy){                                                          // 행 거터 우회
+      var as={x:acx,y:gy>acy?a.b:a.y};
+      cs.push(score([as,{x:acx,y:gy},{x:tg2.x,y:gy},tg2,tp2],e1,e2)); });
+    cs=cs.filter(function(c){return c.pts.length>=2;});
+    cs.sort(function(x,y){ return x.p-y.p || x.l-y.l; });
+    return cs[0];
+  }
+
+  function rnd(v){return Math.round(v*10)/10;}
+  function orthPath(pts){                    // 직교 경로 + 모서리 라운딩
+    pts=uniq(pts); if(pts.length<2)return '';
+    var d='M'+rnd(pts[0].x)+' '+rnd(pts[0].y);
+    for(var i=1;i<pts.length-1;i++){
+      var p=pts[i-1],c=pts[i],n=pts[i+1];
+      var d1=Math.hypot(c.x-p.x,c.y-p.y)||1, d2=Math.hypot(n.x-c.x,n.y-c.y)||1, r=Math.min(7,d1/2,d2/2);
+      d+=' L'+rnd(c.x-(c.x-p.x)/d1*r)+' '+rnd(c.y-(c.y-p.y)/d1*r);
+      d+=' Q'+rnd(c.x)+' '+rnd(c.y)+' '+rnd(c.x+(n.x-c.x)/d2*r)+' '+rnd(c.y+(n.y-c.y)/d2*r);
+    }
+    var e=pts[pts.length-1]; return d+' L'+rnd(e.x)+' '+rnd(e.y);
+  }
+
+  var labelJobs=[],pathSegs=[],allArrows=[];
+  var drawOrder=board.dataset.view ? EDGES.slice().sort((a,b)=>Number(b.type==='loop')-Number(a.type==='loop')) : EDGES;
+  drawOrder.forEach(function(ed){
+    var a=box(ed.source),b=box(ed.target); if(!a||!b)return;
+    var t=ed.type||'sequence', rt=route(a,b,ed), pts=uniq(rt.pts);
+    /* 라벨 배경이 남의 연결선을 덮어 선이 끊겨 보이는 것을 막으려면 모든
+       연결선의 위치를 알아야 한다. 라벨 없는 엣지도 덮이면 똑같이 끊겨
+       보이므로 전부 모은다. 엣지 객체 참조를 그대로 담아 자기 경로인지
+       판정한다 — id 문자열 비교는 id가 없을 때 전부 자기 것이 된다. */
+    for(var si=0;si<pts.length-1;si++)
+      pathSegs.push({x1:pts[si].x,y1:pts[si].y,x2:pts[si+1].x,y2:pts[si+1].y,ed:ed});
+    var tip=pts[pts.length-1];
+    allArrows.push({x:tip.x-11,y:tip.y-11,r:tip.x+11,b:tip.y+11});
+    d+='<path class="edge-path" data-edge-id="'+ed.id+'" d="'+orthPath(rt.pts)
+      +'" fill="none" stroke="'+C[t]+'" stroke-width="1.5" opacity="'
+      +(t==='sequence'?'.55':'.8')+'"'+(t!=='sequence'?' stroke-dasharray="4 3"':'')
+      +' marker-end="url(#m-'+t+')"/>';
+    if(board.dataset.view) d+='<path class="edge-hit" data-edge-id="'+ed.id+'" d="'+orthPath(rt.pts)+'" fill="none" stroke="transparent" stroke-width="12"/>';
+    if(ed.label) labelJobs.push({ed:ed,rt:rt,color:C[t],sourceBox:a,targetBox:b});
+  });
+  svg.innerHTML=d;
+
+  // 한 노드에서 순차선이 두 갈래 이상 나가면 그건 전이가 아니라 결정이다.
+  // 그 라벨("상세평가 면제"/"상세평가 요구")이 없으면 왜 선이 갈라지는지
+  // 읽을 수 없으므로, 갈림길의 순차 라벨은 접지 않고 상시 표시한다.
+  var seqOut={};
+  EDGES.forEach(function(x){ if((x.type||'sequence')==='sequence') seqOut[x.source]=(seqOut[x.source]||0)+1; });
+  function isBranch(ed){ return (ed.type||'sequence')==='sequence' && seqOut[ed.source]>1; }
+
+  // 보완·분기선은 긴 우회 경로를 쓰므로 먼저 라벨 자리를 확보한다.
+  // 상시 표시되는 갈림길 라벨이 그다음, 접힌 순차 라벨이 마지막이다.
+  // 최신 엔진의 안정 정렬로 원래 상대순서는 유지된다.
+  labelJobs.sort(function(a,b){
+    function tier(j){ var t=j.ed.type||'sequence'; return t!=='sequence'?0:(isBranch(j.ed)?1:2); }
+    return tier(a)-tier(b);
+  });
+
+  /* 라벨은 경로와 별도 2차 배치한다. 실제 글자 폭을 잰 뒤 카드·화살촉·
+     다른 라벨과 겹치지 않는 후보를 고르므로 세로선 중점에 긴 문구를
+     얹어 카드 뒤로 잘리던 문제를 막는다. */
+  var NS='http://www.w3.org/2000/svg', labelBoxes=[],leaderSegments=[];
+  // 라벨 없는 엣지의 화살촉도 가려지면 안 되므로 전체 엣지 기준으로 둔다.
+  var arrowBoxes=allArrows;
+  function overlaps(a,b){return a.x<b.r&&a.r>b.x&&a.y<b.b&&a.b>b.y;}
+  function overlapArea(a,b){
+    return Math.max(0,Math.min(a.r,b.r)-Math.max(a.x,b.x))*
+           Math.max(0,Math.min(a.b,b.b)-Math.max(a.y,b.y));
+  }
+  function labelCandidates(rt,w,h,sourceBox,targetBox){
+    var pts=uniq(rt.pts),segs=[],fractions=[.5,.33,.67,.2,.8];
+    // 인접 카드 사이 거터가 좁은 경우에도 카드 한 줄 밖까지 탐색한다.
+    var sideOffsets=[3,7,19,31,43,55,71,87,103,119,135,151,167,183,199,215];
+    for(var i=0;i<pts.length-1;i++){
+      var a=pts[i],b=pts[i+1],horizontal=Math.abs(a.y-b.y)<.5;
+      var length=Math.abs(a.x-b.x)+Math.abs(a.y-b.y);
+      if(length>8) segs.push({a:a,b:b,horizontal:horizontal,length:length});
+    }
+    segs.sort(function(a,b){return (b.horizontal-a.horizontal)||b.length-a.length;});
+    var out=[];
+    if(rt.label) out.push({x:rt.label.x,y:rt.label.y,offset:0,anchor:rt.label});
+    // 같은 행·열의 카드 사이 라벨은 카드 사이의 실제 연결선에 먼저 붙인다.
+    // 그 자리가 막힐 때만 카드 바깥 후보를 써서 라벨이 고아처럼 멀어지지
+    // 않으면서도 카드나 단계 제목 뒤에 가려지지 않게 한다.
+    if(sourceBox&&targetBox){
+      var sx=sourceBox.x+sourceBox.w/2,sy=sourceBox.y+sourceBox.h/2;
+      var tx=targetBox.x+targetBox.w/2,ty=targetBox.y+targetBox.h/2;
+      if(Math.abs(sy-ty)<=Math.max(sourceBox.h,targetBox.h)*.45){
+        var left=sx<=tx?sourceBox:targetBox,right=sx<=tx?targetBox:sourceBox;
+        var gapX=(left.r+right.x)/2;
+        var attachY=(sy+ty)/2;
+        for(var hi=0;hi<segs.length;hi++){
+          var hs=segs[hi];
+          if(hs.horizontal&&gapX>=Math.min(hs.a.x,hs.b.x)-.5&&gapX<=Math.max(hs.a.x,hs.b.x)+.5){
+            attachY=hs.a.y; break;
+          }
+        }
+        var hAnchor={x:gapX,y:attachY};
+        out.push({x:gapX,y:Math.min(sourceBox.y,targetBox.y)-h/2-5,offset:4,anchor:hAnchor});
+        out.push({x:gapX,y:Math.max(sourceBox.b,targetBox.b)+h/2+5,offset:8,anchor:hAnchor});
+      }
+      if(Math.abs(sx-tx)<=Math.max(sourceBox.w,targetBox.w)*.45){
+        var top=sy<=ty?sourceBox:targetBox,bottom=sy<=ty?targetBox:sourceBox;
+        var gapY=(top.b+bottom.y)/2;
+        var attachX=(sx+tx)/2;
+        for(var vi=0;vi<segs.length;vi++){
+          var vs=segs[vi];
+          if(!vs.horizontal&&gapY>=Math.min(vs.a.y,vs.b.y)-.5&&gapY<=Math.max(vs.a.y,vs.b.y)+.5){
+            attachX=vs.a.x; break;
+          }
+        }
+        var vAnchor={x:attachX,y:gapY};
+        out.push({x:attachX+w/2+7,y:gapY,offset:2,anchor:vAnchor});
+        out.push({x:attachX-w/2-7,y:gapY,offset:3,anchor:vAnchor});
+        out.push({x:Math.min(sourceBox.x,targetBox.x)-w/2-7,y:gapY,offset:6,anchor:vAnchor});
+        out.push({x:Math.max(sourceBox.r,targetBox.r)+w/2+7,y:gapY,offset:10,anchor:vAnchor});
+      }
+    }
+    segs.forEach(function(seg){
+      fractions.forEach(function(f){
+        var x=seg.a.x+(seg.b.x-seg.a.x)*f,y=seg.a.y+(seg.b.y-seg.a.y)*f;
+        // 빈 선 구간에는 흰 배경 라벨을 선 위에 직접 놓는다. 라벨과 선의
+        // 소속관계가 가장 분명하고, 충돌 시에만 아래의 측면 후보로 밀린다.
+        var anchor={x:x,y:y};
+        out.push({x:x,y:y,offset:0,anchor:anchor});
+        if(seg.horizontal){
+          sideOffsets.forEach(function(gap){
+            [-(h/2+gap),h/2+gap].forEach(function(o){
+              out.push({x:x,y:y+o,offset:Math.abs(o),anchor:anchor});
+            });
+          });
+        }else{
+          sideOffsets.forEach(function(gap){
+            [-(w/2+gap),w/2+gap].forEach(function(o){
+              out.push({x:x+o,y:y,offset:Math.abs(o),anchor:anchor});
+            });
+          });
+        }
+      });
+    });
+    return out;
+  }
+  function candidateBox(p,w,h){
+    return {x:p.x-w/2,y:p.y-h/2,r:p.x+w/2,b:p.y+h/2,w:w,h:h};
+  }
+  function leaderSegment(box,p){
+    var anchor=p.anchor;
+    if(!anchor)return null;
+    var x2=Math.max(box.x,Math.min(anchor.x,box.r));
+    var y2=Math.max(box.y,Math.min(anchor.y,box.b));
+    if(Math.hypot(anchor.x-x2,anchor.y-y2)<=24)return null;
+    return {x1:anchor.x,y1:anchor.y,x2:x2,y2:y2};
+  }
+  function segmentHitsBox(seg,o){
+    // 테두리를 따라가는 선은 허용하되 카드·머리글·행위주체 셀 내부를
+    // 통과하는 리더선은 source/target 구분 없이 후보 점수에 반영한다.
+    var M=1.5,L=o.x+M,R=o.r-M,T=o.y+M,B=o.b-M;
+    if(L>=R||T>=B)return false;
+    var dx=seg.x2-seg.x1,dy=seg.y2-seg.y1,t0=0,t1=1;
+    function clip(p,q){
+      if(Math.abs(p)<.000001)return q>=0;
+      var t=q/p;
+      if(p<0){if(t>t1)return false;if(t>t0)t0=t;}
+      else {if(t<t0)return false;if(t<t1)t1=t;}
+      return true;
+    }
+    return clip(-dx,seg.x1-L)&&clip(dx,R-seg.x1)
+      &&clip(-dy,seg.y1-T)&&clip(dy,B-seg.y1)&&t1>=t0;
+  }
+  function segmentCoverLength(s,box){
+    // 직교 세그먼트가 라벨 박스에 가려지는 길이. route()의 점은 전부 직교라
+    // 나눗셈 없이 겹친 구간 길이만 재면 된다. 테두리에 스치는 선은 제외한다.
+    var M=1;
+    if(Math.abs(s.y1-s.y2)<.5){
+      if(s.y1<=box.y+M||s.y1>=box.b-M)return 0;
+      return Math.max(0,Math.min(Math.max(s.x1,s.x2),box.r)-Math.max(Math.min(s.x1,s.x2),box.x));
+    }
+    if(Math.abs(s.x1-s.x2)<.5){
+      if(s.x1<=box.x+M||s.x1>=box.r-M)return 0;
+      return Math.max(0,Math.min(Math.max(s.y1,s.y2),box.b)-Math.max(Math.min(s.y1,s.y2),box.y));
+    }
+    return 0;
+  }
+  function labelPenalty(box,p,own,limit){
+    var score=p.offset||0;
+    if(limit===undefined)limit=Infinity;
+    if(box.x<4)score+=(4-box.x)*100000;
+    if(box.y<4)score+=(4-box.y)*100000;
+    if(box.r>board.scrollWidth-4)score+=(box.r-board.scrollWidth+4)*100000;
+    if(box.b>board.scrollHeight-4)score+=(box.b-board.scrollHeight+4)*100000;
+    if(score>=limit)return score;
+    OB.forEach(function(o){
+      var padded={x:o.x-6,y:o.y-6,r:o.r+6,b:o.b+6};
+      if(overlaps(box,padded))score+=1000000+overlapArea(box,padded)*1000;
+    });
+    if(score>=limit)return score;
+    TB.forEach(function(o){
+      var padded={x:o.x-4,y:o.y-4,r:o.r+4,b:o.b+4};
+      if(overlaps(box,padded))score+=1000000+overlapArea(box,padded)*1000;
+    });
+    if(score>=limit)return score;
+    /* 남의 연결선을 덮으면 그 선이 끊어져 보인다. 가린 길이에 비례해 매긴다 —
+       수직 교차는 라벨 높이(~18px)만 가려 점선처럼 보이지만, 평행하게 얹히면
+       라벨 폭 전체가 사라져 "선이 끊겼다"로 읽힌다. 자기 경로 위에 얹는 것은
+       라벨과 선의 소속을 분명히 하려는 의도된 배치이므로 제외한다. */
+    pathSegs.forEach(function(s){
+      if(s.ed===own)return;
+      var cov=segmentCoverLength(s,box);
+      if(cov>2)score+=80000+cov*5000;
+    });
+    if(score>=limit)return score;
+    arrowBoxes.forEach(function(o){if(overlaps(box,o))score+=250000+overlapArea(box,o)*100;});
+    labelBoxes.forEach(function(o){if(overlaps(box,o))score+=750000+overlapArea(box,o)*1000;});
+    var leader=leaderSegment(box,p);
+    if(leader){
+      // 일반 거리 점수와 화살촉 패널티보다 크게 두되 라벨·카드 겹침보다는
+      // 낮게 두어, 카드 내부를 가로지르는 리더선보다 빈 거터를 우선한다.
+      OB.forEach(function(o){if(segmentHitsBox(leader,o))score+=500000;});
+      TB.forEach(function(o){if(segmentHitsBox(leader,o))score+=500000;});
+      labelBoxes.forEach(function(o){if(segmentHitsBox(leader,o))score+=500000;});
+    }
+    // 현재 라벨도 앞서 확정된 리더선을 덮지 않게 하여 어느 연결선의
+    // 설명인지 시각적으로 뒤바뀌는 일을 막는다.
+    leaderSegments.forEach(function(seg){if(segmentHitsBox(seg,box))score+=500000;});
+    return score;
+  }
+  var captions=board.closest('.feature-map')?.querySelector('.edge-captions');
+  captions?.replaceChildren();
+  labelJobs.forEach(function(job){
+    var group=document.createElementNS(NS,'g'); group.setAttribute('class','edge-label-group');
+    group.setAttribute('data-edge-id',job.ed.id);
+    group.setAttribute('data-edge-kind',isBranch(job.ed)?'sequence-branch':(job.ed.type||'sequence'));
+    group.setAttribute('data-edge-source',job.ed.source);
+    group.setAttribute('data-edge-target',job.ed.target);
+    var bg=document.createElementNS(NS,'rect'); bg.setAttribute('class','edge-label-bg');
+    bg.setAttribute('rx','4'); bg.setAttribute('fill',BG); bg.setAttribute('fill-opacity','.96');
+    var txt=document.createElementNS(NS,'text'); txt.setAttribute('class','edge-label');
+    txt.setAttribute('x','0'); txt.setAttribute('y','0'); txt.setAttribute('text-anchor','middle');
+    txt.setAttribute('dominant-baseline','central'); txt.setAttribute('fill',job.color);
+    txt.setAttribute('font-size','10'); txt.setAttribute('font-weight','700');
+    txt.style.visibility='hidden'; txt.textContent=job.ed.label;
+    var title=document.createElementNS(NS,'title'); title.textContent=txt.textContent;
+    group.appendChild(bg); group.appendChild(txt); group.appendChild(title); svg.appendChild(group);
+    var measured=txt.getBBox(),w=Math.max(measured.width,txt.getComputedTextLength())+7;
+    var h=Math.max(measured.height,12)+5;
+    var candidates=labelCandidates(job.rt,w,h,job.sourceBox,job.targetBox);
+    /* 점수는 offset에 음이 아닌 패널티만 더하므로 score >= offset 이 늘 성립한다.
+       offset 오름차순으로 보면 bestScore <= 현재 offset 인 순간 남은 후보는
+       전부 개선 불가다. 후보 수백 개 중 대개 수십 개만 평가하고 끝난다. */
+    candidates.sort(function(x,y){return (x.offset||0)-(y.offset||0);});
+    var best=null,bestScore=Infinity;
+    for(var ci=0;ci<candidates.length;ci++){
+      var p=candidates[ci];
+      if(bestScore<=(p.offset||0))break;
+      var b=candidateBox(p,w,h),s=labelPenalty(b,p,job.ed,bestScore);
+      if(s<bestScore){best={p:p,box:b};bestScore=s;}
+    }
+    if(!best){
+      var first=uniq(job.rt.pts)[0]; best={p:{x:first.x,y:first.y,anchor:first},box:candidateBox(first,w,h)};
+    }
+    if(captions && [...OB,...TB,...labelBoxes].some(o=>overlapArea(best.box,o)>3)){
+      var note=document.createElement('button');
+      note.type='button'; note.className='btn'; note.dataset.mapEdge=job.ed.id;
+      note.dataset.kind=group.dataset.edgeKind; note.dataset.source=job.ed.source; note.dataset.target=job.ed.target;
+      var first=board.querySelector('[data-id="'+job.ed.source+'"] .nm').textContent;
+      var last=board.querySelector('[data-id="'+job.ed.target+'"] .nm').textContent;
+      note.textContent=first+' → '+last+' · '+job.ed.label;
+      captions.append(note); group.remove(); return;
+    }
+    var lead=leaderSegment(best.box,best.p);
+    if(lead){
+      var leader=document.createElementNS(NS,'line');
+      leader.setAttribute('class','edge-label-leader');
+      leader.setAttribute('x1',rnd(lead.x1)); leader.setAttribute('y1',rnd(lead.y1));
+      leader.setAttribute('x2',rnd(lead.x2)); leader.setAttribute('y2',rnd(lead.y2));
+      leader.setAttribute('stroke',job.color); leader.setAttribute('stroke-width','1');
+      leader.setAttribute('stroke-dasharray','2 2'); leader.setAttribute('opacity','.55');
+      group.insertBefore(leader,bg);
+      leaderSegments.push(lead);
+    }
+    labelBoxes.push(best.box);
+    bg.setAttribute('x',rnd(best.box.x)); bg.setAttribute('y',rnd(best.box.y));
+    bg.setAttribute('width',rnd(w)); bg.setAttribute('height',rnd(h));
+    bg.setAttribute('stroke',job.color); bg.setAttribute('stroke-opacity','.18');
+    txt.setAttribute('x',rnd(best.p.x)); txt.setAttribute('y',rnd(best.p.y));
+    /* 패널티로도 못 피한 겹침이 남으면 불투명 사각형을 고집하지 않는다.
+       배경을 낮추고 글자 획 주변만 배경색으로 둘러(헤일로) 선이 라벨 뒤로
+       이어져 보이게 한다. 지도 라벨의 표준 기법이며, 가리는 면적이 사각형
+       전체에서 글자 윤곽으로 줄어 "선이 끊겼다"로 읽히지 않는다. */
+    var residual=0;
+    pathSegs.forEach(function(s){ if(s.ed!==job.ed) residual+=segmentCoverLength(s,best.box); });
+    if(residual>2){
+      bg.setAttribute('fill-opacity','.55');
+      txt.setAttribute('paint-order','stroke');
+      txt.setAttribute('stroke',BG); txt.setAttribute('stroke-width','3');
+      txt.setAttribute('stroke-linejoin','round');
+      group.setAttribute('data-covers',rnd(residual));
+    }
+    txt.style.visibility='visible';
+  });
+  if(board.dataset.selected) peek(board.dataset.selected,true);
+}
+
+/* 인접 카드 강조와 숨긴 순차 라벨 노출을 한 곳에서 처리한다. focus·blur를 함께
+   걸어 마우스 없이 Tab만으로도 같은 정보에 닿게 한다 — 카드는 button이라 원래
+   포커스를 받는데 지금까지 hover에만 반응해 키보드에서는 강조가 동작하지 않았다. */
+function peek(id,on){
+  var board=document.getElementById('board');
+  if(!on && board?.dataset.selected){id=board.dataset.selected;on=true;}
+  var rel={};rel[id]=1;
+  EDGES.forEach(function(x){if(x.source===id)rel[x.target]=1;if(x.target===id)rel[x.source]=1;});
+  var traced=new Set();
+  if(on && board?.dataset.selected===id){
+    // Walk each direction independently; a sibling branch is not a predecessor.
+    for(var from of ['source','target']){
+      var to=from==='source'?'target':'source', pending=[id], seen=new Set(pending);
+      while(pending.length){
+        var node=pending.pop();
+        for(var edge of EDGES){
+          if(edge[from]!==node)continue;
+          traced.add(edge.id);rel[edge[to]]=1;
+          if(!seen.has(edge[to])){seen.add(edge[to]);pending.push(edge[to]);}
+        }
+      }
+    }
+  }
+  document.querySelectorAll('.node').forEach(function(o){o.classList.toggle('dim',on&&!rel[o.dataset.id])});
+  var sv=document.getElementById('edges'); if(!sv)return;
+  board?.closest('.feature-map')?.querySelectorAll('.edge-captions button').forEach(function(button){
+    button.classList.toggle('lit',Boolean(on && (button.dataset.source===id || button.dataset.target===id)));
+  });
+  if(board?.dataset.view) sv.querySelectorAll('.edge-path').forEach(function(path){
+    var edge=EDGES.find(function(e){return e.id===path.dataset.edgeId;});
+    var related=edge && (edge.source===id || edge.target===id);
+    path.classList.toggle('map-related',Boolean(on && related));
+    path.classList.toggle('map-muted',Boolean(on && !related && !traced.has(path.dataset.edgeId)));
+  });
+  sv.querySelectorAll('.edge-label-group').forEach(function(g){
+    var adjacent=g.getAttribute('data-edge-source')===id || g.getAttribute('data-edge-target')===id;
+    g.classList.toggle('lit', on && adjacent);
+    if(board?.dataset.view) g.classList.toggle('map-muted',Boolean(on && !adjacent && !traced.has(g.dataset.edgeId)));
   });
 }
+document.querySelectorAll('.node').forEach(function(b){
+  b.addEventListener('mouseenter',function(){peek(b.dataset.id,true)});
+  b.addEventListener('focus',function(){peek(b.dataset.id,true)});
+  b.addEventListener('mouseleave',function(){peek(b.dataset.id,false)});
+  b.addEventListener('blur',function(){peek(b.dataset.id,false)});
+});
+var _all=document.getElementById('labelall');
+if(_all) _all.addEventListener('change',function(){
+  var bd=document.getElementById('board');
+  if(bd) bd.classList.toggle('show-all-labels',this.checked);
+  bd?.closest('.feature-map')?.classList.toggle('all-conditions',this.checked);
+});
+// 리사이즈는 연속으로 쏟아지므로 프레임당 한 번으로 모은다.
+var _raf=0;
+function redraw(){ if(_raf)return; _raf=requestAnimationFrame(function(){_raf=0;draw();}); }
+addEventListener('load',draw); addEventListener('resize',redraw);
+if(document.fonts&&document.fonts.ready) document.fonts.ready.then(draw);
+new MutationObserver(redraw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 </script>
 </body></html>

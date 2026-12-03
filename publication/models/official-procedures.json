@@ -2,7 +2,7 @@
   {
     "slug": "koica-bidding-system",
     "name": "KOICA 현지입찰 시공자 적격심사",
-    "scope": "KOICA가 현지입찰로 발주하는 시설공사의 적격심사에 적용한다. 공고에서 달리 정할 수 있는 사항은 해당 입찰공고를 함께 확인한다.",
+    "scope": "KOICA가 현지입찰로 발주하는 시설공사의 적격심사에 적용한다. 공고에서 달리 정할 수 있는 사항은 해당 입찰공고를 함께 확인한다. 통상 심사 경로를 표시하며, 제7조 제7항의 동시 심사 조건도 함께 확인한다.",
     "checkedOn": "2026-12-03",
     "steps": [
       {
@@ -29,7 +29,9 @@
             "label": "낙찰 일정",
             "value": "낙찰자 통보 예정일"
           }
-        ]
+        ],
+        "feature": "G0 공고",
+        "purpose": "입찰자가 준비할 서류와 일정을 알린다."
       },
       {
         "id": "P02",
@@ -55,7 +57,9 @@
             "label": "서면 요구 시",
             "value": "홈페이지 등 온라인 게재로 교부를 갈음해도 입찰자가 서면으로 요구하면 교부해야 한다"
           }
-        ]
+        ],
+        "feature": "G0 공고",
+        "purpose": "입찰자가 심사기준과 제출요령을 열람하게 한다."
       },
       {
         "id": "P04",
@@ -83,7 +87,10 @@
             "value": "공고에서 제출방법이나 기한을 달리 정하면 공고를 따른다",
             "overview": true
           }
-        ]
+        ],
+        "feature": "G1 심사자료",
+        "purpose": "예정가격 이하 최저가 입찰자에게 자료를 요구한다.",
+        "emphasis": "key"
       },
       {
         "id": "P05",
@@ -110,6 +117,12 @@
             "value": "통보받은 날부터 3일 이내",
             "overview": true
           }
+        ],
+        "feature": "G1 심사자료",
+        "purpose": "누락되거나 식별하기 어려운 서류의 보완을 요구할 수 있다.",
+        "emphasis": "bottleneck",
+        "signals": [
+          "보완기한"
         ]
       },
       {
@@ -136,33 +149,44 @@
             "label": "산정 곤란 시",
             "value": "시장여건상 순공사원가를 산정할 수 없다고 판단하면 적용하지 않을 수 있다"
           }
-        ]
+        ],
+        "feature": "G2 적격 판단",
+        "purpose": "순공사원가 기준으로 심사 제외 여부를 가린다.",
+        "emphasis": "bottleneck"
       },
       {
-        "id": "P09",
-        "name": "하도급관리계획 평가",
+        "id": "P07",
+        "name": "제출자료 심사",
         "actor": "계약담당자",
-        "action": "제7조의 평가 대상 중 추정가격 50억 원 이상 공사는 별지 제1호 계획서를 제출받아 별표 9로 평가한다.",
+        "action": "제4조 제1·2항에 따라 제출된 서류는 제출마감일 또는 보완일부터 7일 이내에 심사한다. 불가피한 경우 3일 범위에서 연장할 수 있다. 제4조 제2항의 보완 요구에 기한 내 응하지 않으면 당초 제출 자료로 심사하고, 불명확해 심사가 곤란한 서류는 심사에서 제외한다.",
         "references": [
           {
             "source": "koica-local",
-            "locator": "제7조 제2·4항"
+            "locator": "제4조 제3·4항"
           }
         ],
         "facts": [
           {
-            "label": "적용 공사",
-            "value": "제7조의 평가 대상 중 추정가격 50억 원 이상"
+            "label": "심사기한",
+            "value": "제출마감일 또는 보완일부터 7일 이내"
           },
           {
-            "label": "제출 서류",
-            "value": "별지 제1호 계획서"
+            "label": "연장 조건",
+            "value": "불가피한 경우 3일 범위에서 연장할 수 있다"
           },
           {
-            "label": "평가 기준",
-            "value": "별표 9"
+            "label": "초기 보완 미제출",
+            "value": "당초 제출 자료로 심사"
+          },
+          {
+            "label": "심사 곤란 서류",
+            "value": "불명확해 심사가 곤란한 서류는 심사에서 제외한다"
           }
-        ]
+        ],
+        "feature": "G2 적격 판단",
+        "purpose": "제출 또는 보완된 자료로 심사한다.",
+        "emphasis": "normal",
+        "outcomes": []
       },
       {
         "id": "P10",
@@ -190,7 +214,101 @@
             "label": "적격심사대상자",
             "value": "통과점수 이상인 최저가 입찰자"
           }
+        ],
+        "feature": "G2 적격 판단",
+        "purpose": "예상종합평점으로 적격심사 대상자를 가린다.",
+        "emphasis": "key",
+        "outcomes": [
+          "추정가격 100억 원 이상",
+          "추정가격 100억 원 미만"
         ]
+      },
+      {
+        "id": "P09",
+        "name": "하도급관리계획 평가",
+        "actor": "계약담당자",
+        "action": "제7조의 평가 대상 중 추정가격 50억 원 이상 공사는 별지 제1호 계획서를 제출받아 별표 9로 평가한다.",
+        "references": [
+          {
+            "source": "koica-local",
+            "locator": "제7조 제2·4항"
+          }
+        ],
+        "facts": [
+          {
+            "label": "적용 공사",
+            "value": "제7조의 평가 대상 중 추정가격 50억 원 이상"
+          },
+          {
+            "label": "제출 서류",
+            "value": "별지 제1호 계획서"
+          },
+          {
+            "label": "평가 기준",
+            "value": "별표 9"
+          }
+        ],
+        "feature": "G3 최종 심사",
+        "purpose": "해당 공사의 하도급관리계획서를 평가한다."
+      },
+      {
+        "id": "P11",
+        "name": "최종 평점 판정",
+        "actor": "계약담당자",
+        "action": "적격심사 결과 최종 종합평점이 통과점수 이상이면 낙찰예정자로 선정한다. 제출한 서류의 미비·오류·불명확 등으로 점수가 미달하면 1회에 한해 3일 이내 보완하게 할 수 있다.",
+        "references": [
+          {
+            "source": "koica-local",
+            "locator": "제7조 제2·4·5항"
+          }
+        ],
+        "facts": [
+          {
+            "label": "최종 통과점수 이상",
+            "value": "낙찰예정자로 선정한다"
+          },
+          {
+            "label": "서류 미비 등으로 미달",
+            "value": "1회에 한해 3일 이내 보완하게 할 수 있다"
+          }
+        ],
+        "feature": "G3 최종 심사",
+        "purpose": "최종 점수로 낙찰예정자 선정 또는 보완 여부를 판단한다.",
+        "emphasis": "key",
+        "outcomes": [
+          "최종 통과점수 이상",
+          "서류 미비 등으로 미달"
+        ]
+      },
+      {
+        "id": "P12",
+        "name": "차순위 입찰자 심사",
+        "actor": "계약담당자",
+        "action": "제7조 제2항의 평가서류 또는 제5항에 따라 요구한 보완서류를 기한 내 내지 않거나, 보완 후에도 최종 종합평점이 통과점수에 못 미치면 낙찰대상에서 제외한다. 차순위 입찰자를 같은 방법으로 심사해 낙찰자를 결정한다. 심사 순서에 관해서는 계약담당자가 행정소요일수를 고려해 필요하다고 인정하면 예정가격 이내 입찰자들을 동시에 심사할 수 있다.",
+        "references": [
+          {
+            "source": "koica-local",
+            "locator": "제7조 제6·7항"
+          }
+        ],
+        "facts": [
+          {
+            "label": "대상 제외 조건",
+            "value": "평가서류 또는 제5항에 따라 요구한 보완서류를 기한 내 내지 않거나, 보완 후에도 최종 종합평점이 통과점수에 못 미치면"
+          },
+          {
+            "label": "후속 업무",
+            "value": "차순위 입찰자를 같은 방법으로 심사"
+          },
+          {
+            "label": "동시 심사 조건",
+            "value": "계약담당자가 행정소요일수를 고려해 필요하다고 인정하면 예정가격 이내 입찰자들을 동시에 심사할 수 있다"
+          }
+        ],
+        "feature": "G3 최종 심사",
+        "purpose": "해당 입찰자를 제외하고 차순위 입찰자를 같은 방법으로 심사한다.",
+        "emphasis": "loop",
+        "outcomes": []
       },
       {
         "id": "P13",
@@ -218,7 +336,10 @@
             "label": "추가 서류",
             "value": "요청을 접수할 때 추가 심사서류는 받지 않는다"
           }
-        ]
+        ],
+        "feature": "G4 이의·제재",
+        "purpose": "부적격 통보에 대한 재심사 요청을 처리한다.",
+        "emphasis": "loop"
       },
       {
         "id": "P14",
@@ -244,6 +365,13 @@
             "label": "계약 체결 후",
             "value": "계약을 해제하거나 해지할 수 있다"
           }
+        ],
+        "feature": "G4 이의·제재",
+        "purpose": "허위 서류를 계약체결 전후로 나눠 처리한다.",
+        "emphasis": "bottleneck",
+        "outcomes": [
+          "계약 체결 전",
+          "계약 체결 후"
         ]
       }
     ],
@@ -302,8 +430,117 @@
           "source": "koica-local",
           "locator": "제9조 제1·3항"
         }
+      },
+      {
+        "source": "P01",
+        "target": "P04",
+        "label": "공고한 입찰 집행 후",
+        "checkedOn": "2026-12-03",
+        "type": "sequence",
+        "basis": {
+          "step": "P04",
+          "source": "koica-local",
+          "locator": "제4조 제1항"
+        }
+      },
+      {
+        "source": "P04",
+        "target": "P07",
+        "label": "제출마감 후 서류 심사",
+        "checkedOn": "2026-12-03",
+        "type": "sequence",
+        "basis": {
+          "step": "P07",
+          "source": "koica-local",
+          "locator": "제4조 제3·4항"
+        }
+      },
+      {
+        "source": "P05",
+        "target": "P07",
+        "label": "초기 보완 처리 후 심사",
+        "checkedOn": "2026-12-03",
+        "type": "sequence",
+        "basis": {
+          "step": "P07",
+          "source": "koica-local",
+          "locator": "제4조 제3·4항"
+        }
+      },
+      {
+        "source": "P07",
+        "target": "P10",
+        "label": "평가점수를 합산해 대상 판정",
+        "checkedOn": "2026-12-03",
+        "type": "sequence",
+        "basis": {
+          "step": "P10",
+          "source": "koica-local",
+          "locator": "제7조 제1·2항"
+        }
+      },
+      {
+        "source": "P10",
+        "target": "P11",
+        "label": "하도급계획 평가 비대상·해당 심사 완료",
+        "checkedOn": "2026-12-03",
+        "type": "sequence",
+        "basis": {
+          "step": "P11",
+          "source": "koica-local",
+          "locator": "제7조 제2·4·5항"
+        }
+      },
+      {
+        "source": "P09",
+        "target": "P11",
+        "label": "하도급계획 평가 반영",
+        "checkedOn": "2026-12-03",
+        "type": "sequence",
+        "basis": {
+          "step": "P11",
+          "source": "koica-local",
+          "locator": "제7조 제2·4·5항"
+        }
+      },
+      {
+        "source": "P10",
+        "target": "P12",
+        "label": "제7조 제2항 평가서류 기한 내 미제출",
+        "checkedOn": "2026-12-03",
+        "type": "sequence",
+        "basis": {
+          "step": "P12",
+          "source": "koica-local",
+          "locator": "제7조 제6·7항"
+        }
+      },
+      {
+        "source": "P11",
+        "target": "P12",
+        "label": "최종 보완 미제출·보완 후 점수 미달",
+        "checkedOn": "2026-12-03",
+        "type": "sequence",
+        "basis": {
+          "step": "P12",
+          "source": "koica-local",
+          "locator": "제7조 제6·7항"
+        }
+      },
+      {
+        "source": "P12",
+        "target": "P10",
+        "label": "차순위에 동일 심사 적용",
+        "checkedOn": "2026-12-03",
+        "type": "loop",
+        "basis": {
+          "step": "P12",
+          "source": "koica-local",
+          "locator": "제7조 제6·7항"
+        }
       }
-    ]
+    ],
+    "workflow": "입찰 공고에서 자료 심사와 낙찰예정자 선정까지 이어진다. 정해진 서류를 기한에 내지 않거나 최종 보완 후에도 점수가 미달하면 차순위 입찰자를 같은 방법으로 심사한다."
   },
   {
     "slug": "koica-procurement-governance",
@@ -331,7 +568,9 @@
             "label": "선택 가능한 방식",
             "value": "필요한 경우 국제입찰 또는 현지입찰에 부칠 수 있다"
           }
-        ]
+        ],
+        "feature": "G0 방식 선택",
+        "purpose": "규모와 현지 사정 등을 고려해 입찰방식을 정한다."
       },
       {
         "id": "P04",
@@ -358,7 +597,10 @@
             "label": "주요 계약조건",
             "value": "KOICA와 수원국 간 별도 협약에서 정한다"
           }
-        ]
+        ],
+        "feature": "G0 방식 선택",
+        "purpose": "수원국 시스템 이용 시 계약당사자와 별도 협약을 정한다.",
+        "emphasis": "key"
       },
       {
         "id": "P07",
@@ -388,7 +630,9 @@
             "label": "수의계약 심의 내용",
             "value": "수의계약의 필요성과 업체 적격 여부"
           }
-        ]
+        ],
+        "feature": "위원회 심의",
+        "purpose": "수의계약 필요성과 업체 적격 여부의 심의 범위를 확인한다."
       },
       {
         "id": "P08",
@@ -410,7 +654,9 @@
             "label": "평가 결과",
             "value": "자격심사 또는 입찰서 평가 결과는 사무소가 요청한 기한 안에 제공한다"
           }
-        ]
+        ],
+        "feature": "G1 정보 제공",
+        "purpose": "입찰 정보와 평가 결과를 관할 사무소에 제공한다."
       },
       {
         "id": "P09",
@@ -433,7 +679,10 @@
             "label": "협상계약·변경",
             "value": "협상에 의한 계약의 체결이나 계약 내용 변경도 사무소의 승인을 받는다"
           }
-        ]
+        ],
+        "feature": "G2 사무소 승인",
+        "purpose": "낙찰자 선정과 협상계약에 필요한 사무소 승인을 받는다.",
+        "emphasis": "key"
       },
       {
         "id": "P10",
@@ -460,7 +709,9 @@
             "label": "사전 승인 사항",
             "value": "필요한 정보를 영어로 제공한다"
           }
-        ]
+        ],
+        "feature": "G1 정보 제공",
+        "purpose": "입찰서류 번역과 사전승인용 정보의 언어를 정한다."
       },
       {
         "id": "P13",
@@ -484,7 +735,10 @@
             "value": "자금 지원을 중단하거나 취소할 수 있다",
             "overview": true
           }
-        ]
+        ],
+        "feature": "지원 관리",
+        "purpose": "의무 위반이나 무승인 계약 시 자금 지원 중단·취소를 검토한다.",
+        "emphasis": "bottleneck"
       }
     ],
     "transitions": [
@@ -497,7 +751,8 @@
           "step": "P08",
           "source": "koica-int",
           "locator": "제47조 제1항"
-        }
+        },
+        "type": "message"
       },
       {
         "source": "P04",
@@ -510,7 +765,8 @@
           "locator": "제47조 제2항"
         }
       }
-    ]
+    ],
+    "workflow": "조달방식과 계약당사자를 정하고, 수원국 조달기관이 KOICA에 정보를 제출하거나 승인을 받아야 할 업무를 확인한다."
   },
   {
     "slug": "koica-oda-project-pipeline",
@@ -543,7 +799,10 @@
             "label": "보완 요청",
             "value": "조달부서장은 보완을 요청할 수 있다"
           }
-        ]
+        ],
+        "feature": "조달 의뢰",
+        "purpose": "가격·세부규격을 갖춰 조달을 의뢰한다.",
+        "emphasis": "key"
       },
       {
         "id": "P02",
@@ -565,7 +824,9 @@
             "label": "참고 금액",
             "value": "예산에 계상된 금액 등"
           }
-        ]
+        ],
+        "feature": "가격 산정",
+        "purpose": "예산에 계상된 금액 등을 추정가격에 반영한다."
       },
       {
         "id": "P03",
@@ -593,7 +854,9 @@
             "label": "예정가격 작성 예외",
             "value": "제11조 제1항"
           }
-        ]
+        ],
+        "feature": "가격 산정",
+        "purpose": "확정한 예정가격의 누설을 막는다."
       },
       {
         "id": "P04",
@@ -621,7 +884,10 @@
             "label": "국제입찰 대상 밖의 입찰서",
             "value": "지정 정보처리장치를 사용할 수 있다"
           }
-        ]
+        ],
+        "feature": "입찰 공고",
+        "purpose": "경쟁입찰을 전자조달시스템에 공고한다.",
+        "emphasis": "key"
       },
       {
         "id": "P12",
@@ -648,9 +914,12 @@
             "label": "세부 지급 기준",
             "value": "규정이 인용한 정부 입찰·계약 집행기준"
           }
-        ]
+        ],
+        "feature": "선금 지급",
+        "purpose": "계약상대자의 요청에 따라 선금 지급을 검토한다."
       }
-    ]
+    ],
+    "workflow": "조달 의뢰에 필요한 규격·가격부터 입찰 공고와 선금 요청까지, 계약 집행에서 확인된 기능을 보여 준다."
   },
   {
     "slug": "vietnam-site-urban-construction-regulations",
@@ -678,7 +947,10 @@
             "label": "인정 서류 유형",
             "value": "제55조"
           }
-        ]
+        ],
+        "feature": "토지용도",
+        "purpose": "적법한 토지 서류의 용도와 신축 사업을 대조한다.",
+        "emphasis": "key"
       },
       {
         "id": "B05",
@@ -700,9 +972,12 @@
             "label": "해당되는 경우",
             "value": "도로경계선과 건축선, 건축밀도 및 토지이용계수"
           }
-        ]
+        ],
+        "feature": "허가서 기재",
+        "purpose": "해당되는 건축선·밀도·토지이용계수를 허가서에 적는다."
       }
-    ]
+    ],
+    "workflow": "토지 서류에 표시된 용도가 신축 사업에 맞는지, 허가서에 어떤 계획 조건을 적는지 확인한다."
   },
   {
     "slug": "vietnam-permit-environment-construction-regulations",
@@ -736,7 +1011,10 @@
             "value": "원스톱 창구 또는 공공 우편을 이용할 수 있다",
             "overview": true
           }
-        ]
+        ],
+        "feature": "G1 신청",
+        "purpose": "원칙적으로 국가공공서비스포털을 통해 관할기관에 신청한다.",
+        "emphasis": "lead"
       },
       {
         "id": "B16",
@@ -760,6 +1038,13 @@
             "value": "신청인에게 보완을 안내한다",
             "overview": true
           }
+        ],
+        "feature": "G2 접수 판단",
+        "purpose": "허가기관이 서류 요건 충족 여부를 판단한다.",
+        "emphasis": "key",
+        "outcomes": [
+          "접수 요건 충족",
+          "요건 미충족"
         ]
       },
       {
@@ -782,7 +1067,9 @@
             "label": "신청 도면",
             "value": "제18조에 따른 설계 조직·개인의 전자서명"
           }
-        ]
+        ],
+        "feature": "신청 준비",
+        "purpose": "허가 유형에 맞는 첨부자료와 도면 전자서명을 갖춘다."
       },
       {
         "id": "B18",
@@ -809,7 +1096,10 @@
             "label": "확인 조문",
             "value": "제76조 제2항"
           }
-        ]
+        ],
+        "feature": "경과조치",
+        "purpose": "시행 전 신청 건의 종전 규정 적용 여부를 확인한다.",
+        "emphasis": "bottleneck"
       }
     ],
     "transitions": [
@@ -822,9 +1112,11 @@
           "step": "B16",
           "source": "vn217",
           "locator": "제54조 제1항 a목"
-        }
+        },
+        "type": "message"
       }
-    ]
+    ],
+    "workflow": "신청인이 허가 서류를 관할기관에 내면 허가기관이 접수 또는 보완 안내를 결정한다. 도면 요건과 종전 규정 적용 여부도 확인할 수 있다."
   },
   {
     "slug": "vietnam-control-completion-construction-regulations",
@@ -856,7 +1148,10 @@
             "label": "주관·참여",
             "value": "사업주가 준공 인수검사를 주관하고 직접 참여한다"
           }
-        ]
+        ],
+        "feature": "G1 인수검사",
+        "purpose": "사용 전에 사업주가 준공 요건을 검사한다.",
+        "emphasis": "key"
       },
       {
         "id": "B21",
@@ -886,7 +1181,9 @@
             "label": "시공자 책임",
             "value": "자신이 작성한 부분에 대해 책임진다"
           }
-        ]
+        ],
+        "feature": "G2 준공기록",
+        "purpose": "인수검사 후 준공기록을 작성하고 작성 부분에 책임진다."
       }
     ],
     "transitions": [
@@ -901,7 +1198,8 @@
           "locator": "제28조 제1항 및 부록 VII"
         }
       }
-    ]
+    ],
+    "workflow": "사용 전 준공 인수검사를 거친 뒤, 사업주와 시공자가 준공기록을 작성하고 책임 범위를 확인한다."
   },
   {
     "slug": "philippines-bidding-system",
@@ -937,9 +1235,13 @@
             "label": "해외 재원 적용 시",
             "value": "해당되는 해외 재원기관이 지정한 사이트에도 게시한다"
           }
-        ]
+        ],
+        "feature": "공고 게시",
+        "purpose": "공고를 지정 장소와 PhilGEPS 등에 게시한다.",
+        "emphasis": "key"
       }
-    ]
+    ],
+    "workflow": "발주기관이 입찰초청·관심표명 공고를 어디에 며칠간 게시할지 확인한다."
   },
   {
     "slug": "philippines-procurement-governance",
@@ -971,6 +1273,13 @@
             "label": "날짜 계산",
             "value": "모두 달력일 기준"
           }
+        ],
+        "feature": "G1 재고 요청",
+        "purpose": "위원회에 결정을 다시 검토해 달라고 청구한다.",
+        "emphasis": "key",
+        "signals": [
+          "BAC 결정기한",
+          "날짜 계산"
         ]
       },
       {
@@ -1001,7 +1310,10 @@
             "label": "불복 수수료",
             "value": "환불되지 않는 불복 수수료를 전자로 납부한다"
           }
-        ]
+        ],
+        "feature": "G2 기각 후 불복",
+        "purpose": "기각 통지를 받은 당사자가 발주기관장에게 불복한다.",
+        "emphasis": "loop"
       }
     ],
     "transitions": [
@@ -1016,7 +1328,8 @@
           "locator": "제83.2항"
         }
       }
-    ]
+    ],
+    "workflow": "입찰자가 BAC에 재고를 청구하고, 기각 결정을 받으면 발주기관장에게 불복할 수 있다."
   },
   {
     "slug": "tanzania-bidding-system",
@@ -1048,7 +1361,10 @@
             "label": "봉인 방법",
             "value": "제출할 입찰서를 전자서명으로 봉인한다"
           }
-        ]
+        ],
+        "feature": "입찰서 제출",
+        "purpose": "제출시각을 확인하고 입찰서를 전자서명해 봉인한다.",
+        "emphasis": "key"
       },
       {
         "id": "P04",
@@ -1070,9 +1386,12 @@
             "label": "시점·요건",
             "value": "마감 전에 정해진 금액·양식·방식으로 제출한다"
           }
-        ]
+        ],
+        "feature": "입찰보증",
+        "purpose": "입찰서류에서 요구한 보증을 마감 전에 낸다."
       }
-    ]
+    ],
+    "workflow": "입찰서를 지정 시각·방식에 맞춰 전자서명해 제출하고, 공고에서 요구한 보증을 기한 안에 낸다."
   },
   {
     "slug": "tanzania-procurement-governance",
@@ -1104,9 +1423,16 @@
             "label": "사본 수신",
             "value": "조달청에 사본을 보낸다"
           }
+        ],
+        "feature": "불복 접수",
+        "purpose": "전자조달시스템으로 회계책임자에게 심사를 신청한다.",
+        "emphasis": "key",
+        "signals": [
+          "기산일·기한"
         ]
       }
-    ]
+    ],
+    "workflow": "입찰자가 불복 사유를 안 때 또는 알았어야 할 때를 기준으로 기한을 계산해 회계책임자에게 심사를 신청한다."
   },
   {
     "slug": "ghana-bidding-system",
@@ -1138,9 +1464,13 @@
             "label": "조달 업무에 쓸 시스템",
             "value": "GHANEPS"
           }
-        ]
+        ],
+        "feature": "전자조달",
+        "purpose": "공공기관의 조달 업무를 GHANEPS에서 처리한다.",
+        "emphasis": "key"
       }
-    ]
+    ],
+    "workflow": "가나 공공기관이 조달 업무에 사용하도록 지시받은 전자조달시스템을 확인한다."
   },
   {
     "slug": "bangladesh-bidding-system",
@@ -1168,7 +1498,9 @@
             "label": "등록 자격",
             "value": "전자조달 이용자로 등록한다"
           }
-        ]
+        ],
+        "feature": "이용자 등록",
+        "purpose": "중앙 등록 기능에서 전자조달 이용자로 등록한다."
       },
       {
         "id": "P04",
@@ -1190,9 +1522,13 @@
             "label": "지원 업무",
             "value": "온라인 입찰서 제출(e-Lodgment)을 지원한다"
           }
-        ]
+        ],
+        "feature": "전자 제출",
+        "purpose": "e-Tendering 모듈로 입찰서를 온라인 제출한다.",
+        "emphasis": "key"
       }
-    ]
+    ],
+    "workflow": "공급자가 전자조달 이용자로 등록하는 기능과 입찰자가 전자 입찰서를 제출하는 기능을 보여 준다."
   },
   {
     "slug": "kenya-procurement-governance",
@@ -1220,6 +1556,12 @@
             "label": "지정 서식",
             "value": "RB1 양식"
           }
+        ],
+        "feature": "심사 신청",
+        "purpose": "심사위원회에 낼 지정 양식을 준비한다.",
+        "emphasis": "key",
+        "signals": [
+          "지정 서식"
         ]
       },
       {
@@ -1242,9 +1584,12 @@
             "label": "내려받는 자료",
             "value": "공공조달행정심사위원회의 결정문"
           }
-        ]
+        ],
+        "feature": "결정문 조회",
+        "purpose": "조달규제청 사이트에서 위원회 결정문을 내려받는다."
       }
-    ]
+    ],
+    "workflow": "공공조달 심사를 청구할 때 쓰는 양식과 위원회 결정문을 확인할 경로를 찾는다."
   },
   {
     "slug": "peru-bidding-system",
@@ -1272,9 +1617,13 @@
             "label": "검색 조건",
             "value": "기관명·약칭, 공고연도 및 절차 유형 등"
           }
-        ]
+        ],
+        "feature": "공고 검색",
+        "purpose": "기관명과 공고연도 등으로 선정절차를 검색한다.",
+        "emphasis": "key"
       }
-    ]
+    ],
+    "workflow": "입찰 참여자가 기관명·연도·절차 유형을 이용해 공개된 선정절차를 찾는다."
   },
   {
     "slug": "peru-procurement-governance",
@@ -1306,9 +1655,13 @@
             "label": "분석 시스템",
             "value": "OECE의 비즈니스 인텔리전스 시스템"
           }
-        ]
+        ],
+        "feature": "계약결과 조회",
+        "purpose": "두 공개 조회 경로에서 계약 결과를 확인한다.",
+        "emphasis": "key"
       }
-    ]
+    ],
+    "workflow": "SEACE 공개 포털이나 OECE 분석 시스템에서 공공계약의 선정 결과를 확인한다."
   },
   {
     "slug": "rwanda-bidding-system",
@@ -1340,9 +1693,13 @@
             "label": "로그인 조건",
             "value": "등록관리자의 승인을 거친 인증서로 로그인할 수 있다"
           }
-        ]
+        ],
+        "feature": "공급자 등록",
+        "purpose": "등록 양식과 인증서를 연결해 로그인 자격을 갖춘다.",
+        "emphasis": "key"
       }
-    ]
+    ],
+    "workflow": "공급자가 Umucyo에 등록하고 인증서를 연결해 승인된 인증서로 로그인한다."
   },
   {
     "slug": "senegal-site-urban-construction-regulations",
@@ -1370,7 +1727,10 @@
             "label": "문서에 표시되는 판단",
             "value": "해당 필지를 건축에 쓸 수 있는지 또는 지정한 사업을 시행할 수 있는지"
           }
-        ]
+        ],
+        "feature": "필지 판단",
+        "purpose": "필지에서 건축이나 지정 사업이 가능한지 확인한다.",
+        "emphasis": "key"
       },
       {
         "id": "B02",
@@ -1396,9 +1756,12 @@
             "label": "발급 문서",
             "value": "도시계획확인서"
           }
-        ]
+        ],
+        "feature": "확인서 발급",
+        "purpose": "관할 도시계획 행정서비스가 신청을 심사해 확인서를 발급한다."
       }
-    ]
+    ],
+    "workflow": "필지에서 건축이나 지정 사업이 가능한지 나타내는 도시계획확인서의 내용과 발급 주체를 확인한다."
   },
   {
     "slug": "senegal-permit-environment-construction-regulations",
@@ -1430,9 +1793,13 @@
             "label": "허가 후 통지",
             "value": "해당 지방자치단체 시장에게 알린다"
           }
-        ]
+        ],
+        "feature": "장관 허가",
+        "purpose": "대상 사업의 건축허가를 발급하고 관할 시장에게 알린다.",
+        "emphasis": "key"
       }
-    ]
+    ],
+    "workflow": "도시계획법이 열거한 특정 사업의 허가권자와 허가 후 통지 대상을 확인한다."
   },
   {
     "slug": "senegal-control-completion-construction-regulations",
@@ -1464,7 +1831,9 @@
             "label": "신청 서류",
             "value": "적합증명서"
           }
-        ]
+        ],
+        "feature": "G1 완료 신고",
+        "purpose": "공사 종료를 알리고 관할 행정서비스에 증명서를 신청한다."
       },
       {
         "id": "B17",
@@ -1486,7 +1855,10 @@
             "label": "발급 문서",
             "value": "적합증명서"
           }
-        ]
+        ],
+        "feature": "G2 적합 판정",
+        "purpose": "허가조건대로 조성됐을 때 적합증명서를 발급한다.",
+        "emphasis": "key"
       }
     ],
     "transitions": [
@@ -1501,7 +1873,8 @@
           "locator": "도시계획법 L.276조"
         }
       }
-    ]
+    ],
+    "workflow": "택지분할 조성공사 종료를 신고하고, 허가조건에 맞게 시공했을 때 적합증명서를 받는다."
   },
   {
     "slug": "uganda-site-urban-construction-regulations",
@@ -1529,9 +1902,13 @@
             "label": "비소유자 추가 자료",
             "value": "소유자 정보와 소유권 서류, 신청인과 소유자의 법적 관계를 밝히는 진술"
           }
-        ]
+        ],
+        "feature": "부지 권원",
+        "purpose": "소유권을 증명하고 비소유자는 소유자와의 법적 관계를 밝힌다.",
+        "emphasis": "key"
       }
-    ]
+    ],
+    "workflow": "건축허가 신청에서 부지 소유권을 어떻게 증명하고, 비소유자인 경우 무엇을 더 내는지 확인한다."
   },
   {
     "slug": "uganda-permit-environment-construction-regulations",
@@ -1559,7 +1936,9 @@
             "label": "허가 필요 공사",
             "value": "착공 전에 허가를 확보한다"
           }
-        ]
+        ],
+        "feature": "G1 허가 신청",
+        "purpose": "관할 위원회에 신청해 허가 대상 공사의 착공 전 허가를 확보한다."
       },
       {
         "id": "B11",
@@ -1581,6 +1960,13 @@
             "label": "계획이 요건을 충족하면",
             "value": "위원회가 건축허가를 발급한다"
           }
+        ],
+        "feature": "G2 계획 심사",
+        "purpose": "위원회가 계획을 심사해 보완을 요청하거나 허가한다.",
+        "emphasis": "key",
+        "outcomes": [
+          "추가정보가 필요하면",
+          "계획이 요건을 충족하면"
         ]
       }
     ],
@@ -1594,9 +1980,11 @@
           "step": "B11",
           "source": "uga-amendment",
           "locator": "건축허가 신청과 위원회의 계획 심사 안내"
-        }
+        },
+        "type": "message"
       }
-    ]
+    ],
+    "workflow": "공사 지역의 건축위원회에 신청하면 위원회가 계획을 심사해 필요한 자료를 요청하거나 허가를 발급한다."
   },
   {
     "slug": "uganda-control-completion-construction-regulations",
@@ -1624,7 +2012,9 @@
             "label": "검사 담당자 확인",
             "value": "승인된 설계와 실제 시공의 일치 여부"
           }
-        ]
+        ],
+        "feature": "G1 현장검사",
+        "purpose": "승인된 설계와 실제 시공이 일치하는지 확인한다."
       },
       {
         "id": "B21",
@@ -1650,7 +2040,10 @@
             "label": "사용 전 확인",
             "value": "사용을 위한 검사를 받는다"
           }
-        ]
+        ],
+        "feature": "G2 사용허가",
+        "purpose": "소유자가 완공 후 사용허가를 신청하고 검사를 받는다.",
+        "emphasis": "key"
       }
     ],
     "transitions": [
@@ -1665,7 +2058,8 @@
           "locator": "An occupation permit comes at the end of the project"
         }
       }
-    ]
+    ],
+    "workflow": "공사 중 승인 설계와 실제 시공을 대조하고, 완공 후 소유자가 관할 위원회에 사용허가를 신청한다."
   },
   {
     "slug": "colombia-bidding-system",
@@ -1693,9 +2087,13 @@
             "label": "검색 조건",
             "value": "발주기관명, 절차 번호 또는 조달 대상 설명 등"
           }
-        ]
+        ],
+        "feature": "계약절차 검색",
+        "purpose": "발주기관이나 절차 번호 등으로 공개 계약절차를 찾는다.",
+        "emphasis": "key"
       }
-    ]
+    ],
+    "workflow": "공급자와 시민이 SECOP II에서 발주기관명·절차 번호·조달 대상 설명으로 계약절차를 찾는다."
   },
   {
     "slug": "colombia-procurement-governance",
@@ -1723,9 +2121,13 @@
             "label": "열람 내용",
             "value": "공급자가 낸 의견, 발주기관의 답변 및 기관이 보낸 공개 메시지"
           }
-        ]
+        ],
+        "feature": "의견·답변 열람",
+        "purpose": "절차의 의견·메시지 항목에서 질의와 답변을 확인한다.",
+        "emphasis": "key"
       }
-    ]
+    ],
+    "workflow": "공개된 계약절차에서 공급자의 의견, 발주기관 답변, 기관의 공개 메시지를 함께 확인한다."
   },
   {
     "slug": "paraguay-procurement-governance",
@@ -1753,9 +2155,13 @@
             "label": "등록 후",
             "value": "DNCP에 통보하고 진행 상황을 추적한다"
           }
-        ]
+        ],
+        "feature": "절차 등록",
+        "purpose": "절차 정보를 DNCP에 통보하고 진행 상태를 추적한다.",
+        "emphasis": "key"
       }
-    ]
+    ],
+    "workflow": "발주기관이 포털 계정에 계획·입찰·낙찰 정보를 등록해 DNCP에 알리고 진행 상태를 추적한다."
   },
   {
     "slug": "indonesia-bidding-system",
@@ -1789,7 +2195,10 @@
             "label": "선택 기준",
             "value": "시장 특성 등 제14조의 판단 요소"
           }
-        ]
+        ],
+        "feature": "G1 방식 선택",
+        "purpose": "시장 특성 등을 고려해 세 가지 구매방식 중 하나를 고른다.",
+        "emphasis": "key"
       },
       {
         "id": "P07",
@@ -1817,7 +2226,9 @@
             "label": "서명 대상·방식",
             "value": "전자카탈로그 시스템에서 주문서 또는 주문증빙에 전자서명한다"
           }
-        ]
+        ],
+        "feature": "G2 주문 확인",
+        "purpose": "약정담당관과 공급자가 주문서 또는 주문증빙에 전자서명한다."
       }
     ],
     "transitions": [
@@ -1832,7 +2243,8 @@
           "locator": "제19조 제2항 · PDF 14면"
         }
       }
-    ]
+    ],
+    "workflow": "전자구매 방식을 선택하고 구매 결과를 전자카탈로그에서 전자서명한 주문으로 확인한다."
   },
   {
     "slug": "uganda-bidding-system",
@@ -1860,9 +2272,13 @@
             "label": "참여 요건",
             "value": "시스템에 등록한다"
           }
-        ]
+        ],
+        "feature": "공급자 등록",
+        "purpose": "전자조달에 참여할 공급자를 시스템에 등록한다.",
+        "emphasis": "key"
       }
-    ]
+    ],
+    "workflow": "공급자가 전자조달시스템을 통한 조달에 참여하기 위해 필요한 등록을 확인한다."
   },
   {
     "slug": "uganda-procurement-governance",
@@ -1894,9 +2310,13 @@
             "label": "기관의 감사 대비",
             "value": "이용자 등록과 변경을 승인·기록해 감사에 대비한다"
           }
-        ]
+        ],
+        "feature": "기관·권한 등록",
+        "purpose": "기관 등록과 이용자 권한 기록으로 감사에 대비한다.",
+        "emphasis": "key"
       }
-    ]
+    ],
+    "workflow": "총괄관리자가 발주기관을 등록하고 기관은 로고·권한서를 올린 뒤 이용자 권한 변경을 기록한다."
   },
   {
     "slug": "paraguay-bidding-system",
@@ -1924,8 +2344,12 @@
             "label": "검색 조건",
             "value": "식별번호나 명칭, 진행단계 등"
           }
-        ]
+        ],
+        "feature": "공고 검색",
+        "purpose": "식별번호나 진행단계로 해당 공고를 찾는다.",
+        "emphasis": "key"
       }
-    ]
+    ],
+    "workflow": "공공조달 포털의 입찰 검색에서 식별번호·명칭·진행단계로 공고를 찾는다."
   }
 ]

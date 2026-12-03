@@ -85,12 +85,14 @@
     "unresolved": []
   },
   "process": {
+    "purpose": "부처·지방정부의 제안을 차관과 장관이 승인해 PCP를 송부하면, KOICA 내부 심사와 전문가 예비조사로 이어진다.",
     "lanes": [
       "경제기획부(MINEPAT)",
       "KOICA·내외부 전문가 조사단"
     ],
     "stages": [
-      "원문 확인 항목"
+      "G1 제안 승인",
+      "G2 심사·조사"
     ],
     "nodes": [
       {
@@ -101,7 +103,6 @@
         "type": "action",
         "status": "done",
         "lane": "경제기획부(MINEPAT)",
-        "stage": "원문 확인 항목",
         "legal_basis": [
           {
             "sourceId": "koica-2026-africa",
@@ -126,7 +127,12 @@
             "label": "제출 경로",
             "value": "한국 공관과 KOICA 사무소에 PCP를 제출한다"
           }
-        ]
+        ],
+        "stage": "G1 제안 승인",
+        "purpose": "차관·장관 승인을 받은 PCP를 한국 공관과 사무소에 낸다.",
+        "emphasis": "normal",
+        "signals": [],
+        "outcomes": []
       },
       {
         "id": "P05",
@@ -136,7 +142,6 @@
         "type": "action",
         "status": "done",
         "lane": "KOICA·내외부 전문가 조사단",
-        "stage": "원문 확인 항목",
         "legal_basis": [
           {
             "sourceId": "koica-2026-africa",
@@ -161,7 +166,12 @@
             "label": "확정 절차",
             "value": "우리 정부의 최종 심사"
           }
-        ]
+        ],
+        "stage": "G2 심사·조사",
+        "purpose": "내부 심사를 거친 제안을 전문가 예비조사에 올린다.",
+        "emphasis": "key",
+        "signals": [],
+        "outcomes": []
       }
     ],
     "edges": [

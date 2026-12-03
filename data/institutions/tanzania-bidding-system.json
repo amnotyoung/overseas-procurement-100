@@ -85,12 +85,14 @@
     "unresolved": []
   },
   "process": {
+    "purpose": "입찰서를 지정 시각·방식에 맞춰 전자서명해 제출하고, 공고에서 요구한 보증을 기한 안에 낸다.",
     "lanes": [
       "발주기관·입찰자",
       "입찰자"
     ],
     "stages": [
-      "원문 확인 항목"
+      "입찰서 제출",
+      "입찰보증"
     ],
     "nodes": [
       {
@@ -101,7 +103,6 @@
         "type": "action",
         "status": "done",
         "lane": "발주기관·입찰자",
-        "stage": "원문 확인 항목",
         "legal_basis": [
           {
             "sourceId": "tz-reg",
@@ -126,7 +127,12 @@
             "label": "봉인 방법",
             "value": "제출할 입찰서를 전자서명으로 봉인한다"
           }
-        ]
+        ],
+        "stage": "입찰서 제출",
+        "purpose": "제출시각을 확인하고 입찰서를 전자서명해 봉인한다.",
+        "emphasis": "key",
+        "signals": [],
+        "outcomes": []
       },
       {
         "id": "P04",
@@ -136,7 +142,6 @@
         "type": "action",
         "status": "done",
         "lane": "입찰자",
-        "stage": "원문 확인 항목",
         "legal_basis": [
           {
             "sourceId": "tz-reg",
@@ -157,7 +162,12 @@
             "label": "시점·요건",
             "value": "마감 전에 정해진 금액·양식·방식으로 제출한다"
           }
-        ]
+        ],
+        "stage": "입찰보증",
+        "purpose": "입찰서류에서 요구한 보증을 마감 전에 낸다.",
+        "emphasis": "normal",
+        "signals": [],
+        "outcomes": []
       }
     ],
     "edges": [],

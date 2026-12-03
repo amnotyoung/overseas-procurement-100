@@ -126,6 +126,7 @@
     "unresolved": []
   },
   "process": {
+    "purpose": "조달방식과 계약당사자를 정하고, 수원국 조달기관이 KOICA에 정보를 제출하거나 승인을 받아야 할 업무를 확인한다.",
     "lanes": [
       "KOICA",
       "KOICA·수원국 조달기관",
@@ -134,7 +135,11 @@
       "KOICA 사무소"
     ],
     "stages": [
-      "원문 확인 항목"
+      "G0 방식 선택",
+      "G1 정보 제공",
+      "G2 사무소 승인",
+      "위원회 심의",
+      "지원 관리"
     ],
     "nodes": [
       {
@@ -145,7 +150,6 @@
         "type": "action",
         "status": "done",
         "lane": "KOICA",
-        "stage": "원문 확인 항목",
         "legal_basis": [
           {
             "sourceId": "koica-rule",
@@ -166,7 +170,12 @@
             "label": "선택 가능한 방식",
             "value": "필요한 경우 국제입찰 또는 현지입찰에 부칠 수 있다"
           }
-        ]
+        ],
+        "stage": "G0 방식 선택",
+        "purpose": "규모와 현지 사정 등을 고려해 입찰방식을 정한다.",
+        "emphasis": "normal",
+        "signals": [],
+        "outcomes": []
       },
       {
         "id": "P04",
@@ -176,7 +185,6 @@
         "type": "action",
         "status": "done",
         "lane": "KOICA·수원국 조달기관",
-        "stage": "원문 확인 항목",
         "legal_basis": [
           {
             "sourceId": "koica-int",
@@ -202,7 +210,12 @@
             "label": "주요 계약조건",
             "value": "KOICA와 수원국 간 별도 협약에서 정한다"
           }
-        ]
+        ],
+        "stage": "G0 방식 선택",
+        "purpose": "수원국 시스템 이용 시 계약당사자와 별도 협약을 정한다.",
+        "emphasis": "key",
+        "signals": [],
+        "outcomes": []
       },
       {
         "id": "P07",
@@ -212,7 +225,6 @@
         "type": "action",
         "status": "done",
         "lane": "조달부서장",
-        "stage": "원문 확인 항목",
         "legal_basis": [
           {
             "sourceId": "koica-rule",
@@ -241,7 +253,12 @@
             "label": "수의계약 심의 내용",
             "value": "수의계약의 필요성과 업체 적격 여부"
           }
-        ]
+        ],
+        "stage": "위원회 심의",
+        "purpose": "수의계약 필요성과 업체 적격 여부의 심의 범위를 확인한다.",
+        "emphasis": "normal",
+        "signals": [],
+        "outcomes": []
       },
       {
         "id": "P08",
@@ -251,7 +268,6 @@
         "type": "action",
         "status": "done",
         "lane": "수원국 조달기관",
-        "stage": "원문 확인 항목",
         "legal_basis": [
           {
             "sourceId": "koica-int",
@@ -272,7 +288,12 @@
             "label": "평가 결과",
             "value": "자격심사 또는 입찰서 평가 결과는 사무소가 요청한 기한 안에 제공한다"
           }
-        ]
+        ],
+        "stage": "G1 정보 제공",
+        "purpose": "입찰 정보와 평가 결과를 관할 사무소에 제공한다.",
+        "emphasis": "normal",
+        "signals": [],
+        "outcomes": []
       },
       {
         "id": "P09",
@@ -282,7 +303,6 @@
         "type": "action",
         "status": "done",
         "lane": "수원국 조달기관",
-        "stage": "원문 확인 항목",
         "legal_basis": [
           {
             "sourceId": "koica-int",
@@ -304,7 +324,12 @@
             "label": "협상계약·변경",
             "value": "협상에 의한 계약의 체결이나 계약 내용 변경도 사무소의 승인을 받는다"
           }
-        ]
+        ],
+        "stage": "G2 사무소 승인",
+        "purpose": "낙찰자 선정과 협상계약에 필요한 사무소 승인을 받는다.",
+        "emphasis": "key",
+        "signals": [],
+        "outcomes": []
       },
       {
         "id": "P10",
@@ -314,7 +339,6 @@
         "type": "action",
         "status": "done",
         "lane": "수원국 조달기관",
-        "stage": "원문 확인 항목",
         "legal_basis": [
           {
             "sourceId": "koica-int",
@@ -340,7 +364,12 @@
             "label": "사전 승인 사항",
             "value": "필요한 정보를 영어로 제공한다"
           }
-        ]
+        ],
+        "stage": "G1 정보 제공",
+        "purpose": "입찰서류 번역과 사전승인용 정보의 언어를 정한다.",
+        "emphasis": "normal",
+        "signals": [],
+        "outcomes": []
       },
       {
         "id": "P13",
@@ -350,7 +379,6 @@
         "type": "action",
         "status": "done",
         "lane": "KOICA 사무소",
-        "stage": "원문 확인 항목",
         "legal_basis": [
           {
             "sourceId": "koica-int",
@@ -373,7 +401,12 @@
             "value": "자금 지원을 중단하거나 취소할 수 있다",
             "overview": true
           }
-        ]
+        ],
+        "stage": "지원 관리",
+        "purpose": "의무 위반이나 무승인 계약 시 자금 지원 중단·취소를 검토한다.",
+        "emphasis": "bottleneck",
+        "signals": [],
+        "outcomes": []
       }
     ],
     "edges": [
@@ -381,7 +414,7 @@
         "id": "P04-P08",
         "source": "P04",
         "target": "P08",
-        "type": "sequence",
+        "type": "message",
         "label": "수원국 시스템 이용 시 정보 제공",
         "checkedOn": "2026-12-03",
         "legal_basis": [

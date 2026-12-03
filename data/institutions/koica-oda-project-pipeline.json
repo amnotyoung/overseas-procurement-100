@@ -96,6 +96,7 @@
     "unresolved": []
   },
   "process": {
+    "purpose": "조달 의뢰에 필요한 규격·가격부터 입찰 공고와 선금 요청까지, 계약 집행에서 확인된 기능을 보여 준다.",
     "lanes": [
       "사업부서장·조달부서장",
       "KOICA",
@@ -103,7 +104,10 @@
       "계약상대자·KOICA"
     ],
     "stages": [
-      "원문 확인 항목"
+      "조달 의뢰",
+      "가격 산정",
+      "입찰 공고",
+      "선금 지급"
     ],
     "nodes": [
       {
@@ -114,7 +118,6 @@
         "type": "action",
         "status": "done",
         "lane": "사업부서장·조달부서장",
-        "stage": "원문 확인 항목",
         "legal_basis": [
           {
             "sourceId": "koica-rule",
@@ -140,7 +143,12 @@
             "label": "보완 요청",
             "value": "조달부서장은 보완을 요청할 수 있다"
           }
-        ]
+        ],
+        "stage": "조달 의뢰",
+        "purpose": "가격·세부규격을 갖춰 조달을 의뢰한다.",
+        "emphasis": "key",
+        "signals": [],
+        "outcomes": []
       },
       {
         "id": "P02",
@@ -150,7 +158,6 @@
         "type": "action",
         "status": "done",
         "lane": "KOICA",
-        "stage": "원문 확인 항목",
         "legal_basis": [
           {
             "sourceId": "koica-rule",
@@ -171,7 +178,12 @@
             "label": "참고 금액",
             "value": "예산에 계상된 금액 등"
           }
-        ]
+        ],
+        "stage": "가격 산정",
+        "purpose": "예산에 계상된 금액 등을 추정가격에 반영한다.",
+        "emphasis": "normal",
+        "signals": [],
+        "outcomes": []
       },
       {
         "id": "P03",
@@ -181,7 +193,6 @@
         "type": "action",
         "status": "done",
         "lane": "계약담당자",
-        "stage": "원문 확인 항목",
         "legal_basis": [
           {
             "sourceId": "koica-rule",
@@ -208,7 +219,12 @@
             "label": "예정가격 작성 예외",
             "value": "제11조 제1항"
           }
-        ]
+        ],
+        "stage": "가격 산정",
+        "purpose": "확정한 예정가격의 누설을 막는다.",
+        "emphasis": "normal",
+        "signals": [],
+        "outcomes": []
       },
       {
         "id": "P04",
@@ -218,7 +234,6 @@
         "type": "action",
         "status": "done",
         "lane": "KOICA",
-        "stage": "원문 확인 항목",
         "legal_basis": [
           {
             "sourceId": "koica-rule",
@@ -245,6 +260,11 @@
             "value": "지정 정보처리장치를 사용할 수 있다"
           }
         ],
+        "stage": "입찰 공고",
+        "purpose": "경쟁입찰을 전자조달시스템에 공고한다.",
+        "emphasis": "key",
+        "signals": [],
+        "outcomes": [],
         "correction": "규정 제575호 제12조 제1항에 따라 경쟁입찰 공고 수단을 전자조달시스템으로 바로잡았다. 제2항의 입찰서 제출 수단과 구분한다."
       },
       {
@@ -255,7 +275,6 @@
         "type": "action",
         "status": "done",
         "lane": "계약상대자·KOICA",
-        "stage": "원문 확인 항목",
         "legal_basis": [
           {
             "sourceId": "koica-rule",
@@ -281,7 +300,12 @@
             "label": "세부 지급 기준",
             "value": "규정이 인용한 정부 입찰·계약 집행기준"
           }
-        ]
+        ],
+        "stage": "선금 지급",
+        "purpose": "계약상대자의 요청에 따라 선금 지급을 검토한다.",
+        "emphasis": "normal",
+        "signals": [],
+        "outcomes": []
       }
     ],
     "edges": [],

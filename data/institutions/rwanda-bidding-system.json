@@ -80,11 +80,12 @@
     "unresolved": []
   },
   "process": {
+    "purpose": "공급자가 Umucyo에 등록하고 인증서를 연결해 승인된 인증서로 로그인한다.",
     "lanes": [
       "공급자"
     ],
     "stages": [
-      "원문 확인 항목"
+      "공급자 등록"
     ],
     "nodes": [
       {
@@ -95,7 +96,6 @@
         "type": "action",
         "status": "done",
         "lane": "공급자",
-        "stage": "원문 확인 항목",
         "legal_basis": [
           {
             "sourceId": "rwanda-umucyo",
@@ -120,7 +120,12 @@
             "label": "로그인 조건",
             "value": "등록관리자의 승인을 거친 인증서로 로그인할 수 있다"
           }
-        ]
+        ],
+        "stage": "공급자 등록",
+        "purpose": "등록 양식과 인증서를 연결해 로그인 자격을 갖춘다.",
+        "emphasis": "key",
+        "signals": [],
+        "outcomes": []
       }
     ],
     "edges": [],

@@ -85,12 +85,14 @@
     "unresolved": []
   },
   "process": {
+    "purpose": "공급자가 전자조달 이용자로 등록하는 기능과 입찰자가 전자 입찰서를 제출하는 기능을 보여 준다.",
     "lanes": [
       "공급업체·시공업체·컨설턴트",
       "입찰자"
     ],
     "stages": [
-      "원문 확인 항목"
+      "이용자 등록",
+      "전자 제출"
     ],
     "nodes": [
       {
@@ -101,7 +103,6 @@
         "type": "action",
         "status": "done",
         "lane": "공급업체·시공업체·컨설턴트",
-        "stage": "원문 확인 항목",
         "legal_basis": [
           {
             "sourceId": "bd-egp",
@@ -122,7 +123,12 @@
             "label": "등록 자격",
             "value": "전자조달 이용자로 등록한다"
           }
-        ]
+        ],
+        "stage": "이용자 등록",
+        "purpose": "중앙 등록 기능에서 전자조달 이용자로 등록한다.",
+        "emphasis": "normal",
+        "signals": [],
+        "outcomes": []
       },
       {
         "id": "P04",
@@ -132,7 +138,6 @@
         "type": "action",
         "status": "done",
         "lane": "입찰자",
-        "stage": "원문 확인 항목",
         "legal_basis": [
           {
             "sourceId": "bd-egp",
@@ -153,7 +158,12 @@
             "label": "지원 업무",
             "value": "온라인 입찰서 제출(e-Lodgment)을 지원한다"
           }
-        ]
+        ],
+        "stage": "전자 제출",
+        "purpose": "e-Tendering 모듈로 입찰서를 온라인 제출한다.",
+        "emphasis": "key",
+        "signals": [],
+        "outcomes": []
       }
     ],
     "edges": [],

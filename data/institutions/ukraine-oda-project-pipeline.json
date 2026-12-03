@@ -85,12 +85,14 @@
     "unresolved": []
   },
   "process": {
+    "purpose": "수원기관이 내각사무처에 최종 PCP를 내면 사무처가 개발 우선순위와 국가계획을 검토해 서한과 함께 한국 공관에 제출한다.",
     "lanes": [
       "사업시행기관·수원기관",
       "내각사무처"
     ],
     "stages": [
-      "원문 확인 항목"
+      "G1 최종본 제출",
+      "G2 공식 제안"
     ],
     "nodes": [
       {
@@ -101,7 +103,6 @@
         "type": "action",
         "status": "done",
         "lane": "사업시행기관·수원기관",
-        "stage": "원문 확인 항목",
         "legal_basis": [
           {
             "sourceId": "koica-2026-middle-east-cis",
@@ -122,7 +123,12 @@
             "label": "최종본 제출처",
             "value": "우크라이나 내각사무처"
           }
-        ]
+        ],
+        "stage": "G1 최종본 제출",
+        "purpose": "사업시행기관과 PCP를 협의해 내각사무처에 낸다.",
+        "emphasis": "normal",
+        "signals": [],
+        "outcomes": []
       },
       {
         "id": "P04",
@@ -132,7 +138,6 @@
         "type": "action",
         "status": "done",
         "lane": "내각사무처",
-        "stage": "원문 확인 항목",
         "legal_basis": [
           {
             "sourceId": "koica-2026-middle-east-cis",
@@ -157,7 +162,12 @@
             "label": "제출처",
             "value": "한국 공관"
           }
-        ]
+        ],
+        "stage": "G2 공식 제안",
+        "purpose": "국가계획과의 부합성을 검토하고 서한과 PCP를 보낸다.",
+        "emphasis": "key",
+        "signals": [],
+        "outcomes": []
       }
     ],
     "edges": [
@@ -165,7 +175,7 @@
         "id": "P02-P04",
         "source": "P02",
         "target": "P04",
-        "type": "sequence",
+        "type": "message",
         "label": "내각사무처가 최종본을 접수하면",
         "checkedOn": "2026-12-03",
         "legal_basis": [

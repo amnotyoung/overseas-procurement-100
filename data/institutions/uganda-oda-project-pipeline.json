@@ -85,12 +85,14 @@
     "unresolved": []
   },
   "process": {
+    "purpose": "재정기획경제개발부의 서면 요청을 공관·사무소가 검토해 본부로 보내면, 본부가 우선순위로 예비조사 대상을 정한다.",
     "lanes": [
       "재정기획경제개발부",
       "한국 공관·KOICA 해외사무소·본부"
     ],
     "stages": [
-      "원문 확인 항목"
+      "G1 서면 요청",
+      "G2 예비조사 선정"
     ],
     "nodes": [
       {
@@ -101,7 +103,6 @@
         "type": "action",
         "status": "done",
         "lane": "재정기획경제개발부",
-        "stage": "원문 확인 항목",
         "legal_basis": [
           {
             "sourceId": "koica-2026-africa",
@@ -122,7 +123,12 @@
             "label": "공식 요청",
             "value": "공여기관에 서면으로 요청한다"
           }
-        ]
+        ],
+        "stage": "G1 서면 요청",
+        "purpose": "부처 제안을 검토해 공여기관에 서면 요청한다.",
+        "emphasis": "normal",
+        "signals": [],
+        "outcomes": []
       },
       {
         "id": "P05",
@@ -132,7 +138,6 @@
         "type": "action",
         "status": "done",
         "lane": "한국 공관·KOICA 해외사무소·본부",
-        "stage": "원문 확인 항목",
         "legal_basis": [
           {
             "sourceId": "koica-2026-africa",
@@ -153,7 +158,12 @@
             "label": "본부 판단",
             "value": "절차와 우선순위에 따라 예비조사 대상을 고른다"
           }
-        ]
+        ],
+        "stage": "G2 예비조사 선정",
+        "purpose": "현지에서 검토한 제안 가운데 본부가 조사 대상을 고른다.",
+        "emphasis": "key",
+        "signals": [],
+        "outcomes": []
       }
     ],
     "edges": [
@@ -161,7 +171,7 @@
         "id": "P04-P05",
         "source": "P04",
         "target": "P05",
-        "type": "sequence",
+        "type": "message",
         "label": "공식 요청을 공관·사무소가 접수한 뒤",
         "checkedOn": "2026-12-03",
         "legal_basis": [

@@ -80,11 +80,12 @@
     "unresolved": []
   },
   "process": {
+    "purpose": "입찰 참여자가 기관명·연도·절차 유형을 이용해 공개된 선정절차를 찾는다.",
     "lanes": [
       "입찰 참여 희망자"
     ],
     "stages": [
-      "원문 확인 항목"
+      "공고 검색"
     ],
     "nodes": [
       {
@@ -95,7 +96,6 @@
         "type": "action",
         "status": "done",
         "lane": "입찰 참여 희망자",
-        "stage": "원문 확인 항목",
         "legal_basis": [
           {
             "sourceId": "peru-seace",
@@ -116,7 +116,12 @@
             "label": "검색 조건",
             "value": "기관명·약칭, 공고연도 및 절차 유형 등"
           }
-        ]
+        ],
+        "stage": "공고 검색",
+        "purpose": "기관명과 공고연도 등으로 선정절차를 검색한다.",
+        "emphasis": "key",
+        "signals": [],
+        "outcomes": []
       }
     ],
     "edges": [],

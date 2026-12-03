@@ -29,7 +29,7 @@
 | [요르단 KOICA 사업형성](https://amnotyoung.github.io/overseas-procurement-100/model/jordan-oda-project-pipeline/) | KOICA 2026년 참여전략 자료집의 요르단 편에서 확인한 사업형성 안내. 해당 판본에 기재된 기관·행위에 한정한다. | 2 | 2026-12-03 |
 | [케냐 공공조달 불복 심사](https://amnotyoung.github.io/overseas-procurement-100/model/kenya-procurement-governance/) | 케냐 공공조달규제청의 서비스 헌장에서 확인한 심사 신청 양식과 결정문 조회에 한정한다. | 2 | 2026-12-03 |
 | [케냐 KOICA 사업형성](https://amnotyoung.github.io/overseas-procurement-100/model/kenya-oda-project-pipeline/) | KOICA 2026년 참여전략 자료집의 케냐 편에서 확인한 사업형성 안내. 해당 판본에 기재된 기관·행위에 한정한다. | 2 | 2026-12-03 |
-| [KOICA 현지입찰 시공자 적격심사](https://amnotyoung.github.io/overseas-procurement-100/model/koica-bidding-system/) | KOICA가 현지입찰로 발주하는 시설공사의 적격심사에 적용한다. 공고에서 달리 정할 수 있는 사항은 해당 입찰공고를 함께 확인한다. | 9 | 2026-12-03 |
+| [KOICA 현지입찰 시공자 적격심사](https://amnotyoung.github.io/overseas-procurement-100/model/koica-bidding-system/) | KOICA가 현지입찰로 발주하는 시설공사의 적격심사에 적용한다. 공고에서 달리 정할 수 있는 사항은 해당 입찰공고를 함께 확인한다. 통상 심사 경로를 표시하며, 제7조 제7항의 동시 심사 조건도 함께 확인한다. | 12 | 2026-12-03 |
 | [KOICA 국제조달 경로와 승인](https://amnotyoung.github.io/overseas-procurement-100/model/koica-procurement-governance/) | KOICA가 국제·현지입찰 여부를 정하거나 수원국 조달시스템을 이용하는 경우의 경로 및 승인에 한정한다. | 7 | 2026-12-03 |
 | [KOICA 조달·계약 집행](https://amnotyoung.github.io/overseas-procurement-100/model/koica-oda-project-pipeline/) | KOICA 대외무상협력사업 조달·계약 집행에 관한 규정 제575호에서 확인한 항목이다. | 5 | 2026-12-03 |
 | [키르기스스탄 KOICA 사업형성](https://amnotyoung.github.io/overseas-procurement-100/model/kyrgyzstan-oda-project-pipeline/) | KOICA 2026년 참여전략 자료집의 키르기스스탄 편에서 확인한 사업형성 안내. 해당 판본에 기재된 기관·행위에 한정한다. | 2 | 2026-12-03 |

@@ -61,60 +61,142 @@ document.querySelector('#dbody')?.addEventListener('click', async event => {
   }
 });
 
-const map = document.querySelector('.map-viewport');
-const hostDialog = window.frameElement?.ownerDocument.querySelector('#bundle-evidence');
-const mapDialog = hostDialog || document.querySelector('#map-dialog');
-const mapPicker = document.querySelector('#map-step');
-function goToDiagramStep(key) {
-  if (!map || !/^[BP][0-9]{2,3}$/.test(key)) return;
-  const cards = map.querySelectorAll('[data-diagram-node="' + key + '"]');
-  const card = Array.from(cards).find(item => item.getClientRects().length);
-  if (!card) return;
-  card.scrollIntoView({block: 'center'});
-  card.focus({preventScroll: true});
-  if (mapPicker) mapPicker.value = key;
-}
-function openDiagramFragment() {
-  if (location.hash.startsWith('#workflow-')) goToDiagramStep(location.hash.slice(10));
-}
-function followDiagramStep(key) {
-  goToDiagramStep(key);
-  if (location.protocol === 'http:' || location.protocol === 'https:') {
-    history.replaceState(null, '', '#workflow-' + key);
-  }
-}
+const map = document.querySelector('.feature-map');
 if (map) {
-  window.addEventListener('hashchange', openDiagramFragment);
-  window.addEventListener('load', openDiagramFragment);
-  mapPicker?.addEventListener('change', () => {
-    if (!mapPicker.value) return;
-    followDiagramStep(mapPicker.value);
-  });
-}
-if (map && mapDialog && typeof mapDialog.showModal === 'function') {
-  map.addEventListener('click', event => {
-    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    const jump = event.target.closest('a[data-diagram-jump], a[data-diagram-summary]');
-    if (jump) {
-      const key = document.getElementById(jump.getAttribute('href').slice(1))?.dataset.diagramNode;
-      if (!key) return;
-      event.preventDefault();
-      followDiagramStep(key);
-      return;
-    }
-    const card = event.target.closest('a[data-diagram-node], a[data-diagram-edge], a[data-diagram-route]');
-    if (!card) return;
-    const edgeId = card.dataset.diagramEdge || card.dataset.diagramRoute;
-    const target = edgeId ? 'relation-' + edgeId : 'step-' + card.dataset.diagramNode;
-    const original = document.getElementById(target);
-    if (!original) return;
-    event.preventDefault();
-    const opener = card.dataset.diagramRoute ? card.closest('svg').querySelector('[data-diagram-edge="' + edgeId + '"]') : card;
-    const body = mapDialog.querySelector('.map-dialog-body');
+  const board = map.querySelector('#board');
+  const cards = new Map([...board.querySelectorAll('.node')].map(card => [card.dataset.id, card]));
+  const inspector = map.querySelector('#map-inspector');
+  const picker = map.querySelector('#map-step');
+  const frame = window.frameElement;
+  const dialog = frame?.ownerDocument.querySelector('#bundle-evidence') || document.querySelector('#map-dialog');
+  let returnFocus;
+
+  function fitBundle() {
+    if (frame && frame.classList.contains('fr')) requestAnimationFrame(() => frame.ownerDocument.defaultView.fit?.(frame));
+  }
+
+  function showEvidence(original, opener) {
+    if (!original || !dialog) return;
+    const body = dialog.querySelector('.map-dialog-body');
     body.replaceChildren(...Array.from(original.children, child => child.cloneNode(true)));
     body.querySelector('h3').id = 'map-dialog-title';
-    mapDialog.onclick = event => { if (event.target === mapDialog) mapDialog.close(); };
-    mapDialog.addEventListener('close', () => opener?.focus({preventScroll: true}), {once: true});
-    mapDialog.showModal();
+    dialog.onclick = event => { if (event.target === dialog) dialog.close(); };
+    dialog.addEventListener('close', () => opener?.focus({preventScroll: true}), {once: true});
+    dialog.showModal();
+  }
+
+  function setFragment(id) {
+    if (location.protocol === 'https:' || location.protocol === 'http:') {
+      history.replaceState(null, '', id ? '#workflow-' + id : '#workflow');
+    }
+  }
+
+  function connectionLine(edge, incoming) {
+    const other = incoming ? edge.source : edge.target;
+    const line = document.createElement('p');
+    const direction = document.createElement('b');
+    direction.textContent = incoming ? '이전 업무' : '다음 업무';
+    const jump = document.createElement('a');
+    jump.href = '#workflow-' + other;
+    jump.dataset.mapJump = other;
+    jump.textContent = cards.get(other).querySelector('.nm').textContent;
+    const condition = document.createElement('button');
+    condition.type = 'button';
+    condition.className = 'btn';
+    condition.dataset.mapEdge = edge.id;
+    condition.textContent = edge.label;
+    condition.setAttribute('aria-label', edge.label + ' · 연결 근거 보기');
+    line.append(direction, jump, condition);
+    return line;
+  }
+
+  function selectNode(id, changeLocation, revealPanel) {
+    const card = cards.get(id);
+    if (!card) return;
+    board.dataset.selected = id;
+    for (const item of cards.values()) item.setAttribute('aria-pressed', String(item === card));
+    peek(id, true);
+    if (picker) picker.value = id;
+    inspector.querySelector('.map-path').textContent = [map.dataset.model, card.dataset.feature, card.querySelector('.node-owner').textContent].join(' › ');
+    inspector.querySelector('#map-selection-name').textContent = card.querySelector('.nm').textContent;
+    inspector.querySelector('.selected-purpose').textContent = card.querySelector('.node-purpose').textContent;
+    const links = inspector.querySelector('.map-connections');
+    links.replaceChildren(...EDGES.filter(e => e.target === id).map(e => connectionLine(e, true)),
+                          ...EDGES.filter(e => e.source === id).map(e => connectionLine(e, false)));
+    if (!links.childElementCount) {
+      const scope = document.createElement('p');
+      scope.textContent = '원문 대조 범위는 이 기능의 요건과 결과까지입니다.';
+      links.append(scope);
+    }
+    inspector.querySelector('.selected-facts').replaceChildren(document.getElementById('step-' + id).querySelector('dl').cloneNode(true));
+    inspector.hidden = false;
+    returnFocus = card;
+    if (changeLocation) setFragment(id);
+    card.scrollIntoView({block: 'nearest', inline: 'nearest'});
+    if (revealPanel) {
+      inspector.scrollIntoView({block: 'nearest'});
+      inspector.querySelector('#map-selection-name').focus({preventScroll: true});
+    } else {
+      card.focus({preventScroll: true});
+    }
+    fitBundle();
+  }
+
+  function reset(changeLocation) {
+    delete board.dataset.selected;
+    for (const item of cards.values()) item.setAttribute('aria-pressed', 'false');
+    peek('', false);
+    if (picker) picker.value = '';
+    inspector.hidden = true;
+    if (changeLocation) {
+      setFragment('');
+      map.querySelector('.boardwrap').focus({preventScroll: true});
+      map.scrollIntoView({block: 'nearest'});
+    }
+    fitBundle();
+  }
+
+  function openFragment() {
+    if (location.hash.startsWith('#workflow-')) selectNode(location.hash.slice(10), false, false);
+    else if (board.dataset.selected) reset(false);
+  }
+
+  map.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const view = event.target.closest('[data-map-view]');
+    if (view) {
+      board.dataset.view = map.dataset.view = view.dataset.mapView;
+      for (const button of map.querySelectorAll('[data-map-view]')) button.setAttribute('aria-pressed', String(button === view));
+      redraw();
+      fitBundle();
+      return;
+    }
+    const card = event.target.closest('button.node');
+    const jump = event.target.closest('[data-map-jump]');
+    if (card || jump) {
+      event.preventDefault();
+      selectNode(card ? card.dataset.id : jump.dataset.mapJump, true, true);
+      return;
+    }
+    const edge = event.target.closest('[data-map-edge], .edge-hit, .edge-label-group');
+    if (edge) {
+      showEvidence(document.getElementById('relation-' + (edge.dataset.mapEdge || edge.dataset.edgeId)),
+                   edge.tagName === 'BUTTON' ? edge : returnFocus || map.querySelector('.boardwrap'));
+    } else if (event.target.closest('[data-map-proof]')) {
+      showEvidence(document.getElementById('step-' + board.dataset.selected), event.target.closest('button'));
+    } else if (event.target.closest('[data-map-reset]')) {
+      reset(true);
+    }
   });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !dialog?.open && !inspector.hidden) reset(true);
+  });
+  picker?.addEventListener('change', () => picker.value ? selectNode(picker.value, true, false) : reset(true));
+  map.querySelector('#map-density')?.addEventListener('change', event => {
+    board.classList.toggle('show-node-roles', event.target.checked);
+    redraw();
+    fitBundle();
+  });
+  window.addEventListener('load', openFragment);
+  window.addEventListener('hashchange', openFragment);
 }

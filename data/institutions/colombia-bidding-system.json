@@ -80,11 +80,12 @@
     "unresolved": []
   },
   "process": {
+    "purpose": "공급자와 시민이 SECOP II에서 발주기관명·절차 번호·조달 대상 설명으로 계약절차를 찾는다.",
     "lanes": [
       "공급자·시민"
     ],
     "stages": [
-      "원문 확인 항목"
+      "계약절차 검색"
     ],
     "nodes": [
       {
@@ -95,7 +96,6 @@
         "type": "action",
         "status": "done",
         "lane": "공급자·시민",
-        "stage": "원문 확인 항목",
         "legal_basis": [
           {
             "sourceId": "co-secop",
@@ -116,7 +116,12 @@
             "label": "검색 조건",
             "value": "발주기관명, 절차 번호 또는 조달 대상 설명 등"
           }
-        ]
+        ],
+        "stage": "계약절차 검색",
+        "purpose": "발주기관이나 절차 번호 등으로 공개 계약절차를 찾는다.",
+        "emphasis": "key",
+        "signals": [],
+        "outcomes": []
       }
     ],
     "edges": [],

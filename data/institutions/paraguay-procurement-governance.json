@@ -80,11 +80,12 @@
     "unresolved": []
   },
   "process": {
+    "purpose": "발주기관이 포털 계정에 계획·입찰·낙찰 정보를 등록해 DNCP에 알리고 진행 상태를 추적한다.",
     "lanes": [
       "발주기관(UOC 또는 UEP)"
     ],
     "stages": [
-      "원문 확인 항목"
+      "절차 등록"
     ],
     "nodes": [
       {
@@ -95,7 +96,6 @@
         "type": "action",
         "status": "done",
         "lane": "발주기관(UOC 또는 UEP)",
-        "stage": "원문 확인 항목",
         "legal_basis": [
           {
             "sourceId": "py-sicp",
@@ -116,7 +116,12 @@
             "label": "등록 후",
             "value": "DNCP에 통보하고 진행 상황을 추적한다"
           }
-        ]
+        ],
+        "stage": "절차 등록",
+        "purpose": "절차 정보를 DNCP에 통보하고 진행 상태를 추적한다.",
+        "emphasis": "key",
+        "signals": [],
+        "outcomes": []
       }
     ],
     "edges": [],

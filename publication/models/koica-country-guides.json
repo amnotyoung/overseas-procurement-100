@@ -33,7 +33,10 @@
             "value": "KOICA에 제출한다",
             "overview": true
           }
-        ]
+        ],
+        "feature": "G1 공식요청",
+        "purpose": "경제부 의견을 반영한 요청을 KOICA에 전달한다.",
+        "emphasis": "key"
       },
       {
         "id": "P05",
@@ -62,7 +65,9 @@
             "label": "실시 업무",
             "value": "사전타당성 조사를 실시한다"
           }
-        ]
+        ],
+        "feature": "G2 타당성조사",
+        "purpose": "사업수행부처의 지원을 받아 사전타당성을 조사한다."
       },
       {
         "id": "P07",
@@ -91,7 +96,9 @@
             "value": "관계 중앙부처와 총리실 등의 검토 의견",
             "overview": true
           }
-        ]
+        ],
+        "feature": "G3 공식화",
+        "purpose": "관계부처 의견을 반영해 협의의사록을 체결한다."
       }
     ],
     "transitions": [
@@ -117,7 +124,8 @@
           "locator": "PDF 28면"
         }
       }
-    ]
+    ],
+    "workflow": "총리실이 기관 수요를 모아 경제부 의견을 반영해 제안하고, KOICA가 타당성을 조사한 뒤 관계기관과 협의의사록 문안을 검토한다."
   },
   {
     "slug": "bangladesh-oda-project-pipeline",
@@ -147,7 +155,9 @@
             "label": "승인 요청처",
             "value": "ERD"
           }
-        ]
+        ],
+        "feature": "G1 승인 요청",
+        "purpose": "PCP를 갖춰 ERD에 사업 승인을 요청한다."
       },
       {
         "id": "P04",
@@ -171,7 +181,10 @@
             "label": "검토 후",
             "value": "KOICA에 사업을 요청한다"
           }
-        ]
+        ],
+        "feature": "G2 정책 검토",
+        "purpose": "국가개발계획과 대조한 요청을 KOICA에 전달한다.",
+        "emphasis": "key"
       }
     ],
     "transitions": [
@@ -184,9 +197,11 @@
           "step": "P02",
           "source": "koica-2026-asia-pacific",
           "locator": "PDF 50면"
-        }
+        },
+        "type": "message"
       }
-    ]
+    ],
+    "workflow": "수원부처나 지방정부가 PCP를 첨부해 ERD에 승인을 요청하면, ERD가 국가개발계획과의 부합성을 검토해 KOICA에 요청한다."
   },
   {
     "slug": "bolivia-oda-project-pipeline",
@@ -217,7 +232,9 @@
             "value": "한국 대사관과 KOICA에 사업요청서를 제출한다",
             "overview": true
           }
-        ]
+        ],
+        "feature": "G1 공식요청",
+        "purpose": "부처 수요를 모아 한국 대사관과 KOICA에 낸다."
       },
       {
         "id": "P05",
@@ -246,7 +263,10 @@
             "value": "예비타당성조사 대상",
             "overview": true
           }
-        ]
+        ],
+        "feature": "G2 후보 심의",
+        "purpose": "PCP 검토위원회에서 조사할 제안을 선별한다.",
+        "emphasis": "key"
       },
       {
         "id": "P06",
@@ -275,7 +295,9 @@
             "label": "후속 조사",
             "value": "기획조사에서 사업활동을 구체화한다"
           }
-        ]
+        ],
+        "feature": "G3 사업 결정",
+        "purpose": "예비타당성조사 결과로 사업 추진 여부를 결정한다."
       }
     ],
     "transitions": [
@@ -301,7 +323,8 @@
           "locator": "PDF 44면"
         }
       }
-    ]
+    ],
+    "workflow": "수원총괄기관이 모은 사업요청이 KOICA 심의를 통과하면 예비타당성조사를 하고, 그 결과로 사업 추진을 결정한다."
   },
   {
     "slug": "cambodia-oda-project-pipeline",
@@ -332,7 +355,10 @@
             "value": "국가발전전략과 정책 우선순위",
             "overview": true
           }
-        ]
+        ],
+        "feature": "G1 수요 검토",
+        "purpose": "부처 수요가 국가전략과 정책 우선순위에 맞는지 본다.",
+        "emphasis": "key"
       },
       {
         "id": "P04",
@@ -357,7 +383,9 @@
             "label": "사전 협의",
             "value": "필요하면 제출 전에 협의한다"
           }
-        ]
+        ],
+        "feature": "G2 수요 전달",
+        "purpose": "검토한 수요를 해당 개발협력 파트너에 보낸다."
       },
       {
         "id": "P05",
@@ -387,7 +415,9 @@
             "value": "취합한 결과",
             "overview": true
           }
-        ]
+        ],
+        "feature": "G3 결과 통지",
+        "purpose": "부처에는 단계별 결과, 총괄기관에는 취합 결과를 알린다."
       }
     ],
     "transitions": [
@@ -411,9 +441,11 @@
           "step": "P05",
           "source": "koica-2026-asia-pacific",
           "locator": "PDF 112면"
-        }
+        },
+        "type": "message"
       }
-    ]
+    ],
+    "workflow": "CDC/CRDB가 국가 우선순위에 맞는 수요를 개발협력 파트너에 전달하고, KOICA가 선정 결과를 부처와 총괄기관에 공유한다."
   },
   {
     "slug": "cameroon-oda-project-pipeline",
@@ -447,7 +479,9 @@
             "label": "제출 경로",
             "value": "한국 공관과 KOICA 사무소에 PCP를 제출한다"
           }
-        ]
+        ],
+        "feature": "G1 제안 승인",
+        "purpose": "차관·장관 승인을 받은 PCP를 한국 공관과 사무소에 낸다."
       },
       {
         "id": "P05",
@@ -475,7 +509,10 @@
             "label": "확정 절차",
             "value": "우리 정부의 최종 심사"
           }
-        ]
+        ],
+        "feature": "G2 심사·조사",
+        "purpose": "내부 심사를 거친 제안을 전문가 예비조사에 올린다.",
+        "emphasis": "key"
       }
     ],
     "transitions": [
@@ -490,7 +527,8 @@
           "locator": "PDF 151면"
         }
       }
-    ]
+    ],
+    "workflow": "부처·지방정부의 제안을 차관과 장관이 승인해 PCP를 송부하면, KOICA 내부 심사와 전문가 예비조사로 이어진다."
   },
   {
     "slug": "colombia-oda-project-pipeline",
@@ -520,7 +558,9 @@
             "label": "1차 검토와 회신",
             "value": "APC가 1차 검토한 뒤 사무소에 제출 공문을 보낸다"
           }
-        ]
+        ],
+        "feature": "제안 접수",
+        "purpose": "사무소와 작성한 제안을 APC가 검토해 공문으로 보낸다."
       },
       {
         "id": "P07",
@@ -548,9 +588,13 @@
             "label": "입회 서명",
             "value": "한국 대사와 APC 기관장"
           }
-        ]
+        ],
+        "feature": "협의의사록",
+        "purpose": "승인 사업의 체결 주체와 입회 서명자를 구분한다.",
+        "emphasis": "key"
       }
-    ]
+    ],
+    "workflow": "APC가 신규사업 제안을 검토해 공식 송부하는 업무와, 최종 승인 사업에서 누가 협의의사록에 서명·입회하는지를 보여 준다."
   },
   {
     "slug": "cote-divoire-oda-project-pipeline",
@@ -580,7 +624,9 @@
             "label": "조정 주체",
             "value": "외교부가 조정한다"
           }
-        ]
+        ],
+        "feature": "수요 조정",
+        "purpose": "통상 수원기관의 제안을 외교부를 통해 제출한다."
       },
       {
         "id": "P06",
@@ -608,9 +654,13 @@
             "label": "수신처",
             "value": "코트디부아르 외교부와 수원부처·기관"
           }
-        ]
+        ],
+        "feature": "확정 통지",
+        "purpose": "예산 승인 후 외교부와 수원기관에 확정 공한을 보낸다.",
+        "emphasis": "key"
       }
-    ]
+    ],
+    "workflow": "외교부를 통해 사업제안서를 제출하는 경로와, 한국 국회 예산 승인 후 확정 결과가 누구에게 전달되는지를 확인한다."
   },
   {
     "slug": "dominican-republic-oda-project-pipeline",
@@ -640,7 +690,9 @@
             "label": "지원 내용",
             "value": "일정을 조정하고 자료와 현장 접근을 지원한다"
           }
-        ]
+        ],
+        "feature": "G1 조사 협조",
+        "purpose": "조사 일정·자료·현장 접근을 지원한다."
       },
       {
         "id": "P06",
@@ -664,7 +716,10 @@
             "label": "공식 접수 대상",
             "value": "공여기관과 합의된 사업"
           }
-        ]
+        ],
+        "feature": "G2 합의 사업 관리",
+        "purpose": "협의의사록 절차에 참여해 합의한 사업을 공식 접수한다.",
+        "emphasis": "key"
       }
     ],
     "transitions": [
@@ -679,7 +734,8 @@
           "locator": "PDF 22면"
         }
       }
-    ]
+    ],
+    "workflow": "수원기관이 공여기관의 조사에 자료와 현장 접근을 지원하고, 경제기획개발부와 함께 합의된 사업을 접수·관리한다."
   },
   {
     "slug": "dr-congo-oda-project-pipeline",
@@ -709,7 +765,9 @@
             "label": "접수처",
             "value": "KOICA DR콩고사무소"
           }
-        ]
+        ],
+        "feature": "G1 제안 접수",
+        "purpose": "제안서와 요청 공문을 현지 KOICA 사무소에 보낸다."
       },
       {
         "id": "P04",
@@ -733,7 +791,10 @@
             "label": "요청 문서",
             "value": "기획부 명의의 신규사업 검토 요청 공문"
           }
-        ]
+        ],
+        "feature": "G2 공식 검토 요청",
+        "purpose": "접수 내역을 기획부에 알리고 공식 검토 공문을 요청한다.",
+        "emphasis": "key"
       }
     ],
     "transitions": [
@@ -746,9 +807,11 @@
           "step": "P03",
           "source": "koica-2026-africa",
           "locator": "PDF 7면"
-        }
+        },
+        "type": "message"
       }
-    ]
+    ],
+    "workflow": "관계기관이 사무소로 보낸 제안서를 바탕으로 사무소가 기획부에 공식 검토 요청 공문을 요구한다."
   },
   {
     "slug": "ecuador-oda-project-pipeline",
@@ -778,7 +841,9 @@
             "label": "협의 결과 활용",
             "value": "에콰도르 외교부 및 한국 공관과 현지 공모"
           }
-        ]
+        ],
+        "feature": "후보 공모",
+        "purpose": "연초 협의에서 정한 후보 분야를 현지에서 공모한다."
       },
       {
         "id": "P05",
@@ -802,9 +867,13 @@
             "label": "공동 검토",
             "value": "에콰도르 외교부 및 한국 대사관과 공유해 검토한다"
           }
-        ]
+        ],
+        "feature": "조사 결과 공유",
+        "purpose": "외교부·한국 대사관과 조사 계획 및 결과를 검토한다.",
+        "emphasis": "key"
       }
-    ]
+    ],
+    "workflow": "외교부·한국 공관과 후보 분야를 정해 현지 공모를 진행하는 업무와 예비조사 계획·결과를 함께 검토하는 업무를 보여 준다."
   },
   {
     "slug": "egypt-oda-project-pipeline",
@@ -834,7 +903,9 @@
             "label": "전달 경로",
             "value": "총괄부처를 통해 한국 대사관과 KOICA 사무소로 전달"
           }
-        ]
+        ],
+        "feature": "G1 공식요청",
+        "purpose": "착수 예정 2년 전 총괄부처를 통해 제안을 전달한다."
       },
       {
         "id": "P05",
@@ -862,7 +933,10 @@
             "label": "기준 충족 시",
             "value": "조사단이 예비조사를 실시한다"
           }
-        ]
+        ],
+        "feature": "G2 조사 판단",
+        "purpose": "추진 타당성과 사업성이 있다고 본 건을 예비조사한다.",
+        "emphasis": "key"
       }
     ],
     "transitions": [
@@ -877,7 +951,8 @@
           "locator": "PDF 136면"
         }
       }
-    ]
+    ],
+    "workflow": "총괄부처를 통해 사업제안서를 보내면 KOICA가 추진 타당성과 사업성을 검토해 예비조사 대상을 가린다."
   },
   {
     "slug": "el-salvador-oda-project-pipeline",
@@ -907,7 +982,9 @@
             "label": "조정 범위",
             "value": "발굴·기획 및 이행 모니터링"
           }
-        ]
+        ],
+        "feature": "사업 조정",
+        "purpose": "무상원조 발굴·기획·이행 모니터링을 조정한다."
       },
       {
         "id": "P07",
@@ -931,9 +1008,13 @@
             "label": "합의 문서",
             "value": "양해각서(MOU)나 협의의사록(R/D)"
           }
-        ]
+        ],
+        "feature": "합의 문서",
+        "purpose": "사업을 추진할 공여국별 합의 문서를 정한다.",
+        "emphasis": "key"
       }
-    ]
+    ],
+    "workflow": "ESCO가 무상원조 사업을 조정하며, 개별 프로그램·프로젝트는 공여국과의 양해각서나 협의의사록을 근거로 추진한다."
   },
   {
     "slug": "ethiopia-oda-project-pipeline",
@@ -963,7 +1044,9 @@
             "label": "공식 요청",
             "value": "KOICA에 서면으로 요청한다"
           }
-        ]
+        ],
+        "feature": "G1 공식요청",
+        "purpose": "관계부처 제안을 검토해 KOICA에 서면 요청한다."
       },
       {
         "id": "P05",
@@ -987,7 +1070,10 @@
             "label": "조사 대상",
             "value": "우선순위에 따라 예비조사 대상을 선정한다"
           }
-        ]
+        ],
+        "feature": "G2 조사 대상 선정",
+        "purpose": "우선순위를 정해 본부로 보내고 조사 대상을 선별한다.",
+        "emphasis": "key"
       }
     ],
     "transitions": [
@@ -1002,7 +1088,8 @@
           "locator": "PDF 98면"
         }
       }
-    ]
+    ],
+    "workflow": "재정부가 검토한 제안을 KOICA에 서면으로 요청하면, 정례협의회에서 우선순위를 매겨 본부의 조사 대상 선정으로 넘긴다."
   },
   {
     "slug": "fiji-oda-project-pipeline",
@@ -1032,7 +1119,9 @@
             "label": "공식 제출처",
             "value": "해당 공여국 정부나 공여기관"
           }
-        ]
+        ],
+        "feature": "G1 제안 전달",
+        "purpose": "BACC가 승인한 제안을 외교부가 공여기관에 낸다."
       },
       {
         "id": "P07",
@@ -1060,7 +1149,10 @@
             "label": "서명 후",
             "value": "사업 진행이 가능하다"
           }
-        ]
+        ],
+        "feature": "G2 양해각서 승인",
+        "purpose": "검토와 승인을 거친 양해각서에 서명해 사업을 진행한다.",
+        "emphasis": "key"
       }
     ],
     "transitions": [
@@ -1075,7 +1167,8 @@
           "locator": "PDF 167면"
         }
       }
-    ]
+    ],
+    "workflow": "BACC 승인을 거쳐 공여기관에 제안한 후, 양해각서를 법무차관실·수원부처·내각 절차를 거쳐 서명한다."
   },
   {
     "slug": "ghana-oda-project-pipeline",
@@ -1111,6 +1204,12 @@
             "label": "결과",
             "value": "사업수요를 발굴한다"
           }
+        ],
+        "feature": "G1 발굴",
+        "purpose": "정부부처·지방정부와 협의해 사업수요를 찾는다.",
+        "emphasis": "lead",
+        "signals": [
+          "시기"
         ]
       },
       {
@@ -1137,6 +1236,11 @@
             "value": "착수 2년 전(N-2년)",
             "overview": true
           }
+        ],
+        "feature": "G2 공식요청",
+        "purpose": "발굴한 수요를 재무부를 통해 제안한다.",
+        "signals": [
+          "시기"
         ]
       },
       {
@@ -1167,6 +1271,12 @@
             "value": "N-2년",
             "overview": true
           }
+        ],
+        "feature": "G3 조사·심사",
+        "purpose": "승인된 제안만 예비조사 대상으로 삼는다.",
+        "emphasis": "key",
+        "signals": [
+          "시기"
         ]
       },
       {
@@ -1197,6 +1307,12 @@
             "value": "N-2년",
             "overview": true
           }
+        ],
+        "feature": "G3 조사·심사",
+        "purpose": "예비조사와 위원회 심사 결과로 최종 사업을 고른다.",
+        "emphasis": "key",
+        "signals": [
+          "시기"
         ]
       },
       {
@@ -1227,6 +1343,11 @@
             "value": "수원기관과 협의의사록(RD)을 체결한다",
             "overview": true
           }
+        ],
+        "feature": "G4 기획·합의",
+        "purpose": "집행계획을 세우고 수원기관과 협의의사록을 체결한다.",
+        "signals": [
+          "시기"
         ]
       },
       {
@@ -1257,6 +1378,11 @@
             "value": "N년",
             "overview": true
           }
+        ],
+        "feature": "G5 착수",
+        "purpose": "협의의사록 체결 후 구상서를 교환해 사업을 시작한다.",
+        "signals": [
+          "착수 연도"
         ]
       }
     ],
@@ -1316,7 +1442,8 @@
           "locator": "PDF 19면"
         }
       }
-    ]
+    ],
+    "workflow": "정부부처·지방정부와 찾은 수요를 재무부를 통해 제안한다. 승인·조사·선정을 거친 사업은 협의의사록 체결과 구상서 교환 후 착수한다."
   },
   {
     "slug": "guatemala-oda-project-pipeline",
@@ -1346,7 +1473,9 @@
             "label": "사업 주체의 대응",
             "value": "서류를 내고 권고를 반영해 계획을 확정한다"
           }
-        ]
+        ],
+        "feature": "집행계획",
+        "purpose": "국가기획청·외교부 권고를 반영해 계획을 확정한다."
       },
       {
         "id": "P07",
@@ -1370,9 +1499,13 @@
             "label": "준비 문서",
             "value": "다른 총괄기관의 동의 서한"
           }
-        ]
+        ],
+        "feature": "착수 합의",
+        "purpose": "두 총괄기관 각각이 요구하는 상대 기관 동의서를 갖춘다.",
+        "emphasis": "key"
       }
-    ]
+    ],
+    "workflow": "집행계획에 두 총괄기관의 권고를 반영하는 업무와, 협의의사록 체결 때 상대 기관의 동의 서한을 갖추는 업무를 확인한다."
   },
   {
     "slug": "indonesia-oda-project-pipeline",
@@ -1406,7 +1539,10 @@
             "label": "결정",
             "value": "우선순위 사업을 선정한다"
           }
-        ]
+        ],
+        "feature": "G1 우선순위 선정",
+        "purpose": "개발정책과의 정합성으로 공모 제안의 우선순위를 정한다.",
+        "emphasis": "key"
       },
       {
         "id": "P05",
@@ -1434,7 +1570,9 @@
             "label": "시행 전",
             "value": "수원기관과 협의"
           }
-        ]
+        ],
+        "feature": "G2 기획·협의",
+        "purpose": "선정 사업을 본부 검토와 심층조사 후 수원기관과 협의한다."
       }
     ],
     "transitions": [
@@ -1449,7 +1587,8 @@
           "locator": "PDF 96면"
         }
       }
-    ]
+    ],
+    "workflow": "개발정책에 맞는 국별협력 공모 제안을 선별한 뒤 본부 검토와 심층기획조사를 거쳐 수원기관과 시행을 협의한다."
   },
   {
     "slug": "jordan-oda-project-pipeline",
@@ -1479,7 +1618,9 @@
             "label": "제출처",
             "value": "KOICA 요르단사무소"
           }
-        ]
+        ],
+        "feature": "G1 공식요청",
+        "purpose": "관계기관의 제안서를 모아 요르단사무소에 제출한다."
       },
       {
         "id": "P05",
@@ -1503,7 +1644,10 @@
             "label": "본부 판단",
             "value": "절차와 우선순위에 따라 예비조사 대상을 선정한다"
           }
-        ]
+        ],
+        "feature": "G2 조사 대상 선정",
+        "purpose": "사무소의 검토를 거친 제안에서 본부가 조사 대상을 고른다.",
+        "emphasis": "key"
       }
     ],
     "transitions": [
@@ -1516,9 +1660,11 @@
           "step": "P05",
           "source": "koica-2026-middle-east-cis",
           "locator": "PDF 43면"
-        }
+        },
+        "type": "message"
       }
-    ]
+    ],
+    "workflow": "MOPIC이 취합한 제안서를 요르단사무소에서 검토해 본부로 보내면, 본부가 예비조사 대상을 선정한다."
   },
   {
     "slug": "kenya-oda-project-pipeline",
@@ -1552,7 +1698,9 @@
             "label": "제출 자료",
             "value": "사업요청서"
           }
-        ]
+        ],
+        "feature": "G1 공식 접수",
+        "purpose": "사업 유형에 맞는 경로로 한국 공관이나 사무소에 접수한다."
       },
       {
         "id": "P05",
@@ -1576,7 +1724,10 @@
             "label": "심사 통과 시",
             "value": "예비조사에서 타당성을 확인하고 기본계획을 수립한다"
           }
-        ]
+        ],
+        "feature": "G2 우선순위·조사",
+        "purpose": "심사 통과 건의 타당성을 확인하고 기본계획을 세운다.",
+        "emphasis": "key"
       }
     ],
     "transitions": [
@@ -1591,7 +1742,8 @@
           "locator": "PDF 163면"
         }
       }
-    ]
+    ],
+    "workflow": "사업 유형에 맞는 부처를 거쳐 요청을 접수하고, 정책·전략과 사업 타당성 기준으로 심사한 뒤 통과 건을 예비조사한다."
   },
   {
     "slug": "kyrgyzstan-oda-project-pipeline",
@@ -1621,7 +1773,9 @@
             "label": "접수처",
             "value": "경제상업부의 국제원조·기술지원 선정·승인위원회 사무국"
           }
-        ]
+        ],
+        "feature": "G1 제안 제출",
+        "purpose": "무상원조 제안서를 경제상업부 위원회 사무국에 낸다."
       },
       {
         "id": "P06",
@@ -1645,6 +1799,13 @@
             "label": "30만 달러 이상",
             "value": "국제원조 및 기술지원 선정·승인위원회가 심의·승인"
           }
+        ],
+        "feature": "G2 규모별 승인",
+        "purpose": "사업 규모로 승인권자를 구분한다.",
+        "emphasis": "key",
+        "outcomes": [
+          "무상원조 30만 달러 미만",
+          "30만 달러 이상"
         ]
       }
     ],
@@ -1660,7 +1821,8 @@
           "locator": "PDF 89면"
         }
       }
-    ]
+    ],
+    "workflow": "경제상업부 위원회 사무국에 낸 무상원조 제안의 규모에 따라 경제상업부 또는 위원회가 승인한다."
   },
   {
     "slug": "laos-oda-project-pipeline",
@@ -1690,7 +1852,9 @@
             "label": "후속 조사",
             "value": "그 결과에 따라 심층기획조사를 진행한다"
           }
-        ]
+        ],
+        "feature": "타당성조사",
+        "purpose": "예비조사 결과에 따라 심층기획조사를 진행한다."
       },
       {
         "id": "P07",
@@ -1718,9 +1882,13 @@
             "label": "공식화",
             "value": "한국 공관과 라오스 외교부가 구상서를 교환"
           }
-        ]
+        ],
+        "feature": "사업 공식화",
+        "purpose": "협의의사록으로 세부 내용을 합의하고 구상서를 교환한다.",
+        "emphasis": "key"
       }
-    ]
+    ],
+    "workflow": "예비조사 결과에 따라 심층조사를 추진하는 업무와, 사업심사·예산 반영 후 협의의사록과 구상서로 공식화하는 업무를 확인한다."
   },
   {
     "slug": "mongolia-oda-project-pipeline",
@@ -1754,7 +1922,9 @@
             "label": "접수처",
             "value": "재무부에 보낸다"
           }
-        ]
+        ],
+        "feature": "G1 요청서 접수",
+        "purpose": "PCP를 포함한 요청서를 재무부로 보낸다."
       },
       {
         "id": "P04",
@@ -1782,7 +1952,10 @@
             "label": "결정·요청",
             "value": "우선순위를 정해 KOICA에 요청한다"
           }
-        ]
+        ],
+        "feature": "G2 우선순위 결정",
+        "purpose": "개발계획·재정·중복 여부로 우선순위를 정한다.",
+        "emphasis": "key"
       }
     ],
     "transitions": [
@@ -1795,9 +1968,11 @@
           "step": "P02",
           "source": "koica-2026-middle-east-cis",
           "locator": "PDF 9면"
-        }
+        },
+        "type": "message"
       }
-    ]
+    ],
+    "workflow": "수원부처나 지방정부를 통해 재무부에 요청서를 내면, 재무부가 국가계획·재정 지속가능성·중복 여부 등을 검토해 KOICA에 요청한다."
   },
   {
     "slug": "morocco-oda-project-pipeline",
@@ -1827,7 +2002,9 @@
             "label": "제출처",
             "value": "KOICA 사무소"
           }
-        ]
+        ],
+        "feature": "G1 제안 전달",
+        "purpose": "관계부처에서 받은 제안을 KOICA 사무소에 낸다."
       },
       {
         "id": "P05",
@@ -1851,7 +2028,10 @@
             "label": "본부 판단",
             "value": "우선순위에 따라 예비조사 대상을 선정한다"
           }
-        ]
+        ],
+        "feature": "G2 예비조사 심의",
+        "purpose": "현지 검토를 거친 제안을 본부에서 우선순위로 선별한다.",
+        "emphasis": "key"
       }
     ],
     "transitions": [
@@ -1864,9 +2044,11 @@
           "step": "P05",
           "source": "koica-2026-africa",
           "locator": "PDF 61면"
-        }
+        },
+        "type": "message"
       }
-    ]
+    ],
+    "workflow": "수원총괄기관이 전달한 제안을 공관과 사무소가 검토해 본부에 보내고, 본부 위원회가 조사 대상을 선별한다."
   },
   {
     "slug": "mozambique-oda-project-pipeline",
@@ -1900,7 +2082,9 @@
             "label": "제출처",
             "value": "한국 공관과 KOICA"
           }
-        ]
+        ],
+        "feature": "G1 사업 요청",
+        "purpose": "작성한 PCP를 한국 공관과 KOICA에 제출한다."
       },
       {
         "id": "P05",
@@ -1928,7 +2112,10 @@
             "label": "검토 사항",
             "value": "추진 배경과 활동·예산 계획의 타당성"
           }
-        ]
+        ],
+        "feature": "G2 본부 심사·조사",
+        "purpose": "심사 통과 건의 추진 배경과 활동·예산 타당성을 검토한다.",
+        "emphasis": "key"
       }
     ],
     "transitions": [
@@ -1943,7 +2130,8 @@
           "locator": "PDF 75면"
         }
       }
-    ]
+    ],
+    "workflow": "정부부처·기관이나 국제기구가 제출한 사업요청서를 사무소와 본부가 심사하고, 통과한 건은 전문가가 예비조사한다."
   },
   {
     "slug": "nepal-oda-project-pipeline",
@@ -1977,7 +2165,9 @@
             "label": "제안 접수처",
             "value": "KOICA 네팔사무소"
           }
-        ]
+        ],
+        "feature": "G1 공식요청",
+        "purpose": "상급부처·재무부 검토 후 공한과 PCP를 함께 낸다."
       },
       {
         "id": "P07",
@@ -2005,7 +2195,10 @@
             "label": "통과하면",
             "value": "예비조사를 실시한다"
           }
-        ]
+        ],
+        "feature": "G2 후보 심의",
+        "purpose": "검토위원회를 통과한 PCP를 예비조사로 넘긴다.",
+        "emphasis": "key"
       }
     ],
     "transitions": [
@@ -2018,9 +2211,11 @@
           "step": "P04",
           "source": "koica-2026-asia-pacific",
           "locator": "PDF 8면"
-        }
+        },
+        "type": "message"
       }
-    ]
+    ],
+    "workflow": "재무부 공한을 붙인 PCP가 KOICA 사무소에 제출되면 검토위원회를 거쳐 예비조사 여부가 정해진다."
   },
   {
     "slug": "nigeria-oda-project-pipeline",
@@ -2050,7 +2245,10 @@
             "label": "검토 결과",
             "value": "의견을 담은 승인 공한을 공여기관에 보낸다"
           }
-        ]
+        ],
+        "feature": "G1 제안 승인",
+        "purpose": "국가계획·정책 타당성을 검토해 승인 의견을 보낸다.",
+        "emphasis": "key"
       },
       {
         "id": "P07",
@@ -2078,7 +2276,9 @@
             "label": "경유 기관",
             "value": "나이지리아 외교부"
           }
-        ]
+        ],
+        "feature": "G2 외교 절차",
+        "purpose": "승인 공한을 근거로 협의의사록·구상서 절차를 진행한다."
       }
     ],
     "transitions": [
@@ -2093,7 +2293,8 @@
           "locator": "PDF 33면"
         }
       }
-    ]
+    ],
+    "workflow": "MBEP가 국가계획과 정책 타당성을 검토해 승인 공한을 보내면, 그 공한을 근거로 외교부를 통한 합의 절차를 진행한다."
   },
   {
     "slug": "pakistan-oda-project-pipeline",
@@ -2127,7 +2328,9 @@
             "label": "결과 전달",
             "value": "선정한 제안을 공여국이나 공여기관에 보낸다"
           }
-        ]
+        ],
+        "feature": "제안 평가",
+        "purpose": "EAD 기준으로 선정한 PCP를 공여국이나 공여기관에 보낸다."
       },
       {
         "id": "P07",
@@ -2151,9 +2354,13 @@
             "label": "승인 후 문서",
             "value": "책임과 역할을 담은 협의의사록"
           }
-        ]
+        ],
+        "feature": "사업계획 승인",
+        "purpose": "사업개념 또는 사업계획 승인을 근거로 협의의사록에 서명한다.",
+        "emphasis": "key"
       }
-    ]
+    ],
+    "workflow": "EAD의 제안 평가·송부와 신규사업 확정 후 기획개발위원회 승인 및 협의의사록 서명 업무를 확인한다."
   },
   {
     "slug": "palestine-oda-project-pipeline",
@@ -2183,7 +2390,9 @@
             "label": "제출 문서",
             "value": "PCP"
           }
-        ]
+        ],
+        "feature": "G1 제안 접수",
+        "purpose": "재무·기획부에 PCP를 낸다."
       },
       {
         "id": "P04",
@@ -2211,7 +2420,10 @@
             "label": "제출처",
             "value": "KOICA 사무소"
           }
-        ]
+        ],
+        "feature": "G2 우선순위 송부",
+        "purpose": "제안의 우선순위를 정해 KOICA 사무소로 보낸다.",
+        "emphasis": "key"
       }
     ],
     "transitions": [
@@ -2224,9 +2436,11 @@
           "step": "P04",
           "source": "koica-2026-middle-east-cis",
           "locator": "PDF 121면"
-        }
+        },
+        "type": "message"
       }
-    ]
+    ],
+    "workflow": "수원기관이 재무·기획부에 제안서를 내면 총괄부처가 우선순위를 선정해 KOICA 사무소에 제출한다."
   },
   {
     "slug": "paraguay-oda-project-pipeline",
@@ -2260,7 +2474,10 @@
             "label": "협의 결과",
             "value": "타당성조사 대상을 선정한다"
           }
-        ]
+        ],
+        "feature": "G1 조사 대상 선정",
+        "purpose": "국가계획과 공여국 전략 등을 고려해 조사 대상을 정한다.",
+        "emphasis": "key"
       },
       {
         "id": "P05",
@@ -2284,7 +2501,9 @@
             "label": "결과 공유처",
             "value": "파라과이 외교부와 경제재정부"
           }
-        ]
+        ],
+        "feature": "G2 조사 결과 공유",
+        "purpose": "실시한 타당성조사 결과를 외교부와 경제재정부에 전달한다."
       }
     ],
     "transitions": [
@@ -2299,7 +2518,8 @@
           "locator": "PDF 103면"
         }
       }
-    ]
+    ],
+    "workflow": "경제재정부의 공식 요청을 토대로 조사 대상을 정하고, 실시한 타당성조사 결과를 외교부와 경제재정부에 공유한다."
   },
   {
     "slug": "peru-oda-project-pipeline",
@@ -2333,7 +2553,9 @@
             "label": "접수처",
             "value": "APCI에 제출한다"
           }
-        ]
+        ],
+        "feature": "G1 사업 요청",
+        "purpose": "APCI 양식으로 사업요청서를 제출한다."
       },
       {
         "id": "P04",
@@ -2357,7 +2579,10 @@
             "label": "회신",
             "value": "그 의견을 담은 승인 공문을 KOICA에 보낸다"
           }
-        ]
+        ],
+        "feature": "G2 정책 검토",
+        "purpose": "국가계획과 대조한 검토 의견을 승인 공문으로 보낸다.",
+        "emphasis": "key"
       }
     ],
     "transitions": [
@@ -2370,9 +2595,11 @@
           "step": "P02",
           "source": "koica-2026-latin-america",
           "locator": "PDF 119면"
-        }
+        },
+        "type": "message"
       }
-    ]
+    ],
+    "workflow": "수원기관이 APCI 지정 양식으로 요청하면 APCI가 국가개발계획과의 정합성을 검토해 승인 공문을 KOICA에 보낸다."
   },
   {
     "slug": "philippines-oda-project-pipeline",
@@ -2406,7 +2633,9 @@
             "label": "일정 확정 후",
             "value": "조사단 정보와 함께 공한으로 협조를 요청한다"
           }
-        ]
+        ],
+        "feature": "G1 조사 협의",
+        "purpose": "공식 요청을 받은 기관과 일정을 정하고 조사 협조를 요청한다."
       },
       {
         "id": "P06",
@@ -2434,7 +2663,10 @@
             "label": "산출물",
             "value": "협의의사록(R/D) 문안"
           }
-        ]
+        ],
+        "feature": "G2 문안 합의",
+        "purpose": "사업 내용과 분담사항을 협의의사록 문안으로 합의한다.",
+        "emphasis": "key"
       }
     ],
     "transitions": [
@@ -2449,7 +2681,8 @@
           "locator": "PDF 182면"
         }
       }
-    ]
+    ],
+    "workflow": "공식 요청을 바탕으로 수원기관과 조사 일정을 협의한 뒤, 타당성조사에서 사업 내용과 분담사항을 협의의사록 문안으로 정리한다."
   },
   {
     "slug": "rwanda-oda-project-pipeline",
@@ -2483,7 +2716,9 @@
             "label": "협의의사록 참여",
             "value": "수원부처·공여기관·재정경제기획부"
           }
-        ]
+        ],
+        "feature": "실시 협의",
+        "purpose": "승인된 제안의 실시를 공여기관과 협의한다."
       },
       {
         "id": "P05",
@@ -2507,9 +2742,13 @@
             "label": "현지 사무소 담당",
             "value": "구체적인 조사계획 및 일정 주선"
           }
-        ]
+        ],
+        "feature": "조사 준비",
+        "purpose": "본부는 전문가·경비를, 사무소는 세부 계획과 일정을 맡는다.",
+        "emphasis": "key"
       }
-    ]
+    ],
+    "workflow": "제안 승인 후 수원부처와 공여기관이 실시를 협의하는 기능과, 조사 준비를 KOICA 본부·사무소가 나누는 방식을 보여 준다."
   },
   {
     "slug": "senegal-oda-project-pipeline",
@@ -2539,7 +2778,10 @@
             "label": "기획조사 조건",
             "value": "예비조사 보고서 심의를 통과하면"
           }
-        ]
+        ],
+        "feature": "G1 조사·심사",
+        "purpose": "예비조사 보고서 심의를 통과한 사업을 기획조사한다.",
+        "emphasis": "key"
       },
       {
         "id": "P07",
@@ -2563,7 +2805,9 @@
             "label": "확정에 쓰는 문서",
             "value": "수원총괄기관의 협의의사록(R/D)"
           }
-        ]
+        ],
+        "feature": "G2 사업 확정",
+        "purpose": "기획조사 후 총괄기관의 협의의사록 서명을 받는다."
       }
     ],
     "transitions": [
@@ -2578,7 +2822,8 @@
           "locator": "PDF 88면"
         }
       }
-    ]
+    ],
+    "workflow": "본부 심의와 예비조사 결과를 바탕으로 기획조사를 진행하고, 수원총괄기관의 협의의사록 서명을 받아 사업을 확정한다."
   },
   {
     "slug": "sri-lanka-oda-project-pipeline",
@@ -2612,7 +2857,9 @@
             "label": "최종 제출처",
             "value": "한국 공관 및 사무소"
           }
-        ]
+        ],
+        "feature": "G1 목록 제출",
+        "purpose": "공여기관별 후보를 분류해 최종 제출 목록을 협의한다."
       },
       {
         "id": "P05",
@@ -2636,7 +2883,10 @@
             "label": "검토 후 제출처",
             "value": "KOICA 본부"
           }
-        ]
+        ],
+        "feature": "G2 본부 송부",
+        "purpose": "전략 연계성·구체성·타당성 등으로 제안을 검토한다.",
+        "emphasis": "key"
       }
     ],
     "transitions": [
@@ -2649,9 +2899,11 @@
           "step": "P05",
           "source": "koica-2026-asia-pacific",
           "locator": "PDF 84면"
-        }
+        },
+        "type": "message"
       }
-    ]
+    ],
+    "workflow": "NPD가 사무소와 최종 목록을 협의해 제출하면, 공관과 사무소가 전략 연계성·구체성·타당성을 검토해 본부에 보낸다."
   },
   {
     "slug": "tajikistan-oda-project-pipeline",
@@ -2681,7 +2933,9 @@
             "label": "검토와 전달",
             "value": "우선순위를 파악한 뒤 KOICA에 보낸다"
           }
-        ]
+        ],
+        "feature": "제안 검토",
+        "purpose": "부처 제안의 우선순위를 파악해 KOICA에 보낸다."
       },
       {
         "id": "P07",
@@ -2709,9 +2963,13 @@
             "label": "적용 범위",
             "value": "국가·사업별로 절차에 차이가 있을 수 있다"
           }
-        ]
+        ],
+        "feature": "사업 등록",
+        "purpose": "등록신청서와 타당성 결과 등으로 사업 등록을 신청한다.",
+        "emphasis": "key"
       }
-    ]
+    ],
+    "workflow": "경제개발통상부가 제안을 검토해 전달하는 기능과, 무상원조 사업 등록에 쓰이는 서류를 확인한다."
   },
   {
     "slug": "tanzania-oda-project-pipeline",
@@ -2745,7 +3003,9 @@
             "label": "산출물",
             "value": "보고서를 작성한다"
           }
-        ]
+        ],
+        "feature": "G1 예비조사",
+        "purpose": "사업수행부처의 지원을 받아 예비조사 보고서를 작성한다."
       },
       {
         "id": "P06",
@@ -2773,7 +3033,10 @@
             "label": "산출물",
             "value": "사업집행계획서를 보완한다"
           }
-        ]
+        ],
+        "feature": "G2 기획조사",
+        "purpose": "타당성이 인정된 사업의 집행계획서를 보완한다.",
+        "emphasis": "key"
       }
     ],
     "transitions": [
@@ -2788,7 +3051,8 @@
           "locator": "PDF 191면"
         }
       }
-    ]
+    ],
+    "workflow": "개별 부처의 PCP를 근거로 예비조사 보고서를 만들고, 타당성이 인정된 건의 구체적 집행계획을 기획조사에서 보완한다."
   },
   {
     "slug": "thailand-oda-project-pipeline",
@@ -2818,7 +3082,9 @@
             "label": "수신 기관",
             "value": "KOICA 태국사무소"
           }
-        ]
+        ],
+        "feature": "G1 제안 전달",
+        "purpose": "TICA가 KOICA 태국사무소에 제안서를 보낸다."
       },
       {
         "id": "P05",
@@ -2846,7 +3112,10 @@
             "label": "통지 방식",
             "value": "공식 서한"
           }
-        ]
+        ],
+        "feature": "G2 검토 결과 통지",
+        "purpose": "본부가 적합으로 판단하면 사무소가 TICA에 알린다.",
+        "emphasis": "key"
       }
     ],
     "transitions": [
@@ -2861,7 +3130,8 @@
           "locator": "PDF 132면"
         }
       }
-    ]
+    ],
+    "workflow": "TICA에서 전달한 PCP를 KOICA 본부가 검토하고, 적합 판단이 나면 태국사무소가 TICA에 공식 서한을 보낸다."
   },
   {
     "slug": "timor-leste-oda-project-pipeline",
@@ -2891,7 +3161,9 @@
             "label": "제출 경로",
             "value": "외교부와 재무부가 공여국에 제출한다"
           }
-        ]
+        ],
+        "feature": "수요 전달",
+        "purpose": "외교부·재무부가 각 부처의 수요를 공여국에 낸다."
       },
       {
         "id": "P06",
@@ -2915,9 +3187,13 @@
             "label": "초안 작성·제출",
             "value": "개발 파트너가 프로젝트 문서 초안을 재무부에 제출한다"
           }
-        ]
+        ],
+        "feature": "사업계획",
+        "purpose": "소관부처와 내용을 협의해 프로젝트 문서 초안을 낸다.",
+        "emphasis": "key"
       }
-    ]
+    ],
+    "workflow": "각 부처의 수요를 외교부·재무부가 공여국에 전달하는 기능과, 소관부처 협의 후 사업계획 초안을 재무부에 내는 기능을 확인한다."
   },
   {
     "slug": "tunisia-oda-project-pipeline",
@@ -2951,7 +3227,9 @@
             "label": "통상 준비 시기",
             "value": "착수 2년 전"
           }
-        ]
+        ],
+        "feature": "G1 PCP 작성",
+        "purpose": "수원부처가 PCP를 작성해 경제기획부에 보낸다."
       },
       {
         "id": "P04",
@@ -2979,7 +3257,10 @@
             "label": "최종 제출",
             "value": "외교부가 KOICA 사무소에 제출한다"
           }
-        ]
+        ],
+        "feature": "G2 우선순위·송부",
+        "purpose": "경제기획부가 우선순위를 매기고 외교부가 사무소에 제출한다.",
+        "emphasis": "key"
       }
     ],
     "transitions": [
@@ -2992,9 +3273,11 @@
           "step": "P02",
           "source": "koica-2026-africa",
           "locator": "PDF 207면"
-        }
+        },
+        "type": "message"
       }
-    ]
+    ],
+    "workflow": "수원부처가 PCP를 경제기획부에 보내면 우선순위 검토 후 외교부를 거쳐 KOICA 사무소로 전달된다."
   },
   {
     "slug": "uganda-oda-project-pipeline",
@@ -3024,7 +3307,9 @@
             "label": "공식 요청",
             "value": "공여기관에 서면으로 요청한다"
           }
-        ]
+        ],
+        "feature": "G1 서면 요청",
+        "purpose": "부처 제안을 검토해 공여기관에 서면 요청한다."
       },
       {
         "id": "P05",
@@ -3048,7 +3333,10 @@
             "label": "본부 판단",
             "value": "절차와 우선순위에 따라 예비조사 대상을 고른다"
           }
-        ]
+        ],
+        "feature": "G2 예비조사 선정",
+        "purpose": "현지에서 검토한 제안 가운데 본부가 조사 대상을 고른다.",
+        "emphasis": "key"
       }
     ],
     "transitions": [
@@ -3061,9 +3349,11 @@
           "step": "P05",
           "source": "koica-2026-africa",
           "locator": "PDF 120면"
-        }
+        },
+        "type": "message"
       }
-    ]
+    ],
+    "workflow": "재정기획경제개발부의 서면 요청을 공관·사무소가 검토해 본부로 보내면, 본부가 우선순위로 예비조사 대상을 정한다."
   },
   {
     "slug": "ukraine-oda-project-pipeline",
@@ -3093,7 +3383,9 @@
             "label": "최종본 제출처",
             "value": "우크라이나 내각사무처"
           }
-        ]
+        ],
+        "feature": "G1 최종본 제출",
+        "purpose": "사업시행기관과 PCP를 협의해 내각사무처에 낸다."
       },
       {
         "id": "P04",
@@ -3121,7 +3413,10 @@
             "label": "제출처",
             "value": "한국 공관"
           }
-        ]
+        ],
+        "feature": "G2 공식 제안",
+        "purpose": "국가계획과의 부합성을 검토하고 서한과 PCP를 보낸다.",
+        "emphasis": "key"
       }
     ],
     "transitions": [
@@ -3134,9 +3429,11 @@
           "step": "P02",
           "source": "koica-2026-middle-east-cis",
           "locator": "PDF 76면"
-        }
+        },
+        "type": "message"
       }
-    ]
+    ],
+    "workflow": "수원기관이 내각사무처에 최종 PCP를 내면 사무처가 개발 우선순위와 국가계획을 검토해 서한과 함께 한국 공관에 제출한다."
   },
   {
     "slug": "uzbekistan-oda-project-pipeline",
@@ -3166,7 +3463,10 @@
             "label": "내각 제출 대상",
             "value": "최종 선정한 후보"
           }
-        ]
+        ],
+        "feature": "G1 후보 선정",
+        "purpose": "공여기관과 우선순위를 협의해 내각에 후보를 제출한다.",
+        "emphasis": "key"
       },
       {
         "id": "P06",
@@ -3190,7 +3490,9 @@
             "label": "수신처",
             "value": "각 공여기관"
           }
-        ]
+        ],
+        "feature": "G2 결과 통지",
+        "purpose": "최종 우선순위 사업을 공여기관별로 송부한다."
       }
     ],
     "transitions": [
@@ -3205,7 +3507,8 @@
           "locator": "PDF 60면"
         }
       }
-    ]
+    ],
+    "workflow": "MIIT가 공여기관과 협의해 내각에 후보를 제출한 후, 최종 선정된 무상원조 우선순위 사업을 각 공여기관에 알린다."
   },
   {
     "slug": "vietnam-oda-project-pipeline",
@@ -3235,7 +3538,9 @@
             "label": "협의 방식",
             "value": "서로 제안하고 우선순위를 협의한다"
           }
-        ]
+        ],
+        "feature": "G1 후보 협의",
+        "purpose": "상호 제안한 후보사업의 우선순위를 협의한다."
       },
       {
         "id": "P03",
@@ -3259,7 +3564,10 @@
             "label": "공관 검토 후",
             "value": "KOICA 사무소가 재검토해 최종 후보 목록을 공관에 제출한다"
           }
-        ]
+        ],
+        "feature": "G2 목록 조정",
+        "purpose": "공관의 검토 의견을 반영해 최종 후보 목록을 제출한다.",
+        "emphasis": "key"
       }
     ],
     "transitions": [
@@ -3274,6 +3582,7 @@
           "locator": "PDF 67면"
         }
       }
-    ]
+    ],
+    "workflow": "재무부와 KOICA가 후보사업의 우선순위를 협의하면, 주베트남 한국 공관의 ODA 협의회에서 목록을 조정한다."
   }
 ]

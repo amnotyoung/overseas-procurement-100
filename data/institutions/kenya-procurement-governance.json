@@ -85,12 +85,14 @@
     "unresolved": []
   },
   "process": {
+    "purpose": "공공조달 심사를 청구할 때 쓰는 양식과 위원회 결정문을 확인할 경로를 찾는다.",
     "lanes": [
       "심사 신청인",
       "이용자"
     ],
     "stages": [
-      "원문 확인 항목"
+      "심사 신청",
+      "결정문 조회"
     ],
     "nodes": [
       {
@@ -101,7 +103,6 @@
         "type": "action",
         "status": "done",
         "lane": "심사 신청인",
-        "stage": "원문 확인 항목",
         "legal_basis": [
           {
             "sourceId": "kenya-board",
@@ -122,7 +123,14 @@
             "label": "지정 서식",
             "value": "RB1 양식"
           }
-        ]
+        ],
+        "stage": "심사 신청",
+        "purpose": "심사위원회에 낼 지정 양식을 준비한다.",
+        "emphasis": "key",
+        "signals": [
+          "지정 서식"
+        ],
+        "outcomes": []
       },
       {
         "id": "P07",
@@ -132,7 +140,6 @@
         "type": "action",
         "status": "done",
         "lane": "이용자",
-        "stage": "원문 확인 항목",
         "legal_basis": [
           {
             "sourceId": "kenya-board",
@@ -153,7 +160,12 @@
             "label": "내려받는 자료",
             "value": "공공조달행정심사위원회의 결정문"
           }
-        ]
+        ],
+        "stage": "결정문 조회",
+        "purpose": "조달규제청 사이트에서 위원회 결정문을 내려받는다.",
+        "emphasis": "normal",
+        "signals": [],
+        "outcomes": []
       }
     ],
     "edges": [],

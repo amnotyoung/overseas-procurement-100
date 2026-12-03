@@ -85,12 +85,14 @@
     "unresolved": []
   },
   "process": {
+    "purpose": "사업 유형에 맞는 부처를 거쳐 요청을 접수하고, 정책·전략과 사업 타당성 기준으로 심사한 뒤 통과 건을 예비조사한다.",
     "lanes": [
       "재무부 또는 관계부처",
       "KOICA"
     ],
     "stages": [
-      "원문 확인 항목"
+      "G1 공식 접수",
+      "G2 우선순위·조사"
     ],
     "nodes": [
       {
@@ -101,7 +103,6 @@
         "type": "action",
         "status": "done",
         "lane": "재무부 또는 관계부처",
-        "stage": "원문 확인 항목",
         "legal_basis": [
           {
             "sourceId": "koica-2026-africa",
@@ -126,7 +127,12 @@
             "label": "제출 자료",
             "value": "사업요청서"
           }
-        ]
+        ],
+        "stage": "G1 공식 접수",
+        "purpose": "사업 유형에 맞는 경로로 한국 공관이나 사무소에 접수한다.",
+        "emphasis": "normal",
+        "signals": [],
+        "outcomes": []
       },
       {
         "id": "P05",
@@ -136,7 +142,6 @@
         "type": "action",
         "status": "done",
         "lane": "KOICA",
-        "stage": "원문 확인 항목",
         "legal_basis": [
           {
             "sourceId": "koica-2026-africa",
@@ -157,7 +162,12 @@
             "label": "심사 통과 시",
             "value": "예비조사에서 타당성을 확인하고 기본계획을 수립한다"
           }
-        ]
+        ],
+        "stage": "G2 우선순위·조사",
+        "purpose": "심사 통과 건의 타당성을 확인하고 기본계획을 세운다.",
+        "emphasis": "key",
+        "signals": [],
+        "outcomes": []
       }
     ],
     "edges": [

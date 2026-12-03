@@ -65,6 +65,37 @@ def reviewed_facts(step):
     return facts
 
 
+def map_fields(step, facts):
+    # Earlier reviews can still be rendered from their verified action alone.
+    stage = step.get("feature", step["name"])
+    purpose = step.get("purpose", step["action"])
+    emphasis = step.get("emphasis", "normal")
+    signals = step.get("signals", [])
+    outcomes = step.get("outcomes", [])
+    if not all(isinstance(s, str) and s.strip() for s in (stage, purpose)):
+        raise ValueError(f"{step['id']}: empty workflow feature or purpose")
+    numbers = r"\d+(?:[.,]\d+)*"
+    if set(re.findall(numbers, purpose)) - set(re.findall(numbers, step["action"])):
+        raise ValueError(f"{step['id']}: node purpose contains an unreviewed number")
+    if emphasis not in {"normal", "lead", "key", "bottleneck", "loop"}:
+        raise ValueError(f"{step['id']}: unknown map emphasis")
+    if not isinstance(signals, list) or not isinstance(outcomes, list):
+        raise ValueError(f"{step['id']}: invalid map fact list")
+    selected = signals + outcomes
+    if (not all(isinstance(s, str) for s in selected) or len(outcomes) == 1
+            or len(selected) != len(set(selected)) or set(selected) - {f["label"] for f in facts}):
+        raise ValueError(f"{step['id']}: map signal must identify a reviewed fact")
+    return {"stage": stage, "purpose": purpose, "emphasis": emphasis, "signals": signals, "outcomes": outcomes}
+
+
+def feature_stages(nodes):
+    stages = list(dict.fromkeys(n["stage"] for n in nodes))
+    def order(stage):
+        match = re.match(r"^G(\d+) ", stage)
+        return int(match.group(1)) if match else float("inf")
+    return sorted(stages, key=order)
+
+
 @lru_cache(maxsize=8)
 def pdf_pages(path, expected_hash):
     if hashlib.sha256(path.read_bytes()).hexdigest() != expected_hash:
@@ -127,6 +158,8 @@ def reviewed_catalog(as_of=None):
         seen.add(slug)
         country, axis, priority = candidates[slug]
         required_text(entry, ("name", "scope", "checkedOn"), slug)
+        if "workflow" in entry:
+            required_text(entry, ("workflow",), slug)
         review_day = date.fromisoformat(entry["checkedOn"])
         if review_day > today:
             raise ValueError(f"{slug}: review date in the future")
@@ -137,6 +170,8 @@ def reviewed_catalog(as_of=None):
         nodes = []
         for step in entry["steps"]:
             required_text(step, ("id", "name", "actor", "action"), slug)
+            if "workflow" in entry:
+                required_text(step, ("feature", "purpose"), slug)
             nid = step["id"]
             if not re.fullmatch(r"(?:P|B)[0-9]{2,3}", nid) or nid in node_ids or not step["references"]:
                 raise ValueError(f"{slug}/{nid}: duplicate or invalid step, or missing evidence")
@@ -180,9 +215,10 @@ def reviewed_catalog(as_of=None):
                               "kind": source["kind"], "edition": source["edition"], "publisher": source["publisher"]})
                 if archive_url:
                     bases[-1]["archiveUrl"] = archive_url
+            facts = reviewed_facts(step)
             nodes.append({"id": nid, "name": step["name"], "actor": step["actor"], "action": step["action"],
-                          "type": "action", "status": "done", "lane": step["actor"], "stage": "원문 확인 항목",
-                          "legal_basis": bases, "facts": reviewed_facts(step)})
+                          "type": "action", "status": "done", "lane": step["actor"],
+                          "legal_basis": bases, "facts": facts, **map_fields(step, facts)})
             if step.get("correction"):
                 nodes[-1]["correction"] = step["correction"]
         edges = reviewed_edges(entry, node_ids, nodes, sources, today)
@@ -222,13 +258,19 @@ def reviewed_edges(entry, declared_ids, nodes, sources, as_of):
                  if b["sourceId"] == ref["source"] and b["article"] == ref["locator"]]
         if len(basis) != 1:
             raise ValueError(f"{entry['slug']}: missing reviewed transition evidence for {start} → {end}")
-        result.append({"id": f"{start}-{end}", "source": start, "target": end, "type": "sequence",
+        kind = edge.get("type", "sequence")
+        if kind not in {"sequence", "message", "loop"}:
+            raise ValueError(f"{entry['slug']}: unknown transition type")
+        result.append({"id": f"{start}-{end}", "source": start, "target": end, "type": kind,
                        "label": edge["label"], "checkedOn": edge["checkedOn"], "legal_basis": basis})
     return result
 
 
 def make_model(entry, country, axis, priority, nodes, edges, sources):
     scope = entry["scope"]
+    workflow = entry.get("workflow", scope)
+    if len(nodes) < len(entry["steps"]):
+        workflow = " ".join(n["purpose"] for n in nodes)
     kinds = {s["kind"] for s in sources.values()}
     coverage = "공식 원문 확인 범위"
     if kinds == {"edition"}:
@@ -265,7 +307,7 @@ def make_model(entry, country, axis, priority, nodes, edges, sources):
         "verification": {"status": verified, "verifiedAt": entry["checkedOn"], "scope": scope,
                          "method": "공개된 각 항목의 행위와 적용 범위를 표기한 판본과 원문 위치에서 대조했다.",
                          "sources": refs, "discrepancies": [], "unresolved": []},
-        "process": {"lanes": actors, "stages": ["원문 확인 항목"], "nodes": nodes, "edges": edges,
+        "process": {"purpose": workflow, "lanes": actors, "stages": feature_stages(nodes), "nodes": nodes, "edges": edges,
                     "warnings": ["선후관계는 별도로 근거를 확인한 연결에만 표시한다." if edges else
                                  "각 항목은 확인된 범위만 설명한다. 항목 사이의 선후관계와 전체 절차는 별도 확인 대상이다."]},
     }
@@ -290,7 +332,8 @@ def construction_pack(models, template):
             if n["actor"] not in authorities:
                 authorities[n["actor"]] = {"id": f"A{len(authorities) + 1:02}", "name": n["actor"], "nameKo": n["actor"]}
             nodes.append({"id": n["id"], "label": n["name"], "action": n["action"], "facts": n["facts"], "lane": n["actor"],
-                          "stage": n["stage"], "emphasis": "normal", "basisScope": "node",
+                          "stage": n["stage"], "purpose": n["purpose"], "signals": n["signals"], "outcomes": n["outcomes"],
+                          "emphasis": n["emphasis"], "basisScope": "node",
                           "kind": "statutory" if all(b["kind"] == "law" for b in n["legal_basis"]) else "official-guidance",
                           "authorityIds": [authorities[n["actor"]]["id"]],
                           "refs": [{"instrumentId": b["sourceId"], "provisions": [b["article"]]} for b in n["legal_basis"]]})
@@ -298,7 +341,7 @@ def construction_pack(models, template):
                       "priority": model["priority"], "oneLiner": model["oneLiner"], "purpose": model["oneLiner"],
                       "procedureScope": model["oneLiner"], "verificationScope": model["oneLiner"],
                       "procedureStatus": "article-linked" if model["verification"]["status"] == "article-verified" else "official-source-linked",
-                      "nodeIds": node_ids, "edges": model["process"]["edges"], "requirementIds": [], "conclusionIds": [],
+                      "workflow": model["process"]["purpose"], "nodeIds": node_ids, "edges": model["process"]["edges"], "requirementIds": [], "conclusionIds": [],
                       "siteOverlayIds": [], "questionIds": [], "fieldworkChecklistIds": []})
     checked = min(m["asOfDate"] for m in models)
     grade = "law-linked" if all(m["procedureStatus"] == "article-linked" for m in specs) else "source-linked"
@@ -307,7 +350,7 @@ def construction_pack(models, template):
         "verification": {"status": grade, "verifiedAt": checked, "method": "제도축별로 공개한 항목과 원문 위치를 대조했다.",
                          "scope": "원문을 확인한 항목에 한정한다.", "limitations": ["개별 필지·사업의 적용 여부는 관할기관이 판단한다."]},
         "publicModels": specs, "processBoard": {"schema_version": 1, "profile": "gov", "title": country["name"]+" 건축 제도",
-                         "lanes": list(authorities), "stages": ["원문 확인 항목"], "nodes": nodes,
+                         "lanes": list(authorities), "stages": feature_stages(nodes), "nodes": nodes,
                          "edges": [edge for spec in specs for edge in spec["edges"]]},
         "instruments": list(instruments.values()), "authorities": list(authorities.values()),
         "requirements": [], "permitPath": [], "siteOverlays": [], "openQuestions": [], "fieldworkChecklist": [], "reportReadyConclusions": [],
@@ -373,7 +416,8 @@ def expected_data(models):
     output[Path("catalog.json")] = {
         "coverage": "reviewed-steps-only", "checkedThrough": updated,
         "models": [{"slug": m["slug"], "country": m["country"]["iso3"], "axis": m["axisKey"],
-                   "scope": m["oneLiner"], "checkedOn": m["asOfDate"], "steps": len(m["process"]["nodes"]),
+                   "scope": m["oneLiner"], "workflow": m["process"]["purpose"],
+                   "checkedOn": m["asOfDate"], "steps": len(m["process"]["nodes"]),
                    "transitions": len(m["process"]["edges"]), "diagramPath": f'boards/{m["slug"]}.svg',
                     "path": ("construction-regulations/" + m["countryKey"] if m["axis"] == "construction" else "institutions/" + m["slug"]) + ".json"}
                    for m in models],

@@ -9,7 +9,7 @@
 - [공공기관 GHANEPS 이용 지침](<https://ppa.gov.gh/wp-content/uploads/2023/11/Mandatory-Use-of-the-Ghana-Electronic-Procurement-System-1-1.pdf>) · 가나 공공조달청(PPA) · 2023년 PPA 회람 · 대조 2026-12-02
 - [정부 조달 전자카탈로그 규정 제2/2026호](<https://peraturan.bpk.go.id/Download/422207/no-2-tahun-2026.pdf>) · 인도네시아 정부조달정책청(LKPP) · 2026년 관보 제608호 · 대조 2026-12-03 · [동일 판본 보관 사본](<https://raw.githubusercontent.com/amnotyoung/overseas-procurement-100/440d082ed0d21b961ef9a0944352a87259708b7d/sources/laws/indonesia/lkpp-2-2026.pdf>)
 - [공공조달 심사 서비스 헌장](<https://ppra.go.ke/service-charter/>) · 케냐 공공조달규제청(PPRA) · Service Charter · 대조 2026-12-02
-- [현지입찰 시공자 선정 적격심사지침](<https://www.alio.go.kr/download/rulefiledown.json?fileNo=232138>) · 한국국제협력단 · 지침 제597호, 2026-03-05 개정 · 대조 2026-12-02
+- [현지입찰 시공자 선정 적격심사지침](<https://www.alio.go.kr/download/rulefiledown.json?fileNo=232138>) · 한국국제협력단 · 지침 제597호, 2026-03-05 개정 · 대조 2026-12-03
 - [대외무상협력사업에 관한 조달 및 계약규정](<https://www.alio.go.kr/download/rulefiledown.json?fileNo=238323>) · 한국국제협력단 · 규정 제575호, 2026-07-02 개정 · 대조 2026-12-02
 - [국제조달규정](<https://www.alio.go.kr/download/rulefiledown.json?fileNo=212980>) · 한국국제협력단 · 2025-02-25 개정 · 대조 2026-12-02
 - [공공조달 정보시스템 이용 안내](<https://www.contrataciones.gov.py/dncp/preguntas-frecuentes/>) · 파라과이 국가공공조달청(DNCP) · Preguntas frecuentes · 대조 2026-12-02

@@ -105,6 +105,7 @@
     "unresolved": []
   },
   "process": {
+    "purpose": "정부부처·지방정부와 찾은 수요를 재무부를 통해 제안한다. 승인·조사·선정을 거친 사업은 협의의사록 체결과 구상서 교환 후 착수한다.",
     "lanes": [
       "정부부처·지방정부 등",
       "가나 재무부",
@@ -114,7 +115,11 @@
       "주가나 한국대사관·가나 외교부"
     ],
     "stages": [
-      "원문 확인 항목"
+      "G1 발굴",
+      "G2 공식요청",
+      "G3 조사·심사",
+      "G4 기획·합의",
+      "G5 착수"
     ],
     "nodes": [
       {
@@ -125,7 +130,6 @@
         "type": "action",
         "status": "done",
         "lane": "정부부처·지방정부 등",
-        "stage": "원문 확인 항목",
         "legal_basis": [
           {
             "sourceId": "koica-2026-africa",
@@ -152,7 +156,14 @@
             "label": "결과",
             "value": "사업수요를 발굴한다"
           }
-        ]
+        ],
+        "stage": "G1 발굴",
+        "purpose": "정부부처·지방정부와 협의해 사업수요를 찾는다.",
+        "emphasis": "lead",
+        "signals": [
+          "시기"
+        ],
+        "outcomes": []
       },
       {
         "id": "P04",
@@ -162,7 +173,6 @@
         "type": "action",
         "status": "done",
         "lane": "가나 재무부",
-        "stage": "원문 확인 항목",
         "legal_basis": [
           {
             "sourceId": "koica-2026-africa",
@@ -185,7 +195,14 @@
             "value": "착수 2년 전(N-2년)",
             "overview": true
           }
-        ]
+        ],
+        "stage": "G2 공식요청",
+        "purpose": "발굴한 수요를 재무부를 통해 제안한다.",
+        "emphasis": "normal",
+        "signals": [
+          "시기"
+        ],
+        "outcomes": []
       },
       {
         "id": "P05",
@@ -195,7 +212,6 @@
         "type": "action",
         "status": "done",
         "lane": "KOICA",
-        "stage": "원문 확인 항목",
         "legal_basis": [
           {
             "sourceId": "koica-2026-africa",
@@ -222,7 +238,14 @@
             "value": "N-2년",
             "overview": true
           }
-        ]
+        ],
+        "stage": "G3 조사·심사",
+        "purpose": "승인된 제안만 예비조사 대상으로 삼는다.",
+        "emphasis": "key",
+        "signals": [
+          "시기"
+        ],
+        "outcomes": []
       },
       {
         "id": "P06",
@@ -232,7 +255,6 @@
         "type": "action",
         "status": "done",
         "lane": "사업심사위원회(심사)",
-        "stage": "원문 확인 항목",
         "legal_basis": [
           {
             "sourceId": "koica-2026-africa",
@@ -259,7 +281,14 @@
             "value": "N-2년",
             "overview": true
           }
-        ]
+        ],
+        "stage": "G3 조사·심사",
+        "purpose": "예비조사와 위원회 심사 결과로 최종 사업을 고른다.",
+        "emphasis": "key",
+        "signals": [
+          "시기"
+        ],
+        "outcomes": []
       },
       {
         "id": "P07",
@@ -269,7 +298,6 @@
         "type": "action",
         "status": "done",
         "lane": "KOICA·수원기관",
-        "stage": "원문 확인 항목",
         "legal_basis": [
           {
             "sourceId": "koica-2026-africa",
@@ -296,7 +324,14 @@
             "value": "수원기관과 협의의사록(RD)을 체결한다",
             "overview": true
           }
-        ]
+        ],
+        "stage": "G4 기획·합의",
+        "purpose": "집행계획을 세우고 수원기관과 협의의사록을 체결한다.",
+        "emphasis": "normal",
+        "signals": [
+          "시기"
+        ],
+        "outcomes": []
       },
       {
         "id": "P08",
@@ -306,7 +341,6 @@
         "type": "action",
         "status": "done",
         "lane": "주가나 한국대사관·가나 외교부",
-        "stage": "원문 확인 항목",
         "legal_basis": [
           {
             "sourceId": "koica-2026-africa",
@@ -333,7 +367,14 @@
             "value": "N년",
             "overview": true
           }
-        ]
+        ],
+        "stage": "G5 착수",
+        "purpose": "협의의사록 체결 후 구상서를 교환해 사업을 시작한다.",
+        "emphasis": "normal",
+        "signals": [
+          "착수 연도"
+        ],
+        "outcomes": []
       }
     ],
     "edges": [

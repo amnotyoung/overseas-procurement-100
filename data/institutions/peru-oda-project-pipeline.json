@@ -85,12 +85,14 @@
     "unresolved": []
   },
   "process": {
+    "purpose": "수원기관이 APCI 지정 양식으로 요청하면 APCI가 국가개발계획과의 정합성을 검토해 승인 공문을 KOICA에 보낸다.",
     "lanes": [
       "수원기관(중앙·지방정부)",
       "페루 국제협력청(APCI)"
     ],
     "stages": [
-      "원문 확인 항목"
+      "G1 사업 요청",
+      "G2 정책 검토"
     ],
     "nodes": [
       {
@@ -101,7 +103,6 @@
         "type": "action",
         "status": "done",
         "lane": "수원기관(중앙·지방정부)",
-        "stage": "원문 확인 항목",
         "legal_basis": [
           {
             "sourceId": "koica-2026-latin-america",
@@ -126,7 +127,12 @@
             "label": "접수처",
             "value": "APCI에 제출한다"
           }
-        ]
+        ],
+        "stage": "G1 사업 요청",
+        "purpose": "APCI 양식으로 사업요청서를 제출한다.",
+        "emphasis": "normal",
+        "signals": [],
+        "outcomes": []
       },
       {
         "id": "P04",
@@ -136,7 +142,6 @@
         "type": "action",
         "status": "done",
         "lane": "페루 국제협력청(APCI)",
-        "stage": "원문 확인 항목",
         "legal_basis": [
           {
             "sourceId": "koica-2026-latin-america",
@@ -157,7 +162,12 @@
             "label": "회신",
             "value": "그 의견을 담은 승인 공문을 KOICA에 보낸다"
           }
-        ]
+        ],
+        "stage": "G2 정책 검토",
+        "purpose": "국가계획과 대조한 검토 의견을 승인 공문으로 보낸다.",
+        "emphasis": "key",
+        "signals": [],
+        "outcomes": []
       }
     ],
     "edges": [
@@ -165,7 +175,7 @@
         "id": "P02-P04",
         "source": "P02",
         "target": "P04",
-        "type": "sequence",
+        "type": "message",
         "label": "APCI가 부처의 요청서를 접수하면",
         "checkedOn": "2026-12-03",
         "legal_basis": [

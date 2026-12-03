@@ -80,11 +80,12 @@
     "unresolved": []
   },
   "process": {
+    "purpose": "공공조달 포털의 입찰 검색에서 식별번호·명칭·진행단계로 공고를 찾는다.",
     "lanes": [
       "포털 이용자"
     ],
     "stages": [
-      "원문 확인 항목"
+      "공고 검색"
     ],
     "nodes": [
       {
@@ -95,7 +96,6 @@
         "type": "action",
         "status": "done",
         "lane": "포털 이용자",
-        "stage": "원문 확인 항목",
         "legal_basis": [
           {
             "sourceId": "py-sicp",
@@ -116,7 +116,12 @@
             "label": "검색 조건",
             "value": "식별번호나 명칭, 진행단계 등"
           }
-        ]
+        ],
+        "stage": "공고 검색",
+        "purpose": "식별번호나 진행단계로 해당 공고를 찾는다.",
+        "emphasis": "key",
+        "signals": [],
+        "outcomes": []
       }
     ],
     "edges": [],

@@ -85,12 +85,14 @@
     "unresolved": []
   },
   "process": {
+    "purpose": "정부부처·기관이나 국제기구가 제출한 사업요청서를 사무소와 본부가 심사하고, 통과한 건은 전문가가 예비조사한다.",
     "lanes": [
       "협력 희망 부처·기관 또는 국제기구",
       "KOICA 사무소·본부·조사단"
     ],
     "stages": [
-      "원문 확인 항목"
+      "G1 사업 요청",
+      "G2 본부 심사·조사"
     ],
     "nodes": [
       {
@@ -101,7 +103,6 @@
         "type": "action",
         "status": "done",
         "lane": "협력 희망 부처·기관 또는 국제기구",
-        "stage": "원문 확인 항목",
         "legal_basis": [
           {
             "sourceId": "koica-2026-africa",
@@ -126,7 +127,12 @@
             "label": "제출처",
             "value": "한국 공관과 KOICA"
           }
-        ]
+        ],
+        "stage": "G1 사업 요청",
+        "purpose": "작성한 PCP를 한국 공관과 KOICA에 제출한다.",
+        "emphasis": "normal",
+        "signals": [],
+        "outcomes": []
       },
       {
         "id": "P05",
@@ -136,7 +142,6 @@
         "type": "action",
         "status": "done",
         "lane": "KOICA 사무소·본부·조사단",
-        "stage": "원문 확인 항목",
         "legal_basis": [
           {
             "sourceId": "koica-2026-africa",
@@ -161,7 +166,12 @@
             "label": "검토 사항",
             "value": "추진 배경과 활동·예산 계획의 타당성"
           }
-        ]
+        ],
+        "stage": "G2 본부 심사·조사",
+        "purpose": "심사 통과 건의 추진 배경과 활동·예산 타당성을 검토한다.",
+        "emphasis": "key",
+        "signals": [],
+        "outcomes": []
       }
     ],
     "edges": [
